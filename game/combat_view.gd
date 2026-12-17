@@ -211,6 +211,7 @@ func _draw() -> void:
 	if layer == "creatures":
 		for id in sim.creatures:
 			_draw_creature(sim.creatures[id])
+			_draw_telegraph(sim.creatures[id])
 	else:
 		for id in sim.projectiles:
 			_draw_projectile(sim.projectiles[id])
@@ -332,6 +333,33 @@ func _draw_orb(c: CreatureState) -> void:
 	draw_circle(Vector2(-3, -3), 2.5, Color(1, 1, 1, 0.65))
 	draw_colored_polygon(PackedVector2Array([Vector2(0, -8), Vector2(8, -14), Vector2(5, -6)]), Color("#7ce08a"))
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+
+
+## Step 7 mini-boss wind-up: a pulsing red ring/arrow shows what is about to happen and where.
+func _draw_telegraph(c: CreatureState) -> void:
+	if c.owner_pid != 0 or not c.abil.has("mb"):
+		return
+	var mb: Dictionary = c.abil["mb"]
+	var cur := String(mb.get("cur", ""))
+	if cur == "":
+		return
+	var atk: Dictionary = c.def().get("miniboss", {}).get("attacks", {}).get(cur, {})
+	var pulse := 0.35 + 0.25 * sin(float(Time.get_ticks_msec()) / 70.0)
+	var col := Color(1.0, 0.25, 0.2, pulse)
+	var ctr := c.center()
+	match String(atk.get("type", "")):
+		"ring":
+			draw_arc(ctr, float(atk.get("radius", 5)) * 16.0, 0.0, TAU, 48, col, 2.0)
+		"pull":
+			draw_arc(ctr, float(atk.get("radius", 10)) * 16.0, 0.0, TAU, 48, Color(0.6, 0.4, 1.0, pulse), 2.0)
+		"fan", "aimed":
+			for pid in sim.players:
+				var pl: PlayerState = sim.players[pid]
+				if not pl.dead:
+					draw_line(ctr, ctr + (pl.center() - ctr).normalized() * 90.0, col, 2.0)
+					break
+		"summon":
+			draw_circle(ctr + Vector2(0, -22), 5.0, Color(0.7, 1.0, 0.7, pulse))
 
 
 func _draw_projectile(pr: Dictionary) -> void:

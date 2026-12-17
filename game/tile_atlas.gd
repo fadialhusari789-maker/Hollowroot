@@ -77,6 +77,8 @@ static func _make_tile(def: Dictionary, id: int, variant: int) -> Image:
 		return _make_nature(def, img, rng, style)
 	var base := Color(String(def.get("color", "#ff00ff")))
 	var speck := Color(String(def.get("speck", "#000000")))
+	if style in DECOR_STYLES:
+		return _make_decor(def, img, rng, style, base)
 	for y in T:
 		for x in T:
 			var f := 1.0 + rng.randf_range(-0.05, 0.05)
@@ -148,6 +150,181 @@ static func _make_tile(def: Dictionary, id: int, variant: int) -> Image:
 		img.set_pixel(0, i, _blend(img.get_pixel(0, i), Color.WHITE, 0.08))
 		img.set_pixel(i, T - 1, _blend(img.get_pixel(i, T - 1), Color.BLACK, 0.28))
 		img.set_pixel(T - 1, i, _blend(img.get_pixel(T - 1, i), Color.BLACK, 0.22))
+	return img
+
+
+## Step 7 placeholder drawings (code-drawn until real art lands in art/tiles/<id>.png).
+const DECOR_STYLES := ["water", "cobweb", "spikes", "plate", "rune", "vent", "dart", "conveyor", "crumble", "spring", "bookshelf",
+	"reeds", "litter", "lantern", "glass", "bars", "fence", "gravestone", "branches", "gear", "pipe", "rubble", "skulls", "shackles",
+	"pillar", "treasure"]
+
+
+static func _px(img: Image, x: int, y: int, c: Color) -> void:
+	if x >= 0 and x < T and y >= 0 and y < T:
+		img.set_pixel(x, y, c)
+
+
+static func _rect(img: Image, x: int, y: int, w: int, h: int, c: Color) -> void:
+	for yy in range(y, y + h):
+		for xx in range(x, x + w):
+			_px(img, xx, yy, c)
+
+
+static func _make_decor(def: Dictionary, img: Image, rng: RandomNumberGenerator, style: String, base: Color) -> Image:
+	var dark := _shade(base, 0.6)
+	var light := _shade(base, 1.35)
+	var accent := Color(String(def.get("tint", def.get("top_color", "#d8c890"))))
+	match style:
+		"water":
+			_rect(img, 0, 0, T, T, base)
+			for x in T:
+				_px(img, x, 0, Color(1, 1, 1, 0.45 if (x / 3) % 2 == 0 else 0.25))
+			for i in 4:
+				_px(img, rng.randi_range(0, T - 1), rng.randi_range(2, T - 1), Color(1, 1, 1, 0.18))
+		"cobweb":
+			var w := Color(0.92, 0.92, 0.95, 0.85)
+			for i in T:
+				_px(img, i, i, w)
+				_px(img, T - 1 - i, i, w)
+				_px(img, 8, i, w)
+				_px(img, i, 8, w)
+			for r in [3, 6]:
+				for k in 8:
+					var a := float(k) / 8.0 * TAU
+					_px(img, 8 + int(cos(a) * r), 8 + int(sin(a) * r), w)
+		"spikes":
+			for sx in [1, 6, 11]:
+				for h in 7:
+					_rect(img, sx + (h / 3 if false else 0), T - 1 - h, maxi(1, 4 - h / 2), 1, light if h > 4 else base)
+			_rect(img, 0, T - 2, T, 2, dark)
+		"plate":
+			_rect(img, 1, T - 3, T - 2, 3, base)
+			_rect(img, 1, T - 3, T - 2, 1, light)
+			_rect(img, 0, T - 1, T, 1, dark)
+		"rune":
+			var c := base
+			for k in 24:
+				var a := float(k) / 24.0 * TAU
+				_px(img, 8 + int(cos(a) * 5.0), 8 + int(sin(a) * 5.0), c)
+			_rect(img, 7, 4, 2, 8, c)
+			_rect(img, 4, 7, 8, 2, c)
+			_rect(img, 6, 6, 4, 4, light)
+		"vent":
+			_rect(img, 1, 9, T - 2, 7, base)
+			for i in 4:
+				_rect(img, 3 + i * 3, 10, 1, 5, dark)
+			_rect(img, 1, 9, T - 2, 1, light)
+		"dart":
+			_rect(img, 0, 0, T, T, base)
+			_rect(img, 0, 0, T, 1, light)
+			_rect(img, 5, 6, 6, 4, dark)
+			_rect(img, 7, 7, 2, 2, Color.BLACK)
+		"conveyor":
+			_rect(img, 0, 4, T, 8, base)
+			_rect(img, 0, 4, T, 1, light)
+			for i in 4:
+				var x := i * 4 + 1
+				_rect(img, x, 7, 2, 2, accent)
+				_rect(img, x + 2, 8, 1, 1, accent)
+		"crumble":
+			_rect(img, 0, 0, T, T, base)
+			_rect(img, 0, 0, T, 2, light)
+			for pt in [[3, 3], [4, 5], [5, 8], [10, 4], [11, 7], [9, 10]]:
+				_px(img, pt[0], pt[1], dark)
+		"spring":
+			_rect(img, 1, 11, T - 2, 5, base)
+			for y in [3, 6, 9]:
+				_rect(img, 4 + (y % 2) * 2, y, 6, 1, light)
+			_rect(img, 3, 1, 10, 2, accent)
+		"bookshelf":
+			_rect(img, 0, 0, T, T, Color("#5a3e26"))
+			for row in [1, 9]:
+				var x := 1
+				while x < 15:
+					var w2 := rng.randi_range(2, 3)
+					var c2 := Color.from_hsv(rng.randf(), 0.45, 0.7)
+					_rect(img, x, row, w2, 6, c2)
+					x += w2 + 1
+			_rect(img, 0, 7, T, 1, Color("#3a2616"))
+			_rect(img, 0, 15, T, 1, Color("#3a2616"))
+		"reeds":
+			for x in [2, 5, 9, 12]:
+				var h := rng.randi_range(9, 15)
+				_rect(img, x, T - h, 1, h, base)
+				_rect(img, x, T - h, 2, 2, accent)
+		"litter":
+			for i in 7:
+				_rect(img, rng.randi_range(0, 13), rng.randi_range(11, 15), 2, 1, base if i % 2 == 0 else accent)
+		"lantern":
+			_rect(img, 7, 0, 2, 3, dark)
+			_rect(img, 4, 3, 8, 9, base)
+			_rect(img, 5, 4, 6, 7, light)
+			_rect(img, 3, 3, 10, 1, dark)
+			_rect(img, 3, 12, 10, 1, dark)
+		"glass":
+			_rect(img, 0, 0, T, T, Color(base.r, base.g, base.b, 0.35))
+			_rect(img, 0, 0, T, 1, light)
+			_rect(img, 0, 0, 1, T, light)
+			for i in 5:
+				_px(img, 3 + i, 10 - i, Color(1, 1, 1, 0.5))
+		"bars":
+			for x in [1, 5, 9, 13]:
+				_rect(img, x, 0, 2, T, base)
+			_rect(img, 0, 3, T, 1, dark)
+			_rect(img, 0, 12, T, 1, dark)
+		"fence":
+			for x in [2, 7, 12]:
+				_rect(img, x, 3, 2, 13, base)
+				_rect(img, x, 1, 2, 2, light)
+			_rect(img, 0, 6, T, 2, dark)
+			_rect(img, 0, 11, T, 2, dark)
+		"gravestone":
+			_rect(img, 3, 5, 10, 11, base)
+			_rect(img, 5, 3, 6, 2, base)
+			_rect(img, 3, 5, 10, 1, light)
+			_rect(img, 7, 7, 2, 5, dark)
+			_rect(img, 5, 9, 6, 1, dark)
+		"branches":
+			for k in 4:
+				var y := 2 + k * 3
+				_rect(img, 1, y, 14, 1, base)
+				_rect(img, 3 + k * 2, y - 1, 2, 3, dark)
+		"gear":
+			for k in 16:
+				var a := float(k) / 16.0 * TAU
+				for r in [4, 5, 6]:
+					_px(img, 8 + int(cos(a) * r), 8 + int(sin(a) * r), base if r < 6 else light)
+			_rect(img, 7, 7, 2, 2, dark)
+		"pipe":
+			_rect(img, 0, 5, T, 6, base)
+			_rect(img, 0, 5, T, 1, light)
+			_rect(img, 0, 10, T, 1, dark)
+			_rect(img, 3, 4, 2, 8, dark)
+			_rect(img, 11, 4, 2, 8, dark)
+		"rubble":
+			for i in 6:
+				_rect(img, rng.randi_range(0, 12), rng.randi_range(8, 14), rng.randi_range(2, 4), rng.randi_range(2, 3), base if i % 2 == 0 else dark)
+		"skulls":
+			for sx in [2, 9]:
+				_rect(img, sx, 9, 5, 5, light)
+				_rect(img, sx + 1, 10, 1, 2, Color.BLACK)
+				_rect(img, sx + 3, 10, 1, 2, Color.BLACK)
+		"shackles":
+			_rect(img, 3, 0, 2, 7, base)
+			_rect(img, 11, 0, 2, 7, base)
+			_rect(img, 2, 7, 4, 2, dark)
+			_rect(img, 10, 7, 4, 2, dark)
+		"pillar":
+			_rect(img, 3, 0, 10, T, base)
+			_rect(img, 3, 0, 10, 1, light)
+			_rect(img, 5, 0, 1, T, dark)
+			_rect(img, 10, 0, 1, T, dark)
+		"treasure":
+			_rect(img, 1, 8, T - 2, 8, base)
+			for i in 6:
+				_rect(img, rng.randi_range(1, 12), rng.randi_range(5, 9), 3, 2, light)
+	if def.get("flip", false):
+		img.flip_x()
 	return img
 
 

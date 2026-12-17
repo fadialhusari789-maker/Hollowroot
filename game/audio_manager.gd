@@ -12,6 +12,7 @@ var sim: Simulation
 var hud: Node
 var local_pid := 1
 var cfg: Dictionary = {}
+var maps: Dictionary = {}  # data/audio.json "maps": routing of events to sound keys
 var master := 1.0
 var music_vol := 1.0
 var sfx_vol := 1.0
@@ -38,6 +39,10 @@ var _prev_level := 1
 var _prev_slot := 0
 var _prev_inv := false
 var _check_t := 0.0
+var _idle_t := 4.0
+var _hold := 0.0  # Test mode sound test: keep the chosen music/ambience for a while
+var _proj_el := {}
+var _area := ""
 var _victory_t := 0.0
 var _title_mode := false
 var log_events := false
@@ -48,6 +53,7 @@ func _ready() -> void:
 	var f := FileAccess.open("res://data/audio.json", FileAccess.READ)
 	if f != null:
 		cfg = JSON.parse_string(f.get_as_text())
+		maps = cfg.get("maps", {})
 	_load_settings()
 	_ensure_buses()
 	_music_a = _mk("Music")
@@ -103,21 +109,27 @@ func setup(p_sim: Simulation, p_hud: Node, pid: int) -> void:
 	local_pid = pid
 	sim.damage_dealt.connect(_on_damage)
 	sim.creature_died.connect(func(_id: int, kind: String, pos: Vector2) -> void:
-		play("slime_die" if kind == "slime" else "creature_die", pos))
+		var k := _cs(kind, "die")
+		play(k if has_event(k) else "creature_die", pos))
 	sim.item_picked_up.connect(func(p: int, _i: String, _n: int) -> void:
 		if p == local_pid:
 			play("pickup_item"))
 	sim.melee_swing.connect(_on_swing)
 	sim.projectile_spawned.connect(_on_projectile)
-	sim.projectile_removed.connect(func(_id: int, reason: String, pos: Vector2) -> void:
+	sim.projectile_removed.connect(func(id: int, reason: String, pos: Vector2) -> void:
+		var el := String(_proj_el.get(id, ""))
+		_proj_el.erase(id)
 		if reason == "hit":
-			play("projectile_hit", pos))
+			var imp := String(maps.get("element", {}).get(el, {}).get("impact", ""))
+			play(imp if imp != "" and has_event(imp) else "projectile_hit", pos))
 	sim.capture_started.connect(func(_c: int, p: int, _ch: float) -> void:
 		play("capture_orb_close"))
 	sim.capture_shake.connect(func(_c: int, n: int) -> void:
 		play("capture_shake", Vector2.INF, n))
 	sim.capture_resolved.connect(func(_c: int, _p: int, ok: bool, _u: int) -> void:
-		play("capture_success" if ok else "capture_fail"))
+		play("capture_success" if ok else "capture_fail")
+		if ok:
+			play("tame_success", Vector2.INF, -1, -3.0))
 	sim.player_died.connect(func(p: int) -> void:
 		if p == local_pid:
 			play("die_player"))
@@ -162,6 +174,18 @@ func _stream(path: String, loop: bool) -> AudioStream:
 			s = res
 	_streams[key] = s
 	return s
+
+
+func has_event(key: String) -> bool:
+	return not cfg.get("sfx", {}).get(key, []).is_empty()
+
+
+## Sound key for a creature kind and event (idle/attack/hurt/die): data map first, then "<kind>_<event>".
+func _cs(kind: String, ev: String) -> String:
+	var k := String(maps.get("creatures", {}).get(kind, {}).get(ev, ""))
+	if k != "":
+		return k
+	return "%s_%s" % [kind, ev]
 
 
 ## Plays a sound event by key. `pos` (world pixels) fades it with distance from the listener.
@@ -255,16 +279,46 @@ func _process(delta: float) -> void:
 	if p == null:
 		return
 	_player_sounds(p, delta)
+	_idle_t -= delta
+	if _idle_t <= 0.0:
+		_idle_t = randf_range(2.5, 5.5)
+		_creature_idle(p)
+	_hold -= delta
 	_check_t -= delta
-	if _check_t <= 0.0:
+	if _check_t <= 0.0 and _hold <= 0.0:
 		_check_t = 0.4
 		_choose_music(p)
+
+
+## Now and then a wild creature near the player makes its idle noise.
+func _creature_idle(p: PlayerState) -> void:
+	var near: Array = []
+	for id in sim.creatures:
+		var c: CreatureState = sim.creatures[id]
+		if c.owner_pid == 0 and c.center().distance_to(p.center()) < 520.0:
+			near.append(c)
+	if near.is_empty():
+		return
+	var c2: CreatureState = near[randi() % near.size()]
+	var k := _cs(c2.kind, "idle")
+	if has_event(k):
+		play(k, c2.center(), -1, -6.0)
 
 
 func _tile_below(p: PlayerState) -> String:
 	var tx := floori(p.center().x / 16.0)
 	var ty := floori((p.pos.y + p.size.y + 1.0) / 16.0)
 	return String(Registry.tile_def(sim.world.get_tile(tx, ty)).get("id", "dirt"))
+
+
+func _step_key(tile_id: String) -> String:
+	var m: String = String(maps.get("step", {}).get(tile_id, ""))
+	if m != "":
+		return m
+	var a: String = String(maps.get("areas", {}).get(_area, {}).get("step", ""))
+	if a != "" and tile_id in ["grass", "dirt"]:
+		return a
+	return _surface_kind(tile_id)
 
 
 static func _surface_kind(tile_id: String) -> String:
@@ -283,7 +337,7 @@ func _player_sounds(p: PlayerState, delta: float) -> void:
 		_walk_acc += absf(p.vel.x) * delta
 		if _walk_acc > (34.0 if p.sprinting else 28.0):
 			_walk_acc = 0.0
-			play(_surface_kind(_tile_below(p)), p.center(), -1, -6.0)
+			play(_step_key(_tile_below(p)), p.center(), -1, -6.0)
 	if _prev_ground and not p.on_ground and p.vel.y < -50.0:
 		play("jump", p.center(), -1, -4.0)
 	if not _prev_ground and p.on_ground and _prev_vy > 220.0:
@@ -296,7 +350,7 @@ func _player_sounds(p: PlayerState, delta: float) -> void:
 		if _mine_t <= 0.0:
 			_mine_t = 0.26
 			var d := Registry.tile_def(sim.world.get_tile(p.mine_target.x, p.mine_target.y))
-			play(_mine_key(d), Vector2((p.mine_target.x + 0.5) * 16.0, (p.mine_target.y + 0.5) * 16.0))
+			play(_mine_key2(d), Vector2((p.mine_target.x + 0.5) * 16.0, (p.mine_target.y + 0.5) * 16.0))
 	else:
 		_mine_t = 0.0
 	if p.level > _prev_level:
@@ -312,6 +366,11 @@ func _player_sounds(p: PlayerState, delta: float) -> void:
 			_prev_inv = inv
 
 
+func _mine_key2(d: Dictionary) -> String:
+	var m := String(maps.get("mine", {}).get(String(d.get("id", "")), ""))
+	return m if m != "" else _mine_key(d)
+
+
 static func _mine_key(d: Dictionary) -> String:
 	var style := String(d.get("style", "block"))
 	var id := String(d.get("id", ""))
@@ -324,12 +383,31 @@ static func _mine_key(d: Dictionary) -> String:
 	return "mine_stone"
 
 
+## Name of the special area the player is in (biome or landmark id from the world), or "".
+## The three new biomes and the landmarks use their ids here when those areas exist.
+func _area_of(p: PlayerState) -> String:
+	var st = sim.campaign.structures
+	if st != null and st.has_method("landmark_at"):
+		var lm := String(st.landmark_at(p.center()))
+		if lm != "" and maps.get("areas", {}).has(lm):
+			return lm
+	var gen = sim.world.generator
+	if gen != null and gen.has_method("biome_at"):
+		var tx := clampi(int(p.center().x / 16.0), 0, sim.world.width - 1)
+		var b := String(gen.biome_at(tx, int(p.center().y / 16.0)))
+		if maps.get("areas", {}).has(b):
+			return b
+	return ""
+
+
 func _choose_music(p: PlayerState) -> void:
 	var camp: Campaign = sim.campaign
 	var boss: BossSystem = camp.boss
 	var day: float = sim.daylight()
 	var zone: String = sim.combat.zone_of(p)
 	var want := ""
+	_area = _area_of(p)
+	var ad: Dictionary = maps.get("areas", {}).get(_area, {})
 	if _victory_t > 0.0:
 		_victory_t -= 0.4
 		want = "victory"
@@ -339,6 +417,10 @@ func _choose_music(p: PlayerState) -> void:
 		want = "boss_2" if boss.phase >= 2 else "boss_1"
 	elif camp.structures != null and camp.structures.in_arena(p.center(), 4.0) and boss.state == "dormant" and false:
 		want = "boss_intro"
+	elif camp.structures != null and camp.structures.landmarks != null and camp.structures.landmarks.fight_near(p.center()):
+		want = "miniboss"
+	elif String(ad.get("music", "")) != "" and cfg.get("music", {}).has(String(ad["music"])):
+		want = String(ad["music"])
 	elif zone == "mushroom":
 		want = "mushroom"
 	elif zone == "cave":
@@ -352,6 +434,8 @@ func _choose_music(p: PlayerState) -> void:
 	var amb := "forest_day" if day > 0.4 else "forest_night"
 	if camp.structures != null and camp.structures.in_arena(p.center(), 4.0):
 		amb = "arena"
+	elif String(ad.get("ambient", "")) != "" and cfg.get("ambient", {}).has(String(ad["ambient"])):
+		amb = String(ad["ambient"])
 	elif zone == "mushroom":
 		amb = "mushroom"
 	elif zone == "cave":
@@ -382,21 +466,33 @@ func _on_damage(info: Dictionary) -> void:
 		play("hit_crit", pos)
 	else:
 		play("hit_flesh", pos)
+	var el := String(info.get("element", ""))
+	var imp := String(maps.get("element", {}).get(el, {}).get("impact", ""))
+	if imp != "" and has_event(imp):
+		play(imp, pos, -1, -3.0)
 	var c: CreatureState = sim.creatures.get(int(info.get("id", 0)))
-	if c != null and c.kind == "ember_fox" and randf() < 0.4:
-		play("fox_hurt", pos)
-	if c != null and c.kind == "grove_sapling":
-		play("hit_wood", pos)
+	if c != null and not bool(info.get("killed", false)) and randf() < 0.7:
+		var hk := _cs(c.kind, "hurt")
+		if has_event(hk):
+			play(hk, pos, -1, -2.0)
 
 
 func _on_swing(pid: int) -> void:
 	var p: PlayerState = sim.players.get(pid)
 	if p == null:
 		return
+	var held: String = String(p.held_stack().get("id", ""))
+	var key := String(maps.get("swing", {}).get("default", "sword_swing"))
 	if String(p.swing_weapon.get("shape", "arc")) == "thrust":
-		play("spear_thrust", p.center())
+		key = "spear_thrust"
 	else:
-		play("sword_swing", p.center())
+		for rule in maps.get("swing", {}).get("by_weapon_id", []):
+			if held.contains(String(rule[0])):
+				key = String(rule[1])
+				break
+	if not has_event(key):
+		key = "sword_swing"
+	play(key, p.center())
 
 
 func _on_projectile(id: int) -> void:
@@ -405,9 +501,17 @@ func _on_projectile(id: int) -> void:
 		return
 	match String(pr.get("kind", "")):
 		"bolt":
-			play("staff_spore" if String(pr.get("element", "")) in ["nature", "spore", "poison"] else "staff_ember", pr["pos"])
+			var el := String(pr.get("element", ""))
+			_proj_el[id] = el
+			var ck := String(maps.get("element", {}).get(el, {}).get("cast", ""))
+			if ck != "" and has_event(ck):
+				play(ck, pr["pos"])
+			else:
+				play("staff_spore" if el in ["nature", "spore", "poison"] else "staff_ember", pr["pos"])
 		"charm":
+			_proj_el[id] = ""
 			play("capture_throw", pr["pos"])
+			play("charm_throw", pr["pos"], -1, -4.0)
 		"flame":
 			play("fire_breath", pr["pos"])
 
@@ -419,12 +523,19 @@ func _on_tile(x: int, y: int, old_id: int, new_id: int) -> void:
 	elif old_id != 0 and new_id == 0:
 		var d := Registry.tile_def(old_id)
 		var style := String(d.get("style", ""))
+		var bk := String(maps.get("break", {}).get(String(d.get("id", "")), ""))
+		if bk != "" and has_event(bk):
+			play(bk, pos)
+			return
 		if style in ["log", "leaves", "torch"]:
 			return
 		play("break_stone" if style in ["ore", "block"] and String(d.get("id", "")) not in ["dirt", "grass"] else "break_block", pos)
 
 
 func _on_object(ev: Dictionary) -> void:
+	if ev.has("sfx") and has_event(String(ev["sfx"])):
+		play(String(ev["sfx"]), ev.get("pos", Vector2.INF))
+		return
 	match String(ev.get("t", "")):
 		"placed":
 			play("place_block")
@@ -486,6 +597,10 @@ func _on_creature_attack(id: int, _attack: String) -> void:
 	var c: CreatureState = sim.creatures.get(id)
 	if c == null:
 		return
+	var mk := _cs(c.kind, "attack")
+	if has_event(mk):
+		play(mk, c.center())
+		return
 	var key := String({"slime": "slime_hop", "hollow_husk": "husk_idle", "cave_bat": "bat_screech", "moss_crawler": "crawler_skitter",
 		"burrow_mole": "mole_squeak", "glow_moth": "moth_flutter", "moss_elk": "elk_snort", "root_crawler": "crawler_skitter",
 		"shell_boar": "boar_snort", "spore_toad": "toad_croak", "crystal_bat": "crystal_chime", "ember_fox": "fox_idle", "grove_sapling": "hit_wood"}.get(c.kind, ""))
@@ -494,6 +609,9 @@ func _on_creature_attack(id: int, _attack: String) -> void:
 
 
 func _on_story(ev: Dictionary) -> void:
+	if ev.has("sfx") and has_event(String(ev["sfx"])):
+		play(String(ev["sfx"]), ev.get("pos", Vector2.INF))
+		return
 	match String(ev.get("t", "")):
 		"boss_awake":
 			play("boss_intro_roar")
@@ -524,4 +642,32 @@ func _on_story(ev: Dictionary) -> void:
 		"note", "item_given":
 			play("notice")
 		"place_found":
-			play("notice")
+			play("landmark_discovered" if has_event("landmark_discovered") else "notice")
+
+
+# ------------------------------------------------------------------ sound test (Test mode, F2)
+
+func all_events() -> Dictionary:
+	return {"sfx": cfg.get("sfx", {}).keys(), "music": cfg.get("music", {}).keys(), "ambient": cfg.get("ambient", {}).keys()}
+
+
+## Plays any sound, music or ambience by kind ("sfx"/"music"/"ambient") and key. Test mode only.
+func test_play(kind: String, key: String) -> void:
+	match kind:
+		"music":
+			_hold = 25.0
+			_music_name = ""
+			play_music(key, 0.3)
+		"ambient":
+			_hold = 25.0
+			_amb_name = ""
+			play_ambient(key)
+		_:
+			_last_play.erase(key)
+			play(key)
+
+
+func test_stop() -> void:
+	_hold = 0.0
+	_music_name = ""
+	_amb_name = ""

@@ -1,0 +1,783 @@
+{
+ "objects": [
+  {
+   "id": "library_chest",
+   "name": "Library Chest",
+   "size": [
+    2,
+    2
+   ],
+   "item": "library_chest",
+   "hardness": 0.6,
+   "support": "floor",
+   "art": "chest",
+   "color": "#7a5a3a",
+   "states": {
+    "idle": {}
+   },
+   "interact": "chest",
+   "tint": "#d8b890",
+   "sfx": "chest_creak_old"
+  },
+  {
+   "id": "dungeon_chest",
+   "name": "Dungeon Chest",
+   "size": [
+    2,
+    2
+   ],
+   "item": "dungeon_chest",
+   "hardness": 0.6,
+   "support": "floor",
+   "art": "chest",
+   "color": "#5a5f6a",
+   "states": {
+    "idle": {}
+   },
+   "interact": "chest",
+   "tint": "#9aa0b0",
+   "sfx": "chest_creak_old"
+  },
+  {
+   "id": "vault_chest",
+   "name": "Vault Chest",
+   "size": [
+    2,
+    2
+   ],
+   "item": "vault_chest",
+   "hardness": 0.6,
+   "support": "floor",
+   "art": "chest",
+   "color": "#c8a838",
+   "states": {
+    "idle": {}
+   },
+   "interact": "chest",
+   "tint": "#ffe090",
+   "sfx": "chest_vault_open"
+  },
+  {
+   "id": "shrine_chest",
+   "name": "Shrine Chest",
+   "size": [
+    2,
+    2
+   ],
+   "item": "shrine_chest",
+   "hardness": 0.6,
+   "support": "floor",
+   "art": "chest",
+   "color": "#4a8aa0",
+   "states": {
+    "idle": {}
+   },
+   "interact": "chest",
+   "tint": "#a0e0f0"
+  },
+  {
+   "id": "marsh_chest",
+   "name": "Marsh Chest",
+   "size": [
+    2,
+    2
+   ],
+   "item": "marsh_chest",
+   "hardness": 0.6,
+   "support": "floor",
+   "art": "chest",
+   "color": "#4a5a48",
+   "states": {
+    "idle": {}
+   },
+   "interact": "chest",
+   "tint": "#a0b8a0",
+   "sfx": "chest_creak_old"
+  },
+  {
+   "id": "autumn_chest",
+   "name": "Autumn Chest",
+   "size": [
+    2,
+    2
+   ],
+   "item": "autumn_chest",
+   "hardness": 0.6,
+   "support": "floor",
+   "art": "chest",
+   "color": "#c8602a",
+   "states": {
+    "idle": {}
+   },
+   "interact": "chest",
+   "tint": "#f0a060"
+  },
+  {
+   "id": "brass_chest",
+   "name": "Brass Chest",
+   "size": [
+    2,
+    2
+   ],
+   "item": "brass_chest",
+   "hardness": 0.6,
+   "support": "floor",
+   "art": "chest",
+   "color": "#c4a044",
+   "states": {
+    "idle": {}
+   },
+   "interact": "chest",
+   "tint": "#f0d070"
+  },
+  {
+   "id": "cabin_chest",
+   "name": "Cabin Chest",
+   "size": [
+    2,
+    2
+   ],
+   "item": "cabin_chest",
+   "hardness": 0.6,
+   "support": "floor",
+   "art": "chest",
+   "color": "#8a6a3a",
+   "states": {
+    "idle": {}
+   },
+   "interact": "chest"
+  },
+  {
+   "id": "vault_door",
+   "name": "Vault Door",
+   "size": [
+    2,
+    4
+   ],
+   "item": "vault_door",
+   "hardness": 99,
+   "support": "floor",
+   "art": "door",
+   "color": "#8a7a52",
+   "states": {
+    "closed": {
+     "solid": true
+    },
+    "open": {
+     "solid": false
+    }
+   },
+   "interact": "lock",
+   "key": "vault_key",
+   "consume_key": true,
+   "sfx_open": "vault_door_open",
+   "locked_msg": "Sealed. Step the runes in order, or find a Vault Key.",
+   "tint": "#c8b070"
+  },
+  {
+   "id": "cell_door",
+   "name": "Cell Door",
+   "size": [
+    1,
+    3
+   ],
+   "item": "cell_door",
+   "hardness": 99,
+   "support": "floor",
+   "art": "door",
+   "color": "#6a707a",
+   "states": {
+    "closed": {
+     "solid": true
+    },
+    "open": {
+     "solid": false
+    }
+   },
+   "interact": "lock",
+   "key": "dungeon_key",
+   "consume_key": false,
+   "sfx_open": "cell_door_creak",
+   "locked_msg": "Locked. Maybe a Dungeon Key opens it.",
+   "tint": "#9aa0b0",
+   "locked": true
+  },
+  {
+   "id": "cabin_door",
+   "name": "Cabin Door",
+   "size": [
+    1,
+    3
+   ],
+   "item": "cabin_door",
+   "hardness": 0.6,
+   "support": "floor",
+   "art": "door",
+   "color": "#8a5a2e",
+   "states": {
+    "closed": {
+     "solid": true
+    },
+    "open": {
+     "solid": false
+    }
+   },
+   "interact": "door"
+  },
+  {
+   "id": "hut_door",
+   "name": "Hut Door",
+   "size": [
+    1,
+    3
+   ],
+   "item": "hut_door",
+   "hardness": 0.6,
+   "support": "floor",
+   "art": "door",
+   "color": "#9a6a8a",
+   "states": {
+    "closed": {
+     "solid": true
+    },
+    "open": {
+     "solid": false
+    }
+   },
+   "interact": "door",
+   "tint": "#d8a0c8"
+  },
+  {
+   "id": "crypt_door",
+   "name": "Crypt Door",
+   "size": [
+    1,
+    3
+   ],
+   "item": "crypt_door",
+   "hardness": 0.6,
+   "support": "floor",
+   "art": "door",
+   "color": "#5a5f6a",
+   "states": {
+    "closed": {
+     "solid": true
+    },
+    "open": {
+     "solid": false
+    }
+   },
+   "interact": "door",
+   "tint": "#9aa0b0"
+  },
+  {
+   "id": "lever",
+   "name": "Lever",
+   "size": [
+    1,
+    1
+   ],
+   "item": "lever",
+   "hardness": 99,
+   "support": "floor",
+   "art": "stool",
+   "color": "#8a8e96",
+   "states": {
+    "off": {},
+    "on": {}
+   },
+   "interact": "lever",
+   "tint": "#c8a050"
+  },
+  {
+   "id": "weapon_rack",
+   "name": "Weapon Rack",
+   "size": [
+    3,
+    2
+   ],
+   "item": "weapon_rack",
+   "hardness": 0.6,
+   "support": "floor",
+   "art": "table",
+   "color": "#7a5230",
+   "states": {
+    "idle": {}
+   },
+   "tint": "#a08060"
+  },
+  {
+   "id": "wardens_desk",
+   "name": "Warden's Desk",
+   "size": [
+    3,
+    2
+   ],
+   "item": "wardens_desk",
+   "hardness": 0.6,
+   "support": "floor",
+   "art": "table",
+   "color": "#6a4426",
+   "states": {
+    "idle": {}
+   },
+   "tint": "#a88060"
+  },
+  {
+   "id": "wall_map",
+   "name": "Wall Map",
+   "size": [
+    2,
+    2
+   ],
+   "item": "wall_map",
+   "hardness": 0.6,
+   "support": "wall",
+   "art": "table",
+   "color": "#d8c898",
+   "states": {
+    "idle": {}
+   },
+   "tint": "#e8d8a8"
+  },
+  {
+   "id": "stag_trophy",
+   "name": "Stag Trophy",
+   "size": [
+    2,
+    2
+   ],
+   "item": "stag_trophy",
+   "hardness": 0.6,
+   "support": "wall",
+   "art": "table",
+   "color": "#8a6a4a",
+   "states": {
+    "idle": {}
+   },
+   "tint": "#b89870"
+  },
+  {
+   "id": "cabin_fireplace",
+   "name": "Fireplace",
+   "size": [
+    3,
+    3
+   ],
+   "item": "cabin_fireplace",
+   "hardness": 0.6,
+   "support": "floor",
+   "art": "furnace",
+   "color": "#8a8e96",
+   "states": {
+    "idle": {
+     "light": 12
+    }
+   },
+   "tint": "#d0c0b0"
+  },
+  {
+   "id": "rug",
+   "name": "Rug",
+   "size": [
+    4,
+    1
+   ],
+   "item": "rug",
+   "hardness": 0.6,
+   "support": "floor",
+   "art": "bench",
+   "color": "#a83a3a",
+   "states": {
+    "idle": {}
+   },
+   "tint": "#c05050"
+  },
+  {
+   "id": "reading_desk",
+   "name": "Reading Desk",
+   "size": [
+    3,
+    2
+   ],
+   "item": "reading_desk",
+   "hardness": 0.6,
+   "support": "floor",
+   "art": "table",
+   "color": "#6a4426",
+   "states": {
+    "idle": {}
+   },
+   "tint": "#a88060"
+  },
+  {
+   "id": "book_pedestal",
+   "name": "Book Pedestal",
+   "size": [
+    1,
+    2
+   ],
+   "item": "book_pedestal",
+   "hardness": 0.6,
+   "support": "floor",
+   "art": "chair",
+   "color": "#8a8e96",
+   "states": {
+    "idle": {}
+   },
+   "tint": "#b8b0a0"
+  },
+  {
+   "id": "chandelier",
+   "name": "Chandelier",
+   "size": [
+    3,
+    2
+   ],
+   "item": "chandelier",
+   "hardness": 0.6,
+   "support": "none",
+   "art": "candelabra",
+   "color": "#d8b040",
+   "states": {
+    "idle": {
+     "light": 12
+    }
+   },
+   "tint": "#e8c860"
+  },
+  {
+   "id": "seaglass_lantern",
+   "name": "Seaglass Lantern",
+   "size": [
+    1,
+    2
+   ],
+   "item": "seaglass_lantern",
+   "hardness": 0.6,
+   "support": "floor",
+   "art": "glow_lantern",
+   "color": "#7fe8e0",
+   "states": {
+    "idle": {
+     "light": 12
+    }
+   },
+   "tint": "#a0f0e8"
+  },
+  {
+   "id": "tide_statue",
+   "name": "Tide Statue",
+   "size": [
+    2,
+    4
+   ],
+   "item": "tide_statue",
+   "hardness": 0.6,
+   "support": "floor",
+   "art": "grandfather_clock",
+   "color": "#7a8fa0",
+   "states": {
+    "idle": {}
+   },
+   "tint": "#a0c0d0"
+  },
+  {
+   "id": "shrine_altar",
+   "name": "Shrine Altar",
+   "size": [
+    3,
+    2
+   ],
+   "item": "shrine_altar",
+   "hardness": 0.6,
+   "support": "floor",
+   "art": "table",
+   "color": "#7a8fa0",
+   "states": {
+    "idle": {}
+   },
+   "tint": "#a0c0d0"
+  },
+  {
+   "id": "cell_bed",
+   "name": "Straw Bed",
+   "size": [
+    3,
+    1
+   ],
+   "item": "cell_bed",
+   "hardness": 0.6,
+   "support": "floor",
+   "art": "bench",
+   "color": "#b09850",
+   "states": {
+    "idle": {}
+   },
+   "tint": "#d0b860"
+  },
+  {
+   "id": "hanging_cage",
+   "name": "Hanging Cage",
+   "size": [
+    1,
+    2
+   ],
+   "item": "hanging_cage",
+   "hardness": 0.6,
+   "support": "none",
+   "art": "glow_lantern",
+   "color": "#6a707a",
+   "states": {
+    "idle": {}
+   },
+   "tint": "#90989a"
+  },
+  {
+   "id": "vault_pedestal",
+   "name": "Gem Pedestal",
+   "size": [
+    1,
+    2
+   ],
+   "item": "vault_pedestal",
+   "hardness": 0.6,
+   "support": "floor",
+   "art": "chair",
+   "color": "#8a7a52",
+   "states": {
+    "idle": {}
+   },
+   "tint": "#c8b070"
+  },
+  {
+   "id": "mushroom_bed",
+   "name": "Mushroom Bed",
+   "size": [
+    3,
+    1
+   ],
+   "item": "mushroom_bed",
+   "hardness": 0.6,
+   "support": "floor",
+   "art": "bench",
+   "color": "#b080c0",
+   "states": {
+    "idle": {}
+   },
+   "tint": "#c898d8"
+  },
+  {
+   "id": "cauldron",
+   "name": "Cauldron",
+   "size": [
+    2,
+    2
+   ],
+   "item": "cauldron",
+   "hardness": 0.6,
+   "support": "floor",
+   "art": "cooking_pot",
+   "color": "#4a4a58",
+   "states": {
+    "idle": {
+     "light": 6
+    }
+   },
+   "station": "alchemy_table",
+   "tint": "#8a8aa0"
+  },
+  {
+   "id": "jar_shelf",
+   "name": "Jar Shelf",
+   "size": [
+    3,
+    2
+   ],
+   "item": "jar_shelf",
+   "hardness": 0.6,
+   "support": "floor",
+   "art": "dresser",
+   "color": "#7a5a8a",
+   "states": {
+    "idle": {}
+   },
+   "tint": "#b090c0"
+  },
+  {
+   "id": "spore_lamp",
+   "name": "Spore Lamp",
+   "size": [
+    1,
+    2
+   ],
+   "item": "spore_lamp",
+   "hardness": 0.6,
+   "support": "floor",
+   "art": "glow_lantern",
+   "color": "#a888e0",
+   "states": {
+    "idle": {
+     "light": 11
+    }
+   },
+   "tint": "#c8a8f8"
+  },
+  {
+   "id": "fox_statue",
+   "name": "Fox Statue",
+   "size": [
+    2,
+    2
+   ],
+   "item": "fox_statue",
+   "hardness": 0.6,
+   "support": "floor",
+   "art": "table",
+   "color": "#8a8478",
+   "states": {
+    "idle": {}
+   },
+   "tint": "#b0aa9c"
+  },
+  {
+   "id": "spirit_gate",
+   "name": "Spirit Gate",
+   "size": [
+    6,
+    5
+   ],
+   "item": "spirit_gate",
+   "hardness": 99,
+   "support": "floor",
+   "art": "grandfather_clock",
+   "color": "#c4402a",
+   "states": {
+    "idle": {}
+   },
+   "tint": "#e07050"
+  },
+  {
+   "id": "autumn_shrine_altar",
+   "name": "Spirit Altar",
+   "size": [
+    3,
+    2
+   ],
+   "item": "autumn_shrine_altar",
+   "hardness": 0.6,
+   "support": "floor",
+   "art": "table",
+   "color": "#c4402a",
+   "states": {
+    "idle": {}
+   },
+   "tint": "#e08060"
+  },
+  {
+   "id": "grave_urn",
+   "name": "Burial Urn",
+   "size": [
+    1,
+    2
+   ],
+   "item": "grave_urn",
+   "hardness": 0.6,
+   "support": "floor",
+   "art": "chair",
+   "color": "#7a6a5a",
+   "states": {
+    "idle": {}
+   },
+   "tint": "#a09080",
+   "sfx": "urn_break"
+  },
+  {
+   "id": "broken_automaton",
+   "name": "Broken Automaton",
+   "size": [
+    3,
+    4
+   ],
+   "item": "broken_automaton",
+   "hardness": 2.0,
+   "support": "floor",
+   "art": "grandfather_clock",
+   "color": "#8a6a4a",
+   "states": {
+    "idle": {}
+   },
+   "tint": "#a08060"
+  },
+  {
+   "id": "giant_gear",
+   "name": "Giant Gear",
+   "size": [
+    4,
+    4
+   ],
+   "item": "giant_gear",
+   "hardness": 2.0,
+   "support": "floor",
+   "art": "grandfather_clock",
+   "color": "#b08a3a",
+   "states": {
+    "idle": {}
+   },
+   "tint": "#d0a850"
+  },
+  {
+   "id": "wall_clock",
+   "name": "Wall Clock",
+   "size": [
+    2,
+    2
+   ],
+   "item": "wall_clock",
+   "hardness": 0.6,
+   "support": "wall",
+   "art": "table",
+   "color": "#c4a044",
+   "states": {
+    "idle": {}
+   },
+   "tint": "#e0c070"
+  },
+  {
+   "id": "steam_engine",
+   "name": "Steam Engine",
+   "size": [
+    4,
+    3
+   ],
+   "item": "steam_engine",
+   "hardness": 0.6,
+   "support": "floor",
+   "art": "furnace",
+   "color": "#6a5a4a",
+   "states": {
+    "idle": {
+     "light": 6
+    }
+   },
+   "tint": "#9a8a7a"
+  },
+  {
+   "id": "tome_lectern",
+   "name": "Lectern",
+   "size": [
+    1,
+    2
+   ],
+   "item": "tome_lectern",
+   "hardness": 0.6,
+   "support": "floor",
+   "art": "chair",
+   "color": "#6a4426",
+   "states": {
+    "idle": {}
+   },
+   "tint": "#a88060"
+  }
+ ]
+}

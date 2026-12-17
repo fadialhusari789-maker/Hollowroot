@@ -1,0 +1,1013 @@
+{
+ "tiles": [
+  {
+   "id": "marsh_grass",
+   "name": "Marsh Grass",
+   "solid": true,
+   "hardness": 0.5,
+   "color": "#4a5a3c",
+   "style": "grass",
+   "placeholder": true,
+   "speck": "#38462c",
+   "drops": "marsh_grass",
+   "top_color": "#6a8a4c"
+  },
+  {
+   "id": "marsh_mud",
+   "name": "Marsh Mud",
+   "solid": true,
+   "hardness": 0.5,
+   "color": "#4a3d30",
+   "style": "block",
+   "placeholder": true,
+   "speck": "#382e24",
+   "drops": "marsh_mud",
+   "hazard": {
+    "kind": "slow",
+    "mul": 0.8
+   }
+  },
+  {
+   "id": "peat",
+   "name": "Peat",
+   "solid": true,
+   "hardness": 0.6,
+   "color": "#33271d",
+   "style": "block",
+   "placeholder": true,
+   "speck": "#241a12",
+   "drops": "peat"
+  },
+  {
+   "id": "grave_soil",
+   "name": "Grave Soil",
+   "solid": true,
+   "hardness": 0.6,
+   "color": "#5a4a48",
+   "style": "block",
+   "placeholder": true,
+   "speck": "#463836",
+   "drops": "grave_soil"
+  },
+  {
+   "id": "bog_water",
+   "name": "Bog Water",
+   "solid": false,
+   "hardness": -1,
+   "color": "#2f5a4cb8",
+   "style": "water",
+   "placeholder": true,
+   "hazard": {
+    "kind": "liquid",
+    "mul": 0.55,
+    "drain": 1.0,
+    "drain_after": 3.0
+   },
+   "liquid": true
+  },
+  {
+   "id": "wisp_crystal_ore",
+   "name": "Wisp Crystal Ore",
+   "solid": true,
+   "hardness": 1.4,
+   "color": "#3a4a48",
+   "style": "ore",
+   "placeholder": true,
+   "speck": "#7fe8d0",
+   "drops": "wisp_crystal_ore"
+  },
+  {
+   "id": "iron_fence",
+   "name": "Iron Fence",
+   "solid": false,
+   "hardness": 0.4,
+   "color": "#3a3f4a",
+   "style": "fence",
+   "placeholder": true,
+   "drops": "iron_fence",
+   "tool": "any"
+  },
+  {
+   "id": "gravestone",
+   "name": "Gravestone",
+   "solid": false,
+   "hardness": 0.8,
+   "color": "#8a8e96",
+   "style": "gravestone",
+   "placeholder": true,
+   "drops": "gravestone",
+   "needs_support": true
+  },
+  {
+   "id": "dead_log",
+   "name": "Dead Trunk",
+   "solid": false,
+   "hardness": 1.0,
+   "color": "#4a3e36",
+   "style": "log",
+   "placeholder": true,
+   "speck": "#30281f",
+   "drops": "dead_wood",
+   "tool": "axe",
+   "tree": "trunk"
+  },
+  {
+   "id": "dead_branch",
+   "name": "Dead Branches",
+   "solid": false,
+   "hardness": 0.2,
+   "color": "#6e5f50",
+   "style": "branches",
+   "placeholder": true,
+   "tool": "any",
+   "tree": "canopy"
+  },
+  {
+   "id": "hanging_willow",
+   "name": "Hanging Willow",
+   "solid": false,
+   "hardness": 0.1,
+   "color": "#6a8a5a",
+   "style": "leaves",
+   "placeholder": true,
+   "tool": "any",
+   "tree": "canopy"
+  },
+  {
+   "id": "marsh_reeds",
+   "name": "Marsh Reeds",
+   "solid": false,
+   "hardness": 0.0,
+   "color": "#7a9a5a",
+   "style": "reeds",
+   "placeholder": true,
+   "tool": "any",
+   "needs_support": true
+  },
+  {
+   "id": "crypt_brick",
+   "name": "Crypt Brick",
+   "solid": true,
+   "hardness": 1.2,
+   "color": "#5a5f6a",
+   "style": "block",
+   "placeholder": true,
+   "speck": "#454a54",
+   "drops": "crypt_brick"
+  },
+  {
+   "id": "crypt_slab",
+   "name": "Crypt Slab",
+   "solid": true,
+   "hardness": 1.2,
+   "color": "#7a7f8a",
+   "style": "block",
+   "placeholder": true,
+   "speck": "#5a5f6a",
+   "drops": "crypt_brick"
+  },
+  {
+   "id": "wall_crypt",
+   "name": "Wall Crypt",
+   "solid": false,
+   "hardness": -1,
+   "color": "#2a2d36",
+   "style": "block",
+   "placeholder": true,
+   "wall": true
+  },
+  {
+   "id": "autumn_grass",
+   "name": "Autumn Grass",
+   "solid": true,
+   "hardness": 0.5,
+   "color": "#8a5a2a",
+   "style": "grass",
+   "placeholder": true,
+   "speck": "#6a4220",
+   "drops": "autumn_grass",
+   "top_color": "#e0802a"
+  },
+  {
+   "id": "leaf_dirt",
+   "name": "Leaf Dirt",
+   "solid": true,
+   "hardness": 0.5,
+   "color": "#6a4326",
+   "style": "block",
+   "placeholder": true,
+   "speck": "#4f311c",
+   "drops": "leaf_dirt"
+  },
+  {
+   "id": "autumn_log",
+   "name": "Autumn Trunk",
+   "solid": false,
+   "hardness": 1.2,
+   "color": "#6a4426",
+   "style": "log",
+   "placeholder": true,
+   "speck": "#4a2e18",
+   "drops": "wood",
+   "tool": "axe",
+   "tree": "trunk"
+  },
+  {
+   "id": "birch_log",
+   "name": "Birch Trunk",
+   "solid": false,
+   "hardness": 1.2,
+   "color": "#d8d4c8",
+   "style": "log",
+   "placeholder": true,
+   "speck": "#8a8678",
+   "drops": "wood",
+   "tool": "axe",
+   "tree": "trunk"
+  },
+  {
+   "id": "leaves_orange",
+   "name": "Orange Leaves",
+   "solid": false,
+   "hardness": 0.12,
+   "color": "#e0802a",
+   "style": "leaves",
+   "placeholder": true,
+   "tool": "any",
+   "tree": "canopy"
+  },
+  {
+   "id": "leaves_red",
+   "name": "Red Leaves",
+   "solid": false,
+   "hardness": 0.12,
+   "color": "#c4402a",
+   "style": "leaves",
+   "placeholder": true,
+   "tool": "any",
+   "tree": "canopy"
+  },
+  {
+   "id": "leaves_gold",
+   "name": "Golden Leaves",
+   "solid": false,
+   "hardness": 0.12,
+   "color": "#e8b830",
+   "style": "leaves",
+   "placeholder": true,
+   "tool": "any",
+   "tree": "canopy"
+  },
+  {
+   "id": "leaves_spirit",
+   "name": "Spirit Leaves",
+   "solid": false,
+   "hardness": 0.12,
+   "color": "#7fe0d8",
+   "style": "leaves",
+   "placeholder": true,
+   "tool": "any",
+   "tree": "canopy",
+   "light": 7
+  },
+  {
+   "id": "fallen_leaves",
+   "name": "Fallen Leaves",
+   "solid": false,
+   "hardness": 0.0,
+   "color": "#c8702a",
+   "style": "litter",
+   "placeholder": true,
+   "tool": "any",
+   "needs_support": true
+  },
+  {
+   "id": "autumn_grass_tall",
+   "name": "Tall Autumn Grass",
+   "solid": false,
+   "hardness": 0.0,
+   "color": "#d49a3a",
+   "style": "reeds",
+   "placeholder": true,
+   "tool": "any",
+   "needs_support": true
+  },
+  {
+   "id": "spirit_amber_ore",
+   "name": "Spirit Amber Ore",
+   "solid": true,
+   "hardness": 1.4,
+   "color": "#6a4a30",
+   "style": "ore",
+   "placeholder": true,
+   "speck": "#ffb03a",
+   "drops": "spirit_amber_ore"
+  },
+  {
+   "id": "stone_path",
+   "name": "Stone Path",
+   "solid": true,
+   "hardness": 1.0,
+   "color": "#8a8478",
+   "style": "block",
+   "placeholder": true,
+   "speck": "#6a6458",
+   "drops": "stone_path"
+  },
+  {
+   "id": "stone_lantern",
+   "name": "Stone Lantern",
+   "solid": false,
+   "hardness": 0.5,
+   "color": "#9a9488",
+   "style": "lantern",
+   "placeholder": true,
+   "drops": "stone_lantern",
+   "light": 12,
+   "needs_support": true,
+   "tool": "any"
+  },
+  {
+   "id": "spirit_lantern_post",
+   "name": "Spirit Lantern",
+   "solid": false,
+   "hardness": 0.5,
+   "color": "#7fe0d8",
+   "style": "lantern",
+   "placeholder": true,
+   "light": 13,
+   "needs_support": true,
+   "tool": "any"
+  },
+  {
+   "id": "shrine_wood",
+   "name": "Shrine Wood",
+   "solid": true,
+   "hardness": 0.9,
+   "color": "#a8362a",
+   "style": "block",
+   "placeholder": true,
+   "speck": "#7a2418",
+   "drops": "shrine_wood"
+  },
+  {
+   "id": "wall_spirit",
+   "name": "Wall Spirit",
+   "solid": false,
+   "hardness": -1,
+   "color": "#3a2a2a",
+   "style": "block",
+   "placeholder": true,
+   "wall": true
+  },
+  {
+   "id": "riveted_wall",
+   "name": "Riveted Wall",
+   "solid": true,
+   "hardness": 1.6,
+   "color": "#5a4a42",
+   "style": "block",
+   "placeholder": true,
+   "speck": "#3e322c",
+   "drops": "riveted_wall"
+  },
+  {
+   "id": "rust_plate",
+   "name": "Rust Plate",
+   "solid": true,
+   "hardness": 1.5,
+   "color": "#8a5638",
+   "style": "block",
+   "placeholder": true,
+   "speck": "#5e3a24",
+   "drops": "rust_plate"
+  },
+  {
+   "id": "brass_plate",
+   "name": "Brass Plate",
+   "solid": true,
+   "hardness": 1.5,
+   "color": "#c4a044",
+   "style": "block",
+   "placeholder": true,
+   "speck": "#8a6a28",
+   "drops": "brass_plate"
+  },
+  {
+   "id": "gear_block",
+   "name": "Gear Block",
+   "solid": true,
+   "hardness": 1.5,
+   "color": "#b08a3a",
+   "style": "gear",
+   "placeholder": true,
+   "speck": "#6a4e18",
+   "drops": "gear_block",
+   "animate": 4
+  },
+  {
+   "id": "glass_pane",
+   "name": "Glass Pane",
+   "solid": false,
+   "hardness": 0.3,
+   "color": "#9fd8e8a0",
+   "style": "glass",
+   "placeholder": true,
+   "drops": "glass_pane",
+   "tool": "any"
+  },
+  {
+   "id": "conveyor_right",
+   "name": "Conveyor (right)",
+   "solid": true,
+   "hardness": 1.5,
+   "color": "#6a6a74",
+   "style": "conveyor",
+   "placeholder": true,
+   "drops": "conveyor_right",
+   "hazard": {
+    "kind": "conveyor",
+    "push": 60
+   }
+  },
+  {
+   "id": "conveyor_left",
+   "name": "Conveyor (left)",
+   "solid": true,
+   "hardness": 1.5,
+   "color": "#6a6a74",
+   "style": "conveyor",
+   "placeholder": true,
+   "drops": "conveyor_left",
+   "flip": true,
+   "hazard": {
+    "kind": "conveyor",
+    "push": -60
+   }
+  },
+  {
+   "id": "steam_vent",
+   "name": "Steam Vent",
+   "solid": true,
+   "hardness": 1.5,
+   "color": "#7a7a84",
+   "style": "vent",
+   "placeholder": true,
+   "drops": "steam_vent",
+   "hazard": {
+    "kind": "steam",
+    "period": 4.0,
+    "burst": 1.0,
+    "damage": 3,
+    "height": 4
+   }
+  },
+  {
+   "id": "spring_pad",
+   "name": "Spring Pad",
+   "solid": true,
+   "hardness": 1.0,
+   "color": "#d8884a",
+   "style": "spring",
+   "placeholder": true,
+   "drops": "spring_pad",
+   "hazard": {
+    "kind": "spring",
+    "speed": 480
+   }
+  },
+  {
+   "id": "cogstone_ore",
+   "name": "Cogstone Ore",
+   "solid": true,
+   "hardness": 1.8,
+   "color": "#5a4a42",
+   "style": "ore",
+   "placeholder": true,
+   "speck": "#d0a860",
+   "drops": "cogstone_ore"
+  },
+  {
+   "id": "aether_ore",
+   "name": "Aether Ore",
+   "solid": true,
+   "hardness": 2.2,
+   "color": "#3a3a54",
+   "style": "ore",
+   "placeholder": true,
+   "speck": "#7fd0ff",
+   "drops": "aether_ore"
+  },
+  {
+   "id": "brass_lamp",
+   "name": "Brass Lamp",
+   "solid": false,
+   "hardness": 0.4,
+   "color": "#e8c860",
+   "style": "lantern",
+   "placeholder": true,
+   "drops": "brass_lamp",
+   "light": 13,
+   "needs_support": true,
+   "tool": "any"
+  },
+  {
+   "id": "pipe",
+   "name": "Pipe",
+   "solid": false,
+   "hardness": 0.6,
+   "color": "#7a6a5a",
+   "style": "pipe",
+   "placeholder": true,
+   "drops": "pipe",
+   "tool": "any"
+  },
+  {
+   "id": "wall_clockwork",
+   "name": "Wall Clockwork",
+   "solid": false,
+   "hardness": -1,
+   "color": "#2e2622",
+   "style": "block",
+   "placeholder": true,
+   "wall": true
+  },
+  {
+   "id": "library_brick",
+   "name": "Library Brick",
+   "solid": true,
+   "hardness": 1.2,
+   "color": "#7a6048",
+   "style": "block",
+   "placeholder": true,
+   "speck": "#5a4632",
+   "drops": "library_brick"
+  },
+  {
+   "id": "library_plank",
+   "name": "Library Plank",
+   "solid": true,
+   "hardness": 0.8,
+   "color": "#8a6a44",
+   "style": "block",
+   "placeholder": true,
+   "speck": "#6a4e2e",
+   "drops": "library_plank"
+  },
+  {
+   "id": "bookshelf",
+   "name": "Bookshelf",
+   "solid": false,
+   "hardness": 0.5,
+   "color": "#6a4426",
+   "style": "bookshelf",
+   "placeholder": true,
+   "drops": "old_book",
+   "tool": "any"
+  },
+  {
+   "id": "rubble",
+   "name": "Rubble",
+   "solid": false,
+   "hardness": 0.4,
+   "color": "#7a7468",
+   "style": "rubble",
+   "placeholder": true,
+   "drops": "stone",
+   "tool": "any"
+  },
+  {
+   "id": "cobweb",
+   "name": "Cobweb",
+   "solid": false,
+   "hardness": 0.05,
+   "color": "#e8e8ece0",
+   "style": "cobweb",
+   "placeholder": true,
+   "drops": "cobweb_silk",
+   "tool": "any",
+   "hazard": {
+    "kind": "slow",
+    "mul": 0.5
+   }
+  },
+  {
+   "id": "crumble_floor",
+   "name": "Crumbling Floor",
+   "solid": true,
+   "hardness": 0.8,
+   "color": "#8a7658",
+   "style": "crumble",
+   "placeholder": true,
+   "hazard": {
+    "kind": "crumble",
+    "delay": 0.7
+   }
+  },
+  {
+   "id": "floor_spikes",
+   "name": "Floor Spikes",
+   "solid": false,
+   "hardness": 0.0,
+   "color": "#9aa0a8",
+   "style": "spikes",
+   "placeholder": true,
+   "hazard": {
+    "kind": "hurt",
+    "damage": 14
+   }
+  },
+  {
+   "id": "spike_timed",
+   "name": "Spike Trap",
+   "solid": false,
+   "hardness": 0.0,
+   "color": "#a8aeb8",
+   "style": "spikes",
+   "placeholder": true,
+   "hazard": {
+    "kind": "timed_hurt",
+    "damage": 14,
+    "period": 3.0,
+    "active": 1.2
+   }
+  },
+  {
+   "id": "pressure_plate",
+   "name": "Pressure Plate",
+   "solid": false,
+   "hardness": 0.0,
+   "color": "#9a9488",
+   "style": "plate",
+   "placeholder": true,
+   "hazard": {
+    "kind": "plate"
+   }
+  },
+  {
+   "id": "dart_trap_left",
+   "name": "Dart Trap (left)",
+   "solid": true,
+   "hardness": 2.0,
+   "color": "#6a6a72",
+   "style": "dart",
+   "placeholder": true,
+   "hazard": {
+    "kind": "dart",
+    "dir": -1,
+    "damage": 12,
+    "speed": 260
+   }
+  },
+  {
+   "id": "dart_trap_right",
+   "name": "Dart Trap (right)",
+   "solid": true,
+   "hardness": 2.0,
+   "color": "#6a6a72",
+   "style": "dart",
+   "placeholder": true,
+   "flip": true,
+   "hazard": {
+    "kind": "dart",
+    "dir": 1,
+    "damage": 12,
+    "speed": 260
+   }
+  },
+  {
+   "id": "wall_torch",
+   "name": "Wall Torch",
+   "solid": false,
+   "hardness": 0.2,
+   "color": "#ffb23a",
+   "style": "torch",
+   "placeholder": true,
+   "drops": "torch",
+   "light": 12,
+   "needs_support": true,
+   "tool": "any"
+  },
+  {
+   "id": "iron_bars",
+   "name": "Iron Bars",
+   "solid": true,
+   "hardness": 2.0,
+   "color": "#6a707a",
+   "style": "bars",
+   "placeholder": true,
+   "speck": "#4a4f58",
+   "drops": "iron_bars"
+  },
+  {
+   "id": "dungeon_brick",
+   "name": "Dungeon Brick",
+   "solid": true,
+   "hardness": 1.6,
+   "color": "#4a4d5a",
+   "style": "block",
+   "placeholder": true,
+   "speck": "#34363f",
+   "drops": "dungeon_brick"
+  },
+  {
+   "id": "skull_pile",
+   "name": "Skull Pile",
+   "solid": false,
+   "hardness": 0.3,
+   "color": "#e0dccc",
+   "style": "skulls",
+   "placeholder": true,
+   "tool": "any"
+  },
+  {
+   "id": "shackles",
+   "name": "Shackles",
+   "solid": false,
+   "hardness": 0.3,
+   "color": "#5a5f68",
+   "style": "shackles",
+   "placeholder": true,
+   "tool": "any"
+  },
+  {
+   "id": "straw",
+   "name": "Straw",
+   "solid": false,
+   "hardness": 0.1,
+   "color": "#d0b058",
+   "style": "litter",
+   "placeholder": true,
+   "tool": "any"
+  },
+  {
+   "id": "vault_brick",
+   "name": "Vault Brick",
+   "solid": true,
+   "hardness": 2.5,
+   "color": "#8a7a52",
+   "style": "block",
+   "placeholder": true,
+   "speck": "#6a5a38",
+   "drops": "vault_brick"
+  },
+  {
+   "id": "rune_pillar",
+   "name": "Rune Pillar",
+   "solid": true,
+   "hardness": 3.0,
+   "color": "#6a6a80",
+   "style": "pillar",
+   "placeholder": true,
+   "speck": "#8a8ab0",
+   "drops": "rune_pillar"
+  },
+  {
+   "id": "vault_rune_a",
+   "name": "Vault Rune A",
+   "solid": false,
+   "hardness": 0.0,
+   "color": "#ff6a4a",
+   "style": "rune",
+   "placeholder": true,
+   "hazard": {
+    "kind": "rune",
+    "rune": "a"
+   },
+   "light": 5
+  },
+  {
+   "id": "rune_hint_a",
+   "name": "Carved Rune A",
+   "solid": false,
+   "hardness": -1,
+   "color": "#ff6a4a",
+   "style": "rune",
+   "placeholder": true,
+   "light": 5
+  },
+  {
+   "id": "vault_rune_b",
+   "name": "Vault Rune B",
+   "solid": false,
+   "hardness": 0.0,
+   "color": "#4ac8ff",
+   "style": "rune",
+   "placeholder": true,
+   "hazard": {
+    "kind": "rune",
+    "rune": "b"
+   },
+   "light": 5
+  },
+  {
+   "id": "rune_hint_b",
+   "name": "Carved Rune B",
+   "solid": false,
+   "hardness": -1,
+   "color": "#4ac8ff",
+   "style": "rune",
+   "placeholder": true,
+   "light": 5
+  },
+  {
+   "id": "vault_rune_c",
+   "name": "Vault Rune C",
+   "solid": false,
+   "hardness": 0.0,
+   "color": "#ffe24a",
+   "style": "rune",
+   "placeholder": true,
+   "hazard": {
+    "kind": "rune",
+    "rune": "c"
+   },
+   "light": 5
+  },
+  {
+   "id": "rune_hint_c",
+   "name": "Carved Rune C",
+   "solid": false,
+   "hardness": -1,
+   "color": "#ffe24a",
+   "style": "rune",
+   "placeholder": true,
+   "light": 5
+  },
+  {
+   "id": "treasure_pile",
+   "name": "Treasure Pile",
+   "solid": false,
+   "hardness": 1.0,
+   "color": "#f2d338",
+   "style": "treasure",
+   "placeholder": true,
+   "drops": "ancient_coin",
+   "light": 6,
+   "tool": "any"
+  },
+  {
+   "id": "shrine_stone",
+   "name": "Shrine Stone",
+   "solid": true,
+   "hardness": 1.4,
+   "color": "#7a8fa0",
+   "style": "block",
+   "placeholder": true,
+   "speck": "#5a6f80",
+   "drops": "shrine_stone"
+  },
+  {
+   "id": "water_still",
+   "name": "Still Water",
+   "solid": false,
+   "hardness": -1,
+   "color": "#3a78c8a8",
+   "style": "water",
+   "placeholder": true,
+   "hazard": {
+    "kind": "liquid",
+    "mul": 0.55
+   },
+   "liquid": true
+  },
+  {
+   "id": "seaglass",
+   "name": "Seaglass",
+   "solid": false,
+   "hardness": 0.4,
+   "color": "#7fe8e0c0",
+   "style": "glass",
+   "placeholder": true,
+   "drops": "seaglass",
+   "light": 9,
+   "tool": "any"
+  },
+  {
+   "id": "hut_plank",
+   "name": "Hut Plank",
+   "solid": true,
+   "hardness": 0.8,
+   "color": "#9a6a8a",
+   "style": "block",
+   "placeholder": true,
+   "speck": "#7a4e6a",
+   "drops": "hut_plank"
+  },
+  {
+   "id": "spore_vent",
+   "name": "Spore Vent",
+   "solid": false,
+   "hardness": 0.0,
+   "color": "#8a7ab0",
+   "style": "vent",
+   "placeholder": true,
+   "hazard": {
+    "kind": "timed_slow",
+    "period": 5.0,
+    "active": 1.6,
+    "mul": 0.6
+   },
+   "light": 5
+  },
+  {
+   "id": "boss_gate",
+   "name": "Sealed Gate",
+   "solid": true,
+   "hardness": 3.5,
+   "color": "#6a5a48",
+   "style": "bars",
+   "placeholder": true
+  },
+  {
+   "id": "hanging_herbs",
+   "name": "Hanging Herbs",
+   "solid": false,
+   "hardness": 0.0,
+   "color": "#7aa860",
+   "style": "reeds",
+   "placeholder": true,
+   "tool": "any"
+  },
+  {
+   "id": "hay",
+   "name": "Hay",
+   "solid": false,
+   "hardness": 0.1,
+   "color": "#d8b860",
+   "style": "litter",
+   "placeholder": true,
+   "tool": "any"
+  },
+  {
+   "id": "wall_library",
+   "name": "Wall Library",
+   "solid": false,
+   "hardness": -1,
+   "color": "#3e2e22",
+   "style": "block",
+   "placeholder": true,
+   "wall": true
+  },
+  {
+   "id": "wall_cabin",
+   "name": "Wall Cabin",
+   "solid": false,
+   "hardness": -1,
+   "color": "#4a3622",
+   "style": "block",
+   "placeholder": true,
+   "wall": true
+  },
+  {
+   "id": "wall_dungeon",
+   "name": "Wall Dungeon",
+   "solid": false,
+   "hardness": -1,
+   "color": "#26282e",
+   "style": "block",
+   "placeholder": true,
+   "wall": true
+  },
+  {
+   "id": "wall_vault",
+   "name": "Wall Vault",
+   "solid": false,
+   "hardness": -1,
+   "color": "#3a3322",
+   "style": "block",
+   "placeholder": true,
+   "wall": true
+  },
+  {
+   "id": "wall_shrine",
+   "name": "Wall Shrine",
+   "solid": false,
+   "hardness": -1,
+   "color": "#2e3c48",
+   "style": "block",
+   "placeholder": true,
+   "wall": true
+  },
+  {
+   "id": "wall_hut",
+   "name": "Wall Hut",
+   "solid": false,
+   "hardness": -1,
+   "color": "#4a3458",
+   "style": "block",
+   "placeholder": true,
+   "wall": true
+  },
+  {
+   "id": "trapdoor",
+   "name": "Trapdoor",
+   "solid": true,
+   "hardness": 0.4,
+   "color": "#4a3a2c",
+   "style": "plank",
+   "placeholder": true,
+   "tool": "any"
+  }
+ ]
+}

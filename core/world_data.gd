@@ -26,6 +26,8 @@ var _sky_top: Dictionary = {}  # x -> y of first sky-blocking tile (lazily fille
 ## identical on every machine. edit key -> tile id, plus per-chunk index for speed.
 var structure_tiles: Dictionary = {}
 var _structure_by_chunk: Dictionary = {}  # chunk key -> Array of [index, tile id]
+var wall_tiles: Dictionary = {}  # step 7: edit key -> back-wall tile id (static, part of the structures)
+var _walls_by_chunk: Dictionary = {}  # chunk key -> Array of [local x, local y, wall id]
 var surface_override: Dictionary = {}  # x -> first solid y where a structure changed the ground
 
 
@@ -130,6 +132,26 @@ func add_structure_tiles(cells: Dictionary, surface: Dictionary = {}) -> void:
 	for x in surface:
 		surface_override[x] = surface[x]
 		_sky_top.erase(x)
+
+
+## Back walls (never solid): drawn behind the tiles; pure function of the seed like the structures.
+func add_walls(cells: Dictionary) -> void:
+	for k in cells:
+		wall_tiles[k] = cells[k]
+		var x: int = k & 0xFFFFFF
+		var y: int = k >> 24
+		var ck := chunk_key(x >> CHUNK_SHIFT, y >> CHUNK_SHIFT)
+		if not _walls_by_chunk.has(ck):
+			_walls_by_chunk[ck] = []
+		_walls_by_chunk[ck].append([x & CHUNK_MASK, y & CHUNK_MASK, cells[k]])
+
+
+func walls_in_chunk(cx: int, cy: int) -> Array:
+	return _walls_by_chunk.get(chunk_key(cx, cy), [])
+
+
+func wall_at(x: int, y: int) -> int:
+	return int(wall_tiles.get(edit_key(x, y), 0))
 
 
 ## The tile a cell has without any player edit (terrain + structures).

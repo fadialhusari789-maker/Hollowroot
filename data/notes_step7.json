@@ -1,0 +1,40 @@
+{
+ "notes": {
+  "archive_ledger": {
+   "title": "The Archive Ledger",
+   "text": "Lent out: 4,112 volumes. Returned: 11. The Warden has stopped counting and started guarding. Shh. It can hear you reading."
+  },
+  "warden_journal": {
+   "title": "The Warden's Journal",
+   "text": "Day 40: the roots are quiet. Day 41: the roots are very quiet. Day 42: I have moved the bed away from the north wall, just in case."
+  },
+  "tide_carving": {
+   "title": "Tide Carving",
+   "text": "Where the water rises, the guardian wakes. Where the guardian sleeps, the shrine remembers every name that was ever said into the pool."
+  },
+  "prisoner_scratches": {
+   "title": "Prisoner's Scratches",
+   "text": "Forty-one scratches on the wall. The jailer's ring is in the guard room. The key hides where the floor spits fire. I think the walls are listening."
+  },
+  "vault_inscription": {
+   "title": "Vault Inscription",
+   "text": "Three runes, three steps. The sun first, then the sky, then the ember. Step wrong and the stones forget you."
+  },
+  "hermit_recipe": {
+   "title": "Hermit's Recipe",
+   "text": "Glow tonic: two spore jars, one herb bundle, a pinch of patience. If it smells like regret you have added too much patience."
+  },
+  "gravedigger_log": {
+   "title": "Gravedigger's Log",
+   "text": "Dug nineteen holes this week. Filled eleven. The rest got up on their own and went for a walk."
+  },
+  "keeper_note": {
+   "title": "Lantern Keeper's Note",
+   "text": "The lanterns only burn for those who remember the foxes. I light them every dusk. Nobody asks why. That is the point."
+  },
+  "overseer_memo": {
+   "title": "Overseer's Memo",
+   "text": "Production is up 300 percent. Staff are down 100 percent. Efficiency is perfect. Please stop sending the maintenance requests."
+  }
+ }
+}

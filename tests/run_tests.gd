@@ -511,7 +511,7 @@ func test_combat_math() -> void:
 
 func test_creature_data() -> void:
 	check(Registry.creatures.has("ember_fox"), "ember fox defined")
-	var habitats := ["surface", "cave", "mushroom"]
+	var habitats := ["surface", "cave", "mushroom", "marsh", "autumn", "clockwork"]
 	for id in Registry.creatures:
 		var d: Dictionary = Registry.creatures[id]
 		for key in ["name", "size", "hp", "move", "attack", "art"]:

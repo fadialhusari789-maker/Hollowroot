@@ -1,0 +1,120 @@
+{
+ "_doc": "Step 7 biomes. Surface biomes are x bands (fractions of the world width, jittered by noise); Clockwork Ruins is an underground region. Everything is read by core/world_gen.gd.",
+ "edge_noise": 9.0,
+ "surface_bands": [
+  {
+   "id": "marsh",
+   "center": 0.1,
+   "half": 0.055
+  },
+  {
+   "id": "marsh",
+   "center": 0.935,
+   "half": 0.04
+  },
+  {
+   "id": "autumn",
+   "center": 0.34,
+   "half": 0.07
+  }
+ ],
+ "marsh": {
+  "surface_y": 0.29,
+  "flatten": 0.9,
+  "noise": 1.4,
+  "mud_depth": 5,
+  "peat_depth": 4,
+  "pool_noise_freq": 0.05,
+  "pool_threshold": 0.35,
+  "pool_max_depth": 5,
+  "graveyard": {
+   "cell": 46,
+   "chance": 55,
+   "width": 12,
+   "fence_every": 5
+  },
+  "reeds_chance": 9,
+  "willow_chance": 7,
+  "tree": {
+   "density": 26,
+   "min_height": 6,
+   "max_height": 14
+  },
+  "ore": {
+   "tile": "wisp_crystal_ore",
+   "min_depth": 8,
+   "frequency": 0.11,
+   "threshold": 0.8
+  },
+  "tint": "#3a4a5a",
+  "fog": 0.3
+ },
+ "autumn": {
+  "leaf_dirt_depth": 3,
+  "tree": {
+   "density": 84,
+   "min_height": 7,
+   "max_height": 13,
+   "canopy_rx": 4,
+   "canopy_ry": 3
+  },
+  "leaf_tiles": [
+   "leaves_orange",
+   "leaves_red",
+   "leaves_gold"
+  ],
+  "spirit_leaf_every": 8,
+  "litter_chance": 5,
+  "tall_grass_chance": 7,
+  "lantern_every": 36,
+  "gate_every": 120,
+  "ore": {
+   "tile": "spirit_amber_ore",
+   "min_depth": 10,
+   "frequency": 0.1,
+   "threshold": 0.78
+  },
+  "tint": "#ffc890"
+ },
+ "clockwork": {
+  "center": 0.72,
+  "half": 0.09,
+  "min_depth": 100,
+  "max_depth": 168,
+  "edge_noise": 6.0,
+  "cell_w": 40,
+  "cell_h": 26,
+  "hall_w": [
+   22,
+   32
+  ],
+  "hall_h": [
+   11,
+   14
+  ],
+  "tunnel_h": 4,
+  "floor_vent_chance": 12,
+  "floor_conveyor_chance": 14,
+  "lamp_every": 9,
+  "ores": [
+   {
+    "tile": "cogstone_ore",
+    "min_depth": 100,
+    "frequency": 0.09,
+    "threshold": 0.7
+   },
+   {
+    "tile": "aether_ore",
+    "min_depth": 140,
+    "frequency": 0.1,
+    "threshold": 0.78
+   }
+  ],
+  "shaft": {
+   "dx": -0.62,
+   "half_width": 2,
+   "ledge_every": 4
+  },
+  "tint": "#d8b890"
+ }
+}

@@ -24,6 +24,7 @@ var guide_pos := Vector2.ZERO  # px, feet of the guide NPC
 var active := true
 const MIN_WIDTH := 480
 
+var landmarks: Landmarks  # step 7: library, cabin, shrine, dungeon, vault, hut + biome minis
 var _cells: Dictionary = {}
 var _surface: Dictionary = {}
 
@@ -46,6 +47,7 @@ func _init(p_world: WorldData, boss_cfg: Dictionary, story_cfg: Dictionary) -> v
 	if active:
 		world.add_structure_tiles(_cells, _surface)
 	_cells = {}
+	landmarks = Landmarks.new(world, self)
 
 
 func _put(x: int, y: int, name: String) -> void:
@@ -158,3 +160,9 @@ func in_arena(pos: Vector2, margin_tiles: float = 0.0) -> bool:
 
 func ruin_center_px() -> Vector2:
 	return Vector2((ruin_cx + 0.5) * Registry.TILE_SIZE, (ruin_floor - 2) * Registry.TILE_SIZE)
+
+
+## Landmark / area id at a pixel position ("library", "dungeon", ...), "" if none. The audio manager
+## switches ambience and mini-boss music with it.
+func landmark_at(pos: Vector2) -> String:
+	return landmarks.landmark_at(pos) if landmarks != null else ""

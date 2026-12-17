@@ -92,6 +92,10 @@ func use(pid: int, slot: String) -> bool:
 			ok = _launch(p, c, ab)
 		"ore_ping":
 			ok = _ping(p, c, ab)
+		"buff":
+			ok = _buff(p, c, ab)
+		"stun":
+			ok = _stun(c, ab)
 	if ok:
 		var cd := float(ab.get("cooldown", 1.0))
 		if cd > 0.0:
@@ -297,6 +301,38 @@ func _flare(_p: PlayerState, c: CreatureState, ab: Dictionary) -> bool:
 	c.act = "flare"
 	c.act_t = 0.6
 	_event({"t": "flare", "cid": c.id, "pid": c.owner_pid, "pos": c.center()})
+	return true
+
+
+## Step 7 "buff": timed stat modifier on the owner and nearby players (ttl is ticked by Hazards).
+func _buff(p: PlayerState, c: CreatureState, ab: Dictionary) -> bool:
+	var rad := float(ab.get("radius", 8)) * T
+	for q in sim.players.values():
+		if q.dead or q.center().distance_to(c.center()) > rad:
+			continue
+		sim.add_modifier(q.id, {"id": "buff_" + c.def()["id"], "stat": String(ab["stat"]), "mul": float(ab.get("mul", 1.2)), "ttl": float(ab.get("duration", 6.0))})
+	c.act = "puff"
+	c.act_t = 0.5
+	_event({"t": "buff", "cid": c.id, "pid": p.id, "pos": c.center(), "radius": rad})
+	return true
+
+
+## Step 7 "stun": wild creatures in front of the user (cone) cannot act for `time` seconds.
+func _stun(c: CreatureState, ab: Dictionary) -> bool:
+	var rad := float(ab.get("radius", 6)) * T
+	var hit := 0
+	for id in sys.creatures:
+		var o: CreatureState = sys.creatures[id]
+		if o.owner_pid != 0 or o.hp <= 0:
+			continue
+		var d := o.center() - c.center()
+		if d.length() > rad or signf(d.x) != float(c.facing) and absf(d.x) > 8.0:
+			continue
+		o.stun = maxf(o.stun, float(ab.get("time", 2.0)))
+		hit += 1
+	c.act = "puff"
+	c.act_t = 0.5
+	_event({"t": "stun", "cid": c.id, "pid": c.owner_pid, "pos": c.center(), "radius": rad, "hits": hit})
 	return true
 
 

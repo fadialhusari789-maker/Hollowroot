@@ -22,7 +22,7 @@ var touch_mode := false
 var paused := false
 var confirm_new := false
 var audio: AudioManager  # set by main (optional)
-const PAUSE_BUTTONS := ["resume", "zoom", "controls", "hints", "music", "sound", "admin", "title", "new_world"]
+const PAUSE_BUTTONS := ["resume", "zoom", "controls", "hints", "master", "music", "sound", "admin", "title", "new_world"]
 var pause_labels := {}  # button id -> label text (set by main: zoom, volumes)
 var _c: Control
 var screens: Screens
@@ -433,8 +433,12 @@ func _draw_player_bars() -> void:
 			_c.draw_rect(tag, Color(0.1, 0.1, 0.14, 0.9))
 			_c.draw_rect(tag, col, false, 2.0)
 		_c.draw_rect(Rect2(tag.position + Vector2(4, 4) * ui_scale, Vector2(32, 32) * ui_scale), col.darkened(0.35))
-		_c.draw_circle(tag.get_center() + Vector2(0, -3) * ui_scale, 8.0 * ui_scale, Color("#f1c27d"))
-		_c.draw_rect(Rect2(tag.position + Vector2(8, 26) * ui_scale, Vector2(24, 8) * ui_scale), col)
+		var face := Sprites.tex("res://art/ui/g_portrait_player.png")  # step 6d: Gemini explorer head
+		if face != null:
+			_c.draw_texture_rect(face, Rect2(tag.position + Vector2(4, 4) * ui_scale, Vector2(32, 32) * ui_scale), false)
+		else:
+			_c.draw_circle(tag.get_center() + Vector2(0, -3) * ui_scale, 8.0 * ui_scale, Color("#f1c27d"))
+			_c.draw_rect(Rect2(tag.position + Vector2(8, 26) * ui_scale, Vector2(24, 8) * ui_scale), col)
 		_c.draw_rect(Rect2(tag.position + Vector2(-2, -2) * ui_scale, Vector2(18, 14) * ui_scale), col)
 		_txt(tag.position + Vector2(1, 10) * ui_scale, "P%d" % id, HORIZONTAL_ALIGNMENT_LEFT, -1, int(10.0 * ui_scale), Color.WHITE, true)
 		_txt(tag.position + Vector2(46, 12) * ui_scale, p.display_name, HORIZONTAL_ALIGNMENT_LEFT, -1, int(12.0 * ui_scale), Color(1, 1, 1, 0.9), true)
@@ -444,11 +448,20 @@ func _draw_player_bars() -> void:
 		else:
 			_bar(Rect2(x, y + 44.0 * ui_scale, w, 17.0 * ui_scale), float(p.hp) / float(p.hp_max), Color(0.82, 0.14, 0.14), "HP: %d/%d" % [p.hp, p.hp_max])
 		_bar(Rect2(x, y + 63.0 * ui_scale, w, 17.0 * ui_scale), p.mp / float(p.mp_max), Color(0.15, 0.45, 0.95), "MP: %d/%d" % [floori(p.mp), p.mp_max])
+		_bar_icon("res://art/ui/g_icon_hp.png", Rect2(x, y + 44.0 * ui_scale, w, 17.0 * ui_scale))
+		_bar_icon("res://art/ui/g_icon_mp.png", Rect2(x, y + 63.0 * ui_scale, w, 17.0 * ui_scale))
 		var ecol := Color(0.95, 0.75, 0.2) if p.form_cid != 0 else Color(0.35, 0.8, 0.45)
 		_bar(Rect2(x, y + 82.0 * ui_scale, w, 15.0 * ui_scale), p.energy / maxf(p.energy_max, 1.0), ecol, "Wild Energy: %d  [T]" % floori(p.energy))
 		if p.dead:
 			_c.draw_rect(Rect2(x, y, w, 98.0 * ui_scale), Color(0, 0, 0, 0.55))
 		idx += 1
+
+
+## Step 6d: small Gemini heart / star at the left end of a bar (skipped when the file is missing).
+func _bar_icon(path: String, r: Rect2) -> void:
+	var t := Sprites.tex(path)
+	if t != null:
+		_c.draw_texture_rect(t, Rect2(r.position + Vector2(2, (r.size.y - 14.0 * ui_scale) * 0.5), Vector2(14, 14) * ui_scale), false)
 
 
 func _bar(r: Rect2, frac: float, col: Color, text: String) -> void:

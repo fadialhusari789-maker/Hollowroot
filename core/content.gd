@@ -61,6 +61,7 @@ static func reload() -> void:
 		skill_order.append(n["id"])
 	progression = Registry._read_json("progression.json")
 	loot = Registry._read_json("loot.json").get("tables", {})
+	loot.merge(Registry._read_json("loot_step7.json").get("tables", {}))  # step 7 landmark tables
 	worldgen = Registry._read_json("worldgen_step4a.json")
 	_loaded = true
 

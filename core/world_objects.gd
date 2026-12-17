@@ -185,6 +185,10 @@ func interact(pid: int, tile: Vector2i) -> bool:
 			return true
 		"door":
 			return toggle_door(o)
+		"lock":
+			return _try_unlock(p, o, kind)
+		"lever":
+			return _pull_lever(pid, o, kind)
 		"bed":
 			var sz: Array = Registry.objects[kind]["size"]
 			p.spawn_pos = Vector2((o.x + sz[0] * 0.5) * T - p.size.x * 0.5, (o.y + sz[1]) * T - p.size.y - 1.0)
@@ -192,6 +196,38 @@ func interact(pid: int, tile: Vector2i) -> bool:
 			sim.object_event.emit({"t": "spawn_set", "pid": pid, "origin": o})
 			return true
 	return false
+
+
+## Step 7 locked doors: need the key item named in the object data; a closed locked door does not open by walking.
+func _try_unlock(p: PlayerState, o: Vector2i, kind: String) -> bool:
+	var def: Dictionary = Registry.objects[kind]
+	if state_at(o.x, o.y) == "open":
+		return toggle_door(o, "closed")
+	var key := String(def.get("key", ""))
+	var slot := -1
+	for i in p.inventory.size():
+		if String(p.inventory.get_stack(i).get("id", "")) == key:
+			slot = i
+			break
+	if key == "" or slot < 0:
+		sim.notice.emit(p.id, String(def.get("locked_msg", "It is locked.")), "warn")
+		sim.object_event.emit({"t": "sfx", "sfx": "gate_creak", "pos": p.center()})
+		return true
+	if bool(def.get("consume_key", false)):
+		p.inventory.remove_from_slot(slot, 1)
+	if toggle_door(o, "open"):
+		sim.object_event.emit({"t": "sfx", "sfx": String(def.get("sfx_open", "door_open")), "pos": p.center()})
+		sim.notice.emit(p.id, "Unlocked", "good")
+	return true
+
+
+## Levers just flip state and tell the story/hazard layer ("lever" event); landmark logic reacts.
+func _pull_lever(pid: int, o: Vector2i, kind: String) -> bool:
+	var cur := state_at(o.x, o.y)
+	_set_cells(kind, "on" if cur != "on" else "off", o)
+	sim.object_event.emit({"t": "lever", "pid": pid, "origin": o, "state": "on" if cur != "on" else "off"})
+	sim.object_event.emit({"t": "sfx", "sfx": "lever_pull", "pos": Vector2((o.x + 0.5) * T, (o.y + 0.5) * T)})
+	return true
 
 
 func toggle_door(o: Vector2i, force: String = "") -> bool:
@@ -224,7 +260,8 @@ func auto_open(p: PlayerState, dir: int) -> void:
 	var y0 := floori(p.pos.y / T)
 	var y1 := floori((p.pos.y + p.size.y - 1.0) / T)
 	for y in range(y0, y1 + 1):
-		if kind_at(x, y) == "door" and state_at(x, y) == "closed":
+		var kd := kind_at(x, y)
+		if kd != "" and Registry.objects[kd].get("interact", "") == "door" and state_at(x, y) == "closed":
 			toggle_door(origin_of(x, y), "open")
 			return
 
@@ -239,6 +276,8 @@ func chest_inv(o: Vector2i, create: bool = true) -> Inventory:
 		return null
 	var inv := Inventory.new(int(Registry.game.get("chest_size", 32)), 0, 0)
 	var table := sim.world.generator.loot_table_at(o.x, o.y)
+	if table == "":
+		table = sim.campaign.structures.landmarks.chest_table(o.x, o.y)
 	if table != "":
 		Loot.roll_into(inv, table, sim.world.seed_value, o.x, o.y)
 	chests[k] = inv
@@ -256,7 +295,8 @@ func validate_open(p: PlayerState) -> void:
 	if p.open_chest == NONE:
 		return
 	var o := p.open_chest
-	var gone := kind_at(o.x, o.y) != "chest" or origin_of(o.x, o.y) != o
+	var gk := kind_at(o.x, o.y)
+	var gone: bool = gk == "" or Registry.objects[gk].get("interact", "") != "chest" or origin_of(o.x, o.y) != o
 	var far := p.center().distance_to(Vector2((o.x + 1.0) * T, (o.y + 1.0) * T)) > float(Registry.game.get("chest_range_tiles", 7)) * T
 	if gone or far or p.dead:
 		p.open_chest = NONE

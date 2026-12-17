@@ -38,6 +38,8 @@ func pick_set(p: PlayerState) -> String:
 	var zone: String = sim.combat.zone_of(p)
 	if zone == "surface":
 		return "surface"
+	if zone in ["marsh", "autumn", "clockwork"] and _cfg.get("sets", {}).has(zone):
+		return zone
 	return "mushroom" if zone == "mushroom" else "cave"
 
 
@@ -70,8 +72,12 @@ func _draw_bg() -> void:
 		tint.a = a
 		for l in set["layers"]:
 			var t := Sprites.tex("res://art/bg/%s.png" % l["file"])
+			if t == null and l.has("fallback"):
+				t = Sprites.tex("res://art/bg/%s.png" % l["fallback"])
 			if t == null:
 				continue
+			var lt := tint
+			lt.a *= float(l.get("alpha", 1.0))
 			var w := float(t.get_width())
 			var h := float(t.get_height())
 			# One art pixel = `z` screen pixels would shrink the layer; backgrounds keep their own
@@ -86,5 +92,5 @@ func _draw_bg() -> void:
 			var y0 := vs.y - h * k + dy
 			var cx := x0
 			while cx < vs.x:
-				_canvas.draw_texture_rect(t, Rect2(cx, y0, w * k, h * k), false, tint)
+				_canvas.draw_texture_rect(t, Rect2(cx, y0, w * k, h * k), false, lt)
 				cx += w * k

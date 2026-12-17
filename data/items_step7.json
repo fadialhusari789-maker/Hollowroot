@@ -1,0 +1,1267 @@
+{
+ "items": [
+  {
+   "id": "marsh_grass",
+   "name": "Marsh Grass",
+   "max_stack": 999,
+   "color": "#4a5a3c",
+   "places": "marsh_grass"
+  },
+  {
+   "id": "marsh_mud",
+   "name": "Marsh Mud",
+   "max_stack": 999,
+   "color": "#4a3d30",
+   "places": "marsh_mud"
+  },
+  {
+   "id": "peat",
+   "name": "Peat",
+   "max_stack": 999,
+   "color": "#33271d",
+   "places": "peat"
+  },
+  {
+   "id": "grave_soil",
+   "name": "Grave Soil",
+   "max_stack": 999,
+   "color": "#5a4a48",
+   "places": "grave_soil"
+  },
+  {
+   "id": "wisp_crystal_ore",
+   "name": "Wisp Crystal Ore",
+   "max_stack": 999,
+   "color": "#3a4a48",
+   "places": "wisp_crystal_ore"
+  },
+  {
+   "id": "iron_fence",
+   "name": "Iron Fence",
+   "max_stack": 999,
+   "color": "#3a3f4a",
+   "places": "iron_fence"
+  },
+  {
+   "id": "gravestone",
+   "name": "Gravestone",
+   "max_stack": 999,
+   "color": "#8a8e96",
+   "places": "gravestone"
+  },
+  {
+   "id": "crypt_brick",
+   "name": "Crypt Brick",
+   "max_stack": 999,
+   "color": "#5a5f6a",
+   "places": "crypt_brick"
+  },
+  {
+   "id": "dead_wood",
+   "name": "Dead Wood",
+   "max_stack": 999,
+   "color": "#6a5a4a",
+   "material": true
+  },
+  {
+   "id": "autumn_grass",
+   "name": "Autumn Grass",
+   "max_stack": 999,
+   "color": "#8a5a2a",
+   "places": "autumn_grass"
+  },
+  {
+   "id": "leaf_dirt",
+   "name": "Leaf Dirt",
+   "max_stack": 999,
+   "color": "#6a4326",
+   "places": "leaf_dirt"
+  },
+  {
+   "id": "spirit_amber_ore",
+   "name": "Spirit Amber Ore",
+   "max_stack": 999,
+   "color": "#6a4a30",
+   "places": "spirit_amber_ore"
+  },
+  {
+   "id": "stone_path",
+   "name": "Stone Path",
+   "max_stack": 999,
+   "color": "#8a8478",
+   "places": "stone_path"
+  },
+  {
+   "id": "stone_lantern",
+   "name": "Stone Lantern",
+   "max_stack": 999,
+   "color": "#9a9488",
+   "places": "stone_lantern"
+  },
+  {
+   "id": "shrine_wood",
+   "name": "Shrine Wood",
+   "max_stack": 999,
+   "color": "#a8362a",
+   "places": "shrine_wood"
+  },
+  {
+   "id": "gold_maple_leaf",
+   "name": "Gold Maple Leaf",
+   "max_stack": 999,
+   "color": "#e8b830",
+   "material": true
+  },
+  {
+   "id": "straw_bundle",
+   "name": "Straw Bundle",
+   "max_stack": 999,
+   "color": "#d8b860",
+   "material": true
+  },
+  {
+   "id": "chestnut",
+   "name": "Chestnut",
+   "max_stack": 999,
+   "color": "#7a4a2a",
+   "material": true
+  },
+  {
+   "id": "spirit_amber",
+   "name": "Spirit Amber",
+   "max_stack": 999,
+   "color": "#ffb03a",
+   "material": true
+  },
+  {
+   "id": "spirit_bar",
+   "name": "Spirit Bar",
+   "max_stack": 999,
+   "color": "#ffc860",
+   "material": true
+  },
+  {
+   "id": "riveted_wall",
+   "name": "Riveted Wall",
+   "max_stack": 999,
+   "color": "#5a4a42",
+   "places": "riveted_wall"
+  },
+  {
+   "id": "rust_plate",
+   "name": "Rust Plate",
+   "max_stack": 999,
+   "color": "#8a5638",
+   "places": "rust_plate"
+  },
+  {
+   "id": "brass_plate",
+   "name": "Brass Plate",
+   "max_stack": 999,
+   "color": "#c4a044",
+   "places": "brass_plate"
+  },
+  {
+   "id": "gear_block",
+   "name": "Gear Block",
+   "max_stack": 999,
+   "color": "#b08a3a",
+   "places": "gear_block"
+  },
+  {
+   "id": "glass_pane",
+   "name": "Glass Pane",
+   "max_stack": 999,
+   "color": "#9fd8e8",
+   "places": "glass_pane"
+  },
+  {
+   "id": "conveyor_right",
+   "name": "Conveyor (right)",
+   "max_stack": 999,
+   "color": "#6a6a74",
+   "places": "conveyor_right"
+  },
+  {
+   "id": "conveyor_left",
+   "name": "Conveyor (left)",
+   "max_stack": 999,
+   "color": "#6a6a74",
+   "places": "conveyor_left"
+  },
+  {
+   "id": "steam_vent",
+   "name": "Steam Vent",
+   "max_stack": 999,
+   "color": "#7a7a84",
+   "places": "steam_vent"
+  },
+  {
+   "id": "spring_pad",
+   "name": "Spring Pad",
+   "max_stack": 999,
+   "color": "#d8884a",
+   "places": "spring_pad"
+  },
+  {
+   "id": "cogstone_ore",
+   "name": "Cogstone Ore",
+   "max_stack": 999,
+   "color": "#5a4a42",
+   "places": "cogstone_ore"
+  },
+  {
+   "id": "aether_ore",
+   "name": "Aether Ore",
+   "max_stack": 999,
+   "color": "#3a3a54",
+   "places": "aether_ore"
+  },
+  {
+   "id": "brass_lamp",
+   "name": "Brass Lamp",
+   "max_stack": 999,
+   "color": "#e8c860",
+   "places": "brass_lamp"
+  },
+  {
+   "id": "pipe",
+   "name": "Pipe",
+   "max_stack": 999,
+   "color": "#7a6a5a",
+   "places": "pipe"
+  },
+  {
+   "id": "brass_cog",
+   "name": "Brass Cog",
+   "max_stack": 999,
+   "color": "#d8b050",
+   "material": true
+  },
+  {
+   "id": "brass_bar",
+   "name": "Brass Bar",
+   "max_stack": 999,
+   "color": "#e0c060",
+   "material": true
+  },
+  {
+   "id": "aether_shard",
+   "name": "Aether Shard",
+   "max_stack": 999,
+   "color": "#7fd0ff",
+   "material": true
+  },
+  {
+   "id": "windup_key",
+   "name": "Wind-up Key",
+   "max_stack": 999,
+   "color": "#c8b070",
+   "material": true
+  },
+  {
+   "id": "steam_core",
+   "name": "Steam Core",
+   "max_stack": 999,
+   "color": "#e8e8f0",
+   "material": true
+  },
+  {
+   "id": "rust_scrap",
+   "name": "Rust Scrap",
+   "max_stack": 999,
+   "color": "#9a6a4a",
+   "material": true
+  },
+  {
+   "id": "ectoplasm",
+   "name": "Ectoplasm",
+   "max_stack": 999,
+   "color": "#a8f0e0",
+   "material": true
+  },
+  {
+   "id": "wisp_crystal",
+   "name": "Wisp Crystal",
+   "max_stack": 999,
+   "color": "#7fe8d0",
+   "material": true
+  },
+  {
+   "id": "wisp_bar",
+   "name": "Wisp Bar",
+   "max_stack": 999,
+   "color": "#a0f0e0",
+   "material": true
+  },
+  {
+   "id": "grave_dust",
+   "name": "Grave Dust",
+   "max_stack": 999,
+   "color": "#b8b0a8",
+   "material": true
+  },
+  {
+   "id": "heron_feather",
+   "name": "Heron Feather",
+   "max_stack": 999,
+   "color": "#e8e8e0",
+   "material": true
+  },
+  {
+   "id": "peat_clump",
+   "name": "Peat Clump",
+   "max_stack": 999,
+   "color": "#5a4634",
+   "material": true
+  },
+  {
+   "id": "library_brick",
+   "name": "Library Brick",
+   "max_stack": 999,
+   "color": "#7a6048",
+   "places": "library_brick"
+  },
+  {
+   "id": "library_plank",
+   "name": "Library Plank",
+   "max_stack": 999,
+   "color": "#8a6a44",
+   "places": "library_plank"
+  },
+  {
+   "id": "old_book",
+   "name": "Old Book",
+   "max_stack": 99,
+   "color": "#a86a4a",
+   "desc": "A crumbling book. Sells for little; reads like gossip."
+  },
+  {
+   "id": "cobweb_silk",
+   "name": "Cobweb Silk",
+   "max_stack": 999,
+   "color": "#e8e8ec",
+   "material": true
+  },
+  {
+   "id": "iron_bars",
+   "name": "Iron Bars",
+   "max_stack": 999,
+   "color": "#6a707a",
+   "places": "iron_bars"
+  },
+  {
+   "id": "dungeon_brick",
+   "name": "Dungeon Brick",
+   "max_stack": 999,
+   "color": "#4a4d5a",
+   "places": "dungeon_brick"
+  },
+  {
+   "id": "vault_brick",
+   "name": "Vault Brick",
+   "max_stack": 999,
+   "color": "#8a7a52",
+   "places": "vault_brick"
+  },
+  {
+   "id": "rune_pillar",
+   "name": "Rune Pillar",
+   "max_stack": 999,
+   "color": "#6a6a80",
+   "places": "rune_pillar"
+  },
+  {
+   "id": "ancient_coin",
+   "name": "Ancient Coin",
+   "max_stack": 99,
+   "color": "#f2d338",
+   "desc": "Old currency of the Rootwardens. Worth keeping."
+  },
+  {
+   "id": "shrine_stone",
+   "name": "Shrine Stone",
+   "max_stack": 999,
+   "color": "#7a8fa0",
+   "places": "shrine_stone"
+  },
+  {
+   "id": "seaglass",
+   "name": "Seaglass",
+   "max_stack": 999,
+   "color": "#7fe8e0",
+   "places": "seaglass"
+  },
+  {
+   "id": "hut_plank",
+   "name": "Hut Plank",
+   "max_stack": 999,
+   "color": "#9a6a8a",
+   "places": "hut_plank"
+  },
+  {
+   "id": "library_chest",
+   "name": "Library Chest",
+   "max_stack": 99,
+   "color": "#7a5a3a",
+   "places_object": "library_chest"
+  },
+  {
+   "id": "dungeon_chest",
+   "name": "Dungeon Chest",
+   "max_stack": 99,
+   "color": "#5a5f6a",
+   "places_object": "dungeon_chest"
+  },
+  {
+   "id": "vault_chest",
+   "name": "Vault Chest",
+   "max_stack": 99,
+   "color": "#c8a838",
+   "places_object": "vault_chest"
+  },
+  {
+   "id": "shrine_chest",
+   "name": "Shrine Chest",
+   "max_stack": 99,
+   "color": "#4a8aa0",
+   "places_object": "shrine_chest"
+  },
+  {
+   "id": "marsh_chest",
+   "name": "Marsh Chest",
+   "max_stack": 99,
+   "color": "#4a5a48",
+   "places_object": "marsh_chest"
+  },
+  {
+   "id": "autumn_chest",
+   "name": "Autumn Chest",
+   "max_stack": 99,
+   "color": "#c8602a",
+   "places_object": "autumn_chest"
+  },
+  {
+   "id": "brass_chest",
+   "name": "Brass Chest",
+   "max_stack": 99,
+   "color": "#c4a044",
+   "places_object": "brass_chest"
+  },
+  {
+   "id": "cabin_chest",
+   "name": "Cabin Chest",
+   "max_stack": 99,
+   "color": "#8a6a3a",
+   "places_object": "cabin_chest"
+  },
+  {
+   "id": "vault_door",
+   "name": "Vault Door",
+   "max_stack": 99,
+   "color": "#8a7a52",
+   "places_object": "vault_door",
+   "hidden": true
+  },
+  {
+   "id": "cell_door",
+   "name": "Cell Door",
+   "max_stack": 99,
+   "color": "#6a707a",
+   "places_object": "cell_door",
+   "hidden": true
+  },
+  {
+   "id": "cabin_door",
+   "name": "Cabin Door",
+   "max_stack": 99,
+   "color": "#8a5a2e",
+   "places_object": "cabin_door",
+   "hidden": true
+  },
+  {
+   "id": "hut_door",
+   "name": "Hut Door",
+   "max_stack": 99,
+   "color": "#9a6a8a",
+   "places_object": "hut_door",
+   "hidden": true
+  },
+  {
+   "id": "crypt_door",
+   "name": "Crypt Door",
+   "max_stack": 99,
+   "color": "#5a5f6a",
+   "places_object": "crypt_door",
+   "hidden": true
+  },
+  {
+   "id": "lever",
+   "name": "Lever",
+   "max_stack": 99,
+   "color": "#8a8e96",
+   "places_object": "lever",
+   "hidden": true
+  },
+  {
+   "id": "weapon_rack",
+   "name": "Weapon Rack",
+   "max_stack": 99,
+   "color": "#7a5230",
+   "places_object": "weapon_rack"
+  },
+  {
+   "id": "wardens_desk",
+   "name": "Warden's Desk",
+   "max_stack": 99,
+   "color": "#6a4426",
+   "places_object": "wardens_desk"
+  },
+  {
+   "id": "wall_map",
+   "name": "Wall Map",
+   "max_stack": 99,
+   "color": "#d8c898",
+   "places_object": "wall_map"
+  },
+  {
+   "id": "stag_trophy",
+   "name": "Stag Trophy",
+   "max_stack": 99,
+   "color": "#8a6a4a",
+   "places_object": "stag_trophy"
+  },
+  {
+   "id": "cabin_fireplace",
+   "name": "Fireplace",
+   "max_stack": 99,
+   "color": "#8a8e96",
+   "places_object": "cabin_fireplace"
+  },
+  {
+   "id": "rug",
+   "name": "Rug",
+   "max_stack": 99,
+   "color": "#a83a3a",
+   "places_object": "rug"
+  },
+  {
+   "id": "reading_desk",
+   "name": "Reading Desk",
+   "max_stack": 99,
+   "color": "#6a4426",
+   "places_object": "reading_desk"
+  },
+  {
+   "id": "book_pedestal",
+   "name": "Book Pedestal",
+   "max_stack": 99,
+   "color": "#8a8e96",
+   "places_object": "book_pedestal"
+  },
+  {
+   "id": "chandelier",
+   "name": "Chandelier",
+   "max_stack": 99,
+   "color": "#d8b040",
+   "places_object": "chandelier"
+  },
+  {
+   "id": "seaglass_lantern",
+   "name": "Seaglass Lantern",
+   "max_stack": 99,
+   "color": "#7fe8e0",
+   "places_object": "seaglass_lantern"
+  },
+  {
+   "id": "tide_statue",
+   "name": "Tide Statue",
+   "max_stack": 99,
+   "color": "#7a8fa0",
+   "places_object": "tide_statue"
+  },
+  {
+   "id": "shrine_altar",
+   "name": "Shrine Altar",
+   "max_stack": 99,
+   "color": "#7a8fa0",
+   "places_object": "shrine_altar"
+  },
+  {
+   "id": "cell_bed",
+   "name": "Straw Bed",
+   "max_stack": 99,
+   "color": "#b09850",
+   "places_object": "cell_bed"
+  },
+  {
+   "id": "hanging_cage",
+   "name": "Hanging Cage",
+   "max_stack": 99,
+   "color": "#6a707a",
+   "places_object": "hanging_cage"
+  },
+  {
+   "id": "vault_pedestal",
+   "name": "Gem Pedestal",
+   "max_stack": 99,
+   "color": "#8a7a52",
+   "places_object": "vault_pedestal"
+  },
+  {
+   "id": "mushroom_bed",
+   "name": "Mushroom Bed",
+   "max_stack": 99,
+   "color": "#b080c0",
+   "places_object": "mushroom_bed"
+  },
+  {
+   "id": "cauldron",
+   "name": "Cauldron",
+   "max_stack": 99,
+   "color": "#4a4a58",
+   "places_object": "cauldron"
+  },
+  {
+   "id": "jar_shelf",
+   "name": "Jar Shelf",
+   "max_stack": 99,
+   "color": "#7a5a8a",
+   "places_object": "jar_shelf"
+  },
+  {
+   "id": "spore_lamp",
+   "name": "Spore Lamp",
+   "max_stack": 99,
+   "color": "#a888e0",
+   "places_object": "spore_lamp"
+  },
+  {
+   "id": "fox_statue",
+   "name": "Fox Statue",
+   "max_stack": 99,
+   "color": "#8a8478",
+   "places_object": "fox_statue"
+  },
+  {
+   "id": "spirit_gate",
+   "name": "Spirit Gate",
+   "max_stack": 99,
+   "color": "#c4402a",
+   "places_object": "spirit_gate",
+   "hidden": true
+  },
+  {
+   "id": "autumn_shrine_altar",
+   "name": "Spirit Altar",
+   "max_stack": 99,
+   "color": "#c4402a",
+   "places_object": "autumn_shrine_altar"
+  },
+  {
+   "id": "grave_urn",
+   "name": "Burial Urn",
+   "max_stack": 99,
+   "color": "#7a6a5a",
+   "places_object": "grave_urn"
+  },
+  {
+   "id": "broken_automaton",
+   "name": "Broken Automaton",
+   "max_stack": 99,
+   "color": "#8a6a4a",
+   "places_object": "broken_automaton",
+   "hidden": true
+  },
+  {
+   "id": "giant_gear",
+   "name": "Giant Gear",
+   "max_stack": 99,
+   "color": "#b08a3a",
+   "places_object": "giant_gear",
+   "hidden": true
+  },
+  {
+   "id": "wall_clock",
+   "name": "Wall Clock",
+   "max_stack": 99,
+   "color": "#c4a044",
+   "places_object": "wall_clock"
+  },
+  {
+   "id": "steam_engine",
+   "name": "Steam Engine",
+   "max_stack": 99,
+   "color": "#6a5a4a",
+   "places_object": "steam_engine"
+  },
+  {
+   "id": "tome_lectern",
+   "name": "Lectern",
+   "max_stack": 99,
+   "color": "#6a4426",
+   "places_object": "tome_lectern"
+  },
+  {
+   "id": "bone_blade",
+   "name": "Bone Blade",
+   "max_stack": 1,
+   "color": "#e8e0d0",
+   "weapon": {
+    "type": "melee",
+    "damage": 17,
+    "knockback": 160,
+    "cooldown": 0.38,
+    "duration": 0.25,
+    "hit_start": 0.3,
+    "reach": 54,
+    "shape": "arc",
+    "arc_deg": 110
+   }
+  },
+  {
+   "id": "leaf_blade",
+   "name": "Leaf Blade",
+   "max_stack": 1,
+   "color": "#e0802a",
+   "weapon": {
+    "type": "melee",
+    "damage": 21,
+    "knockback": 140,
+    "cooldown": 0.34,
+    "duration": 0.22,
+    "hit_start": 0.3,
+    "reach": 56,
+    "shape": "arc",
+    "arc_deg": 110
+   }
+  },
+  {
+   "id": "cog_sword",
+   "name": "Cog Sword",
+   "max_stack": 1,
+   "color": "#d8b050",
+   "weapon": {
+    "type": "melee",
+    "damage": 29,
+    "knockback": 200,
+    "cooldown": 0.36,
+    "duration": 0.23,
+    "hit_start": 0.3,
+    "reach": 60,
+    "shape": "arc",
+    "arc_deg": 110
+   }
+  },
+  {
+   "id": "jailers_dagger",
+   "name": "Jailer's Dagger",
+   "max_stack": 1,
+   "color": "#9aa0a8",
+   "weapon": {
+    "type": "melee",
+    "damage": 14,
+    "knockback": 100,
+    "cooldown": 0.26,
+    "duration": 0.17,
+    "hit_start": 0.3,
+    "reach": 40,
+    "shape": "arc",
+    "arc_deg": 110
+   }
+  },
+  {
+   "id": "vault_broadsword",
+   "name": "Vault Broadsword",
+   "max_stack": 1,
+   "color": "#e8c860",
+   "weapon": {
+    "type": "melee",
+    "damage": 32,
+    "knockback": 260,
+    "cooldown": 0.5,
+    "duration": 0.33,
+    "hit_start": 0.3,
+    "reach": 66,
+    "shape": "arc",
+    "arc_deg": 130
+   }
+  },
+  {
+   "id": "rusty_spear",
+   "name": "Rusty Spear",
+   "max_stack": 1,
+   "color": "#9a6a4a",
+   "weapon": {
+    "type": "melee",
+    "damage": 15,
+    "knockback": 160,
+    "cooldown": 0.46,
+    "duration": 0.3,
+    "hit_start": 0.3,
+    "reach": 76,
+    "shape": "thrust",
+    "width": 12
+   }
+  },
+  {
+   "id": "heron_spear",
+   "name": "Heron Spear",
+   "max_stack": 1,
+   "color": "#e8e8e0",
+   "weapon": {
+    "type": "melee",
+    "damage": 20,
+    "knockback": 160,
+    "cooldown": 0.42,
+    "duration": 0.27,
+    "hit_start": 0.3,
+    "reach": 82,
+    "shape": "thrust",
+    "width": 12
+   }
+  },
+  {
+   "id": "gravediggers_shovel",
+   "name": "Gravedigger's Shovel",
+   "max_stack": 1,
+   "color": "#8a8e96",
+   "weapon": {
+    "type": "melee",
+    "damage": 24,
+    "knockback": 300,
+    "cooldown": 0.55,
+    "duration": 0.36,
+    "hit_start": 0.3,
+    "reach": 58,
+    "shape": "arc",
+    "arc_deg": 110
+   }
+  },
+  {
+   "id": "tide_staff",
+   "name": "Tide Staff",
+   "max_stack": 1,
+   "color": "#4ac8ff",
+   "spell": {
+    "mana": 7,
+    "damage": 22,
+    "speed": 360,
+    "cooldown": 0.36,
+    "element": "frost",
+    "ttl": 1.2,
+    "radius": 6,
+    "knockback": 90
+   }
+  },
+  {
+   "id": "wisp_wand",
+   "name": "Wisp Wand",
+   "max_stack": 1,
+   "color": "#7fe8d0",
+   "spell": {
+    "mana": 4,
+    "damage": 11,
+    "speed": 300,
+    "cooldown": 0.3,
+    "element": "spore",
+    "ttl": 1.2,
+    "radius": 5,
+    "knockback": 50
+   }
+  },
+  {
+   "id": "amber_staff",
+   "name": "Amber Staff",
+   "max_stack": 1,
+   "color": "#ffb03a",
+   "spell": {
+    "mana": 8,
+    "damage": 26,
+    "speed": 360,
+    "cooldown": 0.4,
+    "element": "fire",
+    "ttl": 1.2,
+    "radius": 6,
+    "knockback": 110
+   }
+  },
+  {
+   "id": "brass_charm",
+   "name": "Brass Charm",
+   "max_stack": 99,
+   "color": "#e0c060",
+   "capture": {
+    "power": 2.0,
+    "speed": 340,
+    "cooldown": 0.5,
+    "range": 16
+   },
+   "desc": "A clockwork charm. Strong capture power."
+  },
+  {
+   "id": "wisp_charm",
+   "name": "Wisp Charm",
+   "max_stack": 99,
+   "color": "#7fe8d0",
+   "capture": {
+    "power": 1.7,
+    "speed": 340,
+    "cooldown": 0.5,
+    "range": 15
+   }
+  },
+  {
+   "id": "archivists_lens",
+   "name": "Archivist's Lens",
+   "max_stack": 1,
+   "color": "#c8e8ff",
+   "icon": "ring",
+   "accessory": {
+    "text": "Lights the way and sharpens aim: +1 light, +8% melee damage",
+    "modifiers": [
+     {
+      "stat": "light",
+      "add": 1
+     },
+     {
+      "stat": "melee_damage",
+      "mul": 1.08
+     }
+    ]
+   }
+  },
+  {
+   "id": "warden_tome",
+   "name": "Warden's Tome",
+   "max_stack": 1,
+   "color": "#a86a4a",
+   "icon": "pouch",
+   "accessory": {
+    "text": "+30 mana, +12% spell damage",
+    "modifiers": [
+     {
+      "stat": "mp",
+      "add": 30
+     },
+     {
+      "stat": "magic_damage",
+      "mul": 1.12
+     }
+    ]
+   }
+  },
+  {
+   "id": "tide_pearl",
+   "name": "Tide Pearl",
+   "max_stack": 1,
+   "color": "#d8f0ff",
+   "icon": "ring",
+   "accessory": {
+    "text": "+15% mana regeneration, +20 mana",
+    "modifiers": [
+     {
+      "stat": "mp_regen",
+      "mul": 1.15
+     },
+     {
+      "stat": "mp",
+      "add": 20
+     }
+    ]
+   }
+  },
+  {
+   "id": "shrine_charm",
+   "name": "Shrine Charm",
+   "max_stack": 1,
+   "color": "#4a8aa0",
+   "icon": "pouch",
+   "accessory": {
+    "text": "Fall gently and heal faster",
+    "modifiers": [
+     {
+      "stat": "fall_gravity_mult",
+      "mul": 0.85
+     },
+     {
+      "stat": "hp_regen",
+      "mul": 1.3
+     }
+    ]
+   }
+  },
+  {
+   "id": "jailers_ring",
+   "name": "Jailer's Ring",
+   "max_stack": 1,
+   "color": "#8a8e96",
+   "icon": "ring",
+   "accessory": {
+    "text": "+4 defense",
+    "modifiers": [
+     {
+      "stat": "defense",
+      "add": 4
+     }
+    ]
+   }
+  },
+  {
+   "id": "vault_ring",
+   "name": "Vault Ring",
+   "max_stack": 1,
+   "color": "#f2d338",
+   "icon": "ring",
+   "accessory": {
+    "text": "+12% damage, +20 HP",
+    "modifiers": [
+     {
+      "stat": "melee_damage",
+      "mul": 1.12
+     },
+     {
+      "stat": "magic_damage",
+      "mul": 1.12
+     },
+     {
+      "stat": "hp",
+      "add": 20
+     }
+    ]
+   }
+  },
+  {
+   "id": "hermits_charm",
+   "name": "Hermit's Charm",
+   "max_stack": 1,
+   "color": "#b080c0",
+   "icon": "pouch",
+   "accessory": {
+    "text": "Capture power +20%, energy +20",
+    "modifiers": [
+     {
+      "stat": "capture_power",
+      "mul": 1.2
+     },
+     {
+      "stat": "energy_max",
+      "add": 20
+     }
+    ]
+   }
+  },
+  {
+   "id": "wisp_lantern",
+   "name": "Wisp Lantern",
+   "max_stack": 1,
+   "color": "#7fe8d0",
+   "icon": "pouch",
+   "accessory": {
+    "text": "Glows (+2 light), +10 HP",
+    "modifiers": [
+     {
+      "stat": "light",
+      "add": 2
+     },
+     {
+      "stat": "hp",
+      "add": 10
+     }
+    ]
+   }
+  },
+  {
+   "id": "spirit_lantern_charm",
+   "name": "Spirit Lantern Charm",
+   "max_stack": 1,
+   "color": "#7fe0d8",
+   "icon": "pouch",
+   "accessory": {
+    "text": "+12% fire damage, +1 light",
+    "modifiers": [
+     {
+      "stat": "fire_damage",
+      "mul": 1.12
+     },
+     {
+      "stat": "light",
+      "add": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "fox_tail_charm",
+   "name": "Fox Tail Charm",
+   "max_stack": 1,
+   "color": "#e8782a",
+   "icon": "pouch",
+   "accessory": {
+    "text": "Run 12% faster, jump a bit longer",
+    "modifiers": [
+     {
+      "stat": "max_speed",
+      "mul": 1.12
+     },
+     {
+      "stat": "jump_hold_time",
+      "mul": 1.12
+     }
+    ]
+   }
+  },
+  {
+   "id": "pocket_watch",
+   "name": "Pocket Watch",
+   "max_stack": 1,
+   "color": "#d8b050",
+   "icon": "ring",
+   "accessory": {
+    "text": "+12% attack speed, +8% mine speed",
+    "modifiers": [
+     {
+      "stat": "melee_speed",
+      "mul": 1.12
+     },
+     {
+      "stat": "mine_speed",
+      "mul": 1.08
+     }
+    ]
+   }
+  },
+  {
+   "id": "vault_key",
+   "name": "Vault Key",
+   "max_stack": 9,
+   "color": "#e8c860",
+   "desc": "Opens a Treasure Vault door."
+  },
+  {
+   "id": "dungeon_key",
+   "name": "Dungeon Key",
+   "max_stack": 9,
+   "color": "#9aa0a8",
+   "desc": "Opens a locked dungeon cell."
+  },
+  {
+   "id": "vault_gem",
+   "name": "Vault Gem",
+   "max_stack": 99,
+   "color": "#ff6a9a",
+   "desc": "A flawless gem from a Treasure Vault."
+  },
+  {
+   "id": "spore_jar",
+   "name": "Spore Jar",
+   "max_stack": 99,
+   "color": "#b080c0",
+   "desc": "A jar of drifting spores."
+  },
+  {
+   "id": "herb_bundle",
+   "name": "Herb Bundle",
+   "max_stack": 99,
+   "color": "#7aa860",
+   "material": true
+  },
+  {
+   "id": "tide_scale",
+   "name": "Tide Scale",
+   "max_stack": 99,
+   "color": "#7fd0ff",
+   "material": true
+  },
+  {
+   "id": "note_archive_ledger",
+   "name": "Note: Archive Ledger",
+   "max_stack": 1,
+   "color": "#e8dcb0",
+   "use": {
+    "type": "read",
+    "note": "archive_ledger"
+   }
+  },
+  {
+   "id": "note_warden_journal",
+   "name": "Note: Warden's Journal",
+   "max_stack": 1,
+   "color": "#e8dcb0",
+   "use": {
+    "type": "read",
+    "note": "warden_journal"
+   }
+  },
+  {
+   "id": "note_tide_carving",
+   "name": "Note: Tide Carving",
+   "max_stack": 1,
+   "color": "#e8dcb0",
+   "use": {
+    "type": "read",
+    "note": "tide_carving"
+   }
+  },
+  {
+   "id": "note_prisoner",
+   "name": "Note: Prisoner's Scratches",
+   "max_stack": 1,
+   "color": "#e8dcb0",
+   "use": {
+    "type": "read",
+    "note": "prisoner_scratches"
+   }
+  },
+  {
+   "id": "note_vault_inscription",
+   "name": "Note: Vault Inscription",
+   "max_stack": 1,
+   "color": "#e8dcb0",
+   "use": {
+    "type": "read",
+    "note": "vault_inscription"
+   }
+  },
+  {
+   "id": "note_hermit_recipe",
+   "name": "Note: Hermit's Recipe",
+   "max_stack": 1,
+   "color": "#e8dcb0",
+   "use": {
+    "type": "read",
+    "note": "hermit_recipe"
+   }
+  },
+  {
+   "id": "note_gravedigger",
+   "name": "Note: Gravedigger's Log",
+   "max_stack": 1,
+   "color": "#e8dcb0",
+   "use": {
+    "type": "read",
+    "note": "gravedigger_log"
+   }
+  },
+  {
+   "id": "note_keeper",
+   "name": "Note: Lantern Keeper's Note",
+   "max_stack": 1,
+   "color": "#e8dcb0",
+   "use": {
+    "type": "read",
+    "note": "keeper_note"
+   }
+  },
+  {
+   "id": "note_overseer",
+   "name": "Note: Overseer's Memo",
+   "max_stack": 1,
+   "color": "#e8dcb0",
+   "use": {
+    "type": "read",
+    "note": "overseer_memo"
+   }
+  }
+ ]
+}

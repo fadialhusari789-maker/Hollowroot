@@ -586,7 +586,8 @@ func test_worldgen() -> void:
 		if tx < 0:
 			continue
 		var sh := a.generator.surface_height(tx)
-		ok = ok and a.get_tile(tx, sh - 1) == Registry.tile_id("log")
+		# step 7: marsh and autumn trees have their own trunk tiles
+		ok = ok and String(Registry.tile_def(a.get_tile(tx, sh - 1)).get("id", "")).contains("log")
 	check(ok, "every tree anchor has its trunk")
 
 

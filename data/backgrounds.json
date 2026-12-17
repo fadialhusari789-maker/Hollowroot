@@ -1,37 +1,141 @@
 {
-  "_doc": "Step 6 parallax backgrounds. Each set is a list of layers (file in art/bg, scroll speed 0..1, vertical anchor drift). `set` chosen by where the local player is: surface, cave, mushroom, arena. Add a set or layer by editing this file.",
+  "_doc": "Step 6 parallax backgrounds. Each set is a list of layers (file in art/bg, scroll speed 0..1, vertical anchor drift). `set` chosen by where the local player is: surface, cave, mushroom, arena. Add a set or layer by editing this file. Step 6d: Gemini layers (g_*.png); a layer may name a \"fallback\" file used when the first is missing.",
   "fade_seconds": 1.2,
   "sets": {
     "surface": {
       "layers": [
-        {"file": "surface_far", "speed": 0.05, "dip": 0.10},
-        {"file": "surface_mid", "speed": 0.15, "dip": 0.14},
-        {"file": "surface_trees_back", "speed": 0.30, "dip": 0.20},
-        {"file": "surface_trees_front", "speed": 0.50, "dip": 0.26}
+        {
+          "file": "g_surface_far",
+          "fallback": "surface_far",
+          "speed": 0.05,
+          "dip": 0.1
+        },
+        {
+          "file": "g_surface_mid",
+          "fallback": "surface_mid",
+          "speed": 0.15,
+          "dip": 0.14
+        },
+        {
+          "file": "g_deep_canopy",
+          "fallback": "surface_trees_back",
+          "speed": 0.3,
+          "dip": 0.2,
+          "alpha": 0.5
+        }
       ],
       "night_tint": "#2a3050"
     },
     "cave": {
       "layers": [
-        {"file": "cave_far", "speed": 0.10, "dip": 0.0},
-        {"file": "cave_near", "speed": 0.25, "dip": 0.0}
+        {
+          "file": "g_cave",
+          "fallback": "cave_far",
+          "speed": 0.12,
+          "dip": 0.0
+        }
       ],
       "night_tint": "#ffffff"
     },
     "mushroom": {
       "layers": [
-        {"file": "cave_far", "speed": 0.10, "dip": 0.0},
-        {"file": "mushroom_far", "speed": 0.10, "dip": 0.0},
-        {"file": "mushroom_near", "speed": 0.25, "dip": 0.0}
+        {
+          "file": "g_mushroom_cavern",
+          "fallback": "mushroom_far",
+          "speed": 0.12,
+          "dip": 0.0
+        }
       ],
       "night_tint": "#ffffff"
     },
     "arena": {
       "layers": [
-        {"file": "surface_far", "speed": 0.05, "dip": 0.10},
-        {"file": "arena_ruin", "speed": 0.20, "dip": 0.0}
+        {
+          "file": "g_surface_far",
+          "fallback": "surface_far",
+          "speed": 0.05,
+          "dip": 0.1
+        },
+        {
+          "file": "g_ruins",
+          "fallback": "arena_ruin",
+          "speed": 0.2,
+          "dip": 0.0
+        }
       ],
       "night_tint": "#40305a"
+    },
+    "deep_forest": {
+      "layers": [
+        {
+          "file": "g_surface_far",
+          "speed": 0.05,
+          "dip": 0.1
+        },
+        {
+          "file": "g_deep_canopy",
+          "speed": 0.2,
+          "dip": 0.0
+        }
+      ],
+      "night_tint": "#2a3050",
+      "_doc": "Not picked by any zone yet; for the Spiritfall / marsh biomes."
+    },
+    "marsh": {
+      "layers": [
+        {
+          "file": "g_marsh_far",
+          "fallback": "g_surface_far",
+          "speed": 0.05,
+          "dip": 0.1
+        },
+        {
+          "file": "g_marsh_mid",
+          "fallback": "g_deep_canopy",
+          "speed": 0.2,
+          "dip": 0.0,
+          "alpha": 0.6
+        }
+      ],
+      "night_tint": "#2a3a4a",
+      "day_tint": "#9ab0b8"
+    },
+    "autumn": {
+      "layers": [
+        {
+          "file": "g_autumn_far",
+          "fallback": "g_surface_far",
+          "speed": 0.05,
+          "dip": 0.1
+        },
+        {
+          "file": "g_autumn_mid",
+          "fallback": "g_surface_mid",
+          "speed": 0.15,
+          "dip": 0.14
+        },
+        {
+          "file": "g_autumn_trees",
+          "fallback": "g_deep_canopy",
+          "speed": 0.3,
+          "dip": 0.2,
+          "alpha": 0.5
+        }
+      ],
+      "night_tint": "#3a2a40",
+      "day_tint": "#ffc890"
+    },
+    "clockwork": {
+      "layers": [
+        {
+          "file": "g_clockwork",
+          "fallback": "g_cave",
+          "speed": 0.12,
+          "dip": 0.0
+        }
+      ],
+      "night_tint": "#ffffff",
+      "day_tint": "#d8a870"
     }
   }
 }
