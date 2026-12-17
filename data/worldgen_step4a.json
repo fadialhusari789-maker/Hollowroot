@@ -2,11 +2,11 @@
  "trees": {
   "cell": 7,
   "density": 58,
-  "min_height": 6,
-  "max_height": 12,
+  "min_height": 7,
+  "max_height": 13,
   "avoid_spawn_radius": 10,
-  "canopy_rx": 3,
-  "canopy_ry": 2
+  "canopy_rx": 4,
+  "canopy_ry": 3
  },
  "mushroom": {
   "zones": [

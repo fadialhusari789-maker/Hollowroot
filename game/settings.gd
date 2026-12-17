@@ -3,8 +3,8 @@ extends RefCounted
 ## User settings saved to user://settings.json (zoom, volumes). Presentation only.
 
 const PATH := "user://settings.json"
-const ZOOM_STEPS := [0.5, 1.0, 2.0, 3.0]
-const DEFAULTS := {"zoom": 1.0, "master_volume": 1.0, "music_volume": 1.0, "sfx_volume": 1.0, "fullscreen": false}
+const ZOOM_STEPS := [0.5, 1.0, 1.5, 2.0, 3.0]
+const DEFAULTS := {"zoom_ver": 2, "zoom": 1.5, "master_volume": 1.0, "music_volume": 1.0, "sfx_volume": 1.0, "fullscreen": false}
 
 
 static func load_all() -> Dictionary:
@@ -14,6 +14,10 @@ static func load_all() -> Dictionary:
 		var parsed = JSON.parse_string(f.get_as_text())
 		if parsed is Dictionary:
 			d.merge(parsed, true)
+			# Step 6b: the default view moved from 1.0x to 1.5x; reset an old saved zoom once.
+			if int(parsed.get("zoom_ver", 1)) < 2:
+				d["zoom"] = DEFAULTS["zoom"]
+				d["zoom_ver"] = 2
 	return d
 
 

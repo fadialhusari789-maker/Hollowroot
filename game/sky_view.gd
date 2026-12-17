@@ -5,8 +5,8 @@ extends CanvasLayer
 var sim: Simulation
 var _canvas: Control
 
-const DAY_TOP := Color("#3f8fe0")
-const DAY_BOTTOM := Color("#a8dcff")
+const DAY_TOP := Color("#5fb0a0")
+const DAY_BOTTOM := Color("#d6eeb2")
 const NIGHT_TOP := Color("#03040d")
 const NIGHT_BOTTOM := Color("#0d1330")
 const DUSK := Color("#ff8a50")

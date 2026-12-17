@@ -8,6 +8,11 @@ var state: PlayerState
 var is_local := false
 var _walk := 0.0
 var _shirt: Color
+## Mining swing clock (view only): one cycle is a slow wind-up over the shoulder and a fast
+## strike down at the block. A spark flashes at the block each time the strike lands.
+const MINE_PERIOD := 0.42
+var _mine_phase := 0.0
+var _spark_t := 0.0
 const SHIRTS := [Color("#3a7bd5"), Color("#d5503a"), Color("#3ad56b"), Color("#d5b23a")]
 
 
@@ -30,8 +35,28 @@ func sync_to_state(delta: float) -> void:
 		_walk = lerpf(_walk, roundf(_walk / PI) * PI, 0.3)
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
+	if state != null and state.mine_active and state.swing_kind == "":
+		_mine_phase += delta / MINE_PERIOD
+		if _mine_phase >= 1.0:
+			_mine_phase -= 1.0
+			_spark_t = 0.14  # the strike just landed
+	else:
+		_mine_phase = 0.0
+	_spark_t = maxf(0.0, _spark_t - delta)
 	queue_redraw()
+
+
+## Arm angle offset (radians, before mirroring) for the mining swing at phase 0..1:
+## up and back over the shoulder, then a fast chop down onto the block.
+static func mine_swing_offset(s: float) -> float:
+	var up := deg_to_rad(-88.0)
+	var hit := deg_to_rad(6.0)
+	if s < 0.62:
+		var u := s / 0.62
+		return lerpf(hit, up, 1.0 - (1.0 - u) * (1.0 - u))
+	var v := (s - 0.62) / 0.38
+	return lerpf(up, hit, v * v)
 
 
 func _draw() -> void:
@@ -112,11 +137,12 @@ func _draw() -> void:
 		if to_aim.length() < 1.0:
 			to_aim = Vector2(f, 0)
 		var base_ang := to_aim.angle()
-		var wob := sin(Time.get_ticks_msec() * 0.028) * 0.55 if state.mine_active else 0.0
-		arm_dir = Vector2.from_angle(base_ang + wob * f)
+		var off := mine_swing_offset(_mine_phase) if state.mine_active else 0.0
+		arm_dir = Vector2.from_angle(base_ang + off * f)
 	var hand := shoulder + arm_dir * 10.0
 	if sprite:
 		_draw_sprite_arm(shoulder, hand, arm_dir, item, stack, using)
+		_draw_mine_spark()
 		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 		if not is_local:
 			var font0 := ThemeDB.fallback_font
@@ -190,3 +216,16 @@ func _draw_sprite_arm(shoulder: Vector2, hand: Vector2, arm_dir: Vector2, item: 
 	draw_set_transform(centre, rot, Vector2(sx, 1.0))
 	draw_texture_rect(icon, Rect2(-16, -16, 32, 32), false)
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+
+
+## A small burst where the tool lands on the block (a few pixels, fades in 0.14 s).
+func _draw_mine_spark() -> void:
+	if _spark_t <= 0.0 or state.mine_target.x < 0:
+		return
+	var tc := Vector2((state.mine_target.x + 0.5) * 16.0, (state.mine_target.y + 0.5) * 16.0) - position
+	var k := _spark_t / 0.14
+	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+	for i in 5:
+		var a := float(i) * 1.2566 + 0.4
+		var r := (1.0 - k) * 9.0 + 2.0
+		draw_rect(Rect2(tc + Vector2.from_angle(a) * r - Vector2(1, 1), Vector2(2, 2)), Color(1.0, 0.92, 0.6, k))
