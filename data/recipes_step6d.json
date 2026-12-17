@@ -1,0 +1,310 @@
+{
+ "_doc": "Step 6d: cheap workbench recipes for the Gemini decorations.",
+ "recipes": [
+  {
+   "out": "barrel",
+   "n": 1,
+   "ingredients": [
+    {
+     "id": "wood",
+     "n": 6
+    }
+   ],
+   "station": "workbench",
+   "cat": "furniture",
+   "id": "barrel"
+  },
+  {
+   "out": "crate",
+   "n": 1,
+   "ingredients": [
+    {
+     "id": "wood",
+     "n": 6
+    }
+   ],
+   "station": "workbench",
+   "cat": "furniture",
+   "id": "crate"
+  },
+  {
+   "out": "signpost",
+   "n": 1,
+   "ingredients": [
+    {
+     "id": "wood",
+     "n": 6
+    }
+   ],
+   "station": "workbench",
+   "cat": "furniture",
+   "id": "signpost"
+  },
+  {
+   "out": "well",
+   "n": 1,
+   "ingredients": [
+    {
+     "id": "stone",
+     "n": 10
+    }
+   ],
+   "station": "workbench",
+   "cat": "furniture",
+   "id": "well"
+  },
+  {
+   "out": "scarecrow",
+   "n": 1,
+   "ingredients": [
+    {
+     "id": "wood",
+     "n": 6
+    }
+   ],
+   "station": "workbench",
+   "cat": "furniture",
+   "id": "scarecrow"
+  },
+  {
+   "out": "firewood",
+   "n": 1,
+   "ingredients": [
+    {
+     "id": "wood",
+     "n": 6
+    }
+   ],
+   "station": "workbench",
+   "cat": "furniture",
+   "id": "firewood"
+  },
+  {
+   "out": "fence",
+   "n": 1,
+   "ingredients": [
+    {
+     "id": "wood",
+     "n": 6
+    }
+   ],
+   "station": "workbench",
+   "cat": "furniture",
+   "id": "fence"
+  },
+  {
+   "out": "mailbox",
+   "n": 1,
+   "ingredients": [
+    {
+     "id": "wood",
+     "n": 6
+    }
+   ],
+   "station": "workbench",
+   "cat": "furniture",
+   "id": "mailbox"
+  },
+  {
+   "out": "flower_box",
+   "n": 1,
+   "ingredients": [
+    {
+     "id": "wood",
+     "n": 6
+    }
+   ],
+   "station": "workbench",
+   "cat": "furniture",
+   "id": "flower_box"
+  },
+  {
+   "out": "clay_pot",
+   "n": 1,
+   "ingredients": [
+    {
+     "id": "stone",
+     "n": 10
+    }
+   ],
+   "station": "workbench",
+   "cat": "furniture",
+   "id": "clay_pot"
+  },
+  {
+   "out": "tent",
+   "n": 1,
+   "ingredients": [
+    {
+     "id": "wood",
+     "n": 6
+    },
+    {
+     "id": "torch",
+     "n": 1
+    }
+   ],
+   "station": "workbench",
+   "cat": "furniture",
+   "id": "tent"
+  },
+  {
+   "out": "minecart",
+   "n": 1,
+   "ingredients": [
+    {
+     "id": "iron_bar",
+     "n": 4
+    },
+    {
+     "id": "glow_mushroom",
+     "n": 3
+    }
+   ],
+   "station": "workbench",
+   "cat": "furniture",
+   "id": "minecart"
+  },
+  {
+   "out": "crystal_altar",
+   "n": 1,
+   "ingredients": [
+    {
+     "id": "iron_bar",
+     "n": 4
+    },
+    {
+     "id": "glow_mushroom",
+     "n": 3
+    }
+   ],
+   "station": "workbench",
+   "cat": "furniture",
+   "id": "crystal_altar"
+  },
+  {
+   "out": "winch",
+   "n": 1,
+   "ingredients": [
+    {
+     "id": "iron_bar",
+     "n": 3
+    },
+    {
+     "id": "wood",
+     "n": 4
+    }
+   ],
+   "station": "workbench",
+   "cat": "furniture",
+   "id": "winch"
+  },
+  {
+   "out": "wheelbarrow",
+   "n": 1,
+   "ingredients": [
+    {
+     "id": "wood",
+     "n": 6
+    }
+   ],
+   "station": "workbench",
+   "cat": "furniture",
+   "id": "wheelbarrow"
+  },
+  {
+   "out": "ore_crates",
+   "n": 1,
+   "ingredients": [
+    {
+     "id": "wood",
+     "n": 6
+    }
+   ],
+   "station": "workbench",
+   "cat": "furniture",
+   "id": "ore_crates"
+  },
+  {
+   "out": "mining_crane",
+   "n": 1,
+   "ingredients": [
+    {
+     "id": "iron_bar",
+     "n": 3
+    },
+    {
+     "id": "wood",
+     "n": 4
+    }
+   ],
+   "station": "workbench",
+   "cat": "furniture",
+   "id": "mining_crane"
+  },
+  {
+   "out": "grindstone",
+   "n": 1,
+   "ingredients": [
+    {
+     "id": "stone",
+     "n": 10
+    }
+   ],
+   "station": "workbench",
+   "cat": "furniture",
+   "id": "grindstone"
+  },
+  {
+   "out": "sluice",
+   "n": 1,
+   "ingredients": [
+    {
+     "id": "iron_bar",
+     "n": 3
+    },
+    {
+     "id": "wood",
+     "n": 4
+    }
+   ],
+   "station": "workbench",
+   "cat": "furniture",
+   "id": "sluice"
+  },
+  {
+   "out": "tool_rack",
+   "n": 1,
+   "ingredients": [
+    {
+     "id": "iron_bar",
+     "n": 3
+    },
+    {
+     "id": "wood",
+     "n": 4
+    }
+   ],
+   "station": "workbench",
+   "cat": "furniture",
+   "id": "tool_rack"
+  },
+  {
+   "out": "lantern_post",
+   "n": 1,
+   "ingredients": [
+    {
+     "id": "iron_bar",
+     "n": 3
+    },
+    {
+     "id": "wood",
+     "n": 4
+    }
+   ],
+   "station": "workbench",
+   "cat": "furniture",
+   "id": "lantern_post"
+  }
+ ]
+}

@@ -25,8 +25,27 @@ static func tile_art(tile_name: String) -> Image:
 	return t.get_image() if t != null else null
 
 
+## Step 6d: true when the Gemini sheets (art/gemini/...) should be tried before the older art.
+static func prefer_gemini() -> bool:
+	info("", "")  # make sure data/sprites.json is loaded
+	return bool(_info.get("prefer_gemini", false))
+
+
+## Projectile strip: art/gemini/fx_game/<name>.png first (step 6d), then art/fx/<name>.png.
+static func fx_tex(name: String) -> Texture2D:
+	if prefer_gemini():
+		var g := tex("res://art/gemini/fx_game/%s.png" % name)
+		if g != null:
+			return g
+	return tex("res://art/fx/%s.png" % name)
+
+
 static func object_art(kind: String, state: String) -> Image:
-	var t := tex("res://art/objects/%s__%s.png" % [kind, state])
+	var t: Texture2D = null
+	if prefer_gemini():
+		t = tex("res://art/gemini/objects/%s__%s.png" % [kind, state])
+	if t == null:
+		t = tex("res://art/objects/%s__%s.png" % [kind, state])
 	return t.get_image() if t != null else null
 
 
