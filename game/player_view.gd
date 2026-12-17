@@ -93,6 +93,13 @@ func _draw() -> void:
 			col = int(tt * 2.0) % 2
 		draw_set_transform(Vector2.ZERO, 0.0, Vector2(f, 1.0))
 		draw_texture_rect_region(sheet, Rect2(-16, -24, 32, 48), Rect2(col * 32, row * 48, 32, 48), Color.WHITE)
+		# Worn armour overlays (art/armor/<id>.png, same frames as the body) when art exists.
+		for slot_id in ["legs", "body", "head"]:
+			var worn: Dictionary = state.equip.get(slot_id, {})
+			if not worn.is_empty():
+				var ov := Sprites.armor_overlay(String(worn["id"]))
+				if ov != null:
+					draw_texture_rect_region(ov, Rect2(-16, -24, 32, 48), Rect2(col * 32, row * 48, 32, 48), Color.WHITE)
 		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 	else:
 		draw_set_transform(Vector2.ZERO, 0.0, sc)
@@ -207,14 +214,16 @@ func _draw_sprite_arm(shoulder: Vector2, hand: Vector2, arm_dir: Vector2, item: 
 		return
 	# Weapons, tools and staffs are drawn handle bottom-left to tip top-right (45 degrees).
 	var idir := dir if using else Vector2(f * 0.55, -0.85).normalized()
-	var centre := hnd + idir * 7.0
-	var rot := idir.angle() + PI * 0.25
+	var pose := Sprites.held_pose(String(stack["id"]))
+	var centre := hnd + idir * 7.0 + Vector2(float(pose.get("grip", [0, 0])[0]) * f, float(pose.get("grip", [0, 0])[1]))
+	var rot := idir.angle() + PI * 0.25 + deg_to_rad(float(pose.get("angle", 0.0))) * f
 	var sx := 1.0
 	if idir.x < 0.0:
 		rot = idir.angle() + PI * 0.75
 		sx = -1.0
+	var isz := 32.0 * float(pose.get("scale", 1.0))
 	draw_set_transform(centre, rot, Vector2(sx, 1.0))
-	draw_texture_rect(icon, Rect2(-16, -16, 32, 32), false)
+	draw_texture_rect(icon, Rect2(-isz * 0.5, -isz * 0.5, isz, isz), false)
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 
 

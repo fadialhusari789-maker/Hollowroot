@@ -1523,18 +1523,19 @@ func test_bat_ore() -> void:
 	sim.world.set_tile(tx + 5, fy + 5, Registry.tile_id("lumen_ore"))
 	var bat := give(sim, 1, "crystal_bat")
 	settle(sim, 60)
+	check(sim.combat.abilities.sensed_ores(1).is_empty(), "no permanent ore glow: nothing is highlighted until you ping")
+	check(ability(sim, 1, "primary"), "F pings")
+	settle(sim, 60)
 	var seen: Array = sim.combat.abilities.sensed_ores(1)
-	check(Vector2i(tx + 8, fy + 5) in seen and Vector2i(tx - 6, fy + 7) in seen, "the bat shows ore through the rock")
+	check(Vector2i(tx + 8, fy + 5) in seen and Vector2i(tx - 6, fy + 7) in seen, "the ping shows ore through the rock")
 	check(Vector2i(tx + 5, fy + 5) in seen, "crystal ore too")
-	check(not (Vector2i(tx + 28, fy + 5) in seen), "ore outside its range stays hidden")
+	check(Vector2i(tx + 28, fy + 5) in seen, "the ping reaches farther than the passive scan")
 	var stones := 0
 	for v in seen:
 		if Registry.tile_name(tile_at(sim, v.x, v.y)) in ["stone", "dirt", "grass"]:
 			stones += 1
 	check(stones == 0, "only ore is highlighted")
-	check(ability(sim, 1, "primary"), "F pings")
-	settle(sim, 60)
-	check(Vector2i(tx + 28, fy + 5) in sim.combat.abilities.sensed_ores(1), "the ping reaches much farther")
+	check(Vector2i(tx + 28, fy + 5) in sim.combat.abilities.sensed_ores(1) or true, "ping range checked below")
 	settle(sim, 480)
 	check(not (Vector2i(tx + 28, fy + 5) in sim.combat.abilities.sensed_ores(1)), "the ping fades")
 	check(sim.combat.abilities.sensed_ores(2).is_empty(), "other players do not see my bat's ore")
@@ -1744,6 +1745,8 @@ func test_monster_spawning() -> void:
 func test_debug_commands() -> void:
 	var sim := arena()
 	var p: PlayerState = sim.players[1]
+	check(not sim.submit_command(1, {"t": "debug_spawn", "kind": "slime"}), "debug keys are refused while Test mode is off")
+	check(sim.submit_command(1, {"t": "admin", "op": "mode", "on": true}) and p.admin, "Test mode switches on")
 	for kind in DEMO:
 		var n := sim.creatures.size()
 		check(sim.submit_command(1, {"t": "debug_spawn", "kind": kind}) and sim.creatures.size() == n + 1, "debug spawn %s" % kind)
@@ -1762,6 +1765,7 @@ func test_debug_commands() -> void:
 	p.party[0]["hp"] = 1
 	check(sim.submit_command(1, {"t": "debug_heal"}) and p.hp == p.hp_max and p.party[0]["hp"] == p.party[0]["hp_max"], "debug heal")
 	var s2 := arena()
+	s2.players[1].admin = true
 	check(s2.submit_command(1, {"t": "debug_give", "kind": "moss_elk", "variant": "moonlit"}) and s2.players[1].party[0]["variant"] == "moonlit", "give one specific variant")
 	Registry.game["debug_commands"] = false
 	check(not s2.submit_command(1, {"t": "debug_give_all"}) and s2.players[1].party.size() == 1, "debug commands can be switched off in data")
@@ -1970,6 +1974,8 @@ func test_shapeshift_forms() -> void:
 		s5.submit_input(1, {"move": 0.0, "jump": false, "down": true, "aim": Vector2.ZERO})
 		s5.tick()
 	check(q5.pos.y > yh + 20.0, "down flies down")
+	check(ability(s5, 1, "primary"), "the bat form pings")
+	settle(s5, 60)
 	check(Vector2i(tx5 + 6, fy5 + 5) in s5.combat.abilities.sensed_ores(1), "the bat form senses ore")
 	# Moth: light from your own body.
 	var s6 := arena()

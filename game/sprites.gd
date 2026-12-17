@@ -30,8 +30,27 @@ static func object_art(kind: String, state: String) -> Image:
 	return t.get_image() if t != null else null
 
 
+## Inventory / held icon. Data-driven: an item can name its own file with "sprite": "name" in its
+## items json (art/items/name.png); otherwise art/items/<id>.png. Missing = code-drawn fallback.
 static func item_icon(id: String) -> Texture2D:
-	return tex("res://art/items/%s.png" % id)
+	var name := String(Registry.item_def(id).get("sprite", id))
+	var t := tex("res://art/items/%s.png" % name)
+	if t == null and name != id:
+		t = tex("res://art/items/%s.png" % id)
+	return t
+
+
+## Optional worn-armour overlay (same 32 x 48, 6 x 5 frame layout as the body sheet):
+## art/armor/<name>.png where name = the item's "worn_sprite" or its id. Null if absent.
+static func armor_overlay(id: String) -> Texture2D:
+	var name := String(Registry.item_def(id).get("worn_sprite", id))
+	return tex("res://art/armor/%s.png" % name)
+
+
+## Optional hold pose for a tool or weapon: {"grip": [x, y] extra offset in px, "angle": degrees,
+## "scale": 1.0}; set "held": {...} on the item. Empty = default pose.
+static func held_pose(id: String) -> Dictionary:
+	return Registry.item_def(id).get("held", {})
 
 
 static func info(group: String, name: String) -> Dictionary:

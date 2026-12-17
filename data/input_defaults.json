@@ -139,5 +139,11 @@
  ],
  "debug_blight": [
   "key:F12"
+ ],
+ "controls_help": [
+  "key:F1"
+ ],
+ "admin_panel": [
+  "key:F2"
  ]
 }

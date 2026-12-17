@@ -230,11 +230,19 @@ func _layout_skills(vs: Vector2, s: float) -> void:
 	skill_view.position = view.position
 	skill_view.size = view.size
 	skill_view.visible = true
+	if not skill_view._inited:
+		skill_view._inited = true
+		skill_view.reset_view()
 	skill_view.clamp_pan()
 	for id in Content.skill_order:
 		var nr := skill_view.node_rect(id)
 		if nr.intersects(view):
 			_add(nr.intersection(view), "skill", id)
+	# Added last = on top: the overview map and the "go to" buttons.
+	_add(skill_view.mini_rect(), "skill_mini")
+	var gr: Array = skill_view.goto_rects(clampf(view.size.y / 560.0, 0.8, 2.0))
+	for i in gr.size():
+		_add(gr[i], "skill_goto", i)
 
 
 func elem_at(pos: Vector2) -> Dictionary:
@@ -370,6 +378,17 @@ func _click(e: Dictionary, button: int) -> void:
 					_cmd({"t": "chest_deposit_all"})
 				"close_chest":
 					_cmd({"t": "chest_close"})
+		"skill_goto":
+			var gi := int(e["a"])
+			var nb := Content.skill_branches.size()
+			if gi < nb:
+				skill_view.goto_branch(gi)
+			elif gi == nb:
+				skill_view.reset_view()
+			else:
+				skill_view.overview()
+		"skill_mini":
+			skill_view.mini_click(_press_pos)
 		"skill":
 			_cmd({"t": "skill_buy", "id": e["a"]})
 		"slot":
@@ -655,7 +674,7 @@ func _draw_skills(p: PlayerState, mouse: Vector2) -> void:
 	_panel(r.grow(8.0))
 	hud._txt(r.position + Vector2(18, 30) * s, "The Heartroot  -  Skills", HORIZONTAL_ALIGNMENT_LEFT, -1, int(22.0 * s), Color(1, 0.9, 0.5), true)
 	hud._txt(r.position + Vector2(18, 52) * s, "Level %d    XP %d / %d    Skill points: %d" % [p.level, p.xp, Progression.xp_for_next(p.level), p.skill_points], HORIZONTAL_ALIGNMENT_LEFT, -1, int(13.0 * s), Color.WHITE, true)
-	hud._txt(r.position + Vector2(18, 70) * s, "Glowing seeds can be unlocked: click one to spend a point.  Wheel: zoom   Drag: move around   Hover: see a skill and its roots.", HORIZONTAL_ALIGNMENT_LEFT, r.size.x - 480 * s, int(10.0 * s), Color(1, 1, 1, 0.65))
+	hud._txt(r.position + Vector2(18, 70) * s, "Click a glowing seed to spend a point.  Drag to move, wheel to zoom, buttons jump to a branch.", HORIZONTAL_ALIGNMENT_LEFT, r.size.x - 480 * s, int(10.0 * s), Color(1, 1, 1, 0.65))
 	for e in elems:
 		if e["k"] != "btn":
 			continue

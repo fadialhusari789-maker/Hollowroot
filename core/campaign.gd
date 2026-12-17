@@ -340,7 +340,7 @@ func remove_marker(p: PlayerState, id: int) -> bool:
 # ------------------------------------------------------------------ debug
 
 func _debug(p: PlayerState, cmd: Dictionary) -> bool:
-	if not bool(Registry.game.get("debug_commands", false)):
+	if not bool(Registry.game.get("debug_commands", false)) or not p.admin:
 		return false
 	match String(cmd["t"]):
 		"debug_boss_tp":

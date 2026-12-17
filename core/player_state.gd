@@ -73,6 +73,13 @@ var equip: Dictionary = {}  # equipment slot id -> {"id": item, "n": 1}
 var skills: Dictionary = {}  # skill node id -> rank
 var skill_points := 0
 var xp := 0
+# Test mode (core/admin.gd). Never saved, off by default.
+var admin := false
+var admin_god := false
+var admin_mana := false
+var admin_fly := false
+var admin_noclip := false
+var admin_speed := 1.0
 var level := 1
 var open_chest := Vector2i(-1, -1)  # top-left tile of the chest this player has open
 var known_recipes: Dictionary = {}  # recipe id -> true (first craft gives XP)

@@ -17,11 +17,12 @@ var dragging := false
 var drag_pos := Vector2.ZERO
 var _press_pos := Vector2.ZERO
 var hint_time := 22.0
+var hint_always := false  # setting: keep the controls hint on screen
 var touch_mode := false
 var paused := false
 var confirm_new := false
 var audio: AudioManager  # set by main (optional)
-const PAUSE_BUTTONS := ["resume", "zoom", "music", "sound", "title", "new_world"]
+const PAUSE_BUTTONS := ["resume", "zoom", "controls", "hints", "music", "sound", "admin", "title", "new_world"]
 var pause_labels := {}  # button id -> label text (set by main: zoom, volumes)
 var _c: Control
 var screens: Screens
@@ -298,9 +299,9 @@ func _draw_hud() -> void:
 		col.a = clampf(1.0 - (float(n["t"]) - 2.4) / 0.8, 0.0, 1.0)
 		_txt(Vector2(0, ny), n["text"], HORIZONTAL_ALIGNMENT_CENTER, vs.x, int(17.0 * ui_scale), col, true)
 		ny += 24.0 * ui_scale
-	if hint_time > 0.0:
-		var a := minf(1.0, hint_time / 3.0)
-		var txt := "A/D move  Shift sprint  Space jump  1-0/wheel select  LMB use item (mine, swing, cast, throw charm)  RMB place  Q summon/recall  T become the monster  F / G monster ability  E ride  R next monster  Tab inventory"
+	if hint_time > 0.0 or hint_always:
+		var a := 1.0 if hint_always else minf(1.0, hint_time / 3.0)
+		var txt := "A/D move  Shift sprint  Space jump  1-0/wheel select  LMB use item (mine, swing, cast, throw charm)  RMB place  Q summon/recall  T become the monster  F / G monster ability  E ride  R next monster  Tab inventory  F1 all controls"
 		if touch_mode:
 			txt = "On-screen arrows to move, jump button, touch & hold the world to use the selected item, tap hotbar to select"
 		var names: Array = []
@@ -326,7 +327,7 @@ func _draw_hud() -> void:
 	if paused:
 		_c.draw_rect(Rect2(Vector2.ZERO, vs), Color(0, 0, 0, 0.5))
 		var mouse := _c.get_local_mouse_position()
-		UiSkin.panel(_c, Rect2(pause_button_rect("resume").position - Vector2(30, 90), Vector2(420, PAUSE_BUTTONS.size() * 52.0 + 120.0)))
+		UiSkin.panel(_c, Rect2(pause_button_rect("resume").position - Vector2(30, 90), Vector2(420, PAUSE_BUTTONS.size() * 42.0 + 120.0)))
 		_txt(Vector2(0, pause_button_rect("resume").position.y - 40.0), "PAUSED", HORIZONTAL_ALIGNMENT_CENTER, vs.x, 28, Color(1, 0.9, 0.55), true)
 		for b in PAUSE_BUTTONS:
 			var br := pause_button_rect(b)
@@ -350,8 +351,8 @@ func _draw_hud() -> void:
 func pause_button_rect(which: String) -> Rect2:
 	var vs := _vs()
 	var w := 360.0
-	var y := vs.y * 0.5 - PAUSE_BUTTONS.size() * 26.0 + PAUSE_BUTTONS.find(which) * 52.0 + 20.0
-	return Rect2((vs.x - w) * 0.5, y, w, 44.0)
+	var y := vs.y * 0.5 - PAUSE_BUTTONS.size() * 21.0 + PAUSE_BUTTONS.find(which) * 42.0 + 24.0
+	return Rect2((vs.x - w) * 0.5, y, w, 36.0)
 
 
 func pause_button_at(pos: Vector2) -> String:
