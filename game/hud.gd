@@ -21,6 +21,7 @@ var touch_mode := false
 var paused := false
 var confirm_new := false
 var _c: Control
+var screens: Screens
 
 const SLOT := 44.0
 const GAP := 4.0
@@ -38,12 +39,15 @@ func setup(p_sim: Simulation, p_pid: int) -> void:
 	_c.draw.connect(_draw_hud)
 	add_child(_c)
 	sim.notice.connect(_on_notice)
+	screens = Screens.new()
+	screens.setup(self, sim, pid)
 	_update_minimap(true)
 
 
 func _process(delta: float) -> void:
 	hint_time = maxf(0.0, hint_time - delta)
 	hurt_flash = maxf(0.0, hurt_flash - delta)
+	screens.update(delta)
 	for n in notices:
 		n["t"] += delta
 	notices = notices.filter(func(n): return n["t"] < 3.2)
@@ -79,7 +83,7 @@ func visible_slots() -> int:
 	var p: PlayerState = sim.players.get(pid)
 	if p == null:
 		return 0
-	return p.inventory.size() if inventory_open else p.inventory.hotbar_size
+	return p.inventory.main_size if inventory_open else p.inventory.hotbar_size
 
 
 func slot_at(pos: Vector2) -> int:
@@ -97,17 +101,23 @@ func panel_rect() -> Rect2:
 
 
 func is_over_ui(pos: Vector2) -> bool:
-	return panel_rect().has_point(pos)
+	return panel_rect().has_point(pos) or screens.is_over(pos)
 
 
 func toggle_inventory() -> void:
 	inventory_open = not inventory_open
 	picked = -1
+	screens.picked = {}
+	var p: PlayerState = sim.players.get(pid)
+	if not inventory_open and p != null and p.open_chest != Vector2i(-1, -1):
+		command.emit({"t": "chest_close"})
 
 
 ## Pointer press on UI. Left press on an item starts a (potential) drag; the action
 ## happens on release: moved far = drag and drop, else a click (select / click-click move).
 func ui_press(pos: Vector2, button: int) -> void:
+	if screens.press(pos, button):
+		return
 	if button == MOUSE_BUTTON_RIGHT:
 		handle_click(pos, button)
 		return
@@ -122,6 +132,7 @@ func ui_press(pos: Vector2, button: int) -> void:
 
 
 func pointer_moved(pos: Vector2) -> void:
+	screens.moved(pos)
 	drag_pos = pos
 	if drag_from >= 0 and not dragging and pos.distance_to(_press_pos) > 8.0 * ui_scale:
 		dragging = true
@@ -129,9 +140,17 @@ func pointer_moved(pos: Vector2) -> void:
 
 
 func ui_release(pos: Vector2, button: int) -> void:
+	if screens.release(pos, button):
+		return
 	if button == MOUSE_BUTTON_RIGHT:
 		return
 	if dragging and drag_from >= 0:
+		var tref := screens.ref_at(pos)
+		if not tref.is_empty():
+			screens.drop({"w": "inv", "i": drag_from}, tref)
+			drag_from = -1
+			dragging = false
+			return
 		var j := slot_at(pos)
 		if j >= 0 and j != drag_from:
 			command.emit({"t": "move_slot", "from": drag_from, "to": j})
@@ -150,7 +169,15 @@ func handle_click(pos: Vector2, button: int) -> void:
 	var p: PlayerState = sim.players.get(pid)
 	if button == MOUSE_BUTTON_RIGHT:
 		if inventory_open:
-			command.emit({"t": "drop_slot", "slot": i, "n": 1})
+			var rs := p.inventory.get_stack(i)
+			if not rs.is_empty() and i < p.inventory.main_size and Content.slot_for_item(rs["id"], p.equip) != "":
+				command.emit({"t": "equip", "slot": i})
+			else:
+				command.emit({"t": "drop_slot", "slot": i, "n": 1})
+		return
+	if inventory_open and not screens.picked.is_empty():
+		screens.drop(screens.picked, {"w": "inv", "i": i})
+		screens.picked = {}
 		return
 	if inventory_open:
 		if picked < 0:
@@ -275,9 +302,10 @@ func _draw_hud() -> void:
 			var hs := p.inventory.get_stack(i)
 			if not hs.is_empty() and hs["id"] != "monster_token":
 				names.append("%d %s" % [(i + 1) % 10, Registry.item_def(hs["id"]).get("name", hs["id"])])
-		var top_y := (hb.position.y if not inventory_open else slot_rect(p.inventory.size() - 1).position.y) - 28.0 * ui_scale
+		var top_y := (hb.position.y if not inventory_open else slot_rect(p.inventory.main_size - 1).position.y) - 28.0 * ui_scale
 		_txt(Vector2(0, top_y), txt, HORIZONTAL_ALIGNMENT_CENTER, vs.x, int(12.0 * ui_scale), Color(1, 1, 1, a), true)
 		_txt(Vector2(0, top_y - 20.0 * ui_scale), "Hotbar:  " + "   ".join(names), HORIZONTAL_ALIGNMENT_CENTER, vs.x, int(13.0 * ui_scale), Color(1, 0.9, 0.5, a), true)
+	screens.draw()
 	if dragging and drag_from >= 0:
 		var ds := p.inventory.get_stack(drag_from)
 		if not ds.is_empty():
@@ -557,6 +585,8 @@ func _draw_stack(r: Rect2, st: Dictionary) -> void:
 
 
 func _draw_item(r: Rect2, id: String) -> void:
+	if ItemInfo.draw_icon(_c, r, id, ui_scale):
+		return
 	var def := Registry.item_def(id)
 	var col := Color(String(def.get("color", "#ffffff")))
 	if def.has("places"):
