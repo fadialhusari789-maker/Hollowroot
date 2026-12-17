@@ -297,6 +297,15 @@ func chest_command(pid: int, cmd: Dictionary) -> bool:
 				return false
 			if not Inventory.exchange(ia, int(a.get("i", -1)), ib, int(b.get("i", -1))):
 				return false
+		"chest_quick":
+			var ref: Dictionary = cmd.get("from", {})
+			var moved := 0
+			if ref.get("w", "") == "inv":
+				moved = p.inventory.move_to(int(ref.get("i", -1)), ci) if int(ref.get("i", -1)) in range(p.inventory.slots.size()) else 0
+			elif ref.get("w", "") == "chest":
+				moved = ci.move_to(int(ref.get("i", -1)), p.inventory) if int(ref.get("i", -1)) in range(ci.slots.size()) else 0
+			if moved <= 0:
+				return false
 		"chest_loot_all":
 			for i in ci.slots.size():
 				ci.move_to(i, p.inventory)

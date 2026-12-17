@@ -47,6 +47,16 @@ tests/ tools/      headless test suite, screenshot + input drivers
 * **Shapeshift = possession.** `Shapeshift` spawns a real owned creature, marks it `possessed`, and drives it from the player's input (`CreatureAI` calls `Shapeshift.drive` instead of the brain). The player body is synced to the creature body, so enemies, projectiles, shields, light, ore sense and bounce pads all work unchanged. HP is the party record's HP; KO or energy 0 reverts (`Shapeshift.revert`). Wild Energy lives on `PlayerState`.
 * **Dynamic light** (`Lighting.compute_all(..., extra)`) takes non-tile emitters from `Simulation.dynamic_lights()`; spawn zones include `mushroom` through `WorldGen.biome_at` (step 4 fills it in).
 
+## Step 4a: world and progression
+
+* **Data files.** `tiles_step4a.json`, `items_step4a.json` (an entry with `"patch": true` edits an existing item, e.g. marks ores as `material`), `objects.json` (multi-tile furniture), `recipes.json`, `equipment.json` (slots, set bonuses), `skills.json`, `progression.json`, `loot.json`, `worldgen_step4a.json` (trees, Glow Mushroom Caverns, loot chests). `Registry` loads the tile/item file lists; `Content` loads the rest.
+* **Objects are tiles.** `Registry` expands each object state into one tile id per cell (`chest.idle@1,0`), so chunks, edit lists, saves and net sync need nothing new. `WorldObjects` places/breaks/toggles whole objects (support, doors, beds), owns chest contents (Inventory instances keyed by origin tile, loot rolled deterministically from the seed on first open) and fells trees.
+* **Everything is a command.** `craft`, `sort_inventory`, `quick_stack`, `equip`, `unequip`, `skill_buy`, `skill_respec`, `interact`, `chest_swap/quick/loot_all/deposit_all/close` go through `Simulation.submit_command` and are validated server-side (range, ownership).
+* **Stats.** Equipment, set bonuses and skills all become `PlayerState.modifiers` (ids `eq:`/`sk:`) in `Equipment.recompute`; `player_stat()` reads them. New stats are used by mining, combat (`melee_damage`, `magic_damage`, `<element>_damage`, `capture_power`, `defense`, `mana_cost`), Wild Energy and lighting (`light`).
+* **Inventory** has a material bag after the main slots (items with `material: true`); sorting, quick stack and drag-and-drop between inventory, chest, bag and equipment are plain `Inventory` functions.
+* **UI.** `game/screens.gd` lays panels out into a rectangle list that is used both for drawing and for hit-testing; `game/item_info.gd` does tooltips and icons.
+* **World gen.** `WorldGen` stays a pure function of (seed, x, y): trees, mushrooms and chests are anchored by hashes and stamped per chunk, so chunk order never matters (tested). `biome_at` returns "mushroom" inside cavern zones.
+
 ## Known limits / next steps
 
 * Lighting recomputes the visible region on change (about 4-8 ms in GDScript). Fine now; move to a thread or incremental update if big dynamic scenes need it.

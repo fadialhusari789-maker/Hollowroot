@@ -197,7 +197,7 @@ func submit_command(pid: int, cmd: Dictionary) -> bool:
 			return Progression.respec(self, pid)
 		"interact":
 			return objects.interact(pid, Vector2i(int(cmd.get("x", -1)), int(cmd.get("y", -1))))
-		"chest_close", "chest_swap", "chest_loot_all", "chest_deposit_all":
+		"chest_close", "chest_swap", "chest_quick", "chest_loot_all", "chest_deposit_all":
 			return objects.chest_command(pid, cmd)
 		"drop_slot":
 			var i := int(cmd.get("slot", -1))
