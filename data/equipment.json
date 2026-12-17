@@ -1,0 +1,18 @@
+{
+  "slots": [
+    {"id": "head", "name": "Head", "kind": "armor", "armor_slot": "head"},
+    {"id": "body", "name": "Body", "kind": "armor", "armor_slot": "body"},
+    {"id": "legs", "name": "Legs", "kind": "armor", "armor_slot": "legs"},
+    {"id": "acc1", "name": "Accessory", "kind": "accessory"},
+    {"id": "acc2", "name": "Accessory", "kind": "accessory"},
+    {"id": "acc3", "name": "Accessory", "kind": "accessory"},
+    {"id": "acc4", "name": "Accessory", "kind": "accessory"},
+    {"id": "acc5", "name": "Accessory", "kind": "accessory"}
+  ],
+  "sets": {
+    "copper": {"name": "Copper set", "pieces": 3, "text": "+3 defense", "modifiers": [{"stat": "defense", "add": 3}]},
+    "iron": {"name": "Iron set", "pieces": 3, "text": "+4 defense, mine 15% faster", "modifiers": [{"stat": "defense", "add": 4}, {"stat": "mine_speed", "mul": 1.15}]},
+    "gold": {"name": "Gold set", "pieces": 3, "text": "+5 defense, +12% melee damage, +20 health", "modifiers": [{"stat": "defense", "add": 5}, {"stat": "melee_damage", "mul": 1.12}, {"stat": "hp", "add": 20}]}
+  },
+  "defense_scale": 40
+}

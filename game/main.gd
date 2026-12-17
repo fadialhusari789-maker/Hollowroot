@@ -48,6 +48,7 @@ func _ready() -> void:
 	sim = Simulation.new(sd, w, h)
 	if not save.is_empty():
 		sim.world.apply_edits_array(save.get("edits", []))
+		sim.objects.from_array(save.get("chests", []))
 		sim.time_of_day = float(save.get("time", sim.time_of_day))
 	if opts.has("time"):
 		sim.time_of_day = float(opts["time"])

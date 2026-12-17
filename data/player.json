@@ -36,5 +36,17 @@
   "respawn_iframes": 2.0,
   "hurt_knock_up": 150,
   "sprint_speed_mult": 1.6,
-  "sprint_accel": 520
+  "sprint_accel": 520,
+  "defense": 0,
+  "mine_speed": 1.0,
+  "melee_damage": 1.0,
+  "melee_speed": 1.0,
+  "magic_damage": 1.0,
+  "fire_damage": 1.0,
+  "spore_damage": 1.0,
+  "mana_cost": 1.0,
+  "capture_power": 1.0,
+  "energy_regen": 1.0,
+  "light": 0,
+  "torch_free": 0
 }

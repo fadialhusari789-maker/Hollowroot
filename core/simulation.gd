@@ -39,12 +39,20 @@ signal notice(pid: int, text: String, kind: String)
 # Monster abilities and personality (step 3).
 signal ability_event(ev: Dictionary)  # {t: "breath"|"dig_step"|"mount"|"launch"|"bounce"|..., cid, pid, ...}
 signal creature_quirk(id: int, quirk: String, text: String)
+# World and progression (step 4a).
+signal object_event(ev: Dictionary)  # {t: "placed"|"broken"|"door"|"chest_open"|"chest_close"|"spawn_set", ...}
+signal chest_changed(pid: int)
+signal equipment_changed(pid: int)
+signal progression_changed(pid: int)
+signal xp_gained(pid: int, amount: int, reason: String)
+signal crafted(pid: int, recipe_id: String, n: int)
 
 const T := Registry.TILE_SIZE
 const DT := 1.0 / 60.0
 
 var world: WorldData
 var combat: CombatSystem
+var objects: WorldObjects
 var creatures: Dictionary  # id -> CreatureState (owned by `combat`)
 var projectiles: Dictionary  # id -> Dictionary
 var players: Dictionary = {}  # pid -> PlayerState
@@ -76,6 +84,10 @@ func _init(p_seed: int = -1, p_width: int = -1, p_height: int = -1) -> void:
 	combat = CombatSystem.new(self)
 	creatures = combat.creatures
 	projectiles = combat.projectiles
+	objects = WorldObjects.new(self)
+	Content.ensure_loaded()
+	damage_dealt.connect(func(info): Progression.on_damage(self, info))
+	capture_resolved.connect(func(cid, pid, ok, uid): Progression.on_capture(self, cid, pid, ok, uid))
 
 
 # ------------------------------------------------------------------ players
@@ -91,7 +103,7 @@ func add_player(pid: int, display_name: String = "") -> PlayerState:
 	var sz: Array = _pcfg["size"]
 	p.size = Vector2(sz[0], sz[1])
 	var g: Dictionary = Registry.game
-	p.inventory = Inventory.new(int(g["inventory_size"]), int(g["hotbar_size"]))
+	p.inventory = Inventory.new(int(g["inventory_size"]), int(g["hotbar_size"]), int(g.get("bag_size", 0)))
 	for st in g["start_inventory"]:
 		p.inventory.add(st["id"], int(st["n"]))
 	# Spawn on the surface at the world centre, spread a little per player.
@@ -164,9 +176,29 @@ func submit_command(pid: int, cmd: Dictionary) -> bool:
 		"debug_spawn", "debug_give", "debug_give_all", "debug_heal":
 			return combat.debug_command(p, cmd)
 		"move_slot":
-			p.inventory.move(int(cmd.get("from", -1)), int(cmd.get("to", -1)))
+			var moved := p.inventory.move(int(cmd.get("from", -1)), int(cmd.get("to", -1)))
+			inventory_changed.emit(pid)
+			return moved
+		"sort_inventory":
+			p.inventory.sort_all()
 			inventory_changed.emit(pid)
 			return true
+		"quick_stack":
+			return objects.quick_stack(pid) > 0
+		"craft":
+			return Crafting.craft(self, pid, String(cmd.get("recipe", "")), int(cmd.get("times", 1)))
+		"equip":
+			return Equipment.equip(self, pid, int(cmd.get("slot", -1)), String(cmd.get("to", "")))
+		"unequip":
+			return Equipment.unequip(self, pid, String(cmd.get("slot", "")), int(cmd.get("to", -1)))
+		"skill_buy":
+			return Progression.buy(self, pid, String(cmd.get("id", "")))
+		"skill_respec":
+			return Progression.respec(self, pid)
+		"interact":
+			return objects.interact(pid, Vector2i(int(cmd.get("x", -1)), int(cmd.get("y", -1))))
+		"chest_close", "chest_swap", "chest_loot_all", "chest_deposit_all":
+			return objects.chest_command(pid, cmd)
 		"drop_slot":
 			var i := int(cmd.get("slot", -1))
 			var st := p.inventory.get_stack(i)
@@ -211,6 +243,29 @@ func remove_modifier(pid: int, id: String) -> void:
 		p.modifiers = p.modifiers.filter(func(m): return m.get("id", "") != id)
 
 
+## Product of `mul` and sum of `add` over a player's modifiers for `stat` (no base value).
+func stat_mods(p: PlayerState, stat: String) -> Vector2:
+	var mul := 1.0
+	var add := 0.0
+	for m in p.modifiers:
+		if m.get("stat", "") == stat:
+			mul *= float(m.get("mul", 1.0))
+			add += float(m.get("add", 0.0))
+	return Vector2(mul, add)
+
+
+## Pushes modifier-driven stats into the fields the rest of the game reads (max HP/MP,
+## Wild Energy). Called whenever equipment or skills change.
+func refresh_derived_stats(p: PlayerState) -> void:
+	p.hp_max = maxi(1, roundi(player_stat(p, "hp")))
+	p.hp = mini(p.hp, p.hp_max)
+	p.mp_max = maxi(1, roundi(player_stat(p, "mp")))
+	p.mp = minf(p.mp, float(p.mp_max))
+	var em := stat_mods(p, "energy_max")
+	p.energy_max = float(Registry.combat["shapeshift"]["energy_max"]) * em.x + em.y
+	p.energy = minf(p.energy, p.energy_max)
+
+
 # --------------------------------------------------------------------- tick
 
 func tick(dt: float = DT) -> void:
@@ -219,6 +274,7 @@ func tick(dt: float = DT) -> void:
 	for pid in players:
 		var p: PlayerState = players[pid]
 		combat.update_player(p, dt)
+		objects.validate_open(p)
 		if p.dead:
 			continue
 		_update_movement(p, dt)
@@ -356,6 +412,8 @@ func _collide_player(p: PlayerState, dt: float) -> void:
 	var rx := TilePhysics.move_x(world, p.pos, p.size, p.vel.x * dt, float(c["step_height"]) if p.on_ground else 0.0, p.on_ground)
 	p.pos = rx["pos"]
 	if rx["blocked"]:
+		if p.vel.x != 0.0:
+			objects.auto_open(p, 1 if p.vel.x > 0.0 else -1)
 		p.vel.x = 0.0
 	if rx["lift"] > 0.0:
 		# Cosmetic only (camera): the body already stands on the higher block.
@@ -403,6 +461,13 @@ func _update_tools(p: PlayerState, dt: float) -> void:
 
 	var edge: bool = inp["primary"] and not p.primary_prev
 	p.primary_prev = inp["primary"]
+	p.hint_cd = maxf(0.0, p.hint_cd - dt)
+	# Right-click on a chest, door or bed uses it (placing a block still works anywhere else).
+	var sec_edge: bool = inp["secondary"] and not p.secondary_prev
+	p.secondary_prev = inp["secondary"]
+	if sec_edge and objects.can_interact(tile) and objects.interact(p.id, tile):
+		p.swing_time = 0.12
+		return
 	if p.swing_time <= 0.0:
 		p.swing_kind = ""
 	if inp["primary"] and item.has("tool"):
@@ -417,7 +482,7 @@ func _update_tools(p: PlayerState, dt: float) -> void:
 		combat.try_heal(p, item)
 	elif edge and item.has("monster"):
 		combat.toggle_summon(p, int(stack.get("mon", 0)))
-	elif (inp["primary"] or inp["secondary"]) and item.has("places"):
+	elif (inp["primary"] or inp["secondary"]) and (item.has("places") or item.has("places_object")):
 		if p.place_cooldown <= 0.0:
 			if try_place(p.id, tile):
 				p.place_cooldown = float(_pcfg["place_cooldown"])
@@ -442,27 +507,40 @@ func _reach_for(p: PlayerState) -> float:
 	return float(_pcfg.get("reach", 6.0))
 
 
+## Whether a tool of `tool_type` can break tiles of Registry.tool_kind `kind`.
+static func tool_fits(tool_type: String, kind: int) -> bool:
+	return kind == 2 and (tool_type == "pickaxe" or tool_type == "axe") or (kind == 0 and tool_type == "pickaxe") or (kind == 1 and tool_type == "axe")
+
+
 func _try_mine(p: PlayerState, tile: Vector2i, tool: Dictionary, dt: float) -> bool:
-	if tool.get("type", "") != "pickaxe":
-		return false
 	var id := world.get_tile(tile.x, tile.y)
 	var hard := Registry.hardness[id]
 	if id == 0 or hard < 0.0 or not in_reach(p, tile, float(tool.get("reach", 5.0))):
 		if p.mine_target != tile:
 			_cancel_mining(p)
 		return false
+	if not tool_fits(String(tool.get("type", "")), Registry.tool_kind[id]):
+		if p.hint_cd <= 0.0:
+			p.hint_cd = 2.5
+			notice.emit(p.id, "Use an axe on wood and a pickaxe on rock", "info")
+		_cancel_mining(p)
+		return false
 	if p.mine_target != tile:
 		p.mine_target = tile
 		p.mine_progress = 0.0
 	p.mine_active = true
 	p.swing_time = 0.12
-	var power := maxf(float(tool.get("power", 1.0)), 0.01)
+	var power := maxf(float(tool.get("power", 1.0)), 0.01) * player_stat(p, "mine_speed")
 	if hard <= 0.0:
 		p.mine_progress = 1.0
 	else:
 		p.mine_progress += dt * power / hard
 	if p.mine_progress >= 1.0:
+		var tname := Registry.tile_name(id)
 		_break_tile(tile.x, tile.y, true)
+		var mx := int(Content.progression.get("mine_xp", {}).get(tname, 0))
+		if mx > 0:
+			Progression.add_xp(self, p.id, mx, "mine")
 		_cancel_mining(p)
 		p.swing_time = 0.12
 	return true
@@ -477,14 +555,25 @@ func _break_tile(x: int, y: int, drop: bool) -> void:
 	var id := world.get_tile(x, y)
 	if id == 0:
 		return
+	if Registry.obj_kind[id] != "":
+		objects.break_at(x, y, drop)
+		return
 	var def := Registry.tile_def(id)
 	if not world.set_tile(x, y, 0):
 		return
-	if drop and def.has("drops"):
+	if drop and def.has("drops") and rng.randf() <= float(def.get("drop_chance", 1.0)):
 		var n := int(def.get("drop_count", 1))
 		var pos := Vector2((x + 0.5) * T, (y + 0.5) * T)
 		var vel := Vector2(rng.randf_range(-50, 50), rng.randf_range(-150, -80))
 		_spawn_drop(def["drops"], n, pos, vel, 0.35)
+	# Chopping a trunk fells everything above it.
+	if def.get("tree", "") == "trunk":
+		objects.fell_above(x, y, drop)
+	# A trunk standing on a mined-out tile falls too.
+	var above := world.get_tile(x, y - 1)
+	if String(Registry.tiles[above].get("tree", "")) == "trunk":
+		_break_tile(x, y - 1, true)
+	objects.check_support_near(x, y)
 	# Anything that needed this tile for support falls off.
 	for d in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, -1), Vector2i(0, 1)]:
 		var nx: int = x + d.x
@@ -511,6 +600,8 @@ func try_place(pid: int, tile: Vector2i) -> bool:
 	if stack.is_empty():
 		return false
 	var item := Registry.item_def(stack["id"])
+	if item.has("places_object"):
+		return objects.place(pid, tile)
 	if not item.has("places"):
 		return false
 	if not world.in_bounds(tile.x, tile.y) or not in_reach(p, tile, _reach_for(p)):
@@ -539,7 +630,10 @@ func try_place(pid: int, tile: Vector2i) -> bool:
 			if r.intersects(players[pid2].rect()):
 				return false
 	if world.set_tile(tile.x, tile.y, tid):
-		p.inventory.remove_from_slot(p.selected_slot, 1)
+		# A Torch Pouch (stat "torch_free") makes the item named by its "free_stat" cost nothing.
+		var free_stat := String(item.get("free_stat", ""))
+		if free_stat == "" or player_stat(p, free_stat) <= 0.0:
+			p.inventory.remove_from_slot(p.selected_slot, 1)
 		inventory_changed.emit(pid)
 		return true
 	return false
@@ -613,4 +707,10 @@ func _update_drops(dt: float) -> void:
 
 ## Extra light emitters that are not tiles (Glow Moth ...): Array of Vector3i(x, y, level).
 func dynamic_lights() -> Array:
-	return combat.abilities.light_sources()
+	var out: Array = combat.abilities.light_sources()
+	for pid in players:
+		var p: PlayerState = players[pid]
+		var lvl := roundi(player_stat(p, "light"))
+		if lvl > 0 and not p.dead:
+			out.append(Vector3i(floori(p.center().x / T), floori(p.center().y / T), lvl))
+	return out
