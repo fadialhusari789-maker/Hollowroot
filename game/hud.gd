@@ -520,14 +520,8 @@ func _draw_minimap_and_tracker() -> void:
 	_c.draw_rect(r, Color(0.7, 0.7, 0.75, 0.6), false, 1.0)
 	# Quest tracker (placeholder text from data; the real quest system comes with the boss step).
 	var tr := Rect2(r.position.x, r.end.y + 12.0 * ui_scale, r.size.x, 46.0 * ui_scale)
-	var lines: Array = []
-	var tr_data: Dictionary = Registry.game.get("tracker", {})
-	if p.stats["captures"] < 1:
-		lines.append(["Catch a monster", "Throw a Seed Charm (" + str(p.stats["captures"]) + "/1)"])
-	else:
-		lines.append(["Monster caught!", "Press Q to summon it"])
-	if not tr_data.is_empty():
-		lines.append([String(tr_data.get("title", "")), String(tr_data.get("text", ""))])
+	# Quest tracker: open quests from the quest log (step 4b, data/quests.json).
+	var lines: Array = sim.campaign.quests.tracker_lines(pid)
 	tr.size.y = (lines.size() * 38.0 + 8.0) * ui_scale
 	_c.draw_rect(tr, Color(0.08, 0.08, 0.12, 0.85))
 	_c.draw_rect(tr, Color(0.7, 0.55, 0.25, 0.8), false, 1.5)

@@ -80,6 +80,10 @@ static func draw(ci: CanvasItem, art: Dictionary, s: Dictionary, pos: Vector2 = 
 			_toad(ci, colors, s)
 		"crystal_bat":
 			_crystal_bat(ci, colors, s)
+		"guardian":
+			BossArt.guardian(ci, colors, s)
+		"sapling":
+			BossArt.sapling(ci, colors, s)
 		_:
 			ci.draw_rect(Rect2(-8, -8, 16, 16), Color.MAGENTA)
 	ci.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)

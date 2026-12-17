@@ -10,7 +10,7 @@
     {"id": "lumen_ore", "name": "Lumen Crystal", "solid": true, "hardness": 1.1, "light": 9, "color": "#80848c", "speck": "#6a6e76", "ore_color": "#7ff0ff", "style": "ore", "drops": "torch", "drop_count": 3},
     {"id": "torch", "name": "Torch", "solid": false, "hardness": 0.0, "light": 14, "style": "torch", "needs_support": true, "drops": "torch"},
     {"id": "bedrock", "name": "Bedrock", "solid": true, "hardness": -1, "color": "#2a2630", "speck": "#1c1a22", "style": "block"},
-    {"id": "blight_root", "name": "Blight Root", "solid": true, "hardness": 1.2, "color": "#6e6a66", "speck": "#e0902a", "style": "block", "drops": "dirt", "blight": true, "cleanse_to": "dirt"},
+    {"id": "blight_root", "name": "Blight Root", "solid": true, "hardness": 1.2, "light": 3, "color": "#6e6a66", "speck": "#e0902a", "style": "block", "drops": "dirt", "blight": true, "cleanse_to": "dirt"},
     {"id": "blight_grass", "name": "Blighted Grass", "solid": true, "hardness": 0.5, "color": "#5d5650", "speck": "#d98a2a", "top_color": "#8f8a84", "style": "grass", "drops": "dirt", "blight": true, "cleanse_to": "grass"},
     {"id": "blight_heart", "name": "Blight Heart", "solid": true, "hardness": -1, "light": 10, "color": "#4a4440", "speck": "#2e2a28", "ore_color": "#ffa630", "style": "ore", "blight": true, "heart": true, "cleanse_to": "dirt"},
     {"id": "ancient_root", "name": "Ancient Root", "solid": true, "hardness": 2.6, "color": "#6b4a2e", "speck": "#4e3420", "style": "block", "drops": "dirt"},

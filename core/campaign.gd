@@ -366,6 +366,10 @@ func _teleport(p: PlayerState, feet: Vector2) -> void:
 		sim.combat.abilities.dismount(p.id, "teleport")
 	p.pos = Vector2(feet.x + (T - p.size.x) * 0.5, feet.y - p.size.y - 1.0)
 	p.vel = Vector2.ZERO
+	for i in 8:  # never inside a block (lantern posts, ledges...)
+		if not TilePhysics.hits_solid(sim.world, p.pos, p.size):
+			break
+		p.pos.x += T * (1 if i % 2 == 0 else -1) * (i + 1)
 	if p.summoned_id != 0:
 		var c: CreatureState = sim.creatures.get(p.summoned_id)
 		if c != null:

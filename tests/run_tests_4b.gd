@@ -152,7 +152,7 @@ func test_boss_wake() -> void:
 	sim.tick()
 	check(b.state == "intro" and b.boss() != null, "walking in wakes the Guardian")
 	check(banners.has("The Grove Guardian awakens!"), "awaken banner")
-	check(b.boss().hp_max == 1500, "solo health = data value")
+	check(b.boss().hp_max == int(Registry.creature_def("grove_guardian")["hp"]), "solo health = data value")
 	check(run_until(sim, func(): return b.state == "fight", 400), "intro ends, fight starts")
 	# Touching the seal also wakes it.
 	var s2 := new_sim()
@@ -173,7 +173,7 @@ func test_boss_scaling() -> void:
 		hp.append(sim.campaign.boss.boss().hp_max)
 		check(sim.campaign.boss.player_scale == n, "scaled for %d players" % n)
 	check(hp[0] < hp[1] and hp[1] < hp[2] and hp[2] < hp[3], "health grows with players %s" % [hp])
-	check(hp[3] == roundi(1500 * 3.1), "4 players = x3.1")
+	check(hp[3] == roundi(int(Registry.creature_def("grove_guardian")["hp"]) * 3.1), "4 players = x3.1")
 	# Late joiner: health grows, fraction kept.
 	var s := new_sim(2)
 	to_arena(s, 1, -12)
@@ -185,7 +185,7 @@ func test_boss_scaling() -> void:
 	c.hp = c.hp_max / 2
 	to_arena(s, 2, -10)
 	s.tick()
-	check(s.campaign.boss.player_scale == 2 and c.hp_max == roundi(1500 * 1.7), "late joiner raises health")
+	check(s.campaign.boss.player_scale == 2 and c.hp_max == roundi(int(Registry.creature_def("grove_guardian")["hp"]) * 1.7), "late joiner raises health")
 	check(absf(float(c.hp) / c.hp_max - 0.5) < 0.01, "health fraction kept")
 
 

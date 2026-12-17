@@ -192,6 +192,7 @@ func _tick_fight(dt: float) -> void:
 		camp.emit_event({"t": "banner", "pid": 0, "text": camp.line("phase_%d" % (phase + 1)), "kind": "boss"})
 		camp.emit_event({"t": "boss_phase", "cid": cid, "phase": phase + 1})
 		return
+	c.abil["phase"] = phase
 	if attack.is_empty():
 		next_attack_t -= dt
 		if next_attack_t <= 0.0 and c.stun <= 0.0:

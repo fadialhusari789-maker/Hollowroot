@@ -19,6 +19,9 @@ var sky_view: SkyView
 var overlay: WorldOverlay
 var creature_view: CombatView
 var fx_view: CombatView
+var story_world: StoryView  # step 4b: guide NPC, sleeping Guardian
+var story_fx: StoryView  # step 4b: boss telegraphs, hazards, prompts
+var story_hud: StoryHud  # step 4b: boss bar, dialogue, quest log, map
 var shake := 0.0
 var hud: Hud
 var touch: TouchControls
@@ -37,7 +40,7 @@ func _ready() -> void:
 	Registry.ensure_loaded()
 	InputBindings.apply()
 	_parse_args()
-	DisplayServer.window_set_title("Hollowroot - demo (step 3)")
+	DisplayServer.window_set_title("Hollowroot - demo (step 4)")
 
 	var save := {}
 	if _use_saves and not opts.has("new"):
@@ -67,6 +70,9 @@ func _ready() -> void:
 	creature_view = CombatView.new()
 	world_root.add_child(creature_view)
 	creature_view.setup(sim, LOCAL_PID, "creatures")
+	story_world = StoryView.new()
+	world_root.add_child(story_world)
+	story_world.setup(sim, LOCAL_PID, "world")
 	overlay = WorldOverlay.new()
 	world_root.add_child(overlay)
 	overlay.setup(sim, LOCAL_PID)
@@ -76,6 +82,9 @@ func _ready() -> void:
 	fx_view = CombatView.new()
 	world_root.add_child(fx_view)
 	fx_view.setup(sim, LOCAL_PID, "fx")
+	story_fx = StoryView.new()
+	world_root.add_child(story_fx)
+	story_fx.setup(sim, LOCAL_PID, "fx")
 	sim.damage_dealt.connect(_on_damage)
 	camera = Camera2D.new()
 	camera.limit_left = 0
@@ -88,6 +97,10 @@ func _ready() -> void:
 	add_child(hud)
 	hud.setup(sim, LOCAL_PID)
 	hud.command.connect(_send_command)
+	story_hud = StoryHud.new()
+	add_child(story_hud)
+	story_hud.setup(sim, LOCAL_PID, hud)
+	story_hud.command.connect(_send_command)
 	touch = TouchControls.new()
 	add_child(touch)
 	touch.setup(hud, opts.has("touch"))
@@ -103,6 +116,7 @@ func _ready() -> void:
 	var local := sim.add_player(LOCAL_PID, "You")
 	if not save.is_empty():
 		SaveGame.apply_player(save, local, sim)
+		sim.campaign.from_dict(save.get("campaign", {}))
 	for pid in sim.players:
 		if not player_views.has(pid):
 			_spawn_view(pid, players_node)
@@ -158,6 +172,9 @@ func _physics_process(delta: float) -> void:
 	if paused:
 		return
 	last_input = collector.poll(get_viewport())
+	if story_hud.blocking():
+		# A dialogue, cutscene, note, quest log or map is open: hold gameplay input.
+		last_input = {"move": 0.0, "jump": false, "primary": false, "secondary": false, "aim": last_input["aim"], "down": false, "sprint": false}
 	sim.submit_input(LOCAL_PID, last_input)
 	sim.tick(delta)
 	for pid in player_views:
@@ -211,6 +228,14 @@ func _input(event: InputEvent) -> void:
 			_:
 				hud.confirm_new = false
 		return
+	if story_hud.handle_event(event):
+		get_viewport().set_input_as_handled()
+		return
+	if story_hud.blocking() and (event.is_action_pressed("quest_log") or event.is_action_pressed("world_map")):
+		story_hud.close_all()
+		return
+	if story_hud.blocking() and not event.is_action_pressed("pause"):
+		return
 	if collector.on_event(event, get_viewport()):
 		get_viewport().set_input_as_handled()
 		return
@@ -247,7 +272,20 @@ func _input(event: InputEvent) -> void:
 	elif event.is_action_pressed("ability_secondary"):
 		_send_command({"t": "ability", "slot": "secondary"})
 	elif event.is_action_pressed("mount"):
-		_send_command({"t": "mount_toggle"})
+		# E: talk / read / wake the Guardian when something is in reach, else ride.
+		_send_command({"t": "interact"})
+	elif event.is_action_pressed("quest_log"):
+		story_hud.toggle_log()
+	elif event.is_action_pressed("world_map"):
+		story_hud.toggle_map()
+	elif event.is_action_pressed("map_marker"):
+		_send_command({"t": "map_marker_add", "pos": sim.players[LOCAL_PID].center()})
+	elif event.is_action_pressed("debug_boss_tp"):
+		_send_command({"t": "debug_ruin_tp" if Input.is_key_pressed(KEY_SHIFT) else "debug_boss_tp"})
+	elif event.is_action_pressed("debug_boss_phase"):
+		_send_command({"t": "debug_boss_phase"})
+	elif event.is_action_pressed("debug_blight"):
+		_send_command({"t": "debug_blight"})
 	elif event.is_action_pressed("debug_spawn"):
 		_debug_next_spawn(Input.is_key_pressed(KEY_SHIFT))
 	elif event.is_action_pressed("debug_give"):

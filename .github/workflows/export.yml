@@ -20,6 +20,8 @@ jobs:
         run: godot --headless --path . --import || true
       - name: Logic tests
         run: godot --headless --path . --script tests/run_tests.gd
+      - name: Story and boss tests (step 4b)
+        run: godot --headless --path . --script tests/run_tests_4b.gd
 
   export:
     needs: tests

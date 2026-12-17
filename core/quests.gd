@@ -78,7 +78,7 @@ func tracker_lines(pid: int) -> Array:
 	for e in list_for(pid):
 		if e["done"] or out.size() >= int(cfg.get("tracker_size", 3)):
 			continue
-		var detail: String = e["text"]
+		var detail: String = camp.text(String(def(e["id"]).get("short", e["text"])))
 		if int(e["count"]) > 1:
 			detail += " (%d/%d)" % [e["n"], e["count"]]
 		out.append([e["title"], detail])
