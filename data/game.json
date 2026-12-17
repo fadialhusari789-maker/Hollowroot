@@ -56,7 +56,7 @@
   },
   "debug_night_time": 0.85,
   "debug_day_time": 0.3,
-  "default_zoom": 1.0,
+  "default_zoom": 1.5,
   "tracker": {
     "title": "The Ancient Guardian",
     "text": "Defeat the Grove Guardian"

@@ -1,0 +1,125 @@
+{
+ "_doc": "Step 6b: optional art mappings. 'worn_sprite' = art/armor/<name>.png: a 6x5 frame sheet (32x48 frames, same layout as the player body) for ONE armour piece, drawn over the body. 'sprite' = icon file art/items/<name>.png (default = item id). 'held' = {grip:[x,y],angle,scale} hold pose. All optional: missing art falls back to the current look.",
+ "items": [
+  {
+   "id": "copper_helmet",
+   "patch": true,
+   "worn_sprite": "worn_copper_head"
+  },
+  {
+   "id": "copper_chestplate",
+   "patch": true,
+   "worn_sprite": "worn_copper_body"
+  },
+  {
+   "id": "copper_greaves",
+   "patch": true,
+   "worn_sprite": "worn_copper_legs"
+  },
+  {
+   "id": "iron_helmet",
+   "patch": true,
+   "worn_sprite": "worn_iron_head"
+  },
+  {
+   "id": "iron_chestplate",
+   "patch": true,
+   "worn_sprite": "worn_iron_body"
+  },
+  {
+   "id": "iron_greaves",
+   "patch": true,
+   "worn_sprite": "worn_iron_legs"
+  },
+  {
+   "id": "gold_helmet",
+   "patch": true,
+   "worn_sprite": "worn_gold_head"
+  },
+  {
+   "id": "gold_chestplate",
+   "patch": true,
+   "worn_sprite": "worn_gold_body"
+  },
+  {
+   "id": "gold_greaves",
+   "patch": true,
+   "worn_sprite": "worn_gold_legs"
+  },
+  {
+   "id": "wood_helmet",
+   "patch": true,
+   "worn_sprite": "worn_wood_head"
+  },
+  {
+   "id": "wood_chestplate",
+   "patch": true,
+   "worn_sprite": "worn_wood_body"
+  },
+  {
+   "id": "wood_greaves",
+   "patch": true,
+   "worn_sprite": "worn_wood_legs"
+  },
+  {
+   "id": "slime_helmet",
+   "patch": true,
+   "worn_sprite": "worn_slime_head"
+  },
+  {
+   "id": "slime_chestplate",
+   "patch": true,
+   "worn_sprite": "worn_slime_body"
+  },
+  {
+   "id": "slime_greaves",
+   "patch": true,
+   "worn_sprite": "worn_slime_legs"
+  },
+  {
+   "id": "bat_helmet",
+   "patch": true,
+   "worn_sprite": "worn_bat_head"
+  },
+  {
+   "id": "bat_chestplate",
+   "patch": true,
+   "worn_sprite": "worn_bat_body"
+  },
+  {
+   "id": "bat_greaves",
+   "patch": true,
+   "worn_sprite": "worn_bat_legs"
+  },
+  {
+   "id": "silver_helmet",
+   "patch": true,
+   "worn_sprite": "worn_silver_head"
+  },
+  {
+   "id": "silver_chestplate",
+   "patch": true,
+   "worn_sprite": "worn_silver_body"
+  },
+  {
+   "id": "silver_greaves",
+   "patch": true,
+   "worn_sprite": "worn_silver_legs"
+  },
+  {
+   "id": "mushroom_helmet",
+   "patch": true,
+   "worn_sprite": "worn_mushroom_head"
+  },
+  {
+   "id": "mushroom_chestplate",
+   "patch": true,
+   "worn_sprite": "worn_mushroom_body"
+  },
+  {
+   "id": "mushroom_greaves",
+   "patch": true,
+   "worn_sprite": "worn_mushroom_legs"
+  }
+ ]
+}

@@ -22,7 +22,7 @@ static var creatures: Dictionary = {}  # id -> creature definition (data/creatur
 ## parallel work never edits the same JSON). Items with "patch": true are merged into an
 ## existing item definition instead of replacing it.
 const TILE_FILES := ["tiles.json", "tiles_step4a.json", "tiles_step4c.json"]
-const ITEM_FILES := ["items.json", "items_step4a.json", "items_step4c.json"]
+const ITEM_FILES := ["items.json", "items_step4a.json", "items_step4c.json", "items_step6b.json"]
 const OBJECT_FILES := ["objects.json", "objects_step4c.json"]
 static var objects: Dictionary = {}  # id -> multi-tile object definition (data/objects.json)
 

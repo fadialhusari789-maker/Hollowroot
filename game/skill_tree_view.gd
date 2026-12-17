@@ -8,12 +8,13 @@ extends Control
 ## and the demo limit is a thorn barrier with the nodes beyond it greyed out.
 ## Layout and look are driven by data/skills.json (branch, row, col, requires).
 
-const ALONG0 := 200.0
-const ALONG_STEP := 88.0
-const PERP_STEP := 46.0
+const ALONG0 := 240.0
+const ALONG_STEP := 132.0
+const PERP_STEP := 78.0
 const PERP_FAN := 0.10
 const SQUASH := 0.72
-const NODE_R := 24.0
+const NODE_R := 26.0
+const DEFAULT_SCALE := 1.15  # tree units -> pixels when the tree opens (zoomed in: only part is visible)
 const BRANCH_ANGLES := [-55.0, 0.0, 55.0, 125.0, 180.0, 235.0]
 const ICONS := ["sword", "paw", "gem", "shield", "pin", "key"]
 const BARK_D := Color("#2a180c")
@@ -36,6 +37,10 @@ var _left_was := false
 var _drag_ok := false
 var _panning := false
 var _press_at := Vector2.ZERO
+var _inited := false
+var _goal_on := false
+var _goal_zoom := 1.0
+var _goal_pan := Vector2.ZERO
 
 
 func setup(p_screens) -> void:
@@ -149,15 +154,65 @@ func clamp_pan() -> void:
 	pan = Vector2(clampf(pan.x, -ext.x, ext.x), clampf(pan.y, -ext.y, ext.y))
 
 
+## Zoom factor (relative to "fit everything") that gives DEFAULT_SCALE pixels per tree unit.
+func default_zoom() -> float:
+	return clampf(DEFAULT_SCALE * minf(view.size.y / 720.0, 2.0) / base_scale(), 1.0, 8.0)
+
+
+func max_zoom() -> float:
+	return maxf(default_zoom() * 2.2, 3.0)
+
+
+## Opens centred on the Heartroot, zoomed in. Called once when the screen first opens and by "Hub".
 func reset_view() -> void:
-	zoom = 1.0
-	pan = Vector2.ZERO
+	_goto_point(Vector2.ZERO, default_zoom(), false)
+
+
+## Zooms out to show the whole tree.
+func overview() -> void:
+	_goto_point(_bbox.get_center() if _built else Vector2.ZERO, 1.0, true)
+
+
+func goto_branch(bi: int) -> void:
+	_goto_point(_along(bi, ALONG0 + 2.2 * ALONG_STEP), default_zoom(), true)
+
+
+func _goto_point(tree_pos: Vector2, z: float, animate: bool) -> void:
+	if not _built:
+		_build()
+	_goal_zoom = clampf(z, 1.0, max_zoom())
+	var sc := base_scale() * _goal_zoom
+	_goal_pan = (_bbox.get_center() - tree_pos) * sc
+	var ext := (_bbox.size * sc - view.size) * 0.5
+	ext = Vector2(maxf(ext.x, 0.0) + 40.0, maxf(ext.y, 0.0) + 40.0)
+	_goal_pan = Vector2(clampf(_goal_pan.x, -ext.x, ext.x), clampf(_goal_pan.y, -ext.y, ext.y))
+	if animate:
+		_goal_on = true
+	else:
+		_goal_on = false
+		zoom = _goal_zoom
+		pan = _goal_pan
+
+
+## Small overview map in the corner of the tree area.
+func mini_rect() -> Rect2:
+	var w := clampf(view.size.x * 0.17, 150.0, 260.0)
+	var h := w * 0.72
+	return Rect2(view.position + Vector2(14.0, view.size.y - h - 14.0), Vector2(w, h))
+
+
+func mini_click(pos: Vector2) -> void:
+	var mr := mini_rect()
+	var k := minf(mr.size.x / _bbox.size.x, mr.size.y / _bbox.size.y)
+	var tree_pos := _bbox.get_center() + (pos - mr.get_center()) / k
+	_goto_point(tree_pos, maxf(zoom, default_zoom() * 0.8), true)
 
 
 ## Mouse wheel: zoom about the pointer.
 func zoom_at(pos: Vector2, dir: int) -> void:
+	_goal_on = false
 	var before := (pos - (view.get_center() - _bbox.get_center() * scale_px() + pan)) / scale_px()
-	zoom = clampf(zoom * pow(1.15, -float(dir)), 0.85, 3.0)
+	zoom = clampf(zoom * pow(1.15, -float(dir)), 1.0, max_zoom())
 	pan = pos - view.get_center() + _bbox.get_center() * scale_px() - before * scale_px()
 	clamp_pan()
 
@@ -166,6 +221,14 @@ func _process(delta: float) -> void:
 	if not visible:
 		return
 	_t += delta
+	if _goal_on:
+		var k := 1.0 - pow(0.0005, delta)
+		zoom = lerpf(zoom, _goal_zoom, k)
+		pan = pan.lerp(_goal_pan, k)
+		if absf(zoom - _goal_zoom) < 0.003 and pan.distance_to(_goal_pan) < 1.0:
+			zoom = _goal_zoom
+			pan = _goal_pan
+			_goal_on = false
 	for id in _fx.keys():
 		_fx[id] += delta
 		if _fx[id] > 1.1:
@@ -183,6 +246,7 @@ func _process(delta: float) -> void:
 	if not left:
 		_panning = false
 	if (left and _panning) or (other and view.has_point(mouse)):
+		_goal_on = false
 		pan += mouse - _last_mouse
 		clamp_pan()
 	_left_was = left
@@ -213,6 +277,8 @@ func _paint() -> void:
 	for id in Content.skill_order:
 		_paint_node(p, id)
 	_paint_vignette()
+	_paint_mini(p)
+	_paint_goto_buttons()
 	if hover_id != "":
 		_paint_tooltip(p, hover_id, mouse)
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
@@ -534,3 +600,62 @@ func _paint_tooltip(p: PlayerState, id: String, mouse: Vector2) -> void:
 	for l in lines:
 		draw_string(font, Vector2(pos.x + 12.0, y), String(l[0]), HORIZONTAL_ALIGNMENT_LEFT, -1, int(float(l[2]) * s), l[1])
 		y += 20.0 * s
+
+
+## Corner overview: every node as a dot (bright = owned), the visible area as a frame.
+func _paint_mini(p: PlayerState) -> void:
+	var mr := mini_rect()
+	draw_rect(mr, Color(0.05, 0.03, 0.02, 0.88))
+	draw_rect(mr, Color(0.8, 0.6, 0.3, 0.9), false, 2.0)
+	var k := minf(mr.size.x / _bbox.size.x, mr.size.y / _bbox.size.y) * 0.94
+	var c := mr.get_center()
+	var f := func(v: Vector2) -> Vector2: return c + (v - _bbox.get_center()) * k
+	for id in Content.skill_order:
+		var col := _branch_color(String(Content.skills[id]["branch"]))
+		var owned := Progression.rank(p, id) > 0
+		draw_circle(f.call(_pos[id]), 2.2 if owned else 1.5, col if owned else col.darkened(0.55))
+	draw_circle(f.call(Vector2.ZERO), 3.0, Color(1, 0.9, 0.5))
+	# The part of the tree you are looking at.
+	var sc := scale_px()
+	var tl: Vector2 = _bbox.get_center() + (view.position - to_screen(_bbox.get_center())) / sc
+	var br: Vector2 = _bbox.get_center() + (view.end - to_screen(_bbox.get_center())) / sc
+	var fr := Rect2(f.call(tl), (br - tl) * k).intersection(mr)
+	draw_rect(fr, Color(1, 1, 1, 0.9), false, 1.5)
+
+
+## Rect of the "go to branch" button row (top centre of the tree area).
+func goto_rects(s: float) -> Array:
+	var n := Content.skill_branches.size() + 2
+	var bw := 104.0 * s
+	var gap := 6.0 * s
+	var total := n * bw + (n - 1) * gap
+	var x0 := view.get_center().x - total * 0.5
+	var out: Array = []
+	for i in n:
+		out.append(Rect2(x0 + i * (bw + gap), view.position.y + 10.0 * s, bw, 26.0 * s))
+	return out
+
+
+func _paint_goto_buttons() -> void:
+	var sc := clampf(view.size.y / 560.0, 0.8, 2.0)
+	var rects := goto_rects(sc)
+	var nb := Content.skill_branches.size()
+	var mouse := get_global_mouse_position()
+	var font := ThemeDB.fallback_font
+	for i in rects.size():
+		var r: Rect2 = rects[i]
+		var hot := r.has_point(mouse)
+		var col := Color(1, 0.95, 0.85)
+		var label := "Heartroot"
+		if i < nb:
+			label = String(Content.skill_branches[i]["name"])
+			col = Color(String(Content.skill_branches[i]["color"])).lightened(0.35)
+		elif i > nb:
+			label = "Overview"
+		if UiSkin.button(self, Rect2(r.position - view.position, r.size), hot):
+			draw_set_transform(-view.position, 0.0, Vector2.ONE)  # UiSkin resets the transform
+		else:
+			draw_rect(r, Color(0.2, 0.14, 0.08, 0.95))
+			draw_rect(r, Color(0.8, 0.6, 0.3), false, 1.5)
+		draw_string_outline(font, r.position + Vector2(0, r.size.y * 0.68), label, HORIZONTAL_ALIGNMENT_CENTER, r.size.x, int(13.0 * sc), 3, Color(0, 0, 0, 0.9))
+		draw_string(font, r.position + Vector2(0, r.size.y * 0.68), label, HORIZONTAL_ALIGNMENT_CENTER, r.size.x, int(13.0 * sc), col)

@@ -295,13 +295,20 @@ func _stamp_trees(out: PackedInt32Array, cx: int, cy: int) -> void:
 		var sh := surface_height(tx)
 		var h := tree_height(tx)
 		var top := sh - h
-		if top > (cy + 1) * CS or sh < cy * CS - 4:
+		if top - int(tc.get("canopy_ry", 2)) - 1 >= (cy + 1) * CS or sh < cy * CS - 4:
 			continue
 		for yy in range(top, sh):
 			_put(out, cx, cy, tx, yy, _log)
-		for dy in range(-2, 3):
-			var half := 1 if dy == -2 else (2 if (dy == -1 or dy == 2) else 3)
-			for dx in range(-half, half + 1):
+		# A fuller, rounded canopy: an ellipse with a few ragged edge leaves (deterministic).
+		var rx := int(tc.get("canopy_rx", 3))
+		var ry := int(tc.get("canopy_ry", 2))
+		for dy in range(-ry - 1, ry + 1):
+			for dx in range(-rx, rx + 1):
+				var e := pow(float(dx) / (rx + 0.5), 2.0) + pow(float(dy + 1) / (ry + 0.5), 2.0)
+				if e > 1.0:
+					continue
+				if e > 0.62 and _hash2(tx * 31 + dx, top * 17 + dy) % 100 < 28:
+					continue
 				_put(out, cx, cy, tx + dx, top + dy, _leaves)
 
 

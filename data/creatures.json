@@ -1504,7 +1504,7 @@
     "passive": {
      "type": "ore_sense",
      "name": "Ore Sense",
-     "desc": "Highlights ore near it, even through walls",
+     "desc": "Senses ore near it. Use Crystal Ping to light it up through walls",
      "radius": 20,
      "interval": 0.7,
      "linger": 2.0

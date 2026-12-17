@@ -33,6 +33,8 @@ var player_views: Dictionary = {}
 var zoom := 0.8
 var _cam_pos := Vector2.ZERO
 var paused := false
+var admin_panel: AdminPanel
+var controls_help: ControlsHelp
 var opts: Dictionary = {}
 var last_input: Dictionary = {}
 var _autosave := 0.0
@@ -110,6 +112,13 @@ func _ready() -> void:
 	add_child(story_hud)
 	story_hud.setup(sim, LOCAL_PID, hud)
 	story_hud.command.connect(_send_command)
+	controls_help = ControlsHelp.new()
+	add_child(controls_help)
+	controls_help.setup()
+	admin_panel = AdminPanel.new()
+	add_child(admin_panel)
+	admin_panel.setup(self, sim)
+	hud.hint_always = bool(Settings.load_all().get("hints", false))
 	touch = TouchControls.new()
 	add_child(touch)
 	audio = AudioManager.new()
@@ -210,6 +219,13 @@ func _physics_process(delta: float) -> void:
 
 
 func _process(delta: float) -> void:
+	if admin_panel.visible:
+		if sim.players[LOCAL_PID].admin:
+			admin_panel.refresh()
+		else:
+			admin_panel.visible = false
+	if paused:
+		_update_pause_labels()
 	var view := _view_rect()
 	world_view.update_visible(view)
 	light_view.update_view(view, delta)
@@ -231,6 +247,21 @@ func _process(delta: float) -> void:
 
 
 func _input(event: InputEvent) -> void:
+	if controls_help.handle_event(event):
+		get_viewport().set_input_as_handled()
+		return
+	if event.is_action_pressed("controls_help"):
+		controls_help.toggle()
+		return
+	if admin_panel.captures(event):
+		return  # the test panel's own controls take it
+	if event.is_action_pressed("admin_panel") and not (paused and hud.confirm_new):
+		var lp: PlayerState = sim.players[LOCAL_PID]
+		if lp.admin:
+			admin_panel.visible = not admin_panel.visible
+		else:
+			hud._on_notice(LOCAL_PID, "Turn on Test mode in the pause menu first", "warn")
+		return
 	if paused and event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		match hud.pause_button_at(event.position):
 			"resume":
@@ -242,6 +273,17 @@ func _input(event: InputEvent) -> void:
 					_start_new_world()
 				else:
 					hud.confirm_new = true
+			"controls":
+				controls_help.toggle()
+			"hints":
+				hud.hint_always = not hud.hint_always
+				_save_settings()
+				_update_pause_labels()
+			"admin":
+				var lp2: PlayerState = sim.players[LOCAL_PID]
+				_send_command({"t": "admin", "op": "mode", "on": not lp2.admin})
+				admin_panel.visible = not lp2.admin
+				_update_pause_labels()
 			"zoom":
 				var nz := Settings.next_zoom(zoom, 1)
 				_set_zoom(float(Settings.ZOOM_STEPS[0]) if nz == zoom else nz)
@@ -299,9 +341,9 @@ func _input(event: InputEvent) -> void:
 		_send_command({"t": "quick_stack"})
 	elif event.is_action_pressed("skills"):
 		hud.screens.skills_open = not hud.screens.skills_open
-	elif event.is_action_pressed("debug_night"):
+	elif event.is_action_pressed("debug_night") and sim.players[LOCAL_PID].admin:
 		sim.time_of_day = float(Registry.game["debug_night_time"])
-	elif event.is_action_pressed("debug_day"):
+	elif event.is_action_pressed("debug_day") and sim.players[LOCAL_PID].admin:
 		sim.time_of_day = float(Registry.game["debug_day_time"])
 	elif event.is_action_pressed("zoom_in"):
 		_set_zoom(Settings.next_zoom(zoom, 1))
@@ -411,6 +453,7 @@ func _save_settings() -> void:
 	s["zoom"] = zoom
 	s["music_volume"] = audio.music_vol
 	s["sfx_volume"] = audio.sfx_vol
+	s["hints"] = hud.hint_always
 	Settings.save_all(s)
 
 
@@ -424,10 +467,13 @@ func _set_zoom(z: float) -> void:
 func _update_pause_labels() -> void:
 	var vs := get_viewport().get_visible_rect().size
 	hud.pause_labels = {
-		"zoom": "View size: %sx   (sees %d x %d blocks)  [click: next]" % [("%.1f" % zoom).trim_suffix(".0"), int(vs.x / (16.0 * zoom)), int(vs.y / (16.0 * zoom))],
+		"zoom": "View zoom: %sx  (%d x %d blocks)  [click]" % [("%.1f" % zoom).trim_suffix(".0"), int(vs.x / (16.0 * zoom)), int(vs.y / (16.0 * zoom))],
 		"music": "Music volume: %d%%" % int(audio.music_vol * 100.0),
 		"sound": "Sound volume: %d%%" % int(audio.sfx_vol * 100.0),
 		"title": "Save and go to the title screen",
+		"controls": "Controls (F1)",
+		"hints": "On-screen controls hint: %s  [click]" % ("ON" if hud.hint_always else "OFF"),
+		"admin": "Test mode: %s  [click]  (F2 panel)" % ("ON" if sim.players[LOCAL_PID].admin else "OFF"),
 	}
 
 

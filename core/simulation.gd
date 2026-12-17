@@ -63,6 +63,7 @@ var falling_trees: Dictionary = {}  # id -> {id,x,y,dir,age,dur,tiles,loot}; woo
 var _next_fall_id := 1
 var drops: Dictionary = {}  # id -> {id,item,n,pos,vel,age}
 var max_players := 4
+var time_frozen := false  # test mode
 var time_of_day := 0.3  # 0..1, 0 = midnight, 0.5 = noon
 var day_length := 600.0
 var tick_count := 0
@@ -181,6 +182,8 @@ func submit_command(pid: int, cmd: Dictionary) -> bool:
 			return combat.abilities.toggle_mount(pid)
 		"debug_spawn", "debug_give", "debug_give_all", "debug_heal":
 			return combat.debug_command(p, cmd)
+		"admin":
+			return Admin.handle(self, p, cmd)
 		"move_slot":
 			var moved := p.inventory.move(int(cmd.get("from", -1)), int(cmd.get("to", -1)))
 			inventory_changed.emit(pid)
@@ -277,9 +280,15 @@ func refresh_derived_stats(p: PlayerState) -> void:
 
 func tick(dt: float = DT) -> void:
 	tick_count += 1
-	time_of_day = fposmod(time_of_day + dt / day_length, 1.0)
+	if not time_frozen:
+		time_of_day = fposmod(time_of_day + dt / day_length, 1.0)
 	for pid in players:
 		var p: PlayerState = players[pid]
+		if p.admin:
+			if p.admin_god:
+				p.hp = p.hp_max
+			if p.admin_mana:
+				p.mp = float(p.mp_max)
 		combat.update_player(p, dt)
 		objects.validate_open(p)
 		if p.dead:
@@ -321,6 +330,9 @@ func _stream_chunks() -> void:
 # ----------------------------------------------------------------- movement
 
 func _update_movement(p: PlayerState, dt: float) -> void:
+	if p.admin and p.admin_fly:
+		_admin_fly(p, dt)
+		return
 	var c := _pcfg
 	var inp: Dictionary = p.input
 	var mv: float = inp["move"]
@@ -387,7 +399,7 @@ func _free_movement(p: PlayerState, dt: float, mv: float, want_jump: bool, knock
 	if p.vel.y >= 0.0:
 		p.jumping = false
 
-	var max_speed := player_stat(p, "max_speed")
+	var max_speed := player_stat(p, "max_speed") * (p.admin_speed if p.admin else 1.0)
 	# Sprint: hold the key while moving. Faster top speed, reached with a gentler ramp.
 	p.sprinting = bool(inp.get("sprint", false)) and mv != 0.0 and not knocked
 	var ramp := false
@@ -414,6 +426,25 @@ func _free_movement(p: PlayerState, dt: float, mv: float, want_jump: bool, knock
 		g *= player_stat(p, "fall_gravity_mult")
 	if not holding:
 		p.vel.y = minf(p.vel.y + g * dt, float(c["terminal_velocity"]))
+
+
+## Test mode flight: no gravity, move in all directions (jump = up, down key = down).
+func _admin_fly(p: PlayerState, dt: float) -> void:
+	var inp: Dictionary = p.input
+	var spd := 260.0 * p.admin_speed * (1.8 if bool(inp.get("sprint", false)) else 1.0)
+	var dir := Vector2(float(inp["move"]), (1.0 if bool(inp.get("down", false)) else 0.0) - (1.0 if bool(inp["jump"]) else 0.0))
+	if dir.x != 0.0:
+		p.facing = 1 if dir.x > 0.0 else -1
+	p.vel = p.vel.move_toward(dir * spd, spd * 8.0 * dt)
+	p.on_ground = false
+	p.jumping = false
+	if p.admin_noclip:
+		p.pos += p.vel * dt
+		p.pos.x = clampf(p.pos.x, 0.0, float(world.width * T) - p.size.x)
+		p.pos.y = clampf(p.pos.y, -200.0, float(world.height * T) - 40.0)
+	else:
+		_collide_player(p, dt)
+		p.on_ground = false
 
 
 func _collide_player(p: PlayerState, dt: float) -> void:

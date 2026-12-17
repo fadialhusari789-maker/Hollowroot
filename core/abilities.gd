@@ -666,6 +666,7 @@ func sensed_ores(pid: int) -> Array:
 	var out: Array = []
 	for id in sys.creatures:
 		var c: CreatureState = sys.creatures[id]
-		if c.owner_pid == pid and c.abil.has("ores") and c.mode != "capturing":
+		# Step 6b: ore only lights up while the Crystal Ping is active (no permanent glow).
+		if c.owner_pid == pid and c.abil.has("ores") and c.abil.has("ping_t") and c.mode != "capturing":
 			out.append_array(c.abil["ores"])
 	return out

@@ -393,7 +393,7 @@ func _free_spot_near(pos: Vector2, size: Vector2) -> Vector2:
 # ------------------------------------------------------------ player damage
 
 func hurt_player(p: PlayerState, dmg: int, from: Vector2, kb: float, src_cid: int = 0) -> bool:
-	if p.dead or p.iframes > 0.0 or dmg <= 0:
+	if p.dead or p.iframes > 0.0 or dmg <= 0 or (p.admin and p.admin_god):
 		return false
 	# Armor: damage is scaled by scale / (scale + defense), never below 1.
 	var dfn := sim.player_stat(p, "defense")
@@ -956,7 +956,9 @@ func _ensure_starters(p: PlayerState) -> void:
 ## monster instantly, heal everything. They are ordinary commands, so a host could
 ## also allow them for a co-op test session.
 func debug_command(p: PlayerState, cmd: Dictionary) -> bool:
-	if not bool(Registry.game.get("debug_commands", false)):
+	if not bool(Registry.game.get("debug_commands", false)) or not p.admin:
+		if not p.admin:
+			sim.notice.emit(p.id, "Debug keys need Test mode (pause menu)", "warn")
 		return false
 	var kind := String(cmd.get("kind", ""))
 	var variant := String(cmd.get("variant", ""))
