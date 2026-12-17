@@ -1,0 +1,11 @@
+{
+  "items": [
+    {"id": "copper_pickaxe", "name": "Copper Pickaxe", "max_stack": 1, "color": "#d9803a", "tool": {"type": "pickaxe", "power": 1.0, "reach": 5.5}},
+    {"id": "dirt", "name": "Dirt Block", "max_stack": 999, "color": "#80553a", "places": "dirt"},
+    {"id": "stone", "name": "Stone Block", "max_stack": 999, "color": "#80848c", "places": "stone"},
+    {"id": "copper_ore", "name": "Copper Ore", "max_stack": 999, "color": "#d9803a", "places": "copper_ore"},
+    {"id": "iron_ore", "name": "Iron Ore", "max_stack": 999, "color": "#c9b8a8", "places": "iron_ore"},
+    {"id": "gold_ore", "name": "Gold Ore", "max_stack": 999, "color": "#f2d338", "places": "gold_ore"},
+    {"id": "torch", "name": "Torch", "max_stack": 999, "color": "#ffb23a", "places": "torch"}
+  ]
+}

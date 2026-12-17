@@ -1,0 +1,444 @@
+class_name Simulation
+extends RefCounted
+## The authoritative game logic. NO nodes, NO rendering, NO input devices.
+##
+## * Clients (local or remote) send input via submit_input() and discrete actions
+##   via submit_command(); everything is validated here.
+## * All world changes happen inside this class and are announced as signals, so a
+##   network layer can mirror them (server: forward signals; client: apply them).
+## * Fixed timestep: call tick(dt) with a constant dt (1/60).
+##
+## Single-player = a Simulation in-process with one local player. Co-op host = the
+## same Simulation + a transport. Nothing here knows the difference.
+
+signal tile_changed(x: int, y: int, old_id: int, new_id: int)
+signal drop_spawned(drop: Dictionary)
+signal drop_removed(drop_id: int)
+signal player_added(pid: int)
+signal player_removed(pid: int)
+signal item_picked_up(pid: int, item_id: String, n: int)
+signal inventory_changed(pid: int)
+
+const T := Registry.TILE_SIZE
+const DT := 1.0 / 60.0
+
+var world: WorldData
+var players: Dictionary = {}  # pid -> PlayerState
+var drops: Dictionary = {}  # id -> {id,item,n,pos,vel,age}
+var max_players := 4
+var time_of_day := 0.3  # 0..1, 0 = midnight, 0.5 = noon
+var day_length := 600.0
+var tick_count := 0
+var rng := RandomNumberGenerator.new()
+var _next_drop_id := 1
+var _pcfg: Dictionary
+var _gen_budget_cursor := 0
+
+
+func _init(p_seed: int = -1, p_width: int = -1, p_height: int = -1) -> void:
+	Registry.ensure_loaded()
+	var g: Dictionary = Registry.game
+	var w: Dictionary = g["world"]
+	var s := p_seed if p_seed >= 0 else int(w["seed"])
+	var ww := p_width if p_width > 0 else int(w["width"])
+	var hh := p_height if p_height > 0 else int(w["height"])
+	world = WorldData.new(s, ww, hh)
+	world.tile_changed.connect(func(x, y, o, n): tile_changed.emit(x, y, o, n))
+	max_players = int(g["max_players"])
+	day_length = float(g["day_length_seconds"])
+	time_of_day = float(g["start_time_of_day"])
+	_pcfg = Registry.player
+	rng.seed = s
+
+
+# ------------------------------------------------------------------ players
+
+func add_player(pid: int, display_name: String = "") -> PlayerState:
+	if players.has(pid):
+		return players[pid]
+	if players.size() >= max_players:
+		return null
+	var p := PlayerState.new()
+	p.id = pid
+	p.display_name = display_name if display_name != "" else "Player %d" % pid
+	var sz: Array = _pcfg["size"]
+	p.size = Vector2(sz[0], sz[1])
+	var g: Dictionary = Registry.game
+	p.inventory = Inventory.new(int(g["inventory_size"]), int(g["hotbar_size"]))
+	for st in g["start_inventory"]:
+		p.inventory.add(st["id"], int(st["n"]))
+	# Spawn on the surface at the world centre, spread a little per player.
+	var sp := world.generator.spawn_point()
+	var sx := sp.x + (players.size() * 3) - 4
+	var sy := world.generator.surface_height(sx)
+	p.pos = Vector2(sx * T + (T - p.size.x) * 0.5, sy * T - p.size.y - 1.0)
+	p.spawn_pos = p.pos
+	players[pid] = p
+	player_added.emit(pid)
+	return p
+
+
+func remove_player(pid: int) -> void:
+	if players.erase(pid):
+		player_removed.emit(pid)
+
+
+## Latest input state from a client. Sanitised: a client can never exceed the rules.
+func submit_input(pid: int, inp: Dictionary) -> void:
+	var p: PlayerState = players.get(pid)
+	if p == null:
+		return
+	var aim: Vector2 = inp.get("aim", p.input["aim"])
+	if not (is_finite(aim.x) and is_finite(aim.y)):
+		aim = p.input["aim"]
+	p.input = {
+		"move": clampf(float(inp.get("move", 0.0)), -1.0, 1.0),
+		"jump": bool(inp.get("jump", false)),
+		"primary": bool(inp.get("primary", false)),
+		"secondary": bool(inp.get("secondary", false)),
+		"aim": aim,
+	}
+
+
+## Discrete, validated actions. Returns true if applied.
+func submit_command(pid: int, cmd: Dictionary) -> bool:
+	var p: PlayerState = players.get(pid)
+	if p == null:
+		return false
+	match cmd.get("t", ""):
+		"select_slot":
+			var s := int(cmd.get("slot", 0))
+			if s >= 0 and s < p.inventory.hotbar_size:
+				p.selected_slot = s
+				_cancel_mining(p)
+				return true
+		"move_slot":
+			p.inventory.move(int(cmd.get("from", -1)), int(cmd.get("to", -1)))
+			inventory_changed.emit(pid)
+			return true
+		"drop_slot":
+			var i := int(cmd.get("slot", -1))
+			var st := p.inventory.get_stack(i)
+			if not st.is_empty():
+				var n := int(cmd.get("n", st["n"]))
+				n = clampi(n, 1, int(st["n"]))
+				p.inventory.remove_from_slot(i, n)
+				_spawn_drop(st["id"], n, p.center() + Vector2(p.facing * 10, -10), Vector2(p.facing * 160, -140), 1.0)
+				inventory_changed.emit(pid)
+				return true
+	return false
+
+
+# --------------------------------------------------------------------- tick
+
+func tick(dt: float = DT) -> void:
+	tick_count += 1
+	time_of_day = fposmod(time_of_day + dt / day_length, 1.0)
+	for pid in players:
+		var p: PlayerState = players[pid]
+		_update_movement(p, dt)
+		_update_tools(p, dt)
+	_update_drops(dt)
+	_stream_chunks()
+
+
+## 0..1 sunlight factor.
+func daylight() -> float:
+	var s := -cos(time_of_day * TAU)  # -1 midnight .. +1 noon
+	return smoothstep(-0.3, 0.35, s)
+
+
+## Keeps chunks around players generated, one per tick, so walking never stalls.
+func _stream_chunks() -> void:
+	var rad: Array = Registry.game.get("chunk_view_radius", [2, 1])
+	for pid in players:
+		var p: PlayerState = players[pid]
+		var cx: int = int(p.center().x / T) >> WorldData.CHUNK_SHIFT
+		var cy: int = int(p.center().y / T) >> WorldData.CHUNK_SHIFT
+		for dy in range(-int(rad[1]), int(rad[1]) + 1):
+			for dx in range(-int(rad[0]), int(rad[0]) + 1):
+				var x := cx + dx
+				var y := cy + dy
+				if x < 0 or y < 0 or x >= world.chunks_wide() or y >= world.chunks_high():
+					continue
+				if not world.has_chunk(x, y):
+					world.get_chunk(x, y)
+					return  # one per tick
+
+
+# ----------------------------------------------------------------- movement
+
+func _update_movement(p: PlayerState, dt: float) -> void:
+	var c := _pcfg
+	var inp: Dictionary = p.input
+	var mv: float = inp["move"]
+	var want_jump: bool = inp["jump"]
+
+	if p.on_ground:
+		p.coyote = float(c["coyote_time"])
+	else:
+		p.coyote = maxf(0.0, p.coyote - dt)
+	if want_jump and not p.jump_was_held:
+		p.jump_buffer = float(c["jump_buffer"])
+	else:
+		p.jump_buffer = maxf(0.0, p.jump_buffer - dt)
+	p.jump_was_held = want_jump
+	if p.jump_buffer > 0.0 and p.coyote > 0.0:
+		p.vel.y = -float(c["jump_speed"])
+		p.coyote = 0.0
+		p.jump_buffer = 0.0
+		p.jumping = true
+		p.on_ground = false
+	if p.jumping and not want_jump and p.vel.y < -float(c["jump_cut_threshold"]):
+		p.vel.y *= float(c["jump_cut_mult"])
+		p.jumping = false
+	if p.vel.y >= 0.0:
+		p.jumping = false
+
+	var max_speed := float(c["max_speed"])
+	if mv != 0.0:
+		var reversing := signf(p.vel.x) == -signf(mv) and absf(p.vel.x) > 1.0
+		var a := float(c["ground_accel"] if p.on_ground else c["air_accel"])
+		if reversing and p.on_ground:
+			a = float(c["ground_friction"])
+		p.vel.x = move_toward(p.vel.x, mv * max_speed, a * dt)
+		p.facing = 1 if mv > 0.0 else -1
+	else:
+		var f := float(c["ground_friction"] if p.on_ground else c["air_friction"])
+		p.vel.x = move_toward(p.vel.x, 0.0, f * dt)
+
+	var g := float(c["gravity"])
+	if p.vel.y > 0.0:
+		g *= float(c["fall_gravity_mult"])
+	p.vel.y = minf(p.vel.y + g * dt, float(c["terminal_velocity"]))
+
+	var rx := TilePhysics.move_x(world, p.pos, p.size, p.vel.x * dt, float(c["step_height"]) if p.on_ground else 0.0, p.on_ground)
+	p.pos = rx["pos"]
+	if rx["blocked"]:
+		p.vel.x = 0.0
+	if rx["lift"] > 0.0:
+		p.step_offset += rx["lift"]
+	var ry := TilePhysics.move_y(world, p.pos, p.size, p.vel.y * dt)
+	p.pos = ry["pos"]
+	if ry["blocked"]:
+		p.vel.y = 0.0
+	# Ground probe.
+	p.on_ground = p.vel.y >= 0.0 and TilePhysics.hits_solid(world, p.pos + Vector2(0, 1.0), p.size)
+	p.step_offset = move_toward(p.step_offset, 0.0, 140.0 * dt)
+	# World bounds / void safety.
+	var max_x := float(world.width * T) - p.size.x
+	if p.pos.x < 0.0 or p.pos.x > max_x:
+		p.pos.x = clampf(p.pos.x, 0.0, max_x)
+	if p.pos.y > float(world.height * T) + 200.0:
+		p.pos = p.spawn_pos
+		p.vel = Vector2.ZERO
+
+
+# -------------------------------------------------------------------- tools
+
+func _cancel_mining(p: PlayerState) -> void:
+	p.mine_target = Vector2i(-1, -1)
+	p.mine_progress = 0.0
+	p.mine_active = false
+
+
+func _update_tools(p: PlayerState, dt: float) -> void:
+	p.place_cooldown = maxf(0.0, p.place_cooldown - dt)
+	p.swing_time = maxf(0.0, p.swing_time - dt)
+	p.mine_active = false
+	var inp: Dictionary = p.input
+	var aim: Vector2 = inp["aim"]
+	var tile := Vector2i(floori(aim.x / T), floori(aim.y / T))
+	var stack := p.held_stack()
+	var item: Dictionary = Registry.item_def(stack["id"]) if not stack.is_empty() else {}
+	var mined_this_tick := false
+
+	if inp["primary"] and item.has("tool"):
+		mined_this_tick = _try_mine(p, tile, item["tool"], dt)
+	elif (inp["primary"] or inp["secondary"]) and item.has("places"):
+		if p.place_cooldown <= 0.0:
+			if try_place(p.id, tile):
+				p.place_cooldown = float(_pcfg["place_cooldown"])
+				p.swing_time = 0.18
+	if not mined_this_tick and p.mine_progress > 0.0:
+		p.mine_progress = maxf(0.0, p.mine_progress - float(_pcfg["mine_decay_per_second"]) * dt)
+		if p.mine_progress == 0.0:
+			p.mine_target = Vector2i(-1, -1)
+
+
+func in_reach(p: PlayerState, tile: Vector2i, reach_tiles: float) -> bool:
+	var tc := Vector2((tile.x + 0.5) * T, (tile.y + 0.5) * T)
+	return p.center().distance_to(tc) <= reach_tiles * T
+
+
+func _reach_for(p: PlayerState) -> float:
+	var stack := p.held_stack()
+	if not stack.is_empty():
+		var it := Registry.item_def(stack["id"])
+		if it.has("tool"):
+			return float(it["tool"].get("reach", 5.0))
+	return 5.0
+
+
+func _try_mine(p: PlayerState, tile: Vector2i, tool: Dictionary, dt: float) -> bool:
+	if tool.get("type", "") != "pickaxe":
+		return false
+	var id := world.get_tile(tile.x, tile.y)
+	var hard := Registry.hardness[id]
+	if id == 0 or hard < 0.0 or not in_reach(p, tile, float(tool.get("reach", 5.0))):
+		if p.mine_target != tile:
+			_cancel_mining(p)
+		return false
+	if p.mine_target != tile:
+		p.mine_target = tile
+		p.mine_progress = 0.0
+	p.mine_active = true
+	p.swing_time = 0.12
+	var power := maxf(float(tool.get("power", 1.0)), 0.01)
+	if hard <= 0.0:
+		p.mine_progress = 1.0
+	else:
+		p.mine_progress += dt * power / hard
+	if p.mine_progress >= 1.0:
+		_break_tile(tile.x, tile.y, true)
+		_cancel_mining(p)
+		p.swing_time = 0.12
+	return true
+
+
+func _break_tile(x: int, y: int, drop: bool) -> void:
+	var id := world.get_tile(x, y)
+	if id == 0:
+		return
+	var def := Registry.tile_def(id)
+	if not world.set_tile(x, y, 0):
+		return
+	if drop and def.has("drops"):
+		var n := int(def.get("drop_count", 1))
+		var pos := Vector2((x + 0.5) * T, (y + 0.5) * T)
+		var vel := Vector2(rng.randf_range(-50, 50), rng.randf_range(-150, -80))
+		_spawn_drop(def["drops"], n, pos, vel, 0.35)
+	# Anything that needed this tile for support falls off.
+	for d in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, -1), Vector2i(0, 1)]:
+		var nx: int = x + d.x
+		var ny: int = y + d.y
+		var nid := world.get_tile(nx, ny)
+		if Registry.needs_support[nid] == 1 and not _has_support(nx, ny):
+			_break_tile(nx, ny, true)
+
+
+func _has_support(x: int, y: int) -> bool:
+	for d in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, -1), Vector2i(0, 1)]:
+		if Registry.solid[world.get_tile(x + d.x, y + d.y)] == 1:
+			return true
+	return false
+
+
+## Validates and performs a block placement for the held item. Public so tests and
+## a future network layer can call it directly.
+func try_place(pid: int, tile: Vector2i) -> bool:
+	var p: PlayerState = players.get(pid)
+	if p == null:
+		return false
+	var stack := p.held_stack()
+	if stack.is_empty():
+		return false
+	var item := Registry.item_def(stack["id"])
+	if not item.has("places"):
+		return false
+	if not world.in_bounds(tile.x, tile.y) or not in_reach(p, tile, _reach_for(p)):
+		return false
+	if world.get_tile(tile.x, tile.y) != 0:
+		return false
+	var tid := Registry.tile_id(item["places"])
+	if tid == 0:
+		return false
+	# Must touch something (or, for supported tiles, a solid).
+	if Registry.needs_support[tid] == 1:
+		if not _has_support(tile.x, tile.y):
+			return false
+	else:
+		var touching := false
+		for d in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, -1), Vector2i(0, 1)]:
+			if world.get_tile(tile.x + d.x, tile.y + d.y) != 0:
+				touching = true
+				break
+		if not touching:
+			return false
+	# Solid blocks may not be placed inside a player.
+	if Registry.solid[tid] == 1:
+		var r := Rect2(tile.x * T, tile.y * T, T, T)
+		for pid2 in players:
+			if r.intersects(players[pid2].rect()):
+				return false
+	if world.set_tile(tile.x, tile.y, tid):
+		p.inventory.remove_from_slot(p.selected_slot, 1)
+		inventory_changed.emit(pid)
+		return true
+	return false
+
+
+# -------------------------------------------------------------------- drops
+
+func _spawn_drop(item_id: String, n: int, pos: Vector2, vel: Vector2, delay: float) -> void:
+	var d := {"id": _next_drop_id, "item": item_id, "n": n, "pos": pos, "vel": vel, "age": -delay}
+	_next_drop_id += 1
+	drops[d["id"]] = d
+	drop_spawned.emit(d)
+
+
+func _update_drops(dt: float) -> void:
+	var c := _pcfg
+	var remove: Array = []
+	var half := Vector2(4, 4)
+	var box := Vector2(8, 8)
+	for id in drops:
+		var d: Dictionary = drops[id]
+		d["age"] += dt
+		var pos: Vector2 = d["pos"]
+		var vel: Vector2 = d["vel"]
+		# Magnet towards the nearest player that can hold it.
+		var target = null
+		if d["age"] >= float(c["pickup_delay"]) - 0.35:
+			var best := float(c["magnet_radius"])
+			for pid in players:
+				var p: PlayerState = players[pid]
+				var dist := p.center().distance_to(pos)
+				if dist < best and p.inventory.can_add(d["item"], 1) > 0:
+					best = dist
+					target = p
+		if target != null and d["age"] >= 0.0:
+			var dir: Vector2 = (target.center() - pos).normalized()
+			vel = vel.move_toward(dir * 320.0, 1400.0 * dt)
+		else:
+			vel.y = minf(vel.y + float(c["drop_gravity"]) * dt, 500.0)
+		var tl := pos - half
+		var rx := TilePhysics.move_x(world, tl, box, vel.x * dt, 0.0, false)
+		tl = rx["pos"]
+		if rx["blocked"]:
+			vel.x = 0.0
+		var ry := TilePhysics.move_y(world, tl, box, vel.y * dt)
+		tl = ry["pos"]
+		if ry["blocked"]:
+			vel.y = 0.0
+			vel.x = move_toward(vel.x, 0.0, 600.0 * dt)
+		d["pos"] = tl + half
+		d["vel"] = vel
+		# Pick up.
+		if d["age"] >= 0.0:
+			for pid in players:
+				var p: PlayerState = players[pid]
+				if p.center().distance_to(d["pos"]) <= float(c["pickup_radius"]):
+					var fit := p.inventory.can_add(d["item"], d["n"])
+					if fit > 0:
+						p.inventory.add(d["item"], fit)
+						d["n"] -= fit
+						item_picked_up.emit(pid, d["item"], fit)
+						inventory_changed.emit(pid)
+					if d["n"] <= 0:
+						break
+		if d["n"] <= 0 or d["age"] > float(c["drop_despawn"]):
+			remove.append(id)
+	for id in remove:
+		drops.erase(id)
+		drop_removed.emit(id)

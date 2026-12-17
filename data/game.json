@@ -1,0 +1,15 @@
+{
+  "world": {"width": 1024, "height": 320, "seed": 1337},
+  "max_players": 4,
+  "day_length_seconds": 600,
+  "start_time_of_day": 0.3,
+  "night_light": 0.16,
+  "start_inventory": [
+    {"id": "copper_pickaxe", "n": 1},
+    {"id": "torch", "n": 25},
+    {"id": "dirt", "n": 50}
+  ],
+  "hotbar_size": 10,
+  "inventory_size": 40,
+  "chunk_view_radius": [2, 1]
+}

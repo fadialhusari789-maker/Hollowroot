@@ -1,0 +1,90 @@
+class_name PlayerView
+extends Node2D
+## Placeholder character, drawn with primitives. Reads a PlayerState; holds no game
+## state of its own. Position is set from _physics_process so Godot's physics
+## interpolation keeps it smooth on high-refresh displays.
+
+var state: PlayerState
+var is_local := false
+var _walk := 0.0
+var _shirt: Color
+const SHIRTS := [Color("#3a7bd5"), Color("#d5503a"), Color("#3ad56b"), Color("#d5b23a")]
+
+
+func setup(p_state: PlayerState, local: bool) -> void:
+	state = p_state
+	is_local = local
+	_shirt = SHIRTS[(p_state.id - 1) % SHIRTS.size()]
+	z_index = 5
+	sync_to_state(0.0)
+	reset_physics_interpolation()
+
+
+## Call from _physics_process after each simulation tick.
+func sync_to_state(delta: float) -> void:
+	position = state.pos + state.size * 0.5 + Vector2(0, state.step_offset)
+	if state.on_ground and absf(state.vel.x) > 8.0:
+		_walk += absf(state.vel.x) * delta * 0.09
+	elif state.on_ground:
+		_walk = lerpf(_walk, roundf(_walk / PI) * PI, 0.3)
+
+
+func _process(_delta: float) -> void:
+	queue_redraw()
+
+
+func _draw() -> void:
+	if state == null:
+		return
+	var f := float(state.facing)
+	var skin := Color("#f1c27d")
+	var hair := Color("#4a2e17")
+	var pants := Color("#33384a")
+	var shoe := Color("#241a14")
+	var hh := state.size.y * 0.5  # half height (19)
+	# Legs (origin = box centre; feet at +hh).
+	var air := not state.on_ground
+	var swing := 0.0 if air else sin(_walk) * 5.0
+	var l1 := Vector2(-4.5 + (swing if not air else 2.0) * f, 0)
+	var l2 := Vector2(0.5 + (-swing if not air else -2.0) * f, 0)
+	draw_rect(Rect2(Vector2(l1.x, hh - 13), Vector2(4, 13)), pants)
+	draw_rect(Rect2(Vector2(l2.x, hh - 13), Vector2(4, 13)), pants.darkened(0.15))
+	draw_rect(Rect2(Vector2(l1.x - 0.5, hh - 3), Vector2(5, 3)), shoe)
+	draw_rect(Rect2(Vector2(l2.x - 0.5, hh - 3), Vector2(5, 3)), shoe)
+	# Torso.
+	draw_rect(Rect2(Vector2(-5.5, -hh + 12), Vector2(11, 13)), _shirt)
+	draw_rect(Rect2(Vector2(-5.5, -hh + 22), Vector2(11, 3)), _shirt.darkened(0.25))
+	# Head.
+	draw_rect(Rect2(Vector2(-5, -hh), Vector2(10, 12)), skin)
+	draw_rect(Rect2(Vector2(-5.5, -hh - 1), Vector2(11, 5)), hair)
+	draw_rect(Rect2(Vector2(-5.5 if f < 0 else 3.5, -hh + 2), Vector2(2, 8)), hair)
+	var eye_x := 1.5 if f > 0 else -3.5
+	draw_rect(Rect2(Vector2(eye_x, -hh + 5), Vector2(2, 2)), Color.WHITE)
+	draw_rect(Rect2(Vector2(eye_x + (1 if f > 0 else 0), -hh + 5), Vector2(1, 2)), Color("#1a1a1a"))
+	# Arm + held item.
+	var stack := state.held_stack()
+	var item: Dictionary = Registry.item_def(stack["id"]) if not stack.is_empty() else {}
+	var shoulder := Vector2(0, -hh + 14)
+	var swinging := state.swing_time > 0.0
+	var ang := 0.6 if not swinging else 0.6 - 2.1 * (1.0 - state.swing_time / 0.18) * 0.0
+	if swinging:
+		ang = -0.9 + sin(Time.get_ticks_msec() * 0.03) * 1.1
+	var arm_dir := Vector2(cos(ang) * f, sin(ang)).normalized()
+	if not swinging:
+		arm_dir = Vector2(0.15 * f, 1.0).normalized()
+	var hand := shoulder + arm_dir * 11.0
+	draw_line(shoulder, hand, skin, 4.0)
+	draw_circle(hand, 2.2, skin)
+	if not item.is_empty():
+		var col := Color(String(item.get("color", "#ffffff")))
+		if item.has("tool"):
+			var dir := Vector2(f, -0.4) if not swinging else (Vector2(cos(ang - 0.9) * f, sin(ang - 0.9))).normalized()
+			var tip := hand + dir * 12.0
+			draw_line(hand, tip, Color("#7a5230"), 2.5)
+			var perp := Vector2(-dir.y, dir.x)
+			draw_line(tip - perp * 5.0 + dir * 1.0, tip + perp * 5.0 + dir * 1.0, col, 3.0)
+		else:
+			draw_rect(Rect2(hand + Vector2(-3, -9), Vector2(7, 7)), col)
+	if not is_local:
+		var font := ThemeDB.fallback_font
+		draw_string(font, Vector2(-24, -hh - 8), state.display_name, HORIZONTAL_ALIGNMENT_CENTER, 48, 10, Color(1, 1, 1, 0.9))

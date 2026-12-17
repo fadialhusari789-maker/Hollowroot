@@ -1,0 +1,56 @@
+{
+  "surface": {
+    "base": 0.28,
+    "amplitude": 30,
+    "frequency": 0.005,
+    "detail_amplitude": 5,
+    "detail_frequency": 0.02,
+    "spawn_flat_radius": 14
+  },
+  "dirt": {
+    "min_depth": 6,
+    "extra_depth": 5,
+    "frequency": 0.03,
+    "pocket_frequency": 0.05,
+    "pocket_threshold": 0.8,
+    "pocket_max_depth": 70
+  },
+  "caves": {
+    "min_depth": 7,
+    "frequency": 0.02,
+    "y_stretch": 1.8,
+    "thin": 0.12,
+    "wide": 0.17,
+    "wide_depth": 180,
+    "cavern_frequency": 0.009,
+    "cavern_threshold": 0.5,
+    "cavern_min_depth": 50
+  },
+  "bedrock_layers": 3,
+  "ores": [
+    {
+      "tile": "copper_ore",
+      "min_depth": 5,
+      "frequency": 0.085,
+      "threshold": 0.7
+    },
+    {
+      "tile": "iron_ore",
+      "min_depth": 30,
+      "frequency": 0.085,
+      "threshold": 0.74
+    },
+    {
+      "tile": "gold_ore",
+      "min_depth": 85,
+      "frequency": 0.09,
+      "threshold": 0.78
+    },
+    {
+      "tile": "lumen_ore",
+      "min_depth": 28,
+      "frequency": 0.1,
+      "threshold": 0.8
+    }
+  ]
+}

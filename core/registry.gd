@@ -1,0 +1,86 @@
+class_name Registry
+extends RefCounted
+## Static content registry. ALL game content (tiles, items, world-gen, player tuning)
+## lives in JSON files under res://data/ and is loaded here, never hard-coded.
+##
+## Tile ids are numeric at runtime (index in tiles.json, air is always 0) but saves
+## and network messages must use the STRING ids so data files can grow safely.
+
+const TILE_SIZE := 16
+const DATA_DIR := "res://data/"
+
+static var _loaded := false
+static var tiles: Array[Dictionary] = []
+static var tile_index: Dictionary = {}
+static var items: Dictionary = {}
+static var worldgen: Dictionary = {}
+static var player: Dictionary = {}
+static var game: Dictionary = {}
+
+# Flat lookup tables indexed by numeric tile id (hot paths: physics, lighting).
+static var solid := PackedByteArray()
+static var light_emit := PackedByteArray()
+static var hardness := PackedFloat32Array()
+static var needs_support := PackedByteArray()
+
+
+static func ensure_loaded() -> void:
+	if _loaded:
+		return
+	reload()
+
+
+static func reload() -> void:
+	tiles.clear()
+	tile_index.clear()
+	items.clear()
+	var tdata: Dictionary = _read_json("tiles.json")
+	for t in tdata.get("tiles", []):
+		tile_index[t["id"]] = tiles.size()
+		tiles.append(t)
+	assert(tiles.size() > 0 and tiles[0]["id"] == "air", "tiles.json must start with 'air'")
+	var idata: Dictionary = _read_json("items.json")
+	for it in idata.get("items", []):
+		items[it["id"]] = it
+	worldgen = _read_json("worldgen.json")
+	player = _read_json("player.json")
+	game = _read_json("game.json")
+	solid.resize(tiles.size())
+	light_emit.resize(tiles.size())
+	hardness.resize(tiles.size())
+	needs_support.resize(tiles.size())
+	for i in tiles.size():
+		var t: Dictionary = tiles[i]
+		solid[i] = 1 if t.get("solid", false) else 0
+		light_emit[i] = int(t.get("light", 0))
+		hardness[i] = float(t.get("hardness", -1))
+		needs_support[i] = 1 if t.get("needs_support", false) else 0
+	_loaded = true
+
+
+static func tile_id(name: String) -> int:
+	ensure_loaded()
+	return tile_index.get(name, 0)
+
+
+static func tile_name(id: int) -> String:
+	ensure_loaded()
+	return tiles[id]["id"] if id >= 0 and id < tiles.size() else "air"
+
+
+static func tile_def(id: int) -> Dictionary:
+	ensure_loaded()
+	return tiles[id]
+
+
+static func item_def(id: String) -> Dictionary:
+	ensure_loaded()
+	return items.get(id, {})
+
+
+static func _read_json(file: String) -> Dictionary:
+	var f := FileAccess.open(DATA_DIR + file, FileAccess.READ)
+	assert(f != null, "Missing data file " + file)
+	var parsed = JSON.parse_string(f.get_as_text())
+	assert(parsed is Dictionary, "Bad JSON in " + file)
+	return parsed

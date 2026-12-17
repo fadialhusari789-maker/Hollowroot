@@ -1,0 +1,223 @@
+extends Node
+## Composition root for the single-player / host experience: builds the simulation,
+## the presentation nodes and the local input path. Contains NO game rules.
+##
+## Online co-op later: for a client this scene would skip creating Simulation and
+## instead feed views from network snapshots; for the host it adds a transport that
+## forwards remote players' input to sim.submit_input(). See ARCHITECTURE.md.
+
+const T := Registry.TILE_SIZE
+const LOCAL_PID := 1
+const AUTOSAVE_SECONDS := 45.0
+
+var sim: Simulation
+var camera: Camera2D
+var world_root: Node2D
+var world_view: WorldView
+var light_view: LightView
+var sky_view: SkyView
+var overlay: WorldOverlay
+var hud: Hud
+var touch: TouchControls
+var collector := InputCollector.new()
+var player_views: Dictionary = {}
+var zoom := 2.0
+var paused := false
+var opts: Dictionary = {}
+var last_input: Dictionary = {}
+var _autosave := 0.0
+var _use_saves := true
+
+
+func _ready() -> void:
+	Registry.ensure_loaded()
+	InputBindings.apply()
+	_parse_args()
+	DisplayServer.window_set_title("Hollowroot - demo (step 1)")
+
+	var save := {}
+	if _use_saves and not opts.has("new"):
+		save = SaveGame.read()
+	var sd := int(save.get("seed", opts.get("seed", -1)))
+	var w := int(save.get("width", opts.get("width", -1)))
+	var h := int(save.get("height", opts.get("height", -1)))
+	sim = Simulation.new(sd, w, h)
+	if not save.is_empty():
+		sim.world.apply_edits_array(save.get("edits", []))
+		sim.time_of_day = float(save.get("time", sim.time_of_day))
+	if opts.has("time"):
+		sim.time_of_day = float(opts["time"])
+
+	sky_view = SkyView.new()
+	add_child(sky_view)
+	sky_view.setup(sim)
+
+	world_root = Node2D.new()
+	add_child(world_root)
+	world_view = WorldView.new()
+	world_root.add_child(world_view)
+	world_view.setup(sim)
+	var players_node := Node2D.new()
+	players_node.name = "Players"
+	world_root.add_child(players_node)
+	overlay = WorldOverlay.new()
+	world_root.add_child(overlay)
+	overlay.setup(sim, LOCAL_PID)
+	light_view = LightView.new()
+	world_root.add_child(light_view)
+	light_view.setup(sim)
+	camera = Camera2D.new()
+	camera.limit_left = 0
+	camera.limit_right = sim.world.width * T
+	camera.limit_bottom = sim.world.height * T + 4 * T
+	camera.limit_top = -40 * T
+	world_root.add_child(camera)
+
+	hud = Hud.new()
+	add_child(hud)
+	hud.setup(sim, LOCAL_PID)
+	hud.command.connect(_send_command)
+	touch = TouchControls.new()
+	add_child(touch)
+	touch.setup(hud, opts.has("touch"))
+	if opts.has("touch"):
+		touch.ui_scale = 1.2
+		hud.ui_scale = 1.2
+		hud.touch_mode = true
+	collector.touch = touch
+	collector.hud = hud
+
+	sim.player_added.connect(func(pid): _spawn_view(pid, players_node))
+	sim.player_removed.connect(_remove_view)
+	var local := sim.add_player(LOCAL_PID, "You")
+	if not save.is_empty():
+		SaveGame.apply_player(save, local)
+	for pid in sim.players:
+		if not player_views.has(pid):
+			_spawn_view(pid, players_node)
+	zoom = float(opts.get("zoom", 2.0))
+	camera.zoom = Vector2(zoom, zoom)
+	camera.position = local.center()
+	camera.reset_physics_interpolation()
+	camera.make_current()
+	# Warm up: generate + build everything around the spawn before the first frame.
+	var view := _view_rect()
+	for i in 12:
+		sim.tick()
+	world_view.update_visible(view, true)
+	light_view.force_update(view)
+
+
+func _parse_args() -> void:
+	for a in OS.get_cmdline_user_args() + OS.get_cmdline_args():
+		if not a.begins_with("--"):
+			continue
+		var kv := a.substr(2).split("=", true, 1)
+		opts[kv[0]] = kv[1] if kv.size() > 1 else true
+	if opts.has("no-save"):
+		_use_saves = false
+
+
+func _spawn_view(pid: int, parent: Node2D) -> void:
+	var pv := PlayerView.new()
+	parent.add_child(pv)
+	pv.setup(sim.players[pid], pid == LOCAL_PID)
+	player_views[pid] = pv
+
+
+func _remove_view(pid: int) -> void:
+	if player_views.has(pid):
+		player_views[pid].queue_free()
+		player_views.erase(pid)
+
+
+## The seam where networking will plug in: a client would RPC this to the host.
+func _send_command(cmd: Dictionary) -> void:
+	sim.submit_command(LOCAL_PID, cmd)
+
+
+func _view_rect() -> Rect2:
+	var vs := get_viewport().get_visible_rect().size / camera.zoom
+	var c := camera.get_screen_center_position()
+	return Rect2(c - vs * 0.5, vs)
+
+
+func _physics_process(delta: float) -> void:
+	if paused:
+		return
+	last_input = collector.poll(get_viewport())
+	sim.submit_input(LOCAL_PID, last_input)
+	sim.tick(delta)
+	for pid in player_views:
+		player_views[pid].sync_to_state(delta)
+	var p: PlayerState = sim.players.get(LOCAL_PID)
+	if p != null:
+		camera.position = p.center() + Vector2(0, -6)
+
+
+func _process(delta: float) -> void:
+	var view := _view_rect()
+	world_view.update_visible(view)
+	light_view.update_view(view, delta)
+	if last_input.has("aim"):
+		overlay.aim = last_input["aim"]
+	if hud.debug:
+		var p: PlayerState = sim.players.get(LOCAL_PID)
+		hud.debug_lines = PackedStringArray([
+			"FPS %d   physics tick %d" % [Engine.get_frames_per_second(), sim.tick_count],
+			"pos tile (%d, %d)  vel (%d, %d)  ground %s" % [p.center().x / T, p.center().y / T, p.vel.x, p.vel.y, p.on_ground],
+			"chunks loaded %d  chunk nodes %d  drops %d  edits %d" % [sim.world.chunks.size(), world_view.layers.size(), sim.drops.size(), sim.world.edits.size()],
+			"light recompute %.1f ms  sky level %d  time %.2f" % [light_view.last_compute_ms, light_view.sky_level(), sim.time_of_day],
+			"seed %d  world %dx%d" % [sim.world.seed_value, sim.world.width, sim.world.height],
+		])
+	_autosave += delta
+	if _use_saves and _autosave >= AUTOSAVE_SECONDS:
+		_autosave = 0.0
+		SaveGame.write(sim)
+
+
+func _input(event: InputEvent) -> void:
+	if collector.on_event(event, get_viewport()):
+		get_viewport().set_input_as_handled()
+		return
+	if event.is_action_pressed("pause"):
+		if hud.inventory_open:
+			hud.toggle_inventory()
+		else:
+			paused = not paused
+			hud.paused = paused
+		return
+	if paused:
+		return
+	if event.is_action_pressed("inventory"):
+		hud.toggle_inventory()
+	elif event.is_action_pressed("debug"):
+		hud.debug = not hud.debug
+	elif event.is_action_pressed("zoom_in"):
+		_set_zoom(zoom + 0.25)
+	elif event.is_action_pressed("zoom_out"):
+		_set_zoom(zoom - 0.25)
+	elif event.is_action_pressed("hotbar_next"):
+		_cycle_slot(1)
+	elif event.is_action_pressed("hotbar_prev"):
+		_cycle_slot(-1)
+	else:
+		for i in 10:
+			if event.is_action_pressed("slot_%d" % (i + 1)):
+				_send_command({"t": "select_slot", "slot": i})
+
+
+func _cycle_slot(dir: int) -> void:
+	var p: PlayerState = sim.players[LOCAL_PID]
+	var n := p.inventory.hotbar_size
+	_send_command({"t": "select_slot", "slot": (p.selected_slot + dir + n) % n})
+
+
+func _set_zoom(z: float) -> void:
+	zoom = clampf(z, 1.0, 4.0)
+	camera.zoom = Vector2(zoom, zoom)
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST and _use_saves and sim != null:
+		SaveGame.write(sim)

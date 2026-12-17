@@ -1,0 +1,14 @@
+{
+  "tiles": [
+    {"id": "air", "name": "Air", "solid": false, "hardness": -1, "style": "none"},
+    {"id": "dirt", "name": "Dirt", "solid": true, "hardness": 0.35, "color": "#80553a", "speck": "#6a4329", "style": "block", "drops": "dirt"},
+    {"id": "grass", "name": "Grass", "solid": true, "hardness": 0.4, "color": "#80553a", "speck": "#6a4329", "top_color": "#4fb43c", "style": "grass", "drops": "dirt"},
+    {"id": "stone", "name": "Stone", "solid": true, "hardness": 0.9, "color": "#80848c", "speck": "#6a6e76", "style": "block", "drops": "stone"},
+    {"id": "copper_ore", "name": "Copper Ore", "solid": true, "hardness": 1.3, "color": "#80848c", "speck": "#6a6e76", "ore_color": "#d9803a", "style": "ore", "drops": "copper_ore"},
+    {"id": "iron_ore", "name": "Iron Ore", "solid": true, "hardness": 1.7, "color": "#80848c", "speck": "#6a6e76", "ore_color": "#c9b8a8", "style": "ore", "drops": "iron_ore"},
+    {"id": "gold_ore", "name": "Gold Ore", "solid": true, "hardness": 2.1, "color": "#80848c", "speck": "#6a6e76", "ore_color": "#f2d338", "style": "ore", "drops": "gold_ore"},
+    {"id": "lumen_ore", "name": "Lumen Crystal", "solid": true, "hardness": 1.1, "light": 9, "color": "#80848c", "speck": "#6a6e76", "ore_color": "#7ff0ff", "style": "ore", "drops": "torch", "drop_count": 3},
+    {"id": "torch", "name": "Torch", "solid": false, "hardness": 0.0, "light": 14, "style": "torch", "needs_support": true, "drops": "torch"},
+    {"id": "bedrock", "name": "Bedrock", "solid": true, "hardness": -1, "color": "#2a2630", "speck": "#1c1a22", "style": "block"}
+  ]
+}
