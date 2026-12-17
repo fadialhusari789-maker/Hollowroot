@@ -61,28 +61,32 @@ func _draw() -> void:
 	var eye_x := 1.5 if f > 0 else -3.5
 	draw_rect(Rect2(Vector2(eye_x, -hh + 5), Vector2(2, 2)), Color.WHITE)
 	draw_rect(Rect2(Vector2(eye_x + (1 if f > 0 else 0), -hh + 5), Vector2(1, 2)), Color("#1a1a1a"))
-	# Arm + held item.
+	# Arm + held item. While using an item the arm points at the cursor and swings.
 	var stack := state.held_stack()
 	var item: Dictionary = Registry.item_def(stack["id"]) if not stack.is_empty() else {}
 	var shoulder := Vector2(0, -hh + 14)
-	var swinging := state.swing_time > 0.0
-	var ang := 0.6 if not swinging else 0.6 - 2.1 * (1.0 - state.swing_time / 0.18) * 0.0
-	if swinging:
-		ang = -0.9 + sin(Time.get_ticks_msec() * 0.03) * 1.1
-	var arm_dir := Vector2(cos(ang) * f, sin(ang)).normalized()
-	if not swinging:
-		arm_dir = Vector2(0.15 * f, 1.0).normalized()
-	var hand := shoulder + arm_dir * 11.0
+	var using := state.swing_time > 0.0
+	var arm_dir := Vector2(0.18 * f, 1.0).normalized()
+	if using:
+		var to_aim: Vector2 = (state.input["aim"] as Vector2) - (position + shoulder)
+		if to_aim.length() < 1.0:
+			to_aim = Vector2(f, 0)
+		var base_ang := to_aim.angle()
+		var wob := sin(Time.get_ticks_msec() * 0.028) * 0.55 if state.mine_active else 0.0
+		arm_dir = Vector2.from_angle(base_ang + wob * f)
+	var hand := shoulder + arm_dir * 10.0
 	draw_line(shoulder, hand, skin, 4.0)
 	draw_circle(hand, 2.2, skin)
 	if not item.is_empty():
 		var col := Color(String(item.get("color", "#ffffff")))
 		if item.has("tool"):
-			var dir := Vector2(f, -0.4) if not swinging else (Vector2(cos(ang - 0.9) * f, sin(ang - 0.9))).normalized()
-			var tip := hand + dir * 12.0
-			draw_line(hand, tip, Color("#7a5230"), 2.5)
+			var dir := arm_dir if using else Vector2(f * 0.6, -0.8).normalized()
+			var tip := hand + dir * 11.0
+			draw_line(hand - dir * 3.0, tip, Color("#7a5230"), 2.5)
 			var perp := Vector2(-dir.y, dir.x)
-			draw_line(tip - perp * 5.0 + dir * 1.0, tip + perp * 5.0 + dir * 1.0, col, 3.0)
+			draw_line(tip - perp * 5.5, tip + perp * 5.5, col, 3.0)
+			draw_line(tip - perp * 5.5, tip - perp * 5.5 + dir * 3.0, col, 2.5)
+			draw_line(tip + perp * 5.5, tip + perp * 5.5 + dir * 3.0, col, 2.5)
 		else:
 			draw_rect(Rect2(hand + Vector2(-3, -9), Vector2(7, 7)), col)
 	if not is_local:
