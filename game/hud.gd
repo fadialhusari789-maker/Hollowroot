@@ -235,15 +235,20 @@ func _draw_hud() -> void:
 		if held["id"] == "monster_token":
 			var rec := party_rec(int(held.get("mon", 0)))
 			if not rec.is_empty():
-				var mdef := Registry.creature_def(rec["kind"])
-				var out := " (out, Q to recall)" if _is_summoned(p, int(rec["uid"])) else " (click or Q to summon)"
-				label = "%s: %d/%d%s" % [mdef["name"], rec["hp"], rec["hp_max"], out]
+				var mdef := Registry.creature_def_v(rec["kind"], rec.get("variant", ""))
+				var out := " (out, Q to recall)" if _is_summoned(p, int(rec["uid"])) else " (click or Q to summon, T to become it)"
+				if p.form_cid != 0 and _is_summoned(p, int(rec["uid"])):
+					out = " (you are it, T to change back)"
+				label = "%s%s: %d/%d%s" % ["* " if rec.get("variant", "") != "" else "", mdef["name"], rec["hp"], rec["hp_max"], out]
 		else:
 			label = Registry.item_def(held["id"]).get("name", held["id"])
 	elif not p.party.is_empty():
 		var arec := party_rec(p.active_uid)
 		if not arec.is_empty():
-			label = "%s: %d/%d" % [Registry.creature_def(arec["kind"])["name"], arec["hp"], arec["hp_max"]]
+			label = "%s: %d/%d" % [Registry.creature_def_v(arec["kind"], arec.get("variant", ""))["name"], arec["hp"], arec["hp_max"]]
+	var ab_line := _ability_line(p)
+	if ab_line != "":
+		_txt(Vector2(cx - 400, hb.position.y - 8.0 * ui_scale), ab_line, HORIZONTAL_ALIGNMENT_CENTER, 800, int(12.0 * ui_scale), Color(0.85, 1, 0.85, 0.95), true)
 	if label != "":
 		_txt(Vector2(cx - 200, label_y), label, HORIZONTAL_ALIGNMENT_CENTER, 400, int(13.0 * ui_scale), Color(1, 1, 1, 0.9), true)
 	# Notices (capture chance, warnings...).
@@ -262,7 +267,7 @@ func _draw_hud() -> void:
 		ny += 24.0 * ui_scale
 	if hint_time > 0.0:
 		var a := minf(1.0, hint_time / 3.0)
-		var txt := "A/D move  Shift sprint  Space jump  1-0/wheel select  LMB use item (mine, swing, cast, throw charm)  RMB place  Q summon/recall monster  R next monster  Tab inventory"
+		var txt := "A/D move  Shift sprint  Space jump  1-0/wheel select  LMB use item (mine, swing, cast, throw charm)  RMB place  Q summon/recall  T become the monster  F / G monster ability  E ride  R next monster  Tab inventory"
 		if touch_mode:
 			txt = "On-screen arrows to move, jump button, touch & hold the world to use the selected item, tap hotbar to select"
 		var names: Array = []
@@ -270,7 +275,7 @@ func _draw_hud() -> void:
 			var hs := p.inventory.get_stack(i)
 			if not hs.is_empty() and hs["id"] != "monster_token":
 				names.append("%d %s" % [(i + 1) % 10, Registry.item_def(hs["id"]).get("name", hs["id"])])
-		var top_y := (hb.position.y if not inventory_open else slot_rect(p.inventory.size() - 1).position.y) - 10.0 * ui_scale
+		var top_y := (hb.position.y if not inventory_open else slot_rect(p.inventory.size() - 1).position.y) - 28.0 * ui_scale
 		_txt(Vector2(0, top_y), txt, HORIZONTAL_ALIGNMENT_CENTER, vs.x, int(12.0 * ui_scale), Color(1, 1, 1, a), true)
 		_txt(Vector2(0, top_y - 20.0 * ui_scale), "Hotbar:  " + "   ".join(names), HORIZONTAL_ALIGNMENT_CENTER, vs.x, int(13.0 * ui_scale), Color(1, 0.9, 0.5, a), true)
 	if dragging and drag_from >= 0:
@@ -318,6 +323,38 @@ func pause_button_at(pos: Vector2) -> String:
 	return ""
 
 
+## "F Fire Breath ready   G Charge 3.2s" for the monster that is out (or that you are).
+func _ability_line(p: PlayerState) -> String:
+	var c: CreatureState = sim.creatures.get(p.summoned_id)
+	if c == null or c.owner_pid != p.id:
+		return ""
+	var parts: Array = []
+	var keys := {"primary": "F", "secondary": "G"}
+	for slot in ["primary", "secondary"]:
+		var ab: Dictionary = c.def().get("abilities", {}).get(slot, {})
+		if ab.is_empty():
+			continue
+		var cd := float(c.cd.get(slot, 0.0))
+		var nm := String(ab.get("name", slot))
+		var state := "ready" if cd <= 0.05 else "%.1fs" % cd
+		if ab.get("type", "") == "mount":
+			nm = "Ride" if p.mount_cid == 0 else "Dismount"
+			state = "(E)"
+			if c.possessed:
+				nm = "You are the mount"
+				state = ""
+		if ab.get("type", "") == "climb":
+			state = "ON" if p.climb_on else "off"
+			if c.possessed:
+				nm = "Climb walls: push into a wall, hold up"
+				state = ""
+		parts.append("%s %s %s" % [keys[slot], nm, state])
+	var pas: Dictionary = c.def().get("abilities", {}).get("passive", {})
+	if not pas.is_empty():
+		parts.append("(passive: %s)" % pas.get("name", ""))
+	return "   ".join(parts)
+
+
 func party_rec(uid: int) -> Dictionary:
 	var p: PlayerState = sim.players.get(pid)
 	if p == null:
@@ -359,10 +396,16 @@ func _draw_player_bars() -> void:
 		_c.draw_rect(Rect2(tag.position + Vector2(-2, -2) * ui_scale, Vector2(18, 14) * ui_scale), col)
 		_txt(tag.position + Vector2(1, 10) * ui_scale, "P%d" % id, HORIZONTAL_ALIGNMENT_LEFT, -1, int(10.0 * ui_scale), Color.WHITE, true)
 		_txt(tag.position + Vector2(46, 12) * ui_scale, p.display_name, HORIZONTAL_ALIGNMENT_LEFT, -1, int(12.0 * ui_scale), Color(1, 1, 1, 0.9), true)
-		_bar(Rect2(x, y + 44.0 * ui_scale, w, 17.0 * ui_scale), float(p.hp) / float(p.hp_max), Color(0.82, 0.14, 0.14), "HP: %d/%d" % [p.hp, p.hp_max])
+		var form: CreatureState = sim.creatures.get(p.form_cid) if p.form_cid != 0 else null
+		if form != null:
+			_bar(Rect2(x, y + 44.0 * ui_scale, w, 17.0 * ui_scale), float(form.hp) / float(form.hp_max), Color(0.3, 0.75, 0.3), "%s HP: %d/%d" % [form.def()["name"], form.hp, form.hp_max])
+		else:
+			_bar(Rect2(x, y + 44.0 * ui_scale, w, 17.0 * ui_scale), float(p.hp) / float(p.hp_max), Color(0.82, 0.14, 0.14), "HP: %d/%d" % [p.hp, p.hp_max])
 		_bar(Rect2(x, y + 63.0 * ui_scale, w, 17.0 * ui_scale), p.mp / float(p.mp_max), Color(0.15, 0.45, 0.95), "MP: %d/%d" % [floori(p.mp), p.mp_max])
+		var ecol := Color(0.95, 0.75, 0.2) if p.form_cid != 0 else Color(0.35, 0.8, 0.45)
+		_bar(Rect2(x, y + 82.0 * ui_scale, w, 15.0 * ui_scale), p.energy / maxf(p.energy_max, 1.0), ecol, "Wild Energy: %d  [T]" % floori(p.energy))
 		if p.dead:
-			_c.draw_rect(Rect2(x, y, w, 80.0 * ui_scale), Color(0, 0, 0, 0.55))
+			_c.draw_rect(Rect2(x, y, w, 98.0 * ui_scale), Color(0, 0, 0, 0.55))
 		idx += 1
 
 
@@ -502,7 +545,7 @@ func _draw_stack(r: Rect2, st: Dictionary) -> void:
 		if rec.is_empty():
 			_c.draw_circle(r.get_center(), r.size.x * 0.3, Color("#ff8a2a"))
 			return
-		var def := Registry.creature_def(rec["kind"])
+		var def := Registry.creature_def_v(rec["kind"], rec.get("variant", ""))
 		var sz: Array = def["size"]
 		var k := minf(r.size.x / float(sz[0]), (r.size.y - 4.0 * ui_scale) / float(sz[1])) * 0.95
 		var out := _is_summoned(sim.players[pid], int(rec["uid"]))

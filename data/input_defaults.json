@@ -82,6 +82,34 @@
  "monster_next": [
   "key:R"
  ],
+ "move_down": [
+  "key:S",
+  "key:Down"
+ ],
+ "shapeshift": [
+  "key:T"
+ ],
+ "ability_primary": [
+  "key:F"
+ ],
+ "ability_secondary": [
+  "key:G"
+ ],
+ "mount": [
+  "key:E"
+ ],
+ "debug_spawn": [
+  "key:F6"
+ ],
+ "debug_give": [
+  "key:F7"
+ ],
+ "debug_give_all": [
+  "key:F8"
+ ],
+ "debug_heal": [
+  "key:F9"
+ ],
  "sprint": [
   "key:Shift"
  ]

@@ -35,8 +35,8 @@ func _process(_delta: float) -> void:
 
 
 func _draw() -> void:
-	if state == null or state.dead:
-		return
+	if state == null or state.dead or state.form_cid != 0:
+		return  # shapeshifted: the monster body is drawn by CombatView
 	# Blink while invulnerable after a hit.
 	if state.iframes > 0.0 and int(Time.get_ticks_msec() / 70) % 2 == 0:
 		modulate.a = 0.35
