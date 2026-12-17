@@ -93,12 +93,15 @@ func _draw() -> void:
 			col = int(tt * 2.0) % 2
 		draw_set_transform(Vector2.ZERO, 0.0, Vector2(f, 1.0))
 		draw_texture_rect_region(sheet, Rect2(-16, -24, 32, 48), Rect2(col * 32, row * 48, 32, 48), Color.WHITE)
-		# Worn armour overlays (art/armor/<id>.png, same frames as the body) when art exists.
+		# Worn armour overlays (art/armor/<worn_sprite>.png, same frames as the body) when art exists.
+		# One sheet per armour set is fine: the same texture is only drawn once.
+		var drawn: Array = []
 		for slot_id in ["legs", "body", "head"]:
 			var worn: Dictionary = state.equip.get(slot_id, {})
 			if not worn.is_empty():
 				var ov := Sprites.armor_overlay(String(worn["id"]))
-				if ov != null:
+				if ov != null and not drawn.has(ov):
+					drawn.append(ov)
 					draw_texture_rect_region(ov, Rect2(-16, -24, 32, 48), Rect2(col * 32, row * 48, 32, 48), Color.WHITE)
 		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 	else:
