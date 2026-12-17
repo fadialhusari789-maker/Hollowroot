@@ -125,6 +125,7 @@ func _ready() -> void:
 	add_child(audio)
 	audio.setup(sim, hud, LOCAL_PID)
 	hud.audio = audio
+	admin_panel.build_sounds()
 	touch.setup(hud, opts.has("touch"))
 	if opts.has("touch"):
 		touch.ui_scale = 1.2
@@ -263,6 +264,8 @@ func _input(event: InputEvent) -> void:
 			hud._on_notice(LOCAL_PID, "Turn on Test mode in the pause menu first", "warn")
 		return
 	if paused and event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+		if hud.pause_button_at(event.position) not in ["", "master", "sound"]:
+			audio.play("ui_click")
 		match hud.pause_button_at(event.position):
 			"resume":
 				paused = false
@@ -288,6 +291,11 @@ func _input(event: InputEvent) -> void:
 				var nz := Settings.next_zoom(zoom, 1)
 				_set_zoom(float(Settings.ZOOM_STEPS[0]) if nz == zoom else nz)
 				hud.confirm_new = false
+			"master":
+				audio.master = Settings.next_volume(audio.master)
+				audio.apply_volumes()
+				_save_settings()
+				audio.play("ui_click")
 			"music":
 				audio.music_vol = Settings.next_volume(audio.music_vol)
 				audio.apply_volumes()
@@ -451,6 +459,7 @@ func _cycle_slot(dir: int) -> void:
 func _save_settings() -> void:
 	var s := Settings.load_all()
 	s["zoom"] = zoom
+	s["master_volume"] = audio.master
 	s["music_volume"] = audio.music_vol
 	s["sfx_volume"] = audio.sfx_vol
 	s["hints"] = hud.hint_always
@@ -468,6 +477,7 @@ func _update_pause_labels() -> void:
 	var vs := get_viewport().get_visible_rect().size
 	hud.pause_labels = {
 		"zoom": "View zoom: %sx  (%d x %d blocks)  [click]" % [("%.1f" % zoom).trim_suffix(".0"), int(vs.x / (16.0 * zoom)), int(vs.y / (16.0 * zoom))],
+		"master": "Master volume: %d%%" % int(audio.master * 100.0),
 		"music": "Music volume: %d%%" % int(audio.music_vol * 100.0),
 		"sound": "Sound volume: %d%%" % int(audio.sfx_vol * 100.0),
 		"title": "Save and go to the title screen",

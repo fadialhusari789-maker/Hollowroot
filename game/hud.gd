@@ -22,7 +22,7 @@ var touch_mode := false
 var paused := false
 var confirm_new := false
 var audio: AudioManager  # set by main (optional)
-const PAUSE_BUTTONS := ["resume", "zoom", "controls", "hints", "music", "sound", "admin", "title", "new_world"]
+const PAUSE_BUTTONS := ["resume", "zoom", "controls", "hints", "master", "music", "sound", "admin", "title", "new_world"]
 var pause_labels := {}  # button id -> label text (set by main: zoom, volumes)
 var _c: Control
 var screens: Screens
