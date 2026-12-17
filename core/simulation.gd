@@ -18,11 +18,32 @@ signal player_added(pid: int)
 signal player_removed(pid: int)
 signal item_picked_up(pid: int, item_id: String, n: int)
 signal inventory_changed(pid: int)
+# Combat / creatures (step 2). Views and a future network layer mirror these.
+signal damage_dealt(info: Dictionary)  # {target, id, amount, pos, element, src_pid, killed}
+signal creature_spawned(id: int)
+signal creature_removed(id: int, reason: String)
+signal creature_died(id: int, kind: String, pos: Vector2)
+signal creature_attacked(id: int, attack: String)
+signal projectile_spawned(id: int)
+signal projectile_removed(id: int, reason: String, pos: Vector2)
+signal capture_started(creature_id: int, pid: int, chance: float)
+signal capture_shake(creature_id: int, n: int)
+signal capture_resolved(creature_id: int, pid: int, success: bool, uid: int)
+signal capture_rejected(pid: int, reason: String, pos: Vector2)
+signal party_changed(pid: int)
+signal player_died(pid: int)
+signal player_respawned(pid: int)
+signal healed(pid: int, target: String, amount: int, pos: Vector2)
+signal melee_swing(pid: int)
+signal notice(pid: int, text: String, kind: String)
 
 const T := Registry.TILE_SIZE
 const DT := 1.0 / 60.0
 
 var world: WorldData
+var combat: CombatSystem
+var creatures: Dictionary  # id -> CreatureState (owned by `combat`)
+var projectiles: Dictionary  # id -> Dictionary
 var players: Dictionary = {}  # pid -> PlayerState
 var drops: Dictionary = {}  # id -> {id,item,n,pos,vel,age}
 var max_players := 4
@@ -49,6 +70,9 @@ func _init(p_seed: int = -1, p_width: int = -1, p_height: int = -1) -> void:
 	time_of_day = float(g["start_time_of_day"])
 	_pcfg = Registry.player
 	rng.seed = s
+	combat = CombatSystem.new(self)
+	creatures = combat.creatures
+	projectiles = combat.projectiles
 
 
 # ------------------------------------------------------------------ players
@@ -74,11 +98,16 @@ func add_player(pid: int, display_name: String = "") -> PlayerState:
 	p.pos = Vector2(sx * T + (T - p.size.x) * 0.5, sy * T - p.size.y - 1.0)
 	p.spawn_pos = p.pos
 	players[pid] = p
+	combat.init_player(p)
 	player_added.emit(pid)
+	combat.ensure_start_creatures(p)
 	return p
 
 
 func remove_player(pid: int) -> void:
+	var gone: PlayerState = players.get(pid)
+	if gone != null and gone.summoned_id != 0:
+		combat.recall(gone)
 	if players.erase(pid):
 		player_removed.emit(pid)
 
@@ -111,7 +140,14 @@ func submit_command(pid: int, cmd: Dictionary) -> bool:
 			if s >= 0 and s < p.inventory.hotbar_size:
 				p.selected_slot = s
 				_cancel_mining(p)
+				var sel := p.inventory.get_stack(s)
+				if not sel.is_empty() and sel["id"] == "monster_token":
+					combat.select_monster(p, int(sel.get("mon", 0)))
 				return true
+		"summon_toggle":
+			return combat.toggle_summon(p, int(cmd.get("uid", p.active_uid)))
+		"cycle_monster":
+			return combat.cycle_monster(p)
 		"move_slot":
 			p.inventory.move(int(cmd.get("from", -1)), int(cmd.get("to", -1)))
 			inventory_changed.emit(pid)
@@ -119,7 +155,7 @@ func submit_command(pid: int, cmd: Dictionary) -> bool:
 		"drop_slot":
 			var i := int(cmd.get("slot", -1))
 			var st := p.inventory.get_stack(i)
-			if not st.is_empty():
+			if not st.is_empty() and st["id"] != "monster_token":
 				var n := int(cmd.get("n", st["n"]))
 				n = clampi(n, 1, int(st["n"]))
 				p.inventory.remove_from_slot(i, n)
@@ -136,8 +172,12 @@ func tick(dt: float = DT) -> void:
 	time_of_day = fposmod(time_of_day + dt / day_length, 1.0)
 	for pid in players:
 		var p: PlayerState = players[pid]
+		combat.update_player(p, dt)
+		if p.dead:
+			continue
 		_update_movement(p, dt)
 		_update_tools(p, dt)
+	combat.tick(dt)
 	_update_drops(dt)
 	_stream_chunks()
 
@@ -173,6 +213,10 @@ func _update_movement(p: PlayerState, dt: float) -> void:
 	var inp: Dictionary = p.input
 	var mv: float = inp["move"]
 	var want_jump: bool = inp["jump"]
+	var knocked := p.knock_time > 0.0
+	if knocked:
+		mv = 0.0
+		want_jump = false
 
 	if p.on_ground:
 		p.coyote = float(c["coyote_time"])
@@ -212,6 +256,8 @@ func _update_movement(p: PlayerState, dt: float) -> void:
 		p.facing = 1 if mv > 0.0 else -1
 	else:
 		var f := float(c["ground_friction"] if p.on_ground else c["air_friction"])
+		if knocked:
+			f *= 0.25
 		p.vel.x = move_toward(p.vel.x, 0.0, f * dt)
 
 	var g := float(c["gravity"])
@@ -263,8 +309,22 @@ func _update_tools(p: PlayerState, dt: float) -> void:
 	if (inp["primary"] or inp["secondary"]) and absf(aim.x - p.center().x) > 4.0:
 		p.facing = 1 if aim.x > p.center().x else -1
 
+	var edge: bool = inp["primary"] and not p.primary_prev
+	p.primary_prev = inp["primary"]
+	if p.swing_time <= 0.0:
+		p.swing_kind = ""
 	if inp["primary"] and item.has("tool"):
 		mined_this_tick = _try_mine(p, tile, item["tool"], dt)
+	elif inp["primary"] and item.has("weapon"):
+		combat.try_melee(p, item["weapon"], aim)
+	elif inp["primary"] and item.has("spell"):
+		combat.try_cast(p, item["spell"], aim)
+	elif inp["primary"] and item.has("capture"):
+		combat.try_throw_charm(p, item, aim)
+	elif edge and item.has("heal"):
+		combat.try_heal(p, item)
+	elif edge and item.has("monster"):
+		combat.toggle_summon(p, int(stack.get("mon", 0)))
 	elif (inp["primary"] or inp["secondary"]) and item.has("places"):
 		if p.place_cooldown <= 0.0:
 			if try_place(p.id, tile):

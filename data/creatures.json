@@ -1,0 +1,57 @@
+{
+  "creatures": [
+    {
+      "id": "ember_fox", "name": "Ember Fox", "size": [26, 18], "hp": 40, "defense": 0,
+      "hostile": false, "aggro_on_hit": true, "kb_resist": 0.2,
+      "resist": {"fire": 0.0},
+      "move": {"type": "walk", "speed": 42, "chase_speed": 105, "accel": 700, "jump_speed": 270, "step": 16},
+      "ai": {"sight": 11, "wander_time": [1.0, 3.0], "idle_time": [1.2, 3.5]},
+      "attack": {"type": "breath", "damage": 6, "range": 5.5, "cooldown": 2.0, "windup": 0.4, "element": "fire", "knockback": 110, "projectiles": 4, "spread": 0.4, "speed": 230, "ttl": 0.32, "radius": 6},
+      "capture": {"threshold": 0.4, "base": 0.35, "max": 0.95, "shake_time": 0.7},
+      "art": {"kind": "fox", "colors": {"body": "#e8782a", "belly": "#f6e3c4", "tail_tip": "#fff2dc", "dark": "#6b3416"}},
+      "drops": [],
+      "spawn": {"habitat": "surface", "weight": 0.5, "day": true, "night": true, "max_near": 1, "start_near": 1, "ensure_until_owned": true}
+    },
+    {
+      "id": "slime", "name": "Green Slime", "size": [24, 16], "hp": 24, "defense": 0,
+      "hostile": true, "kb_resist": 0.0,
+      "move": {"type": "hop", "speed": 60, "chase_speed": 80, "hop_interval": [0.9, 1.8], "hop_speed": 85, "hop_height": 210},
+      "ai": {"sight": 12},
+      "attack": {"type": "contact", "damage": 8, "cooldown": 0.9, "knockback": 140},
+      "capture": {"threshold": 0.45, "base": 0.3, "max": 0.9, "shake_time": 0.6},
+      "art": {"kind": "blob", "colors": {"body": "#4fc46a", "shine": "#a6f0b0", "dark": "#2a7a3e"}},
+      "drops": [{"item": "gel", "min": 1, "max": 2, "chance": 0.9}, {"item": "seed_charm", "min": 1, "max": 2, "chance": 0.2}],
+      "spawn": {"habitat": "surface", "weight": 1.0, "day": true, "night": false, "max_near": 3}
+    },
+    {
+      "id": "hollow_husk", "name": "Hollow Husk", "size": [20, 40], "hp": 40, "defense": 1,
+      "hostile": true, "kb_resist": 0.15,
+      "move": {"type": "walk", "speed": 40, "chase_speed": 62, "accel": 500, "jump_speed": 330, "step": 16},
+      "ai": {"sight": 14},
+      "attack": {"type": "contact", "damage": 12, "cooldown": 1.1, "knockback": 170},
+      "art": {"kind": "biped", "colors": {"body": "#6b7a5a", "dark": "#3d4733", "eye": "#ffd24a"}},
+      "drops": [{"item": "glow_berry", "min": 1, "max": 1, "chance": 0.25}],
+      "spawn": {"habitat": "surface", "weight": 1.0, "day": false, "night": true, "max_near": 3}
+    },
+    {
+      "id": "cave_bat", "name": "Cave Bat", "size": [18, 12], "hp": 20, "defense": 0,
+      "hostile": true, "kb_resist": 0.0, "resist": {"fire": 1.5},
+      "move": {"type": "fly", "speed": 50, "chase_speed": 120, "accel": 420},
+      "ai": {"sight": 13},
+      "attack": {"type": "contact", "damage": 7, "cooldown": 1.0, "knockback": 120},
+      "art": {"kind": "bat", "colors": {"body": "#55496b", "wing": "#3a3050", "eye": "#ff5a5a"}},
+      "drops": [{"item": "bat_wing", "min": 1, "max": 1, "chance": 0.5}],
+      "spawn": {"habitat": "cave", "weight": 1.0, "day": true, "night": true, "max_near": 3}
+    },
+    {
+      "id": "moss_crawler", "name": "Moss Crawler", "size": [28, 16], "hp": 50, "defense": 2,
+      "hostile": true, "kb_resist": 0.4, "resist": {"fire": 1.5},
+      "move": {"type": "walk", "speed": 34, "chase_speed": 55, "accel": 400, "jump_speed": 220, "step": 16},
+      "ai": {"sight": 10},
+      "attack": {"type": "contact", "damage": 10, "cooldown": 1.0, "knockback": 130},
+      "art": {"kind": "crawler", "colors": {"body": "#5a7a3a", "dark": "#35491f", "eye": "#e8ff6a"}},
+      "drops": [{"item": "sap_salve", "min": 1, "max": 1, "chance": 0.35}],
+      "spawn": {"habitat": "cave", "weight": 0.8, "day": true, "night": true, "max_near": 2}
+    }
+  ]
+}

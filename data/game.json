@@ -20,6 +20,22 @@
     {
       "id": "dirt",
       "n": 50
+    },
+    {
+      "id": "copper_sword",
+      "n": 1
+    },
+    {
+      "id": "ember_staff",
+      "n": 1
+    },
+    {
+      "id": "seed_charm",
+      "n": 8
+    },
+    {
+      "id": "sap_salve",
+      "n": 3
     }
   ],
   "hotbar_size": 10,
@@ -30,11 +46,15 @@
   ],
   "lighting": {
     "air_decay": 0.885,
-    "solid_decay": 0.72,
+    "solid_decay": 0.58,
     "gamma": 1.3,
     "min_light": 0.012
   },
   "debug_night_time": 0.85,
   "debug_day_time": 0.3,
-  "default_zoom": 0.8
+  "default_zoom": 0.8,
+  "tracker": {
+    "title": "The Ancient Guardian",
+    "text": "Defeat the Grove Guardian"
+  }
 }

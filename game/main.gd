@@ -92,7 +92,7 @@ func _ready() -> void:
 	sim.player_removed.connect(_remove_view)
 	var local := sim.add_player(LOCAL_PID, "You")
 	if not save.is_empty():
-		SaveGame.apply_player(save, local)
+		SaveGame.apply_player(save, local, sim)
 	for pid in sim.players:
 		if not player_views.has(pid):
 			_spawn_view(pid, players_node)

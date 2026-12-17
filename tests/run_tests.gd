@@ -18,7 +18,7 @@ func check(cond: bool, msg: String) -> void:
 
 func _init() -> void:
 	Registry.ensure_loaded()
-	for m in ["registry", "worldgen", "world_edits", "physics", "mining", "placing", "lighting", "inventory", "multiplayer", "determinism", "bigworld", "save"]:
+	for m in ["registry", "worldgen", "world_edits", "physics", "mining", "placing", "lighting", "inventory", "multiplayer", "determinism", "bigworld", "save", "combat_math", "creature_data", "player_damage", "melee", "spells", "enemy_ai", "capture", "party", "co_op_monsters", "spawning", "combat_determinism", "allies_fight", "party_save"]:
 		print("== ", m)
 		call("test_" + m)
 	print("\nPassed %d, failed %d" % [passed, failed])
@@ -438,3 +438,609 @@ func test_save() -> void:
 	w2.apply_edits_array(back)
 	check(w2.get_tile(sp.x, sp.y) == 0 and w2.get_tile(sp.x + 1, sp.y - 1) == Registry.tile_id("stone"), "edits survive save/load")
 	check(w2.sky_top(sp.x) == sim.world.sky_top(sp.x), "sky_top correct after load")
+
+
+# ------------------------------------------------------------- combat (step 2)
+
+const SWORD := 3
+const STAFF := 4
+const CHARM := 5
+const SALVE := 6
+
+
+## Arena with a flat floor, player at tile tx, all auto-spawned creatures removed.
+func arena(seed_v := 7, floor_y := -1, tx := -1) -> Simulation:
+	var sim := new_sim(seed_v)
+	for id in sim.creatures.keys():
+		sim.combat.remove_creature(id, "test")
+	var sp := sim.world.generator.spawn_point()
+	var fy := floor_y if floor_y > 0 else sp.y
+	var x := tx if tx >= 0 else sp.x
+	flatten(sim, fy, x - 40, x + 40)
+	place_player(sim, 1, x, fy)
+	settle(sim, 20)
+	return sim
+
+
+func floor_y_of(sim: Simulation) -> int:
+	return floori((sim.players[1].pos.y + sim.players[1].size.y + 2.0) / T)
+
+
+func mob(sim: Simulation, kind: String, dx_tiles: float, owner := 0, hp := -1) -> CreatureState:
+	var p: PlayerState = sim.players[1]
+	var def := Registry.creature_def(kind)
+	var fy := floor_y_of(sim)
+	var pos := Vector2(p.center().x + dx_tiles * T, fy * T - float(def["size"][1]) - 1.0)
+	return sim.combat.spawn_creature(kind, pos, owner, hp)
+
+
+func aim_at(c: CreatureState) -> Vector2:
+	return c.center()
+
+
+func test_combat_math() -> void:
+	check(Combat.damage(10, 0) == 10, "plain damage")
+	check(Combat.damage(10, 3) == 7, "defence subtracts")
+	check(Combat.damage(2, 50) == 1, "damage is at least 1")
+	check(Combat.damage(10, 0, 0.0) == 0, "immune takes 0")
+	check(Combat.damage(10, 0, 1.5) == 15, "weakness multiplies")
+	var fox := Registry.creature_def("ember_fox")
+	var bat := Registry.creature_def("cave_bat")
+	check(Combat.element_mult(fox, "fire") == 0.0, "fox is fire immune")
+	check(Combat.element_mult(bat, "fire") == 1.5, "bat is weak to fire")
+	check(Combat.element_mult(bat, "") == 1.0 and Combat.element_mult(bat, "water") == 1.0, "unlisted element is neutral")
+	var cap: Dictionary = fox["capture"]
+	check(not Combat.capture_allowed(40, 40, cap), "full health monster cannot be captured")
+	check(not Combat.capture_allowed(17, 40, cap), "above threshold (42%) rejected")
+	check(Combat.capture_allowed(16, 40, cap), "exactly at threshold allowed")
+	check(Combat.capture_chance(40, 40, cap) == 0.0, "no chance when too healthy")
+	check(is_equal_approx(Combat.capture_chance(16, 40, cap), float(cap["base"])), "chance at threshold equals base")
+	var prev := -1.0
+	var monotone := true
+	for hp in range(16, -1, -1):
+		var ch := Combat.capture_chance(hp, 40, cap)
+		if ch < prev - 0.0001:
+			monotone = false
+		prev = ch
+	check(monotone, "capture chance rises as health falls")
+	check(is_equal_approx(Combat.capture_chance(0, 40, cap), float(cap["max"])), "chance at 0 hp equals max")
+	check(Combat.capture_chance(8, 40, cap, 1.5) > Combat.capture_chance(8, 40, cap, 1.0), "stronger charm = better odds")
+	check(Combat.capture_chance(0, 40, cap, 10.0) <= 0.99, "chance is capped below 100%")
+	check(Combat.capture_chance(5, 40, {}) == 0.0, "no capture data = never")
+
+
+func test_creature_data() -> void:
+	check(Registry.creatures.has("ember_fox"), "ember fox defined")
+	var habitats := ["surface", "cave"]
+	for id in Registry.creatures:
+		var d: Dictionary = Registry.creatures[id]
+		for key in ["name", "size", "hp", "move", "attack", "art"]:
+			check(d.has(key), "%s has %s" % [id, key])
+		check(d["move"]["type"] in ["walk", "hop", "fly"], "%s move type valid" % id)
+		check(d["attack"]["type"] in ["contact", "breath"], "%s attack type valid" % id)
+		check(d["art"]["kind"] in ["fox", "blob", "bat", "biped", "crawler"], "%s art kind known" % id)
+		for dr in d.get("drops", []):
+			check(Registry.items.has(dr["item"]), "%s drops a real item (%s)" % [id, dr["item"]])
+		if d.has("spawn"):
+			check(d["spawn"]["habitat"] in habitats, "%s habitat valid" % id)
+	for it in Registry.items.values():
+		if it.has("weapon"):
+			check(it["weapon"].has("damage") and it["weapon"].has("reach"), "%s weapon data" % it["id"])
+	for sl in Registry.game["start_inventory"]:
+		check(Registry.items.has(sl["id"]), "start item %s exists" % sl["id"])
+
+
+func test_player_damage() -> void:
+	var sim := arena()
+	var p: PlayerState = sim.players[1]
+	check(p.hp == 100 and p.hp_max == 100 and p.mp_max == 40, "player starts 100 HP / 40 MP")
+	var from := p.center() + Vector2(-30, 0)
+	check(sim.combat.hurt_player(p, 10, from, 150.0), "hit lands")
+	check(p.hp == 90, "10 damage taken")
+	check(p.vel.x > 0.0 and p.vel.y < 0.0, "knocked away from the attacker and up")
+	check(p.iframes > 0.0, "invulnerability frames start")
+	check(not sim.combat.hurt_player(p, 10, from, 150.0) and p.hp == 90, "no damage during iframes")
+	for i in 70:
+		sim.tick()
+	check(p.iframes == 0.0, "iframes expire")
+	check(sim.combat.hurt_player(p, 10, from, 150.0) and p.hp == 80, "can be hit again after iframes")
+	# Knocked-back players cannot steer for a moment.
+	var x0 := p.pos.x
+	input(sim, 1, -1.0)
+	sim.tick()
+	check(p.pos.x >= x0 - 0.5, "cannot walk against knockback immediately")
+	# Death and respawn.
+	var events := []
+	sim.player_died.connect(func(pid): events.append("died"))
+	sim.player_respawned.connect(func(pid): events.append("respawned"))
+	p.iframes = 0.0
+	sim.combat.hurt_player(p, 500, from, 100.0)
+	check(p.dead and p.hp == 0, "player dies at 0 HP")
+	check(p.stats["deaths"] == 1, "death counted")
+	var dead_pos := p.pos
+	input(sim, 1, 1.0, true)
+	for i in 30:
+		sim.tick()
+	check(p.pos == dead_pos, "dead players do not move")
+	check(not sim.combat.hurt_player(p, 5, from, 10.0), "dead players cannot be hurt")
+	input(sim, 1, 0.0, false)
+	for i in 200:
+		sim.tick()
+	check(not p.dead and p.hp == p.hp_max and p.mp == float(p.mp_max), "respawned with full HP and MP")
+	check(absf(p.pos.x - p.spawn_pos.x) < 4.0, "respawned at the spawn point")
+	check(p.iframes > 0.0, "protected right after respawn")
+	check(events == ["died", "respawned"], "death/respawn events fire")
+	# Regeneration after a quiet moment.
+	var q := arena()
+	var qp: PlayerState = q.players[1]
+	qp.hp = 50
+	qp.hp_regen_delay = 0.0
+	for i in 180:
+		q.tick()
+	check(qp.hp > 50 and qp.hp <= 56, "health regenerates slowly (%d)" % qp.hp)
+
+
+func test_melee() -> void:
+	var sim := arena()
+	var p: PlayerState = sim.players[1]
+	sim.submit_command(1, {"t": "select_slot", "slot": SWORD})
+	var slime := mob(sim, "slime", 1.6)
+	var behind := mob(sim, "slime", -1.6)
+	slime.hp = 24
+	behind.hp = 24
+	var x0 := slime.pos.x
+	input(sim, 1, 0.0, false, true, false, aim_at(slime))
+	for i in 3:
+		sim.tick()
+	check(p.swing_kind == "melee" and p.swing_time > 0.0, "swing starts")
+	input(sim, 1, 0.0, false, false, false, aim_at(slime))
+	for i in 30:
+		sim.tick()
+	check(slime.hp == 12, "sword hits for 12 (hp %d)" % slime.hp)
+	check(behind.hp == 24, "enemy behind is not hit")
+	check(slime.pos.x > x0 or slime.vel.x > 0.0, "target is knocked back")
+	check(slime.aggro_pid == 1, "hit monsters remember the attacker")
+	var hp_after := slime.hp
+	input(sim, 1, 0.0, false, false, false, aim_at(slime))
+	for i in 40:
+		sim.tick()
+	check(slime.hp == hp_after, "one hit per swing, no repeats while idle")
+	# Killing drops loot and counts.
+	var kills: int = p.stats["kills"]
+	slime.hp = 5
+	sim.combat.hurt_creature(slime, 12.0, "", 1, Vector2.ZERO)
+	check(not sim.creatures.has(slime.id) and p.stats["kills"] == kills + 1, "killed creature removed, kill counted")
+	check(sim.drops.size() >= 1, "slime dropped loot")
+	# Out of reach.
+	var far := mob(sim, "slime", 6.0)
+	input(sim, 1, 0.0, false, true, false, aim_at(far))
+	for i in 40:
+		sim.tick()
+	check(far.hp == 24, "out-of-reach target untouched")
+	# Cooldown: holding the button swings repeatedly but not every tick.
+	var tgt := mob(sim, "hollow_husk", 1.4)
+	tgt.hp = 400
+	tgt.hp_max = 400
+	input(sim, 1, 0.0, false, true, false, aim_at(tgt))
+	for i in 120:
+		sim.tick()
+		tgt.atk_cd = 99.0  # keep it passive for this check
+		tgt.pos = Vector2(sim.players[1].center().x + 1.4 * T - tgt.size.x * 0.5, tgt.pos.y)
+		tgt.vel = Vector2.ZERO
+	var hits := (400 - tgt.hp) / maxi(1, 12 - int(Registry.creature_def("hollow_husk")["defense"]))
+	check(hits >= 3 and hits <= 6, "swing rate limited by cooldown (%d hits in 2 s)" % hits)
+
+
+func test_spells() -> void:
+	var sim := arena()
+	var p: PlayerState = sim.players[1]
+	sim.submit_command(1, {"t": "select_slot", "slot": STAFF})
+	var slime := mob(sim, "slime", 5.0)
+	input(sim, 1, 0.0, false, true, false, aim_at(slime))
+	sim.tick()
+	check(sim.projectiles.size() == 1, "fire bolt spawned")
+	check(is_equal_approx(p.mp, 34.0), "bolt costs 6 mana")
+	input(sim, 1, 0.0, false, false, false, aim_at(slime))
+	for i in 60:
+		sim.tick()
+	check(slime.hp < 24 or not sim.creatures.has(slime.id), "bolt hit the slime")
+	check(slime.burn_time > 0.0 or not sim.creatures.has(slime.id), "fire sets it burning")
+	# Elemental rules.
+	var fox := mob(sim, "ember_fox", 6.0)
+	var bat := mob(sim, "cave_bat", 7.0, 0, 20)
+	bat.hp_max = 60
+	bat.hp = 60
+	var bat_hp := bat.hp
+	var fox_hp := fox.hp
+	sim.combat.hurt_creature(fox, 14.0, "fire", 1, Vector2.ZERO)
+	sim.combat.hurt_creature(bat, 14.0, "fire", 1, Vector2.ZERO)
+	check(fox.hp == fox_hp, "fox is immune to fire")
+	check(bat_hp - bat.hp == 21, "bat takes 1.5x fire damage (%d)" % (bat_hp - bat.hp))
+	# Mana is a limited resource and regenerates after a pause.
+	var q := arena()
+	var qp: PlayerState = q.players[1]
+	q.submit_command(1, {"t": "select_slot", "slot": STAFF})
+	var shots := 0
+	for i in 400:
+		input(q, 1, 0.0, false, true, false, qp.center() + Vector2(100, 0))
+		q.tick()
+		shots = maxi(shots, 0)
+	var fired := 6 - int(qp.mp / 6.0)
+	check(qp.mp < 6.0, "mana runs out when spamming (%.1f left)" % qp.mp)
+	var proj_count := q.projectiles.size()
+	input(q, 1, 0.0, false, false, false, qp.center())
+	for i in 240:
+		q.tick()
+	check(qp.mp > 10.0, "mana regenerates (%.1f)" % qp.mp)
+	input(q, 1, 0.0, false, true, false, qp.center() + Vector2(100, 0))
+	qp.mp = 2.0
+	var before := q.projectiles.size()
+	q.tick()
+	check(qp.mp < 6.0 and q.projectiles.size() == before, "no mana = no cast")
+
+
+func test_enemy_ai() -> void:
+	# Hostile slime chases and hurts the player.
+	var sim := arena()
+	sim.combat._elapsed = 0.0
+	var p: PlayerState = sim.players[1]
+	var slime := mob(sim, "slime", 7.0)
+	for i in 600:
+		sim.tick()
+	check(p.hp < 100 or p.dead, "hostile slime reached and hurt the player (hp %d)" % p.hp)
+	# Passive fox ignores the player until it is hurt.
+	var q := arena()
+	var qp: PlayerState = q.players[1]
+	var fox := mob(q, "ember_fox", 5.0)
+	for i in 300:
+		q.tick()
+	check(qp.hp == 100 and fox.aggro_pid == 0, "wild fox minds its own business")
+	q.combat.hurt_creature(fox, 3.0, "", 1, Vector2.ZERO)
+	check(fox.aggro_pid == 1, "hurt fox becomes aggressive")
+	var saw_flame := false
+	for i in 400:
+		q.tick()
+		for pr in q.projectiles.values():
+			if pr["kind"] == "flame":
+				saw_flame = true
+	check(saw_flame, "angry fox breathes fire")
+	check(qp.hp < 100, "fire breath hurts (hp %d)" % qp.hp)
+	# Fox breath does not hurt other wild creatures.
+	var r := arena()
+	var f2 := mob(r, "ember_fox", 5.0)
+	var s2 := mob(r, "slime", 7.0)
+	s2.hp = 24
+	r.combat.hurt_creature(f2, 1.0, "", 1, Vector2.ZERO)
+	for i in 120:
+		r.tick()
+	check(s2.hp == 24, "wild fox fire does not hurt other wild monsters")
+	# Bats fly (no gravity) and respect walls.
+	var b := arena()
+	var bat := mob(b, "cave_bat", 4.0)
+	bat.pos.y -= 80.0
+	var y0 := bat.pos.y
+	for i in 30:
+		b.tick()
+	check(absf(bat.pos.y - y0) < 40.0, "bats hover instead of falling")
+	# Walkers jump over a one-tile step and a two-tile wall.
+	var w := arena()
+	w.time_of_day = 0.0  # husks burn off in daylight
+	var fy := floor_y_of(w)
+	var husk := mob(w, "hollow_husk", 6.0)
+	for yy in [fy - 1, fy - 2]:
+		w.world.set_tile(int(w.players[1].center().x / T) + 3, yy, Registry.tile_id("stone"))
+	for i in 500:
+		w.tick()
+	check(w.players[1].hp < 100, "husk got over the wall (hp %d)" % w.players[1].hp)
+
+
+func throw(sim: Simulation, target: CreatureState, ticks := 150) -> void:
+	sim.submit_command(1, {"t": "select_slot", "slot": CHARM})
+	input(sim, 1, 0.0, false, true, false, aim_at(target))
+	sim.tick()
+	input(sim, 1, 0.0, false, false, false, aim_at(target))
+	for i in ticks:
+		sim.tick()
+
+
+func test_capture() -> void:
+	var sim := arena()
+	var p: PlayerState = sim.players[1]
+	var charms := p.inventory.count("seed_charm")
+	var fox := mob(sim, "ember_fox", 5.0)
+	# Too healthy: rejected, charm comes back as a pickup.
+	var rejected := []
+	sim.capture_rejected.connect(func(pid, reason, pos): rejected.append(reason))
+	fox.aggro_t = 0.0
+	throw(sim, fox, 100)
+	check(rejected == ["too_healthy"], "full-health fox rejects the charm %s" % [rejected])
+	check(p.party.is_empty() and sim.creatures.has(fox.id), "nothing captured")
+	var back := p.inventory.count("seed_charm")
+	for d in sim.drops.values():
+		if d["item"] == "seed_charm":
+			back += int(d["n"])
+	check(back == charms, "rejected charm is refunded (%d of %d)" % [back, charms])
+	# Weakened: capture succeeds (roll forced to 0).
+	var q := arena()
+	var qp: PlayerState = q.players[1]
+	var f2 := mob(q, "ember_fox", 5.0, 0, 10)
+	var shakes := []
+	var started := []
+	q.capture_started.connect(func(eid, pid, chance): started.append(chance))
+	q.capture_shake.connect(func(eid, n): shakes.append(n))
+	q.combat.capture_roll_override = 0.0
+	var charms_q := qp.inventory.count("seed_charm")
+	throw(q, f2, 300)
+	check(started.size() == 1 and started[0] > 0.5, "capture started with a good chance (%s)" % [started])
+	check(shakes == [1, 2, 3], "three shakes before success %s" % [shakes])
+	check(qp.party.size() == 1 and qp.party[0]["kind"] == "ember_fox", "fox added to the party")
+	check(qp.party[0]["hp"] == 10 and qp.party[0]["hp_max"] == 40, "party record keeps its HP")
+	check(not q.creatures.has(f2.id), "captured fox leaves the world")
+	check(qp.inventory.count("seed_charm") == charms_q - 1, "charm consumed")
+	check(qp.inventory.find_monster(int(qp.party[0]["uid"])) >= 0, "monster token placed in the inventory")
+	check(qp.stats["captures"] == 1 and qp.active_uid == int(qp.party[0]["uid"]), "capture counted, monster active")
+	# Failure: charm lost, monster angry and free.
+	var r := arena()
+	var rp: PlayerState = r.players[1]
+	var f3 := mob(r, "ember_fox", 5.0, 0, 10)
+	r.combat.capture_roll_override = 0.999
+	var res := []
+	r.capture_resolved.connect(func(eid, pid, ok, uid): res.append(ok))
+	var charms_r := rp.inventory.count("seed_charm")
+	throw(r, f3, 300)
+	check(res == [false], "failed capture reported")
+	check(r.creatures.has(f3.id) and f3.mode != "capturing" and rp.party.is_empty(), "monster is free again, party empty")
+	check(rp.inventory.count("seed_charm") == charms_r - 1, "failed charm is spent")
+	check(f3.aggro_pid == 1, "freed monster is angry")
+	# Real RNG: odds are honoured statistically at 0 hp (chance 95%).
+	var wins := 0
+	for n in 40:
+		var s := arena(100 + n)
+		var f := mob(s, "ember_fox", 5.0, 0, 1)
+		f.hp = 1
+		throw(s, f, 280)
+		if s.players[1].party.size() == 1:
+			wins += 1
+	check(wins >= 32, "near-dead fox is captured most of the time (%d/40)" % wins)
+	# Hostile non-capturable monsters refuse.
+	var h := arena()
+	var husk := mob(h, "hollow_husk", 5.0, 0, 1)
+	var rej2 := []
+	h.capture_rejected.connect(func(pid, reason, pos): rej2.append(reason))
+	throw(h, husk, 100)
+	check(rej2 == ["cannot_capture"], "husk cannot be captured %s" % [rej2])
+	# A full party blocks capture.
+	var f := arena()
+	var fp: PlayerState = f.players[1]
+	for i in 6:
+		fp.party.append({"uid": 100 + i, "kind": "slime", "hp": 5, "hp_max": 24})
+	var f4 := mob(f, "ember_fox", 5.0, 0, 5)
+	var rej3 := []
+	f.capture_rejected.connect(func(pid, reason, pos): rej3.append(reason))
+	throw(f, f4, 100)
+	check(rej3 == ["party_full"], "party size limit enforced %s" % [rej3])
+	# A thrown charm that misses is not lost.
+	var m := arena()
+	var mp: PlayerState = m.players[1]
+	var c0 := mp.inventory.count("seed_charm")
+	m.submit_command(1, {"t": "select_slot", "slot": CHARM})
+	input(m, 1, 0.0, false, true, false, mp.center() + Vector2(120, 0))
+	m.tick()
+	input(m, 1, 0.0, false, false, false, mp.center())
+	for i in 200:
+		m.tick()
+	var left := mp.inventory.count("seed_charm")
+	for d in m.drops.values():
+		if d["item"] == "seed_charm":
+			left += int(d["n"])
+	check(left == c0, "missed charm drops back down")
+
+
+func captured_fox(sim: Simulation, hp := 40) -> int:
+	var p: PlayerState = sim.players[1]
+	var uid := 77 + p.party.size()
+	p.party.append({"uid": uid, "kind": "ember_fox", "hp": hp, "hp_max": 40})
+	p.inventory.add_stack({"id": "monster_token", "n": 1, "mon": uid})
+	p.active_uid = uid
+	return uid
+
+
+func test_party() -> void:
+	var sim := arena()
+	var p: PlayerState = sim.players[1]
+	var uid := captured_fox(sim, 25)
+	var slot := p.inventory.find_monster(uid)
+	check(slot >= 0 and slot < p.inventory.hotbar_size, "token sits on the hotbar")
+	sim.submit_command(1, {"t": "select_slot", "slot": slot})
+	check(p.active_uid == uid, "selecting the token activates the monster")
+	# Summon with the hotkey command.
+	check(sim.submit_command(1, {"t": "summon_toggle"}), "summon command works")
+	var c: CreatureState = sim.creatures.get(p.summoned_id)
+	check(c != null and c.owner_pid == 1 and c.kind == "ember_fox" and c.hp == 25, "summoned fox belongs to the player, HP restored")
+	check(sim.submit_command(1, {"t": "summon_toggle"}) and p.summoned_id == 0, "second press recalls")
+	check(sim.creatures.values().filter(func(x): return x.owner_pid == 1).is_empty(), "recalled monster leaves the world")
+	# Summon with the hotbar item (click on the token).
+	sim.submit_command(1, {"t": "select_slot", "slot": slot})
+	input(sim, 1, 0.0, false, true, false, p.center() + Vector2(50, 0))
+	sim.tick()
+	check(p.summoned_id != 0, "using the token slot summons")
+	input(sim, 1, 0.0, false, false, false, p.center())
+	sim.tick()
+	c = sim.creatures.get(p.summoned_id)
+	# HP stays in sync with the party record.
+	sim.combat.hurt_creature(c, 5.0, "", 0, Vector2.ZERO)
+	check(p.party[0]["hp"] == c.hp and c.hp == 20, "party HP follows damage")
+	sim.combat.recall(p)
+	check(p.party[0]["hp"] == 20, "recalled HP is kept")
+	# Healing item.
+	sim.submit_command(1, {"t": "select_slot", "slot": SALVE})
+	var salves := p.inventory.count("sap_salve")
+	input(sim, 1, 0.0, false, true, false, p.center())
+	sim.tick()
+	input(sim, 1, 0.0, false, false, false, p.center())
+	sim.tick()
+	check(p.party[0]["hp"] == 40 and p.inventory.count("sap_salve") == salves - 1, "salve heals the monster (capped at max)")
+	for i in 60:
+		sim.tick()
+	input(sim, 1, 0.0, false, true, false, p.center())
+	sim.tick()
+	check(p.inventory.count("sap_salve") == salves - 1, "salve not wasted on a healthy monster")
+	input(sim, 1, 0.0, false, false, false, p.center())
+	# Fainting + reviving.
+	sim.submit_command(1, {"t": "summon_toggle"})
+	c = sim.creatures.get(p.summoned_id)
+	var fainted := []
+	sim.creature_died.connect(func(id, kind, pos): fainted.append(kind))
+	sim.combat.hurt_creature(c, 500.0, "", 0, Vector2.ZERO)
+	check(p.party[0]["hp"] == 0 and p.summoned_id == 0 and fainted == ["ember_fox"], "monster faints at 0 HP and stays in the party")
+	check(not sim.submit_command(1, {"t": "summon_toggle"}) and p.summoned_id == 0, "fainted monster cannot be summoned")
+	for i in 60:
+		sim.tick()
+	sim.submit_command(1, {"t": "select_slot", "slot": SALVE})
+	input(sim, 1, 0.0, false, true, false, p.center())
+	sim.tick()
+	input(sim, 1, 0.0, false, false, false, p.center())
+	check(p.party[0]["hp"] == 40, "salve revives a fainted monster")
+	check(sim.submit_command(1, {"t": "summon_toggle"}) and p.summoned_id != 0, "revived monster can be summoned")
+	# Tokens cannot be dropped; player death recalls the monster.
+	check(not sim.submit_command(1, {"t": "drop_slot", "slot": slot, "n": 1}), "monster token cannot be dropped")
+	p.iframes = 0.0
+	sim.combat.hurt_player(p, 999, p.center() + Vector2(10, 0), 10.0)
+	check(p.summoned_id == 0 and p.party[0]["hp"] == 40, "dying recalls the monster")
+	# Cycling.
+	var uid2 := captured_fox(sim)
+	check(sim.submit_command(1, {"t": "cycle_monster"}) and p.active_uid != uid2, "cycle changes the active monster")
+
+
+func test_co_op_monsters() -> void:
+	var sim := arena()
+	sim.add_player(2, "Friend")
+	var p1: PlayerState = sim.players[1]
+	var p2: PlayerState = sim.players[2]
+	for id in sim.creatures.keys():
+		sim.combat.remove_creature(id, "test")
+	place_player(sim, 2, int(p1.center().x / T) + 12, floor_y_of(sim))
+	captured_fox(sim)
+	# Player 2 owns nothing and cannot use player 1's monster.
+	check(not sim.submit_command(2, {"t": "summon_toggle"}) and p2.summoned_id == 0, "player 2 has no monster of their own")
+	check(sim.submit_command(1, {"t": "summon_toggle"}), "player 1 summons theirs")
+	var c: CreatureState = sim.creatures.get(p1.summoned_id)
+	for i in 400:
+		sim.tick()
+	check(c.center().distance_to(p1.center()) < c.center().distance_to(p2.center()), "monster stays with its owner")
+	check(c.center().distance_to(p1.center()) < 8.0 * T, "monster follows its owner (%d px)" % c.center().distance_to(p1.center()))
+	# It follows when the owner walks away and teleports when left far behind.
+	p1.pos.x += 40.0 * T
+	for i in 10:
+		sim.tick()
+	check(c.center().distance_to(p1.center()) < 8.0 * T, "monster catches up by teleporting when far away")
+	# Removing the owner removes the monster.
+	sim.remove_player(1)
+	check(sim.creatures.values().filter(func(x): return x.owner_pid == 1).is_empty(), "leaving player takes their monster away")
+	# 4 players are supported with their own party and bars.
+	var s4 := arena()
+	for i in range(2, 5):
+		check(s4.add_player(i) != null, "player %d joins" % i)
+	check(s4.add_player(5) == null, "5th player refused")
+	for i in range(1, 5):
+		check(s4.players[i].hp == 100, "player %d has own HP" % i)
+
+
+func test_allies_fight() -> void:
+	var sim := arena()
+	var p: PlayerState = sim.players[1]
+	captured_fox(sim)
+	sim.submit_command(1, {"t": "summon_toggle"})
+	var c: CreatureState = sim.creatures.get(p.summoned_id)
+	var slime := mob(sim, "slime", 6.0)
+	slime.hp = 24
+	for i in 600:
+		sim.tick()
+		if not sim.creatures.has(slime.id):
+			break
+	check(not sim.creatures.has(slime.id), "summoned fox burned the slime down")
+	# A weakened capturable monster is left alone so the player can capture it.
+	var q := arena()
+	var qp: PlayerState = q.players[1]
+	captured_fox(q)
+	q.submit_command(1, {"t": "summon_toggle"})
+	var wild := mob(q, "slime", 6.0, 0, 5)
+	var acfg: Dictionary = Registry.combat["ally"]
+	var ally: CreatureState = q.creatures.get(qp.summoned_id)
+	check(q.combat.ai._find_ally_target(ally, qp, Registry.creature_def("ember_fox"), acfg).is_empty(), "ally holds back on a weak monster that can be captured")
+	wild.target_kind = "creature"
+	wild.target_id = ally.id
+	check(not q.combat.ai._find_ally_target(ally, qp, Registry.creature_def("ember_fox"), acfg).is_empty(), "ally defends itself against it anyway")
+
+
+func test_spawning() -> void:
+	var sim := arena(9)
+	sim.combat._elapsed = 999.0
+	sim.time_of_day = 0.05  # night
+	var seen := {}
+	for i in 60 * 40:
+		sim.tick()
+		for c in sim.creatures.values():
+			seen[c.kind] = true
+	check(sim.combat.wild_count() > 0, "night spawns wild creatures near the player")
+	check(not seen.has("slime"), "no daytime slimes at night")
+	check(sim.combat.wild_count() <= int(Registry.combat["spawning"]["max_wild"]), "spawn cap respected")
+	for c in sim.creatures.values():
+		check(c.center().distance_to(sim.players[1].center()) < 90.0 * T, "spawns stay near the player")
+	# Grace period at the start: nothing hostile appears in the first seconds.
+	var g := new_sim(9)
+	for id in g.creatures.keys():
+		g.combat.remove_creature(id, "test")
+	for i in 60 * 20:
+		g.tick()
+	check(g.combat.wild_count() == 0, "no spawns during the grace period")
+	# A new player gets a capturable fox nearby right away.
+	var n := new_sim(5)
+	var found := false
+	for c in n.creatures.values():
+		if c.kind == "ember_fox" and c.center().distance_to(n.players[1].center()) < 35.0 * T:
+			found = true
+	check(found, "an Ember Fox waits near the spawn point")
+	# Underground: cave creatures, never surface ones.
+	var cv := new_sim(11)
+	for id in cv.creatures.keys():
+		cv.combat.remove_creature(id, "test")
+	cv.combat._elapsed = 999.0
+	var cp: PlayerState = cv.players[1]
+	cp.pos.y = float(cv.world.generator.surface_height(int(cp.center().x / T)) + 40) * T
+	for i in 60 * 3:
+		cv.tick()
+	check(cv.combat.zone_of(cp) == "cave", "deep player is in the cave zone")
+	for c in cv.creatures.values():
+		check(c.kind in ["cave_bat", "moss_crawler"] or c.kind == "ember_fox", "only cave creatures spawn underground (%s)" % c.kind)
+
+
+func test_combat_determinism() -> void:
+	var results := []
+	for run in 2:
+		var sim := arena(33)
+		var p: PlayerState = sim.players[1]
+		sim.combat._elapsed = 999.0
+		sim.time_of_day = 0.05
+		sim.submit_command(1, {"t": "select_slot", "slot": SWORD})
+		var h := 0
+		for i in 1200:
+			input(sim, 1, sin(float(i) * 0.03), i % 100 < 8, i % 9 < 6, false, p.center() + Vector2(40.0 * sin(float(i) * 0.1), 0))
+			sim.tick()
+		for id in sim.creatures:
+			var c: CreatureState = sim.creatures[id]
+			h = hash([h, c.kind, snappedf(c.pos.x, 0.01), snappedf(c.pos.y, 0.01), c.hp])
+		results.append(hash([h, p.hp, p.stats["kills"], sim.creatures.size()]))
+	check(results[0] == results[1], "combat is deterministic")
+
+
+func test_party_save() -> void:
+	var sim := arena()
+	var p: PlayerState = sim.players[1]
+	captured_fox(sim, 17)
+	var json := JSON.stringify(p.party)
+	var back: Array = JSON.parse_string(json)
+	var s2 := arena()
+	s2.combat.restore_party(s2.players[1], back, int(p.active_uid))
+	check(s2.players[1].party.size() == 1 and s2.players[1].party[0]["hp"] == 17 and s2.players[1].party[0]["kind"] == "ember_fox", "party survives save/load")
+	check(s2.players[1].active_uid == p.active_uid, "active monster restored")
