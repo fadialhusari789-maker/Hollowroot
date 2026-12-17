@@ -516,7 +516,7 @@ func test_creature_data() -> void:
 		var d: Dictionary = Registry.creatures[id]
 		for key in ["name", "size", "hp", "move", "attack", "art"]:
 			check(d.has(key), "%s has %s" % [id, key])
-		check(d["move"]["type"] in ["walk", "hop", "fly"], "%s move type valid" % id)
+		check(d["move"]["type"] in ["walk", "hop", "fly", "phase"], "%s move type valid" % id)
 		check(d["attack"]["type"] in ["contact", "breath", "charge"], "%s attack type valid" % id)
 		check(d["art"]["kind"] in ["fox", "blob", "bat", "biped", "crawler", "mole", "moth", "elk", "root_crawler", "boar", "toad", "crystal_bat", "guardian", "sapling"], "%s art kind known" % id)
 		for dr in d.get("drops", []):

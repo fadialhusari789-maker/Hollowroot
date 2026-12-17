@@ -522,6 +522,11 @@ func _try_mine(p: PlayerState, tile: Vector2i, tool: Dictionary, dt: float) -> b
 	var id := world.get_tile(tile.x, tile.y)
 	var hard := Registry.hardness[id]
 	if id == 0 or hard < 0.0 or not in_reach(p, tile, float(tool.get("reach", 5.0))):
+		# Step 4d: unbreakable tiles can say why (e.g. Blight Hearts need an Ember).
+		var why := String(Registry.tile_def(id).get("mine_hint", "")) if hard < 0.0 else ""
+		if why != "" and p.hint_cd <= 0.0 and in_reach(p, tile, float(tool.get("reach", 5.0))):
+			p.hint_cd = 3.0
+			notice.emit(p.id, why, "info")
 		if p.mine_target != tile:
 			_cancel_mining(p)
 		return false

@@ -528,6 +528,10 @@ func test_blight_effect() -> void:
 	var base := sim.player_stat(p, "max_speed")
 	sim.campaign._teleport(p, Vector2((st.arena_x0 + 1) * T, st.arena_floor * T))
 	settle(sim, 30)
+	# Step 4d: the grey arena rim is only a warning before the Guardian falls.
+	check(not sim.campaign.blight.is_blighted(1) and is_equal_approx(sim.player_stat(p, "max_speed"), base), "sleeping Blight (rim) does not slow you")
+	sim.campaign.blight.set_stage(1)
+	settle(sim, 30)
 	check(sim.campaign.blight.is_blighted(1), "standing on Blight is detected")
 	check(sim.player_stat(p, "max_speed") < base, "Blight slows you")
 	to_arena(sim, 1, -12)
@@ -588,7 +592,7 @@ func test_guide() -> void:
 	sim.campaign._teleport(p, sim.campaign.structures.guide_pos + Vector2(20, 0))
 	check(sim.campaign.interactable(p) == "guide", "guide in reach")
 	check(sim.submit_command(1, {"t": "interact_nearby"}), "E talks")
-	check(dlg.size() == 1 and dlg[0]["lines"].size() == 4 and dlg[0]["lines"][0]["name"] == "Warden Elm", "first talk = story beat")
+	check(dlg.size() == 1 and dlg[0]["lines"].size() == 5 and dlg[0]["lines"][0]["name"] == "Warden Elm", "first talk = story beat")
 	check(p.inventory.count("note_oath") == 1, "guide gives the oath note")
 	check(sim.campaign.quests.is_done(1, "meet_guide"), "meet quest done")
 	check(sim.campaign.markers_for(1).any(func(m): return m["kind"] == "ruin"), "ruin marked after talking")
@@ -749,6 +753,7 @@ func test_coop_boss() -> void:
 	settle(sim, 60 * 10)
 	check(b.state != "dormant", "fight continues while someone is alive")
 	var c := b.boss()
+	b._cancel_attack()  # step 4d: it may be underground (burrowed = cannot be hit)
 	sim.combat.hurt_creature(c, 9999999, "", 1, Vector2.ZERO)
 	for pid in [1, 2, 3]:
 		check(sim.players[pid].inventory.count("thornroot_blade") == 1, "player %d gets loot" % pid)

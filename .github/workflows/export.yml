@@ -23,6 +23,7 @@ jobs:
           godot --headless --path . --script tests/run_tests.gd
           godot --headless --path . --script tests/run_tests_4a.gd
           godot --headless --path . --script tests/run_tests_4b.gd
+          godot --headless --path . --script tests/run_tests_4d.gd
 
   export:
     needs: tests

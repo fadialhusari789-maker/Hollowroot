@@ -446,7 +446,19 @@ func _physics(c: CreatureState, def: Dictionary, dt: float) -> void:
 	var world := sim.world
 	var capturing := c.mode == "capturing"
 	var step := float(m.get("step", 0.0))
-	if m["type"] == "fly":
+	if m["type"] == "phase":
+		# Step 4d: bosses that float straight through tiles (Terraria style). No
+		# collision and no gravity; the brain (BossSystem.drive) owns all movement.
+		if capturing:
+			c.vel = Vector2.ZERO
+		elif c.stun > 0.0 and c.mode == "staggered":
+			c.vel = c.vel.move_toward(Vector2.ZERO, 600.0 * dt)
+		else:
+			c.vel = c.vel.move_toward(c.desired, float(c.abil.get("accel", m.get("accel", 400))) * dt)
+		c.pos += c.vel * dt
+		c.on_ground = false
+		c.blocked_x = false
+	elif m["type"] == "fly":
 		if capturing:
 			c.vel = Vector2.ZERO
 		elif c.stun > 0.0:

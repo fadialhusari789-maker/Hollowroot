@@ -36,6 +36,8 @@ func _on_event(ev: Dictionary) -> void:
 			fx.append({"kind": "cleanse", "pos": ev["pos"], "r": float(ev["radius"]) * 16.0, "t": 0.0, "life": 0.9})
 		"boss_slam":
 			fx.append({"kind": "slam", "pos": ev["pos"], "t": 0.0, "life": 0.6})
+		"boss_burrow", "boss_emerge":
+			fx.append({"kind": "dirt", "pos": ev["pos"], "t": 0.0, "life": 0.8, "big": ev["t"] == "boss_emerge"})
 		"spores_burned":
 			fx.append({"kind": "burn", "pos": ev["pos"], "t": 0.0, "life": 0.7})
 		"boss_defeated":
@@ -52,11 +54,13 @@ func _draw() -> void:
 		return
 	if layer == "world":
 		_draw_guide()
+		_draw_hearts()
 		if sim.campaign.boss.state == "dormant" and sim.campaign.structures.active:
 			_draw_mound()
 		return
 	for h in sim.campaign.boss.hazards:
 		_draw_hazard(h)
+	_draw_boss_eyes()
 	for id in sim.projectiles:
 		var pr: Dictionary = sim.projectiles[id]
 		if pr["kind"] == "seed":
@@ -96,7 +100,10 @@ func _draw_guide() -> void:
 
 
 func _draw_mound() -> void:
-	var c: Vector2 = sim.campaign.structures.arena_center_px()
+	# Drawn in local space and scaled up to match the (step 4d) giant Guardian.
+	var sc := float(Registry.creature_def("grove_guardian").get("art", {}).get("draw_scale", 1.0))
+	draw_set_transform(sim.campaign.structures.arena_center_px(), 0.0, Vector2(sc, sc))
+	var c := Vector2.ZERO
 	var moss := Color("#4f8a3a")
 	var bark := Color("#5b4630")
 	var breathe := sin(_t * 0.9) * 2.0
@@ -117,6 +124,7 @@ func _draw_mound() -> void:
 	draw_circle(c + Vector2(6, -18), 3.0 + k, Color(1, 0.7, 0.25, 0.5 + 0.4 * k))
 	draw_circle(c + Vector2(16, -18), 3.0 + k, Color(1, 0.7, 0.25, 0.5 + 0.4 * k))
 	_txt(c + Vector2(0, -74), "Zzz", 12, Color(1, 1, 1, 0.5 + 0.3 * k))
+	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 
 
 # --------------------------------------------------------------------- fx
@@ -134,6 +142,39 @@ func _draw_hazard(h: Dictionary) -> void:
 			var r: Rect2 = h["rect"]
 			draw_rect(r, _warn_col(h))
 			draw_rect(r, Color(1, 0.6, 0.2, 0.8), false, 2.0)
+			if h.get("column", false):
+				# Burrow: it is about to burst up here.
+				for i in 3:
+					var ay := r.end.y - 20.0 - i * 34.0 - fposmod(_t * 60.0, 34.0)
+					var ax := r.get_center().x
+					draw_colored_polygon(PackedVector2Array([Vector2(ax - 12, ay + 10), Vector2(ax, ay - 4), Vector2(ax + 12, ay + 10)]), Color(1, 0.8, 0.3, 0.8))
+				_txt(Vector2(r.get_center().x, r.position.y - 6), "MOVE!", 14, Color(1, 0.85, 0.4))
+		"warn_line":
+			# Charge: the lane it will ram through (walls do not stop it).
+			var d: Vector2 = h["dir"]
+			var n := Vector2(-d.y, d.x) * float(h["w"]) * 0.5
+			var a0: Vector2 = h["from"]
+			var a1: Vector2 = a0 + d * float(h["len"])
+			var wc := _warn_col(h)
+			draw_colored_polygon(PackedVector2Array([a0 + n, a1 + n, a1 - n, a0 - n]), Color(wc.r, wc.g, wc.b, wc.a * 0.8))
+			draw_line(a0 + n, a1 + n, Color(1, 0.6, 0.2, 0.9), 2.0)
+			draw_line(a0 - n, a1 - n, Color(1, 0.6, 0.2, 0.9), 2.0)
+			for i in 4:
+				var f := fposmod(_t * 1.6 + i * 0.25, 1.0)
+				var cp := a0 + d * float(h["len"]) * f
+				draw_polyline(PackedVector2Array([cp - d * 14.0 + n * 0.5, cp, cp - d * 14.0 - n * 0.5]), Color(1, 0.85, 0.4, 0.9), 3.0)
+		"rumble":
+			# Burrow: cracks and dust that follow you on the surface.
+			var x0 := float(h["x"])
+			var gy0 := float(h["ground"])
+			var w0 := float(h["w"])
+			var shake := sin(_t * 40.0) * (3.0 if h.get("lock", false) else 1.5)
+			for i in 6:
+				var cx0 := x0 - w0 * 0.5 + (i + 0.5) * w0 / 6.0 + shake
+				draw_line(Vector2(cx0, gy0), Vector2(cx0 + 6 - (i % 2) * 12, gy0 - 5), Color(0.25, 0.17, 0.1), 2.0)
+				var hop := absf(sin(_t * 9.0 + i * 1.7)) * 10.0
+				draw_circle(Vector2(cx0, gy0 - 3 - hop), 2.5, Color(0.5, 0.38, 0.25, 0.85))
+			draw_line(Vector2(x0 - w0 * 0.5, gy0 - 1), Vector2(x0 + w0 * 0.5, gy0 - 1), Color(1, 0.6, 0.2, 0.55), 2.0)
 		"warn_band":
 			var r2: Rect2 = h["rect"]
 			draw_rect(r2, _warn_col(h))
@@ -218,6 +259,13 @@ func _draw_fx(e: Dictionary) -> void:
 				draw_circle(pos + Vector2(cos(a), sin(a)) * r * 0.8, 3.0 * (1.0 - k), Color(1, 0.95, 0.6))
 		"slam":
 			draw_arc(pos, 30.0 + 120.0 * k, PI, TAU, 24, Color(1, 0.75, 0.35, 0.8 * (1.0 - k)), 4.0)
+		"dirt":
+			var nb := 14 if e.get("big", false) else 8
+			for i in nb:
+				var a4 := PI + PI * (float(i) + 0.5) / float(nb)
+				var sp4 := (160.0 if e.get("big", false) else 90.0) * k
+				var dp := pos + Vector2(cos(a4) * sp4, sin(a4) * sp4 + 160.0 * k * k)
+				draw_circle(dp, 4.0 * (1.0 - k) + 1.0, Color(0.45, 0.32, 0.2, 1.0 - k))
 		"burn":
 			for i in 8:
 				var a2 := i * TAU / 8.0
@@ -254,3 +302,33 @@ func _txt(pos: Vector2, text: String, size: int, col: Color) -> void:
 	var w := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x
 	draw_string_outline(font, pos - Vector2(w * 0.5, 0), text, HORIZONTAL_ALIGNMENT_LEFT, -1, size, 3, Color(0, 0, 0, col.a))
 	draw_string(font, pos - Vector2(w * 0.5, 0), text, HORIZONTAL_ALIGNMENT_LEFT, -1, size, col)
+
+
+## Step 4d: the Guardian phases through walls and can be deep in the dark, so its
+## eyes are drawn above the light layer and always show where it is.
+func _draw_boss_eyes() -> void:
+	var b = sim.campaign.boss
+	var c: CreatureState = b.boss()
+	if c == null or c.abil.has("hidden"):
+		return
+	var sc := float(c.def().get("art", {}).get("draw_scale", 1.0))
+	var f := float(c.facing)
+	var k := 0.6 + 0.4 * sin(_t * 4.0)
+	var inside := sim.world.is_solid(floori(c.center().x / 16.0), floori(c.center().y / 16.0))
+	for ex in [4.5, 12.5]:
+		var ep := c.center() + Vector2(ex * f * sc, -48.0 * sc)
+		draw_circle(ep, 7.0 * k, Color(1, 0.75, 0.3, 0.25))
+		draw_rect(Rect2(ep.x - 2.5 * sc, ep.y - 1.5 * sc, 5.0 * sc, 3.0 * sc), Color(1, 0.85, 0.45, 0.9 if inside else 0.55))
+	if inside:
+		# Inside the ground: a faint outline so you can track it through the wall.
+		draw_rect(b.core_rect(c), Color(1, 0.7, 0.3, 0.25 + 0.15 * k), false, 2.0)
+
+
+## Step 4d: a living Blight Heart beats (dark violet aura + ring) so it reads as a
+## creature-like thing to burn, not as ore to mine.
+func _draw_hearts() -> void:
+	for h in sim.campaign.blight.living_hearts():
+		var c: Vector2 = sim.campaign.blight.heart_px(h)
+		var beat := pow(maxf(0.0, sin(_t * 3.2 + float(h["x"]))), 6.0)
+		draw_circle(c, 22.0 + 6.0 * beat, Color(0.45, 0.25, 0.6, 0.16 + 0.12 * beat))
+		draw_arc(c, 12.0 + 4.0 * beat, 0, TAU, 24, Color(0.75, 0.45, 1.0, 0.5 + 0.4 * beat), 2.0)

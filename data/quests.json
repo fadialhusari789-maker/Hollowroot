@@ -148,7 +148,7 @@
       "id": "push_blight",
       "title": "Push Back the Blight",
       "short": "Cleanse a Blight Heart",
-      "text": "The Blight is spreading. Use a Heartwood Ember on a Blight Heart.",
+      "text": "Beating the Guardian woke the Blight. Three Blight Hearts (marked on your map) slowly turn the ground around them into grey roots. Grey roots slow you, and monsters near a heart come out Hollowed (tougher, can't be captured). Hold a Heartwood Ember and click a heart to burn it out.",
       "goal": {
         "type": "event",
         "event": "heart_cleansed",

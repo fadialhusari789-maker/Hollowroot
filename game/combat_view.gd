@@ -258,6 +258,8 @@ func _pose_of(c: CreatureState) -> Dictionary:
 
 
 func _draw_creature(c: CreatureState) -> void:
+	if c.abil.has("hidden"):
+		return  # a burrowed boss: StoryView draws the rumble on the surface instead
 	var def := c.def()
 	var center := c.center()
 	var captured_scale := 1.0

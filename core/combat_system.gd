@@ -520,8 +520,8 @@ func remove_creature(id: int, reason: String) -> void:
 
 
 func hurt_creature(c: CreatureState, base: float, element: String, src_pid: int, kb: Vector2) -> int:
-	if c.mode == "capturing" or c.hp <= 0:
-		return 0
+	if c.mode == "capturing" or c.hp <= 0 or c.abil.has("hidden"):
+		return 0  # hidden = a boss deep underground (step 4d burrow)
 	if c.owner_pid != 0 and c.iframes > 0.0:
 		return 0
 	var def := c.def()
