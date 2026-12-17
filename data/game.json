@@ -46,7 +46,7 @@
   ],
   "lighting": {
     "air_decay": 0.885,
-    "solid_decay": 0.58,
+    "solid_decay": 0.68,
     "gamma": 1.3,
     "min_light": 0.012
   },

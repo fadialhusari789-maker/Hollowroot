@@ -17,6 +17,9 @@ var world_view: WorldView
 var light_view: LightView
 var sky_view: SkyView
 var overlay: WorldOverlay
+var creature_view: CombatView
+var fx_view: CombatView
+var shake := 0.0
 var hud: Hud
 var touch: TouchControls
 var collector := InputCollector.new()
@@ -34,7 +37,7 @@ func _ready() -> void:
 	Registry.ensure_loaded()
 	InputBindings.apply()
 	_parse_args()
-	DisplayServer.window_set_title("Hollowroot - demo (step 1)")
+	DisplayServer.window_set_title("Hollowroot - demo (step 2)")
 
 	var save := {}
 	if _use_saves and not opts.has("new"):
@@ -61,12 +64,19 @@ func _ready() -> void:
 	var players_node := Node2D.new()
 	players_node.name = "Players"
 	world_root.add_child(players_node)
+	creature_view = CombatView.new()
+	world_root.add_child(creature_view)
+	creature_view.setup(sim, LOCAL_PID, "creatures")
 	overlay = WorldOverlay.new()
 	world_root.add_child(overlay)
 	overlay.setup(sim, LOCAL_PID)
 	light_view = LightView.new()
 	world_root.add_child(light_view)
 	light_view.setup(sim)
+	fx_view = CombatView.new()
+	world_root.add_child(fx_view)
+	fx_view.setup(sim, LOCAL_PID, "fx")
+	sim.damage_dealt.connect(_on_damage)
 	camera = Camera2D.new()
 	camera.limit_left = 0
 	camera.limit_right = sim.world.width * T
@@ -161,6 +171,8 @@ func _physics_process(delta: float) -> void:
 		var k_y := 1.0 - exp(-delta * 9.0)
 		_cam_pos = Vector2(lerpf(_cam_pos.x, target.x, k_x), lerpf(_cam_pos.y, target.y, k_y))
 		camera.position = _cam_pos
+	shake = maxf(0.0, shake - delta * 14.0)
+	camera.offset = Vector2(randf_range(-1, 1), randf_range(-1, 1)) * shake if shake > 0.05 else Vector2.ZERO
 
 
 func _process(delta: float) -> void:
@@ -209,6 +221,10 @@ func _input(event: InputEvent) -> void:
 		_set_zoom(zoom + 0.25)
 	elif event.is_action_pressed("zoom_out"):
 		_set_zoom(zoom - 0.25)
+	elif event.is_action_pressed("summon_toggle"):
+		_send_command({"t": "summon_toggle"})
+	elif event.is_action_pressed("monster_next"):
+		_send_command({"t": "cycle_monster"})
 	elif event.is_action_pressed("hotbar_next"):
 		_cycle_slot(1)
 	elif event.is_action_pressed("hotbar_prev"):
@@ -217,6 +233,15 @@ func _input(event: InputEvent) -> void:
 		for i in 10:
 			if event.is_action_pressed("slot_%d" % (i + 1)):
 				_send_command({"t": "select_slot", "slot": i})
+
+
+func _on_damage(info: Dictionary) -> void:
+	var feel: Dictionary = Registry.combat["feel"]
+	if info["target"] == "player" and int(info["id"]) == LOCAL_PID:
+		shake = maxf(shake, float(feel["shake_on_hurt"]))
+		hud.flash_hurt()
+	elif int(info.get("src_pid", 0)) == LOCAL_PID and int(info["amount"]) > 0:
+		shake = maxf(shake, float(feel["shake_on_hit"]))
 
 
 func _cycle_slot(dir: int) -> void:

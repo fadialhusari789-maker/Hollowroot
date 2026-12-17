@@ -1,4 +1,4 @@
-# Hollowroot architecture (step 1)
+# Hollowroot architecture (steps 1 and 2)
 
 Goal: the demo is the foundation of the full game. Nothing here should need a rewrite to add monsters, biomes, bosses or online co-op.
 
@@ -30,6 +30,15 @@ tests/ tools/      headless test suite, screenshot + input drivers
   * **Client** runs no rules. It sends its `InputCollector` dictionary and HUD commands to the host (the seam is `main.gd::_send_command` and the `submit_input` call in `_physics_process`) and feeds the same views from received events. Late joiners get seed + edit list (`WorldData.edits_to_array()`), which regenerates the identical world.
 * Per-player state (inventory, selected slot, mining progress, input) lives in `PlayerState`; the world never references "the" player.
 * All world changes go through `WorldData.set_tile`, called only from `Simulation`, which announces them; there is no other write path.
+
+## Step 2: combat, creatures, capture (all in core/, no nodes)
+
+* `data/creatures.json` defines every monster (size, hp, `move.type` walk/hop/fly, `attack.type` contact/breath, `capture` {threshold, base, max}, element `resist`, loot `drops`, `spawn` rules, placeholder `art`). `data/combat.json` holds elements (fire burn), party size, ally behaviour, spawn tuning and view feel. Weapons, spells, charms and heals are ordinary items with a `weapon` / `spell` / `capture` / `heal` block in `items.json`; the player's HP/MP/iframes are in `player.json`. Adding a monster or weapon is data only (new art kinds or attack types need a few lines of code).
+* `Combat` (core/combat.gd) is pure maths: damage, element multipliers, capture chance. `CombatSystem` owns creatures, projectiles, party, capture, spawning and player damage; `CreatureAI` is the brains and body physics. The `Simulation` owns one `CombatSystem` and re-emits its signals (`damage_dealt`, `creature_*`, `capture_*`, `party_changed`, `player_died`, `notice`...), so a network host forwards the same events a local view consumes.
+* Everything is an input or a command: the primary button (`submit_input`) swings, casts, throws, heals or toggles a summon depending on the held item; `summon_toggle` and `cycle_monster` are commands. Every creature has `owner_pid` (0 = wild). A player's monsters live in `PlayerState.party` ({uid, kind, hp, hp_max}); a hotbar `monster_token` item points at a party uid. Summoning spawns an owned creature whose HP is mirrored into the party record, so recall/faint/save all agree.
+* Wild creatures are not saved; the party, stats and tokens are. Creatures far from every player are removed; chunks that are not loaded freeze their creatures instead of generating terrain.
+* Views: `CombatView` (two instances: creatures and fx), `CreatureArt` (placeholder drawings), HUD (player bars, minimap, tracker, monster slot, notices). They read state and signals only.
+* Co-op notes for step 5: per-player HP/MP/party/hotbar already exist, hurt/knockback/death/respawn are per player, monsters follow their owner, and capture rolls use the simulation RNG (the host decides). Not yet done: creature snapshots for clients (`CreatureState.to_snapshot()` is the starting point), projectile interpolation, and client-side prediction.
 
 ## Known limits / next steps
 

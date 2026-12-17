@@ -167,6 +167,35 @@ func _run() -> void:
 	ok(p.inventory.get_stack(1) == torch_stack, "drag from inventory back into the hotbar")
 	_key(KEY_TAB, true)
 	_key(KEY_TAB, false)
+	# 6b. combat through the real input path: sword swing, Q summons a monster
+	for id in sim.creatures.keys():
+		sim.combat.remove_creature(id, "check")
+	var slime := sim.combat.spawn_creature("slime", Vector2(p.center().x + 30.0, p.pos.y + p.size.y - 17.0))
+	_key(KEY_4, true)
+	_key(KEY_4, false)
+	await _physics(3)
+	var spos := _world_to_screen(slime.center())
+	_mouse_move(spos)
+	_mouse_btn(spos, MOUSE_BUTTON_LEFT, true)
+	await _physics(25)
+	_mouse_btn(spos, MOUSE_BUTTON_LEFT, false)
+	await _physics(3)
+	ok(slime.hp < 24 or not sim.creatures.has(slime.id), "LMB with the sword hurts a monster (hp %d)" % slime.hp)
+	p.party.append({"uid": 5, "kind": "ember_fox", "hp": 40, "hp_max": 40})
+	p.active_uid = 5
+	_key(KEY_Q, true)
+	_key(KEY_Q, false)
+	await _physics(3)
+	ok(p.summoned_id != 0, "Q key summons the active monster")
+	_key(KEY_Q, true)
+	_key(KEY_Q, false)
+	await _physics(3)
+	ok(p.summoned_id == 0, "Q key recalls it")
+	for id in sim.creatures.keys():
+		sim.combat.remove_creature(id, "check")
+	_key(KEY_1, true)
+	_key(KEY_1, false)
+	await _physics(2)
 	# 7. touch: first touch activates touch controls; hold right arrow
 	var vs := get_viewport().get_visible_rect().size
 	main.touch.active = false

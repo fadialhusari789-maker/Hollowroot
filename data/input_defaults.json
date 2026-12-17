@@ -75,5 +75,11 @@
  ],
  "debug_day": [
   "key:F5"
+ ],
+ "summon_toggle": [
+  "key:Q"
+ ],
+ "monster_next": [
+  "key:R"
  ]
 }
