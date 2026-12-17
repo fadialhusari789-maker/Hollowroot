@@ -16,6 +16,8 @@ static var items: Dictionary = {}
 static var worldgen: Dictionary = {}
 static var player: Dictionary = {}
 static var game: Dictionary = {}
+static var combat: Dictionary = {}
+static var creatures: Dictionary = {}  # id -> creature definition (data/creatures.json)
 
 # Flat lookup tables indexed by numeric tile id (hot paths: physics, lighting).
 static var solid := PackedByteArray()
@@ -34,6 +36,7 @@ static func reload() -> void:
 	tiles.clear()
 	tile_index.clear()
 	items.clear()
+	creatures.clear()
 	var tdata: Dictionary = _read_json("tiles.json")
 	for t in tdata.get("tiles", []):
 		tile_index[t["id"]] = tiles.size()
@@ -45,6 +48,9 @@ static func reload() -> void:
 	worldgen = _read_json("worldgen.json")
 	player = _read_json("player.json")
 	game = _read_json("game.json")
+	combat = _read_json("combat.json")
+	for c in _read_json("creatures.json").get("creatures", []):
+		creatures[c["id"]] = c
 	solid.resize(tiles.size())
 	light_emit.resize(tiles.size())
 	hardness.resize(tiles.size())
@@ -76,6 +82,11 @@ static func tile_def(id: int) -> Dictionary:
 static func item_def(id: String) -> Dictionary:
 	ensure_loaded()
 	return items.get(id, {})
+
+
+static func creature_def(id: String) -> Dictionary:
+	ensure_loaded()
+	return creatures.get(id, {})
 
 
 static func _read_json(file: String) -> Dictionary:

@@ -32,6 +32,31 @@ var place_cooldown := 0.0
 var swing_time := 0.0
 var spawn_pos := Vector2.ZERO
 
+# Combat (step 2).
+var hp := 100
+var hp_max := 100
+var mp := 40.0
+var mp_max := 40
+var iframes := 0.0  # invulnerability after being hit / respawn
+var knock_time := 0.0  # while > 0 the player cannot steer (knocked back)
+var dead := false
+var respawn_timer := 0.0
+var hp_regen_delay := 0.0
+var mp_regen_delay := 0.0
+var primary_prev := false
+var attack_cd := 0.0
+var use_cd := 0.0
+var swing_total := 0.0
+var swing_kind := ""  # "melee", "cast", "throw" while swing_time > 0 (view)
+var swing_dir := Vector2.RIGHT
+var swing_weapon: Dictionary = {}
+var hp_acc := 0.0
+var swing_hits: Array = []  # creature ids already hit by the current swing
+var party: Array = []  # [{uid, kind, hp, hp_max}] owned monsters
+var active_uid := 0  # monster the HUD/heal/summon hotkey refers to
+var summoned_id := 0  # creature entity id of the summoned monster, 0 = none
+var stats := {"kills": 0, "captures": 0, "deaths": 0}
+
 
 func center() -> Vector2:
 	return pos + size * 0.5

@@ -26,7 +26,7 @@ static func write(sim: Simulation) -> bool:
 	var players := []
 	for pid in sim.players:
 		var p: PlayerState = sim.players[pid]
-		players.append({"id": pid, "pos": [p.pos.x, p.pos.y], "inv": p.inventory.to_array(), "sel": p.selected_slot})
+		players.append({"id": pid, "pos": [p.pos.x, p.pos.y], "inv": p.inventory.to_array(), "sel": p.selected_slot, "party": p.party.duplicate(true), "active": p.active_uid, "stats": p.stats})
 	var d := {
 		"v": VERSION,
 		"seed": sim.world.seed_value,
@@ -43,9 +43,13 @@ static func write(sim: Simulation) -> bool:
 	return true
 
 
-static func apply_player(save: Dictionary, p: PlayerState) -> void:
+static func apply_player(save: Dictionary, p: PlayerState, sim: Simulation = null) -> void:
 	for sp in save.get("players", []):
 		if int(sp["id"]) == p.id:
 			# Position is deliberately NOT restored: you always restart at the spawn point.
 			p.inventory.from_array(sp["inv"])
 			p.selected_slot = int(sp.get("sel", 0))
+			if sim != null:
+				sim.combat.restore_party(p, sp.get("party", []), int(sp.get("active", 0)))
+			for k in sp.get("stats", {}):
+				p.stats[k] = int(sp["stats"][k])

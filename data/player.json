@@ -9,8 +9,8 @@
   "air_accel": 900,
   "air_friction": 220,
   "gravity": 1100,
-  "fall_gravity_mult": 1.0,
-  "terminal_velocity": 560,
+  "fall_gravity_mult": 1.45,
+  "terminal_velocity": 650,
   "jump_speed": 300,
   "coyote_time": 0.1,
   "jump_buffer": 0.12,
@@ -23,5 +23,16 @@
   "drop_despawn": 300,
   "mine_decay_per_second": 1.5,
   "jump_hold_time": 0.16,
-  "reach": 6.0
+  "reach": 6.0,
+  "hp": 100,
+  "mp": 40,
+  "mp_regen": 5.0,
+  "mp_regen_delay": 0.9,
+  "hp_regen": 1.2,
+  "hp_regen_delay": 6.0,
+  "iframes": 0.9,
+  "knock_time": 0.22,
+  "respawn_time": 3.0,
+  "respawn_iframes": 2.0,
+  "hurt_knock_up": 150
 }

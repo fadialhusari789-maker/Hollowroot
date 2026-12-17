@@ -34,8 +34,13 @@ func _process(_delta: float) -> void:
 
 
 func _draw() -> void:
-	if state == null:
+	if state == null or state.dead:
 		return
+	# Blink while invulnerable after a hit.
+	if state.iframes > 0.0 and int(Time.get_ticks_msec() / 70) % 2 == 0:
+		modulate.a = 0.35
+	else:
+		modulate.a = 1.0
 	var f := float(state.facing)
 	var skin := Color("#f1c27d")
 	var hair := Color("#4a2e17")
@@ -70,7 +75,15 @@ func _draw() -> void:
 	var shoulder := Vector2(0, -hh + 14)
 	var using := state.swing_time > 0.0
 	var arm_dir := Vector2(0.18 * f, 1.0).normalized()
-	if using:
+	var melee := using and state.swing_kind == "melee" and item.has("weapon")
+	if melee:
+		var w: Dictionary = item["weapon"]
+		var prog := 1.0 - state.swing_time / maxf(state.swing_total, 0.001)
+		var half := deg_to_rad(float(w.get("arc_deg", 100)) * 0.5)
+		arm_dir = Vector2.from_angle(state.swing_dir.angle() + f * lerpf(-half, half, prog))
+	elif using and state.swing_kind in ["cast", "throw"]:
+		arm_dir = state.swing_dir
+	elif using and state.swing_kind == "":
 		var to_aim: Vector2 = (state.input["aim"] as Vector2) - (position + shoulder * sc)
 		if to_aim.length() < 1.0:
 			to_aim = Vector2(f, 0)
@@ -82,7 +95,24 @@ func _draw() -> void:
 	draw_circle(hand, 2.2, skin)
 	if not item.is_empty():
 		var col := Color(String(item.get("color", "#ffffff")))
-		if item.has("tool"):
+		if item.has("weapon"):
+			var dir := arm_dir if using else Vector2(f * 0.55, -0.85).normalized()
+			var perp := Vector2(-dir.y, dir.x)
+			var base := hand + dir * 2.0
+			var tip := hand + dir * (float(item["weapon"].get("reach", 36)) * 0.55)
+			draw_line(hand - dir * 4.0, base, Color("#7a5230"), 2.5)
+			draw_line(base - perp * 4.0, base + perp * 4.0, Color("#b98a4a"), 2.0)
+			draw_line(base, tip, col.lightened(0.25), 3.0)
+			draw_line(base, tip, Color(1, 1, 1, 0.5), 1.0)
+		elif item.has("spell"):
+			var dir2 := arm_dir if using else Vector2(f * 0.5, -0.85).normalized()
+			var tip2 := hand + dir2 * 16.0
+			draw_line(hand - dir2 * 6.0, tip2, Color("#7a5230"), 2.5)
+			draw_circle(tip2, 3.5 + (1.5 if using else 0.0), Color(1, 0.55, 0.15, 0.9))
+			draw_circle(tip2, 1.8, Color(1, 0.95, 0.6))
+		elif item.has("monster"):
+			pass
+		elif item.has("tool"):
 			var dir := arm_dir if using else Vector2(f * 0.6, -0.8).normalized()
 			var tip := hand + dir * 11.0
 			draw_line(hand - dir * 3.0, tip, Color("#7a5230"), 2.5)

@@ -47,6 +47,24 @@ func add(id: String, n: int) -> int:
 	return maxi(n, 0)
 
 
+## Puts a whole stack dictionary (e.g. a monster token with extra fields) into the
+## first empty slot, hotbar first. Returns the slot, or -1 if full.
+func add_stack(stack: Dictionary) -> int:
+	for i in slots.size():
+		if slots[i].is_empty():
+			slots[i] = stack.duplicate(true)
+			return i
+	return -1
+
+
+## Slot holding the monster token for party member `uid`, or -1.
+func find_monster(uid: int) -> int:
+	for i in slots.size():
+		if not slots[i].is_empty() and slots[i].get("mon", 0) == uid and slots[i]["id"] == "monster_token":
+			return i
+	return -1
+
+
 func can_add(id: String, n: int) -> int:
 	## How many of n would fit.
 	var cap := max_stack(id)

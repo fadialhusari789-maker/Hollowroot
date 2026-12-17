@@ -52,6 +52,90 @@
       "max_stack": 999,
       "color": "#ffb23a",
       "places": "torch"
+    },
+    {
+      "id": "copper_sword",
+      "name": "Copper Sword",
+      "max_stack": 1,
+      "color": "#d9a066",
+      "weapon": {
+        "type": "melee",
+        "damage": 12,
+        "knockback": 190,
+        "cooldown": 0.4,
+        "duration": 0.26,
+        "hit_start": 0.3,
+        "reach": 38,
+        "arc_deg": 110
+      }
+    },
+    {
+      "id": "ember_staff",
+      "name": "Ember Staff",
+      "max_stack": 1,
+      "color": "#ff8a2a",
+      "spell": {
+        "mana": 6,
+        "damage": 14,
+        "speed": 340,
+        "cooldown": 0.38,
+        "element": "fire",
+        "ttl": 1.1,
+        "radius": 5,
+        "knockback": 90
+      }
+    },
+    {
+      "id": "seed_charm",
+      "name": "Seed Charm",
+      "max_stack": 99,
+      "color": "#5fd06a",
+      "capture": {
+        "power": 1.0,
+        "speed": 330,
+        "cooldown": 0.55
+      }
+    },
+    {
+      "id": "sap_salve",
+      "name": "Sap Salve",
+      "max_stack": 99,
+      "color": "#e8c84a",
+      "heal": {
+        "target": "monster",
+        "amount": 40,
+        "cooldown": 0.6
+      }
+    },
+    {
+      "id": "glow_berry",
+      "name": "Glow Berry",
+      "max_stack": 99,
+      "color": "#c05adf",
+      "heal": {
+        "target": "self",
+        "amount": 25,
+        "cooldown": 0.8
+      }
+    },
+    {
+      "id": "monster_token",
+      "name": "Monster",
+      "max_stack": 1,
+      "color": "#ff8a2a",
+      "monster": true
+    },
+    {
+      "id": "gel",
+      "name": "Slime Gel",
+      "max_stack": 999,
+      "color": "#6fd36f"
+    },
+    {
+      "id": "bat_wing",
+      "name": "Bat Wing",
+      "max_stack": 999,
+      "color": "#55496b"
     }
   ]
 }
