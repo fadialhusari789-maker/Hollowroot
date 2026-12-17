@@ -386,10 +386,35 @@ func fell_above(x: int, y: int, drop: bool) -> void:
 			if _tree_kind(sim.world.get_tile(n.x, n.y)) == "canopy":
 				canopy[n] = true
 				queue.append(n)
+	# The felled piece is removed from the world at once (the world stays authoritative) and
+	# becomes a falling-tree record that tilts over around the cut, then drops its wood
+	# where it lands. See Simulation.falling_trees and game/tree_fall_view.gd.
+	var parts: Array = []
 	for i in range(trunks.size() - 1, -1, -1):
-		sim._break_tile(x, trunks[i], drop)
+		parts.append(Vector2i(x, trunks[i]))
 	for c in canopy:
-		sim._break_tile(c.x, c.y, drop)
+		parts.append(c)
+	if parts.is_empty():
+		return
+	var cfg: Dictionary = Registry.game.get("tree_fall", {})
+	var tiles: Array = []
+	var loot: Array = []
+	for c in parts:
+		var tid: int = sim.world.get_tile(c.x, c.y)
+		var def := Registry.tile_def(tid)
+		tiles.append({"dx": c.x - x, "dy": c.y - y, "id": tid})
+		if drop and def.has("drops") and sim.rng.randf() <= float(def.get("drop_chance", 1.0)):
+			loot.append({"item": def["drops"], "n": int(def.get("drop_count", 1)), "dx": c.x - x, "dy": c.y - y})
+		sim.world.set_tile(c.x, c.y, 0)
+	var dir := 1 if sim.rng.randf() < 0.5 else -1
+	var height := float(trunks.size())
+	var ev := {
+		"id": sim.next_fall_id(), "x": x, "y": y, "dir": dir, "age": 0.0,
+		"dur": float(cfg.get("base_seconds", 0.9)) + height * float(cfg.get("per_tile_seconds", 0.05)),
+		"tiles": tiles, "loot": loot,
+	}
+	sim.falling_trees[ev["id"]] = ev
+	sim.tree_fell.emit(ev)
 
 
 static func _tree_kind(id: int) -> String:

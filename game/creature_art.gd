@@ -14,7 +14,7 @@ static func _c(colors: Dictionary, key: String, flash: float) -> Color:
 ## pose, pose_p (0..1 progress of the idle quirk / reaction pose), act, shield, ridden}
 static func draw(ci: CanvasItem, art: Dictionary, s: Dictionary, pos: Vector2 = Vector2.ZERO) -> void:
 	var colors: Dictionary = art.get("colors", {})
-	var sc := float(s.get("scale", 1.0))
+	var sc := float(s.get("scale", 1.0)) * float(art.get("draw_scale", 1.0))  # draw_scale: big bosses reuse small drawings
 	if sc <= 0.01:
 		return
 	var f := float(s.get("facing", 1))

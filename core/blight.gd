@@ -91,6 +91,8 @@ func set_stage(n: int) -> bool:
 				_place_heart(hd)
 	stage = n
 	camp.emit_event({"t": "blight_stage", "stage": stage, "hearts": hearts.size()})
+	if String(cfg.get("stage_notice", "")) != "":
+		camp.emit_event({"t": "banner", "pid": 0, "text": String(cfg["stage_notice"]), "kind": "info"})
 	return true
 
 
@@ -252,7 +254,9 @@ func _update_effects() -> void:
 	var ec: Dictionary = cfg["effect"]
 	for pid in sim.players:
 		var p: PlayerState = sim.players[pid]
-		var on := not p.dead and standing_on_blight(p)
+		# Step 4d: only a WOKEN Blight (stage 1+, after the Guardian) slows you. The grey
+		# rim of the Grove arena before that is a warning sign, not a hidden debuff.
+		var on := stage >= 1 and not p.dead and standing_on_blight(p)
 		if on and not _blighted.has(pid):
 			_blighted[pid] = true
 			for m in ec["modifiers"]:

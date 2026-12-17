@@ -76,7 +76,7 @@ static func _make_tile(def: Dictionary, id: int, variant: int) -> Image:
 			var f := 1.0 + rng.randf_range(-0.05, 0.05)
 			img.set_pixel(x, y, _shade(base, f))
 	# Speckles for texture.
-	for i in 9:
+	for i in (0 if style == "blight" or style == "heart" else 9):
 		var sx := rng.randi_range(0, T - 2)
 		var sy := rng.randi_range(0, T - 2)
 		var w := rng.randi_range(1, 2)
@@ -84,6 +84,36 @@ static func _make_tile(def: Dictionary, id: int, variant: int) -> Image:
 			for dx in rng.randi_range(1, 3):
 				if sx + dx < T and sy + dy < T:
 					img.set_pixel(sx + dx, sy + dy, speck)
+	if style == "blight" or style == "heart" or def.has("vein"):
+		# Step 4d: the Blight has thin grey-violet veins, NOT ore-like specks, so it
+		# no longer reads as "the Blight spawns ore".
+		var vein := Color(String(def.get("vein", "#8c7aa0")))
+		for i in 3:
+			var vx := float(rng.randi_range(0, T - 1))
+			var vy := float(rng.randi_range(0, T - 1))
+			var ang := rng.randf() * TAU
+			for st in 9:
+				ang += rng.randf_range(-0.7, 0.7)
+				vx += cos(ang)
+				vy += sin(ang)
+				var px := int(vx)
+				var py := int(vy)
+				if px >= 0 and px < T and py >= 0 and py < T:
+					img.set_pixel(px, py, vein)
+	if style == "heart":
+		# A Blight Heart: a dark knot with a glowing ring and core (StoryView adds a
+		# pulsing aura on top), clearly a living thing and not ore.
+		var ring := Color(String(def.get("ring_color", "#b06cff")))
+		var core := Color(String(def.get("ore_color", "#ff6a3a")))
+		for y in T:
+			for x in T:
+				var d := Vector2(x - 7.5, y - 7.5).length()
+				if d < 2.6:
+					img.set_pixel(x, y, core.lerp(Color.WHITE, 0.25 if d < 1.2 else 0.0))
+				elif d < 4.0:
+					img.set_pixel(x, y, _shade(base, 0.55))
+				elif d < 5.4:
+					img.set_pixel(x, y, ring)
 	if style == "ore":
 		var ore := Color(String(def.get("ore_color", "#ffffff")))
 		for i in 5:
@@ -256,7 +286,24 @@ static func object_image(kind: String, state: String) -> Image:
 				img.fill_rect(Rect2i(0, 0, 3, h), wood_d)
 				img.fill_rect(Rect2i(0, 0, 3, 2), wood)
 		_:
-			img.fill_rect(Rect2i(1, 1, w - 2, h - 2), wood)
+			# Generic furniture (step 4c): a panel in the object's own "color" with a light top edge.
+			var gc := Color(String(def.get("color", "#a8763a")))
+			img.fill_rect(Rect2i(1, 1, w - 2, h - 2), gc)
+			img.fill_rect(Rect2i(1, 1, w - 2, 2), gc.lightened(0.3))
+			img.fill_rect(Rect2i(1, h - 3, w - 2, 2), gc.darkened(0.3))
+			img.fill_rect(Rect2i(1, 1, 2, h - 2), gc.darkened(0.15))
+			if def.has("glow"):
+				var gl := Color(String(def["glow"]))
+				img.fill_rect(Rect2i(w / 2 - 2, h / 3, 4, 4), gl)
+				img.fill_rect(Rect2i(w / 2 - 1, h / 3 - 1, 2, 6), gl.lightened(0.4))
+	if def.has("tint"):
+		# Recolour a base art (a stone table is the wood table with a grey tint, and so on).
+		var tc := Color(String(def["tint"]))
+		for yy in h:
+			for xx in w:
+				var px := img.get_pixel(xx, yy)
+				if px.a > 0.0:
+					img.set_pixel(xx, yy, Color(px.r * tc.r, px.g * tc.g, px.b * tc.b, px.a))
 	_obj_images[key] = img
 	return img
 

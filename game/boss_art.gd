@@ -31,13 +31,18 @@ static func guardian(ci: CanvasItem, col: Dictionary, s: Dictionary) -> void:
 	if mode == "intro":
 		rise = clampf(1.0 - fposmod(t, 10.0) * 0.6, 0.0, 1.0) * 40.0
 	var y0 := kneel + rise
-	# Legs: two stumpy root legs.
-	var step := sin(t * 3.0) * 3.0 if absf(float(s.get("vel", Vector2.ZERO).x)) > 5.0 else 0.0
-	_poly(ci, [Vector2(-30, 30 + y0), Vector2(-14, 30 + y0), Vector2(-12 + step, 52), Vector2(-34 + step, 52)], dark)
-	_poly(ci, [Vector2(10, 30 + y0), Vector2(28, 30 + y0), Vector2(32 - step, 52), Vector2(8 - step, 52)], dark)
-	for i in 4:
-		ci.draw_line(Vector2(-34 + i * 6 + step, 52), Vector2(-40 + i * 8 + step, 54), dark, 2.0)
-		ci.draw_line(Vector2(10 + i * 6 - step, 52), Vector2(6 + i * 8 - step, 54), dark, 2.0)
+	# Step 4d: it floats, so the legs are a skirt of trailing roots that sway and
+	# stream behind it when it moves fast (it passes through the ground and walls).
+	var vel: Vector2 = s.get("vel", Vector2.ZERO)
+	var drag := Vector2(clampf(-vel.x * 0.04, -16.0, 16.0), clampf(-vel.y * 0.03, -10.0, 8.0))
+	for i in 7:
+		var rx := -30.0 + i * 10.0
+		var sway := sin(t * 2.4 + i * 1.3) * 4.0
+		var a0 := Vector2(rx, 30 + y0)
+		var a1 := Vector2(rx + sway * 0.5 + drag.x * 0.5, 42 + y0 + drag.y * 0.5)
+		var a2 := Vector2(rx + sway + drag.x, 54 + (i % 3) * 3 + drag.y)
+		ci.draw_polyline(PackedVector2Array([a0, a1, a2]), dark, 5.0 - (i % 2))
+		ci.draw_circle(a2, 1.6, Color(glow.r, glow.g, glow.b, 0.5) if ph >= 1 else dark)
 	# Trunk body.
 	var top := -34.0 + y0 + breathe
 	_poly(ci, [Vector2(-34, 34 + y0), Vector2(-38, -4 + y0), Vector2(-28, top), Vector2(26, top), Vector2(36, -4 + y0), Vector2(32, 34 + y0)], bark)
@@ -90,6 +95,12 @@ static func guardian(ci: CanvasItem, col: Dictionary, s: Dictionary) -> void:
 	elif mode == "exposed" or mode == "staggered":
 		arm_r_end = Vector2(40, 48)
 		arm_l_end = Vector2(-40, 48)
+	elif act == "charge":
+		arm_r_end = Vector2(62, -6 + y0)  # rams head-first, arms forward
+		arm_l_end = Vector2(56, 10 + y0)
+	elif wind and act == "burrow":
+		arm_r_end = Vector2(30, 56)
+		arm_l_end = Vector2(-30, 56)
 	for side in [[Vector2(30, -18 + y0), arm_r_end], [Vector2(-30, -18 + y0), arm_l_end]]:
 		var a: Vector2 = side[0]
 		var b: Vector2 = side[1]

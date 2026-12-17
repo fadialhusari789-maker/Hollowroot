@@ -1,0 +1,464 @@
+{
+ "objects": [
+  {
+   "id": "alchemy_table",
+   "name": "Alchemy Table",
+   "size": [
+    3,
+    2
+   ],
+   "item": "alchemy_table",
+   "hardness": 0.5,
+   "support": "floor",
+   "art": "table",
+   "states": {
+    "idle": {}
+   },
+   "station": "alchemy_table",
+   "tint": "#9fe8c8"
+  },
+  {
+   "id": "cooking_pot",
+   "name": "Cooking Pot",
+   "size": [
+    2,
+    2
+   ],
+   "item": "cooking_pot",
+   "hardness": 0.5,
+   "support": "floor",
+   "art": "furnace",
+   "states": {
+    "idle": {
+     "light": 6
+    }
+   },
+   "station": "cooking_pot",
+   "tint": "#c8b0a0"
+  },
+  {
+   "id": "sawmill",
+   "name": "Sawmill",
+   "size": [
+    3,
+    2
+   ],
+   "item": "sawmill",
+   "hardness": 0.5,
+   "support": "floor",
+   "art": "workbench",
+   "states": {
+    "idle": {}
+   },
+   "station": "sawmill",
+   "tint": "#d0b090"
+  },
+  {
+   "id": "iron_chest",
+   "name": "Iron Chest",
+   "size": [
+    2,
+    2
+   ],
+   "item": "iron_chest",
+   "hardness": 0.9,
+   "support": "floor",
+   "art": "chest",
+   "states": {
+    "idle": {}
+   },
+   "interact": "chest",
+   "tint": "#b8c0d0"
+  },
+  {
+   "id": "gold_chest",
+   "name": "Gold Chest",
+   "size": [
+    2,
+    2
+   ],
+   "item": "gold_chest",
+   "hardness": 1.0,
+   "support": "floor",
+   "art": "chest",
+   "states": {
+    "idle": {}
+   },
+   "interact": "chest",
+   "tint": "#ffe88a"
+  },
+  {
+   "id": "mushroom_chest",
+   "name": "Glowcap Chest",
+   "size": [
+    2,
+    2
+   ],
+   "item": "mushroom_chest",
+   "hardness": 0.5,
+   "support": "floor",
+   "art": "chest",
+   "states": {
+    "idle": {}
+   },
+   "interact": "chest",
+   "tint": "#9fe8d8"
+  },
+  {
+   "id": "iron_door",
+   "name": "Iron Door",
+   "size": [
+    1,
+    3
+   ],
+   "item": "iron_door",
+   "hardness": 0.9,
+   "support": "floor",
+   "art": "door",
+   "states": {
+    "closed": {
+     "solid": true
+    },
+    "open": {
+     "solid": false
+    }
+   },
+   "interact": "door",
+   "tint": "#b0b8c8"
+  },
+  {
+   "id": "gold_door",
+   "name": "Gold Door",
+   "size": [
+    1,
+    3
+   ],
+   "item": "gold_door",
+   "hardness": 1.0,
+   "support": "floor",
+   "art": "door",
+   "states": {
+    "closed": {
+     "solid": true
+    },
+    "open": {
+     "solid": false
+    }
+   },
+   "interact": "door",
+   "tint": "#ffe070"
+  },
+  {
+   "id": "mushroom_door",
+   "name": "Glowcap Door",
+   "size": [
+    1,
+    3
+   ],
+   "item": "mushroom_door",
+   "hardness": 0.5,
+   "support": "floor",
+   "art": "door",
+   "states": {
+    "closed": {
+     "solid": true
+    },
+    "open": {
+     "solid": false
+    }
+   },
+   "interact": "door",
+   "tint": "#8fe8d8"
+  },
+  {
+   "id": "stone_table",
+   "name": "Stone Table",
+   "size": [
+    3,
+    2
+   ],
+   "item": "stone_table",
+   "hardness": 0.5,
+   "support": "floor",
+   "art": "table",
+   "states": {
+    "idle": {}
+   },
+   "tint": "#a0a4b0"
+  },
+  {
+   "id": "mushroom_table",
+   "name": "Glowcap Table",
+   "size": [
+    3,
+    2
+   ],
+   "item": "mushroom_table",
+   "hardness": 0.5,
+   "support": "floor",
+   "art": "table",
+   "states": {
+    "idle": {}
+   },
+   "tint": "#a8f0e0"
+  },
+  {
+   "id": "stone_chair",
+   "name": "Stone Chair",
+   "size": [
+    1,
+    2
+   ],
+   "item": "stone_chair",
+   "hardness": 0.5,
+   "support": "floor",
+   "art": "chair",
+   "states": {
+    "idle": {}
+   },
+   "tint": "#a0a4b0"
+  },
+  {
+   "id": "mushroom_chair",
+   "name": "Glowcap Chair",
+   "size": [
+    1,
+    2
+   ],
+   "item": "mushroom_chair",
+   "hardness": 0.5,
+   "support": "floor",
+   "art": "chair",
+   "states": {
+    "idle": {}
+   },
+   "tint": "#a8f0e0"
+  },
+  {
+   "id": "blue_bed",
+   "name": "Blue Bed",
+   "size": [
+    4,
+    2
+   ],
+   "item": "blue_bed",
+   "hardness": 0.5,
+   "support": "floor",
+   "art": "bed",
+   "states": {
+    "idle": {}
+   },
+   "interact": "bed",
+   "tint": "#8ab0ff"
+  },
+  {
+   "id": "bookcase",
+   "name": "Bookcase",
+   "size": [
+    3,
+    4
+   ],
+   "item": "bookcase",
+   "hardness": 0.5,
+   "support": "floor",
+   "art": "bookcase",
+   "states": {
+    "idle": {}
+   },
+   "color": "#7a5230",
+   "glow": "#e8d8a0"
+  },
+  {
+   "id": "dresser",
+   "name": "Dresser",
+   "size": [
+    3,
+    2
+   ],
+   "item": "dresser",
+   "hardness": 0.5,
+   "support": "floor",
+   "art": "dresser",
+   "states": {
+    "idle": {}
+   },
+   "color": "#9a6a3a"
+  },
+  {
+   "id": "grandfather_clock",
+   "name": "Grandfather Clock",
+   "size": [
+    2,
+    4
+   ],
+   "item": "grandfather_clock",
+   "hardness": 0.5,
+   "support": "floor",
+   "art": "grandfather_clock",
+   "states": {
+    "idle": {}
+   },
+   "color": "#6a4426",
+   "glow": "#f2d338"
+  },
+  {
+   "id": "piano",
+   "name": "Piano",
+   "size": [
+    3,
+    2
+   ],
+   "item": "piano",
+   "hardness": 0.5,
+   "support": "floor",
+   "art": "piano",
+   "states": {
+    "idle": {}
+   },
+   "color": "#2a2230"
+  },
+  {
+   "id": "sofa",
+   "name": "Sofa",
+   "size": [
+    3,
+    2
+   ],
+   "item": "sofa",
+   "hardness": 0.5,
+   "support": "floor",
+   "art": "sofa",
+   "states": {
+    "idle": {}
+   },
+   "color": "#b04a4a"
+  },
+  {
+   "id": "bench",
+   "name": "Bench",
+   "size": [
+    3,
+    1
+   ],
+   "item": "bench",
+   "hardness": 0.5,
+   "support": "floor",
+   "art": "bench",
+   "states": {
+    "idle": {}
+   },
+   "color": "#a8763a"
+  },
+  {
+   "id": "stool",
+   "name": "Stool",
+   "size": [
+    1,
+    1
+   ],
+   "item": "stool",
+   "hardness": 0.5,
+   "support": "floor",
+   "art": "stool",
+   "states": {
+    "idle": {}
+   },
+   "color": "#a8763a"
+  },
+  {
+   "id": "candelabra",
+   "name": "Candelabra",
+   "size": [
+    1,
+    2
+   ],
+   "item": "candelabra",
+   "hardness": 0.5,
+   "support": "floor",
+   "art": "candelabra",
+   "states": {
+    "idle": {
+     "light": 11
+    }
+   },
+   "color": "#f2d338",
+   "glow": "#ffd27a"
+  },
+  {
+   "id": "lamp_post",
+   "name": "Lamp Post",
+   "size": [
+    1,
+    4
+   ],
+   "item": "lamp_post",
+   "hardness": 0.5,
+   "support": "floor",
+   "art": "lamp_post",
+   "states": {
+    "idle": {
+     "light": 13
+    }
+   },
+   "color": "#4a4f5a",
+   "glow": "#ffe27a"
+  },
+  {
+   "id": "glow_lantern",
+   "name": "Glow Lantern",
+   "size": [
+    1,
+    2
+   ],
+   "item": "glow_lantern",
+   "hardness": 0.5,
+   "support": "floor",
+   "art": "glow_lantern",
+   "states": {
+    "idle": {
+     "light": 10
+    }
+   },
+   "color": "#3a8f80",
+   "glow": "#6ff2d8"
+  },
+  {
+   "id": "campfire",
+   "name": "Campfire",
+   "size": [
+    3,
+    1
+   ],
+   "item": "campfire",
+   "hardness": 0.5,
+   "support": "floor",
+   "art": "campfire",
+   "states": {
+    "idle": {
+     "light": 12
+    }
+   },
+   "color": "#6a4426",
+   "glow": "#ff8a2a"
+  },
+  {
+   "id": "amber_lamp",
+   "name": "Amber Lamp",
+   "size": [
+    1,
+    2
+   ],
+   "item": "amber_lamp",
+   "hardness": 0.5,
+   "support": "floor",
+   "art": "amber_lamp",
+   "states": {
+    "idle": {
+     "light": 11
+    }
+   },
+   "color": "#c88a3a",
+   "glow": "#ffcf6a"
+  }
+ ]
+}

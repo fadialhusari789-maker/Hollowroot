@@ -1,0 +1,79 @@
+{
+ "sets": {
+  "wood": {
+   "name": "Wooden set",
+   "pieces": 3,
+   "text": "+1 defense",
+   "modifiers": [
+    {
+     "stat": "defense",
+     "add": 1
+    }
+   ]
+  },
+  "slime": {
+   "name": "Slime set",
+   "pieces": 3,
+   "text": "+20 health, faster healing",
+   "modifiers": [
+    {
+     "stat": "hp",
+     "add": 20
+    },
+    {
+     "stat": "hp_regen",
+     "mul": 1.25
+    }
+   ]
+  },
+  "bat": {
+   "name": "Bat set",
+   "pieces": 3,
+   "text": "Run 10% faster, jump higher",
+   "modifiers": [
+    {
+     "stat": "max_speed",
+     "mul": 1.1
+    },
+    {
+     "stat": "jump_speed",
+     "mul": 1.05
+    }
+   ]
+  },
+  "silver": {
+   "name": "Silver set",
+   "pieces": 3,
+   "text": "+4 defense, swing 12% faster",
+   "modifiers": [
+    {
+     "stat": "defense",
+     "add": 4
+    },
+    {
+     "stat": "melee_speed",
+     "mul": 1.12
+    }
+   ]
+  },
+  "mushroom": {
+   "name": "Glowcap set",
+   "pieces": 3,
+   "text": "+30 mana, spore damage +15%, glow",
+   "modifiers": [
+    {
+     "stat": "mp",
+     "add": 30
+    },
+    {
+     "stat": "spore_damage",
+     "mul": 1.15
+    },
+    {
+     "stat": "light",
+     "add": 1
+    }
+   ]
+  }
+ }
+}
