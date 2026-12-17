@@ -15,7 +15,7 @@ Everything is data-driven. The code in `core/` does not know a single landmark, 
 | Landmark | Where | What is inside |
 |---|---|---|
 | Ruined Library | above ground, forest or Spiritfall | two floors, stairs, cobwebs, collapsing floor, Dust Spiders, chests, **Archive Warden** behind a gate |
-| Warden's Cabin | above ground, near trees | lived-in room, cellar behind a trapdoor, chest, desk with a note, fireplace |
+| Warden's Cabin | above ground, near trees | lived-in room, cellar behind a trapdoor, chest, desk, fireplace |
 | Sunken Shrine | above ground | flooded hall (swim), gates, **Tide Guardian**, shrine chest |
 | Dungeon | underground (depth 42 to 70) | shaft entrance, skeletons, dart traps, spike traps, pressure plate, cell block with a locked cell (needs the Dungeon Key), a chest that holds the Vault Key |
 | Treasure Vault | deep underground (depth 90 to 130) | rune puzzle (step on the runes in the carved order a, b, c) or use the Vault Key, spike room, several chests |
