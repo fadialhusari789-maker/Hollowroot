@@ -236,6 +236,28 @@ func _build_monsters() -> void:
 	_btn(g, "Add ALL monsters to party", func(): main._send_command({"t": "debug_give_all"}))
 
 
+## Called by main once the audio manager exists.
+func build_sounds() -> void:
+	var v := _page("Sounds")
+	var audio: AudioManager = main.audio
+	var info := Label.new()
+	info.text = "Click a sound to hear it. Music and ambience play for 25 s, then the game picks again."
+	info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	info.custom_minimum_size = Vector2(400, 0)
+	v.add_child(info)
+	_btn(v, "Stop test music / ambience", func(): audio.test_stop())
+	var ev: Dictionary = audio.all_events()
+	for kind in ["music", "ambient", "sfx"]:
+		_section(v, "%s (%d)" % [kind.to_upper(), ev[kind].size()])
+		var keys: Array = ev[kind].duplicate()
+		keys.sort()
+		var g := _grid(v, 2)
+		for k in keys:
+			var b := _btn(g, String(k), func(): audio.test_play(kind, String(k)))
+			b.custom_minimum_size = Vector2(190, 0)
+			b.clip_text = true
+
+
 func _with_mon(f: Callable) -> void:
 	var sel := _mon_list.get_selected_items()
 	if sel.size() > 0:

@@ -111,7 +111,7 @@ func _settings_rows() -> Array:
 	var w := 420.0 * s
 	var h := 42.0 * s
 	var y := size.y * 0.56
-	var ids := [["zoom", "View size"], ["music", "Music volume"], ["sfx", "Sound volume"], ["fullscreen", "Fullscreen"], ["back", "Back"]]
+	var ids := [["zoom", "View size"], ["master", "Master volume"], ["music", "Music volume"], ["sfx", "Sound volume"], ["fullscreen", "Fullscreen"], ["back", "Back"]]
 	for i in ids.size():
 		rows.append({"id": ids[i][0], "label": ids[i][1], "rect": Rect2((size.x - w) * 0.5, y + i * (h + 8.0 * s), w, h)})
 	return rows
@@ -122,6 +122,8 @@ func _setting_text(id: String, base: String) -> String:
 		"zoom":
 			var z := float(settings["zoom"])
 			return "%s: %sx  (%d x %d blocks)" % [base, ("%.1f" % z).trim_suffix(".0"), int(1280.0 / (16.0 * z)), int(720.0 / (16.0 * z))]
+		"master":
+			return "%s: %d%%" % [base, int(float(settings["master_volume"]) * 100.0)]
 		"music":
 			return "%s: %d%%" % [base, int(float(settings["music_volume"]) * 100.0)]
 		"sfx":
@@ -186,6 +188,11 @@ func _activate(id: String) -> void:
 				if absf(float(steps[k]) - float(settings["zoom"])) < 0.01:
 					i = k
 			settings["zoom"] = steps[(i + 1) % steps.size()]
+			Settings.save_all(settings)
+		"master":
+			settings["master_volume"] = Settings.next_volume(float(settings["master_volume"]))
+			audio.master = float(settings["master_volume"])
+			audio.apply_volumes()
 			Settings.save_all(settings)
 		"music":
 			settings["music_volume"] = Settings.next_volume(float(settings["music_volume"]))
