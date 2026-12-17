@@ -347,7 +347,8 @@ func _draw_projectile(pr: Dictionary) -> void:
 			fi = clampi(int(clampf(float(pr["age"]) / 0.35, 0.0, 0.99) * 4.0), 0, 3)
 		var ang := vel.angle() if pr["kind"] == "bolt" and vel.length() > 0.1 else (float(pr["age"]) * 14.0 if pr["kind"] == "charm" else 0.0)
 		draw_set_transform(pos, ang, Vector2.ONE)
-		draw_texture_rect_region(fxt, Rect2(-8, -8, 16, 16), Rect2(fi * 16, 0, 16, 16))
+		var fw := float(fxt.get_width()) / 4.0  # 16 for old sheets, 32 for the wider Gemini ember bolt
+		draw_texture_rect_region(fxt, Rect2(-fw * 0.5 + (fw - 16.0) * 0.4, -8, fw, 16), Rect2(fi * fw, 0, fw, 16))
 		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 		return
 	match pr["kind"]:
