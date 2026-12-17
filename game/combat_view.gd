@@ -243,6 +243,10 @@ func _draw_swing(p: PlayerState) -> void:
 	var f := float(p.facing)
 	var origin := sim.combat.shoulder(p)
 	var r := float(w.get("reach", 36)) * 0.92
+	if w.get("shape", "arc") == "thrust":
+		var a := 1.0 - absf(prog - 0.5) * 1.6
+		draw_line(origin + p.swing_dir * 14.0, origin + p.swing_dir * r * clampf(prog * 1.6, 0.3, 1.0), Color(1, 0.97, 0.85, clampf(a, 0.0, 0.8)), 4.0)
+		return
 	var segs := 10
 	for i in segs:
 		var p0 := maxf(0.0, prog - 0.45 + 0.45 * float(i) / segs)

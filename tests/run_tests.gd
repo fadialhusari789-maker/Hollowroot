@@ -18,7 +18,7 @@ func check(cond: bool, msg: String) -> void:
 
 func _init() -> void:
 	Registry.ensure_loaded()
-	for m in ["registry", "worldgen", "world_edits", "physics", "mining", "placing", "lighting", "inventory", "multiplayer", "determinism", "bigworld", "save", "combat_math", "creature_data", "player_damage", "melee", "spells", "enemy_ai", "capture", "party", "co_op_monsters", "spawning", "combat_determinism", "allies_fight", "party_save", "old_save_migration"]:
+	for m in ["registry", "worldgen", "world_edits", "physics", "mining", "placing", "lighting", "inventory", "multiplayer", "determinism", "bigworld", "save", "combat_math", "creature_data", "player_damage", "melee", "spells", "enemy_ai", "capture", "party", "co_op_monsters", "spawning", "combat_determinism", "allies_fight", "party_save", "old_save_migration", "step_up", "weapon_data", "sprint_modifiers"]:
 		print("== ", m)
 		call("test_" + m)
 	print("\nPassed %d, failed %d" % [passed, failed])
@@ -1076,3 +1076,129 @@ func test_old_save_migration() -> void:
 	# Fox is placed near the spawn for the (old-save) player.
 	var n := new_sim(5)
 	check(n.creatures.values().any(func(c): return c.kind == "ember_fox"), "a fox is waiting for a migrated player")
+
+
+func test_step_up() -> void:
+	# A long staircase of 1-tile steps: walking up must never put the body inside blocks.
+	var sim := arena()
+	var p: PlayerState = sim.players[1]
+	var fy := floor_y_of(sim)
+	var x0 := int(p.center().x / T) + 3
+	for i in 14:
+		for h in range(1, i + 2):
+			sim.world.set_tile(x0 + i * 2, fy - h, Registry.tile_id("stone"))
+			sim.world.set_tile(x0 + i * 2 + 1, fy - h, Registry.tile_id("stone"))
+	var clipped := 0
+	var start_y := p.pos.y
+	for sprint in [false, true]:
+		p.pos = Vector2(x0 * T - 60.0, start_y)
+		p.vel = Vector2.ZERO
+		var top_y := start_y
+		for i in 700:
+			sim.submit_input(1, {"move": 1.0, "jump": false, "sprint": sprint})
+			sim.tick()
+			top_y = minf(top_y, p.pos.y)
+			if TilePhysics.hits_solid(sim.world, p.pos, p.size):
+				clipped += 1
+		check(top_y < start_y - 16.0 * 12, "climbed the staircase (%s, %d px up)" % ["sprint" if sprint else "walk", start_y - top_y])
+	check(clipped == 0, "never inside blocks while stepping up (%d bad ticks)" % clipped)
+	check(absf(p.step_offset) <= 8.0, "cosmetic step offset stays small")
+	# Jumping into a wall while holding toward it never clips either.
+	var w := arena()
+	var wp: PlayerState = w.players[1]
+	var wfy := floor_y_of(w)
+	var wx := int(wp.center().x / T) + 4
+	for h in range(1, 8):
+		w.world.set_tile(wx, wfy - h, Registry.tile_id("stone"))
+	clipped = 0
+	for i in 400:
+		w.submit_input(1, {"move": 1.0, "jump": i % 40 < 20, "sprint": true})
+		w.tick()
+		if TilePhysics.hits_solid(w.world, wp.pos, wp.size):
+			clipped += 1
+	check(clipped == 0, "no clipping when jumping into a wall (%d)" % clipped)
+	check(wp.pos.x < wx * T, "a wall taller than the jump still blocks")
+
+
+func test_weapon_data() -> void:
+	# Every weapon/spell/charm parameter comes from items.json, so new ones are data only.
+	var sword: Dictionary = Registry.items["copper_sword"]["weapon"]
+	var spear: Dictionary = Registry.items["wooden_spear"]["weapon"]
+	check(float(sword["reach"]) >= 48.0 and float(sword["reach"]) <= 56.0, "sword reaches about 3 tiles (%d px)" % sword["reach"])
+	check(float(spear["reach"]) > float(sword["reach"]), "spear reaches further than the sword")
+	check(spear["shape"] == "thrust" and sword["shape"] == "arc", "weapons have their own hitbox shapes")
+	var o := Vector2(0, 0)
+	var rect_at := func(x: float, y: float) -> Rect2: return Rect2(x - 10, y - 10, 20, 20)
+	var half := deg_to_rad(57.5)
+	check(CombatSystem.melee_shape_hits("arc", o, Vector2.RIGHT, 52.0, half, 0.0, rect_at.call(40, 0)), "arc hits inside reach")
+	check(not CombatSystem.melee_shape_hits("arc", o, Vector2.RIGHT, 52.0, half, 0.0, rect_at.call(80, 0)), "arc misses beyond reach")
+	check(not CombatSystem.melee_shape_hits("arc", o, Vector2.RIGHT, 52.0, half, 0.0, rect_at.call(10, 60)), "arc misses outside its angle")
+	check(CombatSystem.melee_shape_hits("thrust", o, Vector2.RIGHT, 72.0, 0.0, 12.0, rect_at.call(70, 0)), "thrust hits far ahead")
+	check(not CombatSystem.melee_shape_hits("thrust", o, Vector2.RIGHT, 72.0, 0.0, 12.0, rect_at.call(40, 30)), "thrust is a narrow lane")
+	# In the simulation: spear hits a monster at 4 tiles, the sword does not.
+	for item in ["copper_sword", "wooden_spear"]:
+		var sim := arena()
+		var p: PlayerState = sim.players[1]
+		p.inventory.add(item, 1)
+		var slot := -1
+		for i in p.inventory.size():
+			if p.inventory.get_stack(i).get("id", "") == item:
+				slot = i
+		p.inventory.move(slot, 9)
+		sim.submit_command(1, {"t": "select_slot", "slot": 9})
+		var m := mob(sim, "hollow_husk", 4.4)
+		m.hp = 300
+		m.hp_max = 300
+		input(sim, 1, 0.0, false, true, false, aim_at(m) )
+		for i in 30:
+			sim.tick()
+			m.atk_cd = 99.0
+			m.pos.x = p.center().x + 4.4 * T - m.size.x * 0.5
+		var hit := m.hp < 300
+		check(hit == (item == "wooden_spear"), "%s at 4.4 tiles: hit=%s" % [item, hit])
+	# Spell numbers come from data too.
+	var staff: Dictionary = Registry.items["ember_staff"]["spell"]
+	for key in ["mana", "damage", "speed", "cooldown", "ttl", "radius", "knockback", "element"]:
+		check(staff.has(key), "ember staff defines %s" % key)
+
+
+func test_sprint_modifiers() -> void:
+	var sim := arena()
+	var p: PlayerState = sim.players[1]
+	var base := float(Registry.player["max_speed"])
+	for i in 120:
+		sim.submit_input(1, {"move": 1.0})
+		sim.tick()
+	check(absf(p.vel.x - base) < 1.0, "walking tops out at max_speed (%d)" % p.vel.x)
+	var vs := []
+	for i in 120:
+		sim.submit_input(1, {"move": 1.0, "sprint": true})
+		sim.tick()
+		if i == 10:
+			vs.append(p.vel.x)
+	check(p.vel.x > base * 1.5, "sprinting is much faster (%d vs %d)" % [p.vel.x, base])
+	check(vs[0] < p.vel.x - 5.0, "sprint speed ramps up")
+	check(p.sprinting, "sprinting flag set")
+	sim.submit_input(1, {"move": 0.0, "sprint": true})
+	sim.tick()
+	check(not p.sprinting, "no sprint without moving")
+	# Modifiers.
+	var q := arena()
+	var qp: PlayerState = q.players[1]
+	check(is_equal_approx(q.player_stat(qp, "max_speed"), base), "no modifiers = data value")
+	check(q.add_modifier(1, {"id": "boots", "stat": "max_speed", "mul": 1.25}), "modifier added")
+	check(is_equal_approx(q.player_stat(qp, "max_speed"), base * 1.25), "multiplier applied")
+	q.add_modifier(1, {"id": "charm", "stat": "max_speed", "add": 10.0})
+	check(is_equal_approx(q.player_stat(qp, "max_speed"), base * 1.25 + 10.0), "multipliers and flat bonuses combine")
+	q.add_modifier(1, {"id": "boots", "stat": "max_speed", "mul": 1.5})
+	check(qp.modifiers.size() == 2 and is_equal_approx(q.player_stat(qp, "max_speed"), base * 1.5 + 10.0), "same id replaces, never stacks twice")
+	var jump_base := q.player_stat(qp, "jump_speed")
+	q.add_modifier(1, {"id": "springs", "stat": "jump_speed", "mul": 1.2})
+	check(is_equal_approx(q.player_stat(qp, "jump_speed"), jump_base * 1.2), "jump bonus applies")
+	for i in 150:
+		q.submit_input(1, {"move": 1.0})
+		q.tick()
+	check(qp.vel.x > base * 1.4, "modified top speed is used by the movement (%d)" % qp.vel.x)
+	q.remove_modifier(1, "boots")
+	check(qp.modifiers.size() == 2, "remove by id")
+	check(not q.add_modifier(1, {"nope": 1}), "invalid modifier refused")

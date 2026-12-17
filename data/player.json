@@ -34,5 +34,7 @@
   "knock_time": 0.22,
   "respawn_time": 3.0,
   "respawn_iframes": 2.0,
-  "hurt_knock_up": 150
+  "hurt_knock_up": 150,
+  "sprint_speed_mult": 1.6,
+  "sprint_accel": 520
 }

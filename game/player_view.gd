@@ -22,7 +22,8 @@ func setup(p_state: PlayerState, local: bool) -> void:
 
 ## Call from _physics_process after each simulation tick.
 func sync_to_state(delta: float) -> void:
-	position = state.pos + state.size * 0.5 + Vector2(0, state.step_offset)
+	# step_offset is camera-only smoothing: drawing the body lower would sink it into blocks.
+	position = state.pos + state.size * 0.5
 	if state.on_ground and absf(state.vel.x) > 8.0:
 		_walk += absf(state.vel.x) * delta * 0.09
 	elif state.on_ground:
@@ -80,7 +81,10 @@ func _draw() -> void:
 		var w: Dictionary = item["weapon"]
 		var prog := 1.0 - state.swing_time / maxf(state.swing_total, 0.001)
 		var half := deg_to_rad(float(w.get("arc_deg", 100)) * 0.5)
-		arm_dir = Vector2.from_angle(state.swing_dir.angle() + f * lerpf(-half, half, prog))
+		if w.get("shape", "arc") == "thrust":
+			arm_dir = state.swing_dir
+		else:
+			arm_dir = Vector2.from_angle(state.swing_dir.angle() + f * lerpf(-half, half, prog))
 	elif using and state.swing_kind in ["cast", "throw"]:
 		arm_dir = state.swing_dir
 	elif using and state.swing_kind == "":
@@ -99,7 +103,11 @@ func _draw() -> void:
 			var dir := arm_dir if using else Vector2(f * 0.55, -0.85).normalized()
 			var perp := Vector2(-dir.y, dir.x)
 			var base := hand + dir * 2.0
-			var tip := hand + dir * (float(item["weapon"].get("reach", 36)) * 0.55)
+			var wd: Dictionary = item["weapon"]
+			var blade := float(wd.get("reach", 36)) * 0.6
+			if wd.get("shape", "arc") == "thrust" and using:
+				blade *= 0.55 + 0.45 * sin((1.0 - state.swing_time / maxf(state.swing_total, 0.001)) * PI)
+			var tip := hand + dir * blade
 			draw_line(hand - dir * 4.0, base, Color("#7a5230"), 2.5)
 			draw_line(base - perp * 4.0, base + perp * 4.0, Color("#b98a4a"), 2.0)
 			draw_line(base, tip, col.lightened(0.25), 3.0)

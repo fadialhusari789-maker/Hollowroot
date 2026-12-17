@@ -81,5 +81,8 @@
  ],
  "monster_next": [
   "key:R"
+ ],
+ "sprint": [
+  "key:Shift"
  ]
 }

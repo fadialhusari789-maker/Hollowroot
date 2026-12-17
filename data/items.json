@@ -65,8 +65,9 @@
         "cooldown": 0.4,
         "duration": 0.26,
         "hit_start": 0.3,
-        "reach": 38,
-        "arc_deg": 110
+        "reach": 52,
+        "arc_deg": 115,
+        "shape": "arc"
       }
     },
     {
@@ -93,7 +94,8 @@
       "capture": {
         "power": 1.0,
         "speed": 330,
-        "cooldown": 0.55
+        "cooldown": 0.55,
+        "range": 14
       }
     },
     {
@@ -136,6 +138,23 @@
       "name": "Bat Wing",
       "max_stack": 999,
       "color": "#55496b"
+    },
+    {
+      "id": "wooden_spear",
+      "name": "Wooden Spear",
+      "max_stack": 1,
+      "color": "#c9b48a",
+      "weapon": {
+        "type": "melee",
+        "shape": "thrust",
+        "damage": 10,
+        "knockback": 120,
+        "cooldown": 0.5,
+        "duration": 0.3,
+        "hit_start": 0.25,
+        "reach": 72,
+        "width": 12
+      }
     }
   ]
 }

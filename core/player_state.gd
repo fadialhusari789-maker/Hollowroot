@@ -13,7 +13,10 @@ var facing := 1
 var step_offset := 0.0  # cosmetic smoothing after auto step-up (px, view only)
 
 # Input (latest state submitted by the owning client).
-var input := {"move": 0.0, "jump": false, "primary": false, "secondary": false, "aim": Vector2.ZERO}
+var input := {"move": 0.0, "jump": false, "primary": false, "secondary": false, "aim": Vector2.ZERO, "sprint": false}
+var sprinting := false
+## Stat modifiers (future accessories, buffs): [{id, stat, mul, add}]. See Simulation.player_stat().
+var modifiers: Array = []
 
 # Movement bookkeeping.
 var coyote := 0.0
