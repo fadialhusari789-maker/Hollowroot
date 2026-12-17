@@ -31,7 +31,7 @@ var left_rect := Rect2()
 var right_rect := Rect2()
 var tip := ""  # hovered recipe id (for the detail box)
 
-const CAT_LABELS := {"all": "All", "tools": "Tools", "weapons": "Arms", "armor": "Armor", "accessories": "Acc.", "monster": "Pets", "furniture": "Furn.", "blocks": "Blocks", "materials": "Mats"}
+const CAT_LABELS := {"all": "All", "tools": "Tools", "weapons": "Arms", "armor": "Armor", "accessories": "Acc.", "monster": "Pets", "potions": "Potions", "furniture": "Furn.", "blocks": "Blocks", "materials": "Mats"}
 
 
 func setup(p_hud: Hud, p_sim: Simulation, p_pid: int) -> void:
@@ -217,19 +217,29 @@ func _layout_skills(vs: Vector2, s: float) -> void:
 	left_rect = r
 	_add(Rect2(r.end.x - 90.0 * s, r.position.y + 8.0 * s, 80.0 * s, 26.0 * s), "btn", "skills")
 	_add(Rect2(r.end.x - 330.0 * s, r.position.y + 8.0 * s, 230.0 * s, 26.0 * s), "btn", "respec")
-	var bcount := Content.skill_branches.size()
+	var g := _skill_grid(r, s)
+	for id in Content.skill_order:
+		var n: Dictionary = Content.skills[id]
+		_add(_skill_rect(g, n), "skill", id)
+
+
+## Geometry of the whole skill tree on one screen: every branch is a column block of
+## 3 x 7 compact node boxes, so all ~100 nodes are visible at once.
+func _skill_grid(r: Rect2, s: float) -> Dictionary:
+	var bcount := maxi(Content.skill_branches.size(), 1)
 	var colw := (r.size.x - 24.0 * s) / float(bcount)
-	var node_w := minf(colw * 0.46, 190.0 * s)
-	var node_h := 58.0 * s
-	for bi in bcount:
-		var b: Dictionary = Content.skill_branches[bi]
-		for id in Content.skill_order:
-			var n: Dictionary = Content.skills[id]
-			if n["branch"] != b["id"]:
-				continue
-			var nx := r.position.x + 12.0 * s + bi * colw + colw * 0.04 + int(n["col"]) * (node_w + colw * 0.04)
-			var ny := r.position.y + 96.0 * s + int(n["row"]) * (node_h + 38.0 * s)
-			_add(Rect2(nx, ny, node_w, node_h), "skill", id)
+	var top := r.position.y + 112.0 * s
+	var avail := r.end.y - 62.0 * s - top
+	var pitch_y := avail / 7.0
+	return {"colw": colw, "top": top, "pitch_y": pitch_y, "node_h": pitch_y * 0.78, "pitch_x": (colw - 10.0 * s) / 3.0, "node_w": (colw - 10.0 * s) / 3.0 - 6.0 * s, "x0": r.position.x + 12.0 * s}
+
+
+func _skill_rect(g: Dictionary, n: Dictionary) -> Rect2:
+	var bi := 0
+	for i in Content.skill_branches.size():
+		if Content.skill_branches[i]["id"] == n["branch"]:
+			bi = i
+	return Rect2(g["x0"] + bi * g["colw"] + int(n["col"]) * g["pitch_x"], g["top"] + int(n["row"]) * g["pitch_y"], g["node_w"], g["node_h"])
 
 
 func elem_at(pos: Vector2) -> Dictionary:
@@ -631,12 +641,25 @@ func _draw_skills(p: PlayerState, mouse: Vector2) -> void:
 	hud._txt(r.position + Vector2(16, 28) * s, "Skills", HORIZONTAL_ALIGNMENT_LEFT, -1, int(22.0 * s), Color(1, 0.9, 0.5))
 	hud._txt(r.position + Vector2(16, 50) * s, "Level %d    XP %d / %d    Skill points: %d" % [p.level, p.xp, Progression.xp_for_next(p.level), p.skill_points], HORIZONTAL_ALIGNMENT_LEFT, -1, int(13.0 * s), Color.WHITE)
 	hud._txt(r.position + Vector2(16, 68) * s, "Earn XP from kills, captures, mining ore and crafting something for the first time. Click a skill to spend a point.", HORIZONTAL_ALIGNMENT_LEFT, r.size.x - 360 * s, int(10.0 * s), Color(1, 1, 1, 0.6))
-	var colw := (r.size.x - 24.0 * s) / float(Content.skill_branches.size())
+	var g := _skill_grid(r, s)
 	for bi in Content.skill_branches.size():
 		var b: Dictionary = Content.skill_branches[bi]
 		var bcol := Color(String(b["color"]))
-		hud._txt(Vector2(r.position.x + 12 * s + bi * colw + colw * 0.04, r.position.y + 88 * s), b["name"], HORIZONTAL_ALIGNMENT_LEFT, -1, int(15.0 * s), bcol)
-	# links first
+		var bx: float = g["x0"] + bi * g["colw"]
+		hud._txt(Vector2(bx + 2 * s, g["top"] - 10 * s), b["name"], HORIZONTAL_ALIGNMENT_LEFT, -1, int(15.0 * s), bcol)
+		# The demo limit: a dashed line under the last row the demo lets you reach.
+		var dm := int(b.get("demo_max_row", 999))
+		var ly: float = g["top"] + (dm + 1) * g["pitch_y"] - (g["pitch_y"] - g["node_h"]) * 0.5
+		if dm < 6:
+			var x := bx + 2 * s
+			while x < bx + g["colw"] - 8 * s:
+				c.draw_line(Vector2(x, ly), Vector2(x + 7 * s, ly), Color(1, 0.55, 0.35, 0.8), 2.0)
+				x += 12 * s
+			var lbl := "DEMO ENDS HERE" if dm >= 0 else "FULL GAME ONLY"
+			var lw := 8.0 * s * 0.62 * lbl.length() + 8.0 * s
+			var lx := bx + (4.0 if dm >= 0 else 74.0) * s
+			c.draw_rect(Rect2(lx, ly - 6 * s, lw, 12 * s), Color(0.05, 0.04, 0.06, 0.95))
+			hud._txt(Vector2(lx + 4 * s, ly + 3.5 * s), lbl, HORIZONTAL_ALIGNMENT_LEFT, -1, int(8.0 * s), Color(1, 0.65, 0.45, 0.95))
 	var rects := {}
 	for e in elems:
 		if e["k"] == "skill":
@@ -648,7 +671,8 @@ func _draw_skills(p: PlayerState, mouse: Vector2) -> void:
 				var a: Rect2 = rects[req["id"]]
 				var bb: Rect2 = rects[id]
 				var on := Progression.rank(p, req["id"]) >= int(req["rank"])
-				c.draw_line(Vector2(a.get_center().x, a.end.y), Vector2(bb.get_center().x, bb.position.y), Color(0.9, 0.8, 0.3, 0.8) if on else Color(1, 1, 1, 0.2), 2.0)
+				var col := Color(0.9, 0.8, 0.3, 0.8) if on else Color(1, 1, 1, 0.16 if n.get("in_demo", true) else 0.08)
+				c.draw_line(Vector2(a.get_center().x, a.end.y), Vector2(bb.get_center().x, bb.position.y), col, 2.0)
 	var hover_node := ""
 	for e in elems:
 		var rr: Rect2 = e["r"]
@@ -674,19 +698,38 @@ func _draw_skills(p: PlayerState, mouse: Vector2) -> void:
 					bg = Color(0.26, 0.22, 0.1, 0.95)
 				elif why == "locked":
 					bg = Color(0.08, 0.08, 0.1, 0.95)
+				elif why == "demo":
+					bg = Color(0.1, 0.07, 0.12, 0.9)
+				var dim := why == "locked" or why == "demo"
 				c.draw_rect(rr, bg)
-				c.draw_rect(rr, bcol2 if why != "locked" else Color(1, 1, 1, 0.15), false, 2.0 if why == "" else 1.0)
-				hud._txt(rr.position + Vector2(8, 18) * s, n2["name"], HORIZONTAL_ALIGNMENT_LEFT, rr.size.x - 16 * s, int(13.0 * s), Color.WHITE if why != "locked" else Color(1, 1, 1, 0.4))
-				hud._txt(rr.position + Vector2(8, 34) * s, "Rank %d / %d" % [rank, int(n2["max_rank"])], HORIZONTAL_ALIGNMENT_LEFT, -1, int(11.0 * s), Color(1, 0.9, 0.5) if rank > 0 else Color(1, 1, 1, 0.5))
-				for k in int(n2["max_rank"]):
-					c.draw_rect(Rect2(rr.position + Vector2((8 + k * 14), 42) * s, Vector2(11, 6) * s), bcol2 if k < rank else Color(1, 1, 1, 0.15))
+				c.draw_rect(rr, bcol2 if not dim else Color(1, 1, 1, 0.12), false, 2.0 if why == "" else 1.0)
+				# name on up to two lines, then rank pips
+				var words: PackedStringArray = String(n2["name"]).split(" ")
+				var l1 := words[0]
+				var l2 := ""
+				if words.size() > 1:
+					l2 = " ".join(words.slice(1))
+				elif l1.length() > 10:
+					l2 = l1.substr(9)
+					l1 = l1.substr(0, 9)
+				var fs := int(maxf(rr.size.y * 0.165, 8.0))
+				var tcol := Color.WHITE if not dim else Color(1, 1, 1, 0.38)
+				hud._txt(rr.position + Vector2(4 * s, rr.size.y * 0.30), l1, HORIZONTAL_ALIGNMENT_LEFT, rr.size.x - 6 * s, fs, tcol)
+				if l2 != "":
+					hud._txt(rr.position + Vector2(4 * s, rr.size.y * 0.54), l2, HORIZONTAL_ALIGNMENT_LEFT, rr.size.x - 6 * s, fs, tcol)
+				var mr := int(n2["max_rank"])
+				var pw := minf(11.0 * s, (rr.size.x - 8 * s) / float(mr) - 2.0 * s)
+				for k in mr:
+					c.draw_rect(Rect2(rr.position + Vector2(4 * s + k * (pw + 2.0 * s), rr.size.y - 9 * s), Vector2(pw, 5 * s)), bcol2 if k < rank else Color(1, 1, 1, 0.15))
+				if why == "demo":
+					hud._txt(rr.position + Vector2(rr.size.x - 12 * s, 11 * s), "x", HORIZONTAL_ALIGNMENT_LEFT, -1, int(9.0 * s), Color(1, 0.55, 0.4, 0.8))
 				if rr.has_point(mouse):
 					hover_node = id2
 	if hover_node != "":
 		var n3: Dictionary = Content.skills[hover_node]
 		var why3 := Progression.why_not(p, hover_node)
 		var msg := String(n3["text"])
-		var extra: String = {"maxed": "Maxed out", "locked": "Locked: needs " + ", ".join((n3["requires"] as Array).map(func(q): return "%s rank %d" % [Content.skills[q["id"]]["name"], int(q["rank"])])), "points": "Not enough skill points", "": "Click to spend %d point" % int(n3.get("cost", 1))}.get(why3, "")
+		var extra: String = {"maxed": "Maxed out", "demo": "Not in the demo: unlocks in the full game", "locked": "Locked: needs " + ", ".join((n3["requires"] as Array).map(func(q): return "%s rank %d" % [Content.skills[q["id"]]["name"], int(q["rank"])])), "points": "Not enough skill points", "": "Click to spend %d point" % int(n3.get("cost", 1))}.get(why3, "")
 		var tr := Rect2(r.position.x + 16 * s, r.end.y - 52 * s, r.size.x - 32 * s, 40 * s)
 		c.draw_rect(tr, Color(0.04, 0.05, 0.08, 0.95))
 		c.draw_rect(tr, Color(1, 0.85, 0.3, 0.6), false, 1.0)

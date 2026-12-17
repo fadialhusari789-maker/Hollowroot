@@ -1,0 +1,1856 @@
+{
+ "station_names": {
+  "alchemy_table": "Alchemy Table",
+  "cooking_pot": "Cooking Pot",
+  "sawmill": "Sawmill"
+ },
+ "categories": [],
+ "recipes": [
+  {
+   "out": "silver_bar",
+   "n": 1,
+   "ingredients": [
+    {
+     "id": "silver_ore",
+     "n": 3
+    }
+   ],
+   "station": "furnace",
+   "cat": "materials",
+   "id": "silver_bar"
+  },
+  {
+   "out": "silver_pickaxe",
+   "n": 1,
+   "ingredients": [
+    {
+     "id": "silver_bar",
+     "n": 6
+    },
+    {
+     "id": "wood",
+     "n": 3
+    }
+   ],
+   "station": "anvil",
+   "cat": "tools",
+   "id": "silver_pickaxe"
+  },
+  {
+   "out": "silver_axe",
+   "n": 1,
+   "ingredients": [
+    {
+     "id": "silver_bar",
+     "n": 5
+    },
+    {
+     "id": "wood",
+     "n": 3
+    }
+   ],
+   "station": "anvil",
+   "cat": "tools",
+   "id": "silver_axe"
+  },
+  {
+   "out": "mushroom_pickaxe",
+   "n": 1,
+   "ingredients": [
+    {
+     "id": "glow_mushroom",
+     "n": 12
+    },
+    {
+     "id": "iron_bar",
+     "n": 3
+    },
+    {
+     "id": "wood",
+     "n": 3
+    }
+   ],
+   "station": "workbench",
+   "cat": "tools",
+   "id": "mushroom_pickaxe"
+  },
+  {
+   "out": "mushroom_axe",
+   "n": 1,
+   "ingredients": [
+    {
+     "id": "glow_mushroom",
+     "n": 10
+    },
+    {
+     "id": "iron_bar",
+     "n": 3
+    },
+    {
+     "id": "wood",
+     "n": 3
+    }
+   ],
+   "station": "workbench",
+   "cat": "tools",
+   "id": "mushroom_axe"
+  },
+  {
+   "out": "wood_sword",
+   "n": 1,
+   "ingredients": [
+    {
+     "id": "wood",
+     "n": 9
+    }
+   ],
+   "station": "workbench",
+   "cat": "weapons",
+   "id": "wood_sword"
+  },
+  {
+   "out": "copper_dagger",
+   "n": 1,
+   "ingredients": [
+    {
+     "id": "copper_bar",
+     "n": 5
+    }
+   ],
+   "station": "workbench",
+   "cat": "weapons",
+   "id": "copper_dagger"
+  },
+  {
+   "out": "iron_dagger",
+   "n": 1,
+   "ingredients": [
+    {
+     "id": "iron_bar",
+     "n": 5
+    }
+   ],
+   "station": "anvil",
+   "cat": "weapons",
+   "id": "iron_dagger"
+  },
+  {
+   "out": "silver_dagger",
+   "n": 1,
+   "ingredients": [
+    {
+     "id": "silver_bar",
+     "n": 5
+    }
+   ],
+   "station": "anvil",
+   "cat": "weapons",
+   "id": "silver_dagger"
+  },
+  {
+   "out": "gold_dagger",
+   "n": 1,
+   "ingredients": [
+    {
+     "id": "gold_bar",
+     "n": 5
+    }
+   ],
+   "station": "anvil",
+   "cat": "weapons",
+   "id": "gold_dagger"
+  },
+  {
+   "out": "silver_sword",
+   "n": 1,
+   "ingredients": [
+    {
+     "id": "silver_bar",
+     "n": 8
+    }
+   ],
+   "station": "anvil",
+   "cat": "weapons",
+   "id": "silver_sword"
+  },
+  {
+   "out": "iron_broadsword",
+   "n": 1,
+   "ingredients": [
+    {
+     "id": "iron_bar",
+     "n": 12
+    },
+    {
+     "id": "wood",
+     "n": 4
+    }
+   ],
+   "station": "anvil",
+   "cat": "weapons",
+   "id": "iron_broadsword"
+  },
+  {
+   "out": "silver_broadsword",
+   "n": 1,
+   "ingredients": [
+    {
+     "id": "silver_bar",
+     "n": 12
+    },
+    {
+     "id": "wood",
+     "n": 4
+    }
+   ],
+   "station": "anvil",
+   "cat": "weapons",
+   "id": "silver_broadsword"
+  },
+  {
+   "out": "gold_broadsword",
+   "n": 1,
+   "ingredients": [
+    {
+     "id": "gold_bar",
+     "n": 14
+    },
+    {
+     "id": "wood",
+     "n": 4
+    }
+   ],
+   "station": "anvil",
+   "cat": "weapons",
+   "id": "gold_broadsword"
+  },
+  {
+   "out": "mushroom_blade",
+   "n": 1,
+   "ingredients": [
+    {
+     "id": "glow_mushroom",
+     "n": 14
+    },
+    {
+     "id": "iron_bar",
+     "n": 4
+    }
+   ],
+   "station": "workbench",
+   "cat": "weapons",
+   "id": "mushroom_blade"
+  },
+  {
+   "out": "ember_blade",
+   "n": 1,
+   "ingredients": [
+    {
+     "id": "gold_bar",
+     "n": 8
+    },
+    {
+     "id": "heartwood_ember",
+     "n": 1
+    },
+    {
+     "id": "torch",
+     "n": 15
+    }
+   ],
+   "station": "anvil",
+   "cat": "weapons",
+   "id": "ember_blade"
+  },
+  {
+   "out": "copper_spear",
+   "n": 1,
+   "ingredients": [
+    {
+     "id": "copper_bar",
+     "n": 6
+    },
+    {
+     "id": "wood",
+     "n": 4
+    }
+   ],
+   "station": "workbench",
+   "cat": "weapons",
+   "id": "copper_spear"
+  },
+  {
+   "out": "silver_spear",
+   "n": 1,
+   "ingredients": [
+    {
+     "id": "silver_bar",
+     "n": 7
+    },
+    {
+     "id": "wood",
+     "n": 4
+    }
+   ],
+   "station": "anvil",
+   "cat": "weapons",
+   "id": "silver_spear"
+  },
+  {
+   "out": "mushroom_spear",
+   "n": 1,
+   "ingredients": [
+    {
+     "id": "glow_mushroom",
+     "n": 12
+    },
+    {
+     "id": "iron_bar",
+     "n": 3
+    },
+    {
+     "id": "wood",
+     "n": 4
+    }
+   ],
+   "station": "workbench",
+   "cat": "weapons",
+   "id": "mushroom_spear"
+  },
+  {
+   "out": "copper_wand",
+   "n": 1,
+   "ingredients": [
+    {
+     "id": "copper_bar",
+     "n": 6
+    },
+    {
+     "id": "wood",
+     "n": 3
+    }
+   ],
+   "station": "workbench",
+   "cat": "weapons",
+   "id": "copper_wand"
+  },
+  {
+   "out": "iron_wand",
+   "n": 1,
+   "ingredients": [
+    {
+     "id": "iron_bar",
+     "n": 6
+    },
+    {
+     "id": "wood",
+     "n": 3
+    }
+   ],
+   "station": "anvil",
+   "cat": "weapons",
+   "id": "iron_wand"
+  },
+  {
+   "out": "silver_staff",
+   "n": 1,
+   "ingredients": [
+    {
+     "id": "silver_bar",
+     "n": 7
+    },
+    {
+     "id": "wood",
+     "n": 3
+    }
+   ],
+   "station": "anvil",
+   "cat": "weapons",
+   "id": "silver_staff"
+  },
+  {
+   "out": "mushroom_staff",
+   "n": 1,
+   "ingredients": [
+    {
+     "id": "glow_mushroom",
+     "n": 16
+    },
+    {
+     "id": "wood",
+     "n": 6
+    }
+   ],
+   "station": "workbench",
+   "cat": "weapons",
+   "id": "mushroom_staff"
+  },
+  {
+   "out": "ember_wand",
+   "n": 1,
+   "ingredients": [
+    {
+     "id": "silver_bar",
+     "n": 5
+    },
+    {
+     "id": "torch",
+     "n": 12
+    },
+    {
+     "id": "wood",
+     "n": 3
+    }
+   ],
+   "station": "anvil",
+   "cat": "weapons",
+   "id": "ember_wand"
+  },
+  {
+   "out": "gold_staff",
+   "n": 1,
+   "ingredients": [
+    {
+     "id": "gold_bar",
+     "n": 8
+    },
+    {
+     "id": "wood",
+     "n": 3
+    }
+   ],
+   "station": "anvil",
+   "cat": "weapons",
+   "id": "gold_staff"
+  },
+  {
+   "out": "wood_helmet",
+   "n": 1,
+   "ingredients": [
+    {
+     "id": "wood",
+     "n": 20
+    }
+   ],
+   "station": "workbench",
+   "cat": "armor",
+   "id": "wood_helmet"
+  },
+  {
+   "out": "wood_chestplate",
+   "n": 1,
+   "ingredients": [
+    {
+     "id": "wood",
+     "n": 30
+    }
+   ],
+   "station": "workbench",
+   "cat": "armor",
+   "id": "wood_chestplate"
+  },
+  {
+   "out": "wood_greaves",
+   "n": 1,
+   "ingredients": [
+    {
+     "id": "wood",
+     "n": 24
+    }
+   ],
+   "station": "workbench",
+   "cat": "armor",
+   "id": "wood_greaves"
+  },
+  {
+   "out": "slime_helmet",
+   "n": 1,
+   "ingredients": [
+    {
+     "id": "gel",
+     "n": 14
+    }
+   ],
+   "station": "workbench",
+   "cat": "armor",
+   "id": "slime_helmet"
+  },
+  {
+   "out": "slime_chestplate",
+   "n": 1,
+   "ingredients": [
+    {
+     "id": "gel",
+     "n": 20
+    }
+   ],
+   "station": "workbench",
+   "cat": "armor",
+   "id": "slime_chestplate"
+  },
+  {
+   "out": "slime_greaves",
+   "n": 1,
+   "ingredients": [
+    {
+     "id": "gel",
+     "n": 16
+    }
+   ],
+   "station": "workbench",
+   "cat": "armor",
+   "id": "slime_greaves"
+  },
+  {
+   "out": "bat_helmet",
+   "n": 1,
+   "ingredients": [
+    {
+     "id": "bat_wing",
+     "n": 8
+    }
+   ],
+   "station": "workbench",
+   "cat": "armor",
+   "id": "bat_helmet"
+  },
+  {
+   "out": "bat_chestplate",
+   "n": 1,
+   "ingredients": [
+    {
+     "id": "bat_wing",
+     "n": 12
+    }
+   ],
+   "station": "workbench",
+   "cat": "armor",
+   "id": "bat_chestplate"
+  },
+  {
+   "out": "bat_greaves",
+   "n": 1,
+   "ingredients": [
+    {
+     "id": "bat_wing",
+     "n": 10
+    }
+   ],
+   "station": "workbench",
+   "cat": "armor",
+   "id": "bat_greaves"
+  },
+  {
+   "out": "silver_helmet",
+   "n": 1,
+   "ingredients": [
+    {
+     "id": "silver_bar",
+     "n": 8
+    }
+   ],
+   "station": "anvil",
+   "cat": "armor",
+   "id": "silver_helmet"
+  },
+  {
+   "out": "silver_chestplate",
+   "n": 1,
+   "ingredients": [
+    {
+     "id": "silver_bar",
+     "n": 12
+    }
+   ],
+   "station": "anvil",
+   "cat": "armor",
+   "id": "silver_chestplate"
+  },
+  {
+   "out": "silver_greaves",
+   "n": 1,
+   "ingredients": [
+    {
+     "id": "silver_bar",
+     "n": 9
+    }
+   ],
+   "station": "anvil",
+   "cat": "armor",
+   "id": "silver_greaves"
+  },
+  {
+   "out": "mushroom_helmet",
+   "n": 1,
+   "ingredients": [
+    {
+     "id": "glow_mushroom",
+     "n": 14
+    },
+    {
+     "id": "iron_bar",
+     "n": 2
+    }
+   ],
+   "station": "workbench",
+   "cat": "armor",
+   "id": "mushroom_helmet"
+  },
+  {
+   "out": "mushroom_chestplate",
+   "n": 1,
+   "ingredients": [
+    {
+     "id": "glow_mushroom",
+     "n": 20
+    },
+    {
+     "id": "iron_bar",
+     "n": 2
+    }
+   ],
+   "station": "workbench",
+   "cat": "armor",
+   "id": "mushroom_chestplate"
+  },
+  {
+   "out": "mushroom_greaves",
+   "n": 1,
+   "ingredients": [
+    {
+     "id": "glow_mushroom",
+     "n": 16
+    },
+    {
+     "id": "iron_bar",
+     "n": 2
+    }
+   ],
+   "station": "workbench",
+   "cat": "armor",
+   "id": "mushroom_greaves"
+  },
+  {
+   "out": "wind_boots",
+   "n": 1,
+   "ingredients": [
+    {
+     "id": "speed_boots",
+     "n": 1
+    },
+    {
+     "id": "silver_bar",
+     "n": 6
+    }
+   ],
+   "station": "anvil",
+   "cat": "accessories",
+   "id": "wind_boots"
+  },
+  {
+   "out": "cloud_charm",
+   "n": 1,
+   "ingredients": [
+    {
+     "id": "jump_charm",
+     "n": 1
+    },
+    {
+     "id": "silver_bar",
+     "n": 4
+    }
+   ],
+   "station": "anvil",
+   "cat": "accessories",
+   "id": "cloud_charm"
+  },
+  {
+   "out": "feather_charm",
+   "n": 1,
+   "ingredients": [
+    {
+     "id": "gel",
+     "n": 8
+    },
+    {
+     "id": "bat_wing",
+     "n": 4
+    },
+    {
+     "id": "iron_bar",
+     "n": 2
+    }
+   ],
+   "station": "anvil",
+   "cat": "accessories",
+   "id": "feather_charm"
+  },
+  {
+   "out": "silver_ring",
+   "n": 1,
+   "ingredients": [
+    {
+     "id": "silver_bar",
+     "n": 6
+    }
+   ],
+   "station": "anvil",
+   "cat": "accessories",
+   "id": "silver_ring"
+  },
+  {
+   "out": "gold_ring",
+   "n": 1,
+   "ingredients": [
+    {
+     "id": "gold_bar",
+     "n": 6
+    }
+   ],
+   "station": "anvil",
+   "cat": "accessories",
+   "id": "gold_ring"
+  },
+  {
+   "out": "heart_pendant",
+   "n": 1,
+   "ingredients": [
+    {
+     "id": "copper_bar",
+     "n": 6
+    },
+    {
+     "id": "gel",
+     "n": 6
+    }
+   ],
+   "station": "workbench",
+   "cat": "accessories",
+   "id": "heart_pendant"
+  },
+  {
+   "out": "life_crystal",
+   "n": 1,
+   "ingredients": [
+    {
+     "id": "gold_bar",
+     "n": 6
+    },
+    {
+     "id": "glow_mushroom",
+     "n": 10
+    },
+    {
+     "id": "sap_salve",
+     "n": 4
+    }
+   ],
+   "station": "anvil",
+   "cat": "accessories",
+   "id": "life_crystal"
+  },
+  {
+   "out": "star_pendant",
+   "n": 1,
+   "ingredients": [
+    {
+     "id": "silver_bar",
+     "n": 5
+    },
+    {
+     "id": "glow_mushroom",
+     "n": 6
+    }
+   ],
+   "station": "anvil",
+   "cat": "accessories",
+   "id": "star_pendant"
+  },
+  {
+   "out": "warrior_emblem",
+   "n": 1,
+   "ingredients": [
+    {
+     "id": "gold_bar",
+     "n": 5
+    },
+    {
+     "id": "iron_bar",
+     "n": 5
+    }
+   ],
+   "station": "anvil",
+   "cat": "accessories",
+   "id": "warrior_emblem"
+  },
+  {
+   "out": "mage_emblem",
+   "n": 1,
+   "ingredients": [
+    {
+     "id": "gold_bar",
+     "n": 5
+    },
+    {
+     "id": "glow_mushroom",
+     "n": 8
+    }
+   ],
+   "station": "anvil",
+   "cat": "accessories",
+   "id": "mage_emblem"
+  },
+  {
+   "out": "tamer_emblem",
+   "n": 1,
+   "ingredients": [
+    {
+     "id": "gold_bar",
+     "n": 5
+    },
+    {
+     "id": "vine_charm",
+     "n": 3
+    }
+   ],
+   "station": "anvil",
+   "cat": "accessories",
+   "id": "tamer_emblem"
+  },
+  {
+   "out": "pack_whistle",
+   "n": 1,
+   "ingredients": [
+    {
+     "id": "iron_bar",
+     "n": 4
+    },
+    {
+     "id": "wood",
+     "n": 6
+    },
+    {
+     "id": "bat_wing",
+     "n": 2
+    }
+   ],
+   "station": "anvil",
+   "cat": "accessories",
+   "id": "pack_whistle"
+  },
+  {
+   "out": "quick_gloves",
+   "n": 1,
+   "ingredients": [
+    {
+     "id": "silver_bar",
+     "n": 5
+    },
+    {
+     "id": "gel",
+     "n": 6
+    }
+   ],
+   "station": "anvil",
+   "cat": "accessories",
+   "id": "quick_gloves"
+  },
+  {
+   "out": "fire_gauntlet",
+   "n": 1,
+   "ingredients": [
+    {
+     "id": "gold_bar",
+     "n": 4
+    },
+    {
+     "id": "torch",
+     "n": 20
+    }
+   ],
+   "station": "anvil",
+   "cat": "accessories",
+   "id": "fire_gauntlet"
+  },
+  {
+   "out": "spore_pendant",
+   "n": 1,
+   "ingredients": [
+    {
+     "id": "glow_mushroom",
+     "n": 12
+    },
+    {
+     "id": "silver_bar",
+     "n": 2
+    }
+   ],
+   "station": "workbench",
+   "cat": "accessories",
+   "id": "spore_pendant"
+  },
+  {
+   "out": "lantern_charm",
+   "n": 1,
+   "ingredients": [
+    {
+     "id": "torch",
+     "n": 10
+    },
+    {
+     "id": "copper_bar",
+     "n": 4
+    }
+   ],
+   "station": "workbench",
+   "cat": "accessories",
+   "id": "lantern_charm"
+  },
+  {
+   "out": "regen_band",
+   "n": 1,
+   "ingredients": [
+    {
+     "id": "silver_bar",
+     "n": 5
+    },
+    {
+     "id": "sap_salve",
+     "n": 2
+    }
+   ],
+   "station": "anvil",
+   "cat": "accessories",
+   "id": "regen_band"
+  },
+  {
+   "out": "mana_band",
+   "n": 1,
+   "ingredients": [
+    {
+     "id": "silver_bar",
+     "n": 4
+    },
+    {
+     "id": "glow_mushroom",
+     "n": 6
+    }
+   ],
+   "station": "anvil",
+   "cat": "accessories",
+   "id": "mana_band"
+  },
+  {
+   "out": "miner_charm",
+   "n": 1,
+   "ingredients": [
+    {
+     "id": "iron_bar",
+     "n": 5
+    },
+    {
+     "id": "torch",
+     "n": 15
+    }
+   ],
+   "station": "anvil",
+   "cat": "accessories",
+   "id": "miner_charm"
+  },
+  {
+   "out": "stone_ring",
+   "n": 1,
+   "ingredients": [
+    {
+     "id": "stone",
+     "n": 40
+    },
+    {
+     "id": "copper_bar",
+     "n": 3
+    }
+   ],
+   "station": "workbench",
+   "cat": "accessories",
+   "id": "stone_ring"
+  },
+  {
+   "out": "minor_potion",
+   "n": 2,
+   "ingredients": [
+    {
+     "id": "gel",
+     "n": 2
+    },
+    {
+     "id": "glow_mushroom",
+     "n": 1
+    }
+   ],
+   "station": "alchemy_table",
+   "cat": "potions",
+   "id": "minor_potion"
+  },
+  {
+   "out": "health_potion",
+   "n": 2,
+   "ingredients": [
+    {
+     "id": "gel",
+     "n": 3
+    },
+    {
+     "id": "glow_mushroom",
+     "n": 2
+    },
+    {
+     "id": "copper_bar",
+     "n": 1
+    }
+   ],
+   "station": "alchemy_table",
+   "cat": "potions",
+   "id": "health_potion"
+  },
+  {
+   "out": "greater_potion",
+   "n": 2,
+   "ingredients": [
+    {
+     "id": "gel",
+     "n": 4
+    },
+    {
+     "id": "glow_mushroom",
+     "n": 3
+    },
+    {
+     "id": "silver_bar",
+     "n": 1
+    }
+   ],
+   "station": "alchemy_table",
+   "cat": "potions",
+   "id": "greater_potion"
+  },
+  {
+   "out": "super_potion",
+   "n": 2,
+   "ingredients": [
+    {
+     "id": "gel",
+     "n": 6
+    },
+    {
+     "id": "glow_mushroom",
+     "n": 5
+    },
+    {
+     "id": "gold_bar",
+     "n": 1
+    }
+   ],
+   "station": "alchemy_table",
+   "cat": "potions",
+   "id": "super_potion"
+  },
+  {
+   "out": "mushroom_stew",
+   "n": 2,
+   "ingredients": [
+    {
+     "id": "glow_mushroom",
+     "n": 3
+    },
+    {
+     "id": "gel",
+     "n": 1
+    }
+   ],
+   "station": "cooking_pot",
+   "cat": "potions",
+   "id": "mushroom_stew"
+  },
+  {
+   "out": "slime_jelly",
+   "n": 2,
+   "ingredients": [
+    {
+     "id": "gel",
+     "n": 3
+    }
+   ],
+   "station": "cooking_pot",
+   "cat": "potions",
+   "id": "slime_jelly"
+  },
+  {
+   "out": "bat_stew",
+   "n": 2,
+   "ingredients": [
+    {
+     "id": "bat_wing",
+     "n": 2
+    },
+    {
+     "id": "glow_mushroom",
+     "n": 1
+    }
+   ],
+   "station": "cooking_pot",
+   "cat": "potions",
+   "id": "bat_stew"
+  },
+  {
+   "out": "hearty_meal",
+   "n": 2,
+   "ingredients": [
+    {
+     "id": "glow_mushroom",
+     "n": 4
+    },
+    {
+     "id": "gel",
+     "n": 2
+    },
+    {
+     "id": "bat_wing",
+     "n": 1
+    }
+   ],
+   "station": "cooking_pot",
+   "cat": "potions",
+   "id": "hearty_meal"
+  },
+  {
+   "out": "greater_salve",
+   "n": 1,
+   "ingredients": [
+    {
+     "id": "sap_salve",
+     "n": 2
+    },
+    {
+     "id": "silver_bar",
+     "n": 1
+    }
+   ],
+   "station": "alchemy_table",
+   "cat": "monster",
+   "id": "greater_salve"
+  },
+  {
+   "out": "elder_salve",
+   "n": 1,
+   "ingredients": [
+    {
+     "id": "greater_salve",
+     "n": 2
+    },
+    {
+     "id": "gold_bar",
+     "n": 1
+    }
+   ],
+   "station": "alchemy_table",
+   "cat": "monster",
+   "id": "elder_salve"
+  },
+  {
+   "out": "silver_charm",
+   "n": 2,
+   "ingredients": [
+    {
+     "id": "silver_bar",
+     "n": 1
+    },
+    {
+     "id": "vine_charm",
+     "n": 2
+    }
+   ],
+   "station": "anvil",
+   "cat": "monster",
+   "id": "silver_charm"
+  },
+  {
+   "out": "gold_charm",
+   "n": 2,
+   "ingredients": [
+    {
+     "id": "gold_bar",
+     "n": 1
+    },
+    {
+     "id": "vine_charm",
+     "n": 2
+    }
+   ],
+   "station": "anvil",
+   "cat": "monster",
+   "id": "gold_charm"
+  },
+  {
+   "out": "stone_brick",
+   "n": 2,
+   "ingredients": [
+    {
+     "id": "stone",
+     "n": 2
+    }
+   ],
+   "station": "workbench",
+   "cat": "blocks",
+   "id": "stone_brick"
+  },
+  {
+   "out": "mossy_brick",
+   "n": 2,
+   "ingredients": [
+    {
+     "id": "stone_brick",
+     "n": 2
+    },
+    {
+     "id": "glow_mushroom",
+     "n": 1
+    }
+   ],
+   "station": "workbench",
+   "cat": "blocks",
+   "id": "mossy_brick"
+  },
+  {
+   "out": "copper_brick",
+   "n": 2,
+   "ingredients": [
+    {
+     "id": "copper_bar",
+     "n": 1
+    }
+   ],
+   "station": "workbench",
+   "cat": "blocks",
+   "id": "copper_brick"
+  },
+  {
+   "out": "iron_brick",
+   "n": 2,
+   "ingredients": [
+    {
+     "id": "iron_bar",
+     "n": 1
+    }
+   ],
+   "station": "workbench",
+   "cat": "blocks",
+   "id": "iron_brick"
+  },
+  {
+   "out": "silver_brick",
+   "n": 2,
+   "ingredients": [
+    {
+     "id": "silver_bar",
+     "n": 1
+    }
+   ],
+   "station": "workbench",
+   "cat": "blocks",
+   "id": "silver_brick"
+  },
+  {
+   "out": "gold_brick",
+   "n": 2,
+   "ingredients": [
+    {
+     "id": "gold_bar",
+     "n": 1
+    }
+   ],
+   "station": "workbench",
+   "cat": "blocks",
+   "id": "gold_brick"
+  },
+  {
+   "out": "dark_plank",
+   "n": 2,
+   "ingredients": [
+    {
+     "id": "plank",
+     "n": 2
+    },
+    {
+     "id": "stone",
+     "n": 1
+    }
+   ],
+   "station": "workbench",
+   "cat": "blocks",
+   "id": "dark_plank"
+  },
+  {
+   "out": "pale_plank",
+   "n": 2,
+   "ingredients": [
+    {
+     "id": "plank",
+     "n": 2
+    },
+    {
+     "id": "gel",
+     "n": 1
+    }
+   ],
+   "station": "workbench",
+   "cat": "blocks",
+   "id": "pale_plank"
+  },
+  {
+   "out": "glow_plank",
+   "n": 2,
+   "ingredients": [
+    {
+     "id": "plank",
+     "n": 2
+    },
+    {
+     "id": "glow_mushroom",
+     "n": 1
+    }
+   ],
+   "station": "workbench",
+   "cat": "blocks",
+   "id": "glow_plank"
+  },
+  {
+   "out": "amber_block",
+   "n": 2,
+   "ingredients": [
+    {
+     "id": "gold_bar",
+     "n": 1
+    },
+    {
+     "id": "torch",
+     "n": 3
+    }
+   ],
+   "station": "workbench",
+   "cat": "blocks",
+   "id": "amber_block"
+  },
+  {
+   "out": "lumen_brick",
+   "n": 2,
+   "ingredients": [
+    {
+     "id": "stone_brick",
+     "n": 2
+    },
+    {
+     "id": "torch",
+     "n": 2
+    }
+   ],
+   "station": "workbench",
+   "cat": "blocks",
+   "id": "lumen_brick"
+  },
+  {
+   "out": "slime_block",
+   "n": 1,
+   "ingredients": [
+    {
+     "id": "gel",
+     "n": 4
+    }
+   ],
+   "station": "workbench",
+   "cat": "blocks",
+   "id": "slime_block"
+  },
+  {
+   "out": "spore_brick",
+   "n": 2,
+   "ingredients": [
+    {
+     "id": "spore_stone",
+     "n": 2
+    },
+    {
+     "id": "stone",
+     "n": 1
+    }
+   ],
+   "station": "workbench",
+   "cat": "blocks",
+   "id": "spore_brick"
+  },
+  {
+   "out": "sunstone_block",
+   "n": 2,
+   "ingredients": [
+    {
+     "id": "gold_bar",
+     "n": 1
+    },
+    {
+     "id": "amber_block",
+     "n": 1
+    }
+   ],
+   "station": "anvil",
+   "cat": "blocks",
+   "id": "sunstone_block"
+  },
+  {
+   "out": "obsidian_brick",
+   "n": 2,
+   "ingredients": [
+    {
+     "id": "stone_brick",
+     "n": 2
+    },
+    {
+     "id": "iron_bar",
+     "n": 1
+    }
+   ],
+   "station": "workbench",
+   "cat": "blocks",
+   "id": "obsidian_brick"
+  },
+  {
+   "out": "bone_brick",
+   "n": 2,
+   "ingredients": [
+    {
+     "id": "stone_brick",
+     "n": 2
+    },
+    {
+     "id": "gel",
+     "n": 1
+    }
+   ],
+   "station": "workbench",
+   "cat": "blocks",
+   "id": "bone_brick"
+  },
+  {
+   "out": "alchemy_table",
+   "n": 1,
+   "ingredients": [
+    {
+     "id": "wood",
+     "n": 12
+    },
+    {
+     "id": "gel",
+     "n": 6
+    },
+    {
+     "id": "glow_mushroom",
+     "n": 4
+    }
+   ],
+   "station": "workbench",
+   "cat": "furniture",
+   "id": "alchemy_table"
+  },
+  {
+   "out": "cooking_pot",
+   "n": 1,
+   "ingredients": [
+    {
+     "id": "iron_bar",
+     "n": 4
+    },
+    {
+     "id": "wood",
+     "n": 4
+    }
+   ],
+   "station": "workbench",
+   "cat": "furniture",
+   "id": "cooking_pot"
+  },
+  {
+   "out": "sawmill",
+   "n": 1,
+   "ingredients": [
+    {
+     "id": "wood",
+     "n": 16
+    },
+    {
+     "id": "iron_bar",
+     "n": 4
+    }
+   ],
+   "station": "workbench",
+   "cat": "furniture",
+   "id": "sawmill"
+  },
+  {
+   "out": "iron_chest",
+   "n": 1,
+   "ingredients": [
+    {
+     "id": "iron_bar",
+     "n": 8
+    }
+   ],
+   "station": "workbench",
+   "cat": "furniture",
+   "id": "iron_chest"
+  },
+  {
+   "out": "gold_chest",
+   "n": 1,
+   "ingredients": [
+    {
+     "id": "gold_bar",
+     "n": 8
+    }
+   ],
+   "station": "workbench",
+   "cat": "furniture",
+   "id": "gold_chest"
+  },
+  {
+   "out": "mushroom_chest",
+   "n": 1,
+   "ingredients": [
+    {
+     "id": "glow_mushroom",
+     "n": 20
+    },
+    {
+     "id": "wood",
+     "n": 8
+    }
+   ],
+   "station": "workbench",
+   "cat": "furniture",
+   "id": "mushroom_chest"
+  },
+  {
+   "out": "iron_door",
+   "n": 1,
+   "ingredients": [
+    {
+     "id": "iron_bar",
+     "n": 6
+    }
+   ],
+   "station": "workbench",
+   "cat": "furniture",
+   "id": "iron_door"
+  },
+  {
+   "out": "gold_door",
+   "n": 1,
+   "ingredients": [
+    {
+     "id": "gold_bar",
+     "n": 6
+    }
+   ],
+   "station": "workbench",
+   "cat": "furniture",
+   "id": "gold_door"
+  },
+  {
+   "out": "mushroom_door",
+   "n": 1,
+   "ingredients": [
+    {
+     "id": "glow_mushroom",
+     "n": 12
+    }
+   ],
+   "station": "workbench",
+   "cat": "furniture",
+   "id": "mushroom_door"
+  },
+  {
+   "out": "stone_table",
+   "n": 1,
+   "ingredients": [
+    {
+     "id": "stone_brick",
+     "n": 10
+    }
+   ],
+   "station": "workbench",
+   "cat": "furniture",
+   "id": "stone_table"
+  },
+  {
+   "out": "mushroom_table",
+   "n": 1,
+   "ingredients": [
+    {
+     "id": "glow_mushroom",
+     "n": 10
+    },
+    {
+     "id": "wood",
+     "n": 4
+    }
+   ],
+   "station": "workbench",
+   "cat": "furniture",
+   "id": "mushroom_table"
+  },
+  {
+   "out": "stone_chair",
+   "n": 1,
+   "ingredients": [
+    {
+     "id": "stone_brick",
+     "n": 5
+    }
+   ],
+   "station": "workbench",
+   "cat": "furniture",
+   "id": "stone_chair"
+  },
+  {
+   "out": "mushroom_chair",
+   "n": 1,
+   "ingredients": [
+    {
+     "id": "glow_mushroom",
+     "n": 5
+    },
+    {
+     "id": "wood",
+     "n": 2
+    }
+   ],
+   "station": "workbench",
+   "cat": "furniture",
+   "id": "mushroom_chair"
+  },
+  {
+   "out": "blue_bed",
+   "n": 1,
+   "ingredients": [
+    {
+     "id": "wood",
+     "n": 15
+    },
+    {
+     "id": "gel",
+     "n": 6
+    }
+   ],
+   "station": "workbench",
+   "cat": "furniture",
+   "id": "blue_bed"
+  },
+  {
+   "out": "bookcase",
+   "n": 1,
+   "ingredients": [
+    {
+     "id": "wood",
+     "n": 20
+    },
+    {
+     "id": "gel",
+     "n": 4
+    }
+   ],
+   "station": "workbench",
+   "cat": "furniture",
+   "id": "bookcase"
+  },
+  {
+   "out": "dresser",
+   "n": 1,
+   "ingredients": [
+    {
+     "id": "wood",
+     "n": 16
+    }
+   ],
+   "station": "workbench",
+   "cat": "furniture",
+   "id": "dresser"
+  },
+  {
+   "out": "grandfather_clock",
+   "n": 1,
+   "ingredients": [
+    {
+     "id": "wood",
+     "n": 14
+    },
+    {
+     "id": "iron_bar",
+     "n": 3
+    },
+    {
+     "id": "silver_bar",
+     "n": 1
+    }
+   ],
+   "station": "workbench",
+   "cat": "furniture",
+   "id": "grandfather_clock"
+  },
+  {
+   "out": "piano",
+   "n": 1,
+   "ingredients": [
+    {
+     "id": "wood",
+     "n": 20
+    },
+    {
+     "id": "iron_bar",
+     "n": 2
+    },
+    {
+     "id": "bat_wing",
+     "n": 2
+    }
+   ],
+   "station": "workbench",
+   "cat": "furniture",
+   "id": "piano"
+  },
+  {
+   "out": "sofa",
+   "n": 1,
+   "ingredients": [
+    {
+     "id": "wood",
+     "n": 12
+    },
+    {
+     "id": "gel",
+     "n": 8
+    }
+   ],
+   "station": "workbench",
+   "cat": "furniture",
+   "id": "sofa"
+  },
+  {
+   "out": "bench",
+   "n": 1,
+   "ingredients": [
+    {
+     "id": "wood",
+     "n": 8
+    }
+   ],
+   "station": "workbench",
+   "cat": "furniture",
+   "id": "bench"
+  },
+  {
+   "out": "stool",
+   "n": 1,
+   "ingredients": [
+    {
+     "id": "wood",
+     "n": 3
+    }
+   ],
+   "station": "workbench",
+   "cat": "furniture",
+   "id": "stool"
+  },
+  {
+   "out": "candelabra",
+   "n": 1,
+   "ingredients": [
+    {
+     "id": "gold_bar",
+     "n": 2
+    },
+    {
+     "id": "torch",
+     "n": 3
+    }
+   ],
+   "station": "workbench",
+   "cat": "furniture",
+   "id": "candelabra"
+  },
+  {
+   "out": "lamp_post",
+   "n": 1,
+   "ingredients": [
+    {
+     "id": "iron_bar",
+     "n": 3
+    },
+    {
+     "id": "torch",
+     "n": 2
+    }
+   ],
+   "station": "workbench",
+   "cat": "furniture",
+   "id": "lamp_post"
+  },
+  {
+   "out": "glow_lantern",
+   "n": 1,
+   "ingredients": [
+    {
+     "id": "glow_mushroom",
+     "n": 6
+    },
+    {
+     "id": "iron_bar",
+     "n": 1
+    }
+   ],
+   "station": "workbench",
+   "cat": "furniture",
+   "id": "glow_lantern"
+  },
+  {
+   "out": "campfire",
+   "n": 1,
+   "ingredients": [
+    {
+     "id": "wood",
+     "n": 8
+    },
+    {
+     "id": "torch",
+     "n": 3
+    }
+   ],
+   "station": "workbench",
+   "cat": "furniture",
+   "id": "campfire"
+  },
+  {
+   "out": "amber_lamp",
+   "n": 1,
+   "ingredients": [
+    {
+     "id": "copper_bar",
+     "n": 2
+    },
+    {
+     "id": "torch",
+     "n": 2
+    }
+   ],
+   "station": "workbench",
+   "cat": "furniture",
+   "id": "amber_lamp"
+  }
+ ]
+}

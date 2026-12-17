@@ -12,6 +12,7 @@ static var categories: Array = []
 static var equip_slots: Array = []
 static var equip_sets: Dictionary = {}
 static var defense_scale := 40.0
+const RECIPE_FILES := ["recipes_step4c.json"]
 static var skills: Dictionary = {}  # node id -> node
 static var skill_order: Array = []
 static var skill_branches: Array = []
@@ -33,19 +34,29 @@ static func reload() -> void:
 	recipes = rd.get("recipes", [])
 	station_names = rd.get("station_names", {})
 	categories = rd.get("categories", [])
+	for rf in RECIPE_FILES:
+		var extra := Registry._read_json(rf)
+		recipes.append_array(extra.get("recipes", []))
+		station_names.merge(extra.get("station_names", {}))
 	recipe_by_id.clear()
 	for r in recipes:
 		recipe_by_id[r["id"]] = r
 	var ed := Registry._read_json("equipment.json")
 	equip_slots = ed.get("slots", [])
 	equip_sets = ed.get("sets", {})
+	equip_sets.merge(Registry._read_json("equipment_step4c.json").get("sets", {}))
 	defense_scale = float(ed.get("defense_scale", 40))
 	var sd := Registry._read_json("skills.json")
 	skill_branches = sd.get("branches", [])
 	respec_cost = sd.get("respec_cost", [])
 	skills.clear()
 	skill_order.clear()
+	var demo_rows := {}
+	for b in skill_branches:
+		demo_rows[b["id"]] = int(b.get("demo_max_row", 999))
 	for n in sd.get("nodes", []):
+		# Nodes below a branch's demo_max_row are shown but cannot be bought in the demo.
+		n["in_demo"] = int(n["row"]) <= int(demo_rows.get(n["branch"], 999))
 		skills[n["id"]] = n
 		skill_order.append(n["id"])
 	progression = Registry._read_json("progression.json")
