@@ -59,7 +59,7 @@ Every captured monster can be used two ways: **summon** it (Q, it follows and fi
 * **Personality:** each monster has idle quirks (fox sneezes embers, chases its tail; mole sniffs and peeks; moth loops and bonks; elk grazes, yawns, naps; crawler flips over; boar paws the ground; toad croaks; bat hangs upside down), speech bubbles and reactions (yelps when hit, shouts when using its ability).
 * **Co-op rules in the core:** abilities are commands owned by a player id (nobody can fire someone else's monster) and their effects are rules, so combos just work: a boar shield covers friends near it, a toad launches whoever stands next to it and bounces any player, friends can ride your elk, a mole tunnel is world state everyone can walk through.
 * **Debug keys** (switch off with `"debug_commands": false` in `data/game.json`): F6 spawns the next monster in front of you (Shift = its rare variant), F7 puts the next one straight into your party (Shift = rare), F8 adds all eight, F9 heals everything and refills Wild Energy. The party now holds 8 monsters.
-* **Glow Mushroom Cavern:** monsters already list `mushroom` as a habitat and spawning asks `WorldGen.biome_at(x, y)`, but the cavern itself is not generated yet: that belongs to step 4.
+* **Glow Mushroom Caverns:** generated in step 4a (`data/worldgen_step4a.json`); `WorldGen.biome_at` returns `mushroom` inside them.
 
 ## Boss, Blight and story (step 4b)
 

@@ -730,6 +730,23 @@
    "station": "anvil",
    "cat": "accessories",
    "id": "capture_gloves"
+  },
+  {
+   "out": "heartwood_ember",
+   "n": 1,
+   "ingredients": [
+    {
+     "id": "glow_mushroom",
+     "n": 5
+    },
+    {
+     "id": "gold_bar",
+     "n": 1
+    }
+   ],
+   "station": "anvil",
+   "cat": "tools",
+   "id": "heartwood_ember"
   }
  ],
  "station_names": {

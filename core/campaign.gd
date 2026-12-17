@@ -53,6 +53,10 @@ func _init(p_sim: Simulation) -> void:
 	blight = Blight.new(self, data["blight"])
 	quests = Quests.new(self, data["quests"])
 	sim.player_added.connect(_on_player_added)
+	# Step 4a crafting feeds quests: "craft" plus "craft_<recipe id>".
+	sim.crafted.connect(func(pid: int, recipe_id: String, _n: int) -> void:
+		quests.event(pid, "craft")
+		quests.event(pid, "craft_" + recipe_id))
 
 
 func story() -> Dictionary:

@@ -50,17 +50,22 @@
     ],
     "hints": [
       {"unless": "first_capture", "lines": ["Monsters here are friends you haven't met yet. Knock one under half health, then throw a Seed Charm. Gently. Ish."]},
+      {"unless": "first_craft", "lines": ["Wood first. Take an axe to a tree, then open your pack (Tab) and make a Workbench. Everything else starts there."]},
       {"unless": "reach_caves", "lines": ["The caves start right under us. Dig down or find a hole. Bring torches, the dark down there is old and rude."]},
       {"unless": "find_ruin", "lines": ["West of here there's a ruin from the old kingdom, deep down. Stone stairs lead into it. Touch the Root Stone inside, it remembers things."]},
-      {"unless": "mushroom_caverns", "lines": ["Deeper in the caves everything glows blue. Mushrooms. Do not lick them. I'm serious this time."]},
+      {"unless": "forge_bar", "lines": ["Ore is just a bar that hasn't met a Furnace yet. Stone, wood and torches at your Workbench make one. Then an Anvil, then real tools."]},
+      {"unless": "mushroom_caverns", "lines": ["About three hundred steps east or west, a narrow shaft drops into caverns where everything glows blue. Mushrooms. Do not lick them. I'm serious this time.", "Chop the giant mushrooms down there with your axe. Glow Mushrooms make salves, tonics and a rather rude staff."]},
       {"unless": "defeat_guardian", "lines": ["The Guardian is strong. Watch its glow: amber before it strikes. Jump its shockwaves, step out of the cracks.", "Fire burns its spore clouds. A Glow Moth's flare can blind it mid-swing. Build a platform or two, it can't climb.", "If you have friends, bring them. It grows sturdier for every warden it sees, but so do your odds."]},
       {"unless": "push_blight", "lines": ["You feel that? The grey is spreading from the hearts I marked. Heartwood Embers burn it out. Aim at a heart and use one."]}
     ],
     "done": ["You've done well, warden. Rest a little. The roots go much deeper than this, and so does he."],
     "recipes": [
-      "Recipe hint: a workbench is the start of everything. Wood, then more wood.",
-      "Recipe hint: torches need wood and gel, or a Lumen Crystal if you're feeling fancy.",
-      "Recipe hint: Sap Salves heal your monsters. Glow Berries heal you. Neither heals pride."
+      "Recipe hint: a Workbench is ten wood. Everything else starts there.",
+      "Recipe hint: wood and gel make torches. Wood and a Glow Mushroom make more of them.",
+      "Recipe hint: Sap Salve is two gel and a Glow Mushroom, at a Workbench. Your monsters will thank you. Silently.",
+      "Recipe hint: wood and a little gel at a Workbench make Seed Charms. You can never have too many.",
+      "Recipe hint: a Furnace is stone, wood and three torches. Ore goes in, bars come out.",
+      "Recipe hint: Heartwood Embers can be made at an Anvil: Glow Mushrooms and a gold bar. You'll want them once the grey shows up."
     ]
   },
   "root_stone": [

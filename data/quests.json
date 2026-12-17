@@ -40,6 +40,44 @@
       ]
     },
     {
+      "id": "first_craft",
+      "title": "Hands That Build",
+      "short": "Craft a Workbench (Tab)",
+      "text": "Chop a tree with the axe, open the inventory (Tab) and craft a Workbench.",
+      "goal": {
+        "type": "event",
+        "event": "craft_workbench",
+        "count": 1
+      },
+      "rewards": [
+        {
+          "item": "glow_berry",
+          "n": 2
+        }
+      ]
+    },
+    {
+      "id": "forge_bar",
+      "title": "Fire and Ore",
+      "short": "Smelt a metal bar",
+      "text": "Build a Furnace at a Workbench, then smelt ore into a bar there.",
+      "goal": {
+        "type": "event",
+        "events": [
+          "craft_copper_bar",
+          "craft_iron_bar",
+          "craft_gold_bar"
+        ],
+        "count": 1
+      },
+      "rewards": [
+        {
+          "item": "sap_salve",
+          "n": 2
+        }
+      ]
+    },
+    {
       "id": "reach_caves",
       "title": "Into the Roots",
       "short": "Reach the caves",

@@ -96,13 +96,14 @@ func track(pid: int, id: String) -> bool:
 
 # ----------------------------------------------------------------- progress
 
-## Counts an event for a player ("capture", "heart_cleansed", ...).
+## Counts an event for a player ("capture", "heart_cleansed", "craft_<recipe>" ...).
+## A goal names one `event` or a list of `events`.
 func event(pid: int, name: String, n: int = 1) -> void:
 	if not sim.players.has(pid):
 		return
 	for q in defs:
 		var goal: Dictionary = q["goal"]
-		if goal.get("type", "") != "event" or goal.get("event", "") != name or is_done(pid, q["id"]) or not is_visible(q["id"]):
+		if goal.get("type", "") != "event" or not (goal.get("event", "") == name or goal.get("events", []).has(name)) or is_done(pid, q["id"]) or not is_visible(q["id"]):
 			continue
 		var rec: Dictionary = _ps(pid).get(q["id"], {"n": 0, "done": false})
 		rec["n"] = int(rec["n"]) + n

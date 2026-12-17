@@ -20,7 +20,7 @@ func check(cond: bool, msg: String) -> void:
 
 func _init() -> void:
 	Registry.ensure_loaded()
-	for m in ["data", "structures", "boss_wake", "boss_scaling", "boss_attacks", "boss_phases", "boss_exposed", "boss_counterplay",
+	for m in ["data", "step4a_links", "structures", "boss_wake", "boss_scaling", "boss_attacks", "boss_phases", "boss_exposed", "boss_counterplay",
 			"boss_reset", "boss_victory", "sapling_capture", "blight_spread", "blight_cleanse", "hollowed", "blight_effect",
 			"quests", "guide", "lore", "markers", "interact_mount", "save", "determinism", "coop_boss"]:
 		print("== ", m)
@@ -540,7 +540,7 @@ func test_quests() -> void:
 	var q := sim.campaign.quests
 	var p: PlayerState = sim.players[1]
 	var lst := q.list_for(1)
-	check(lst.size() == 6, "six quests visible at the start (Blight hidden)")
+	check(lst.size() == 8, "eight quests visible at the start (Blight hidden)")
 	check(lst[0]["id"] == "defeat_guardian", "boss quest tracked first")
 	check(not lst.any(func(e): return e["id"] == "push_blight"), "Blight quest hidden")
 	check(q.tracker_lines(1).size() == 3, "tracker shows three")
@@ -596,9 +596,9 @@ func test_guide() -> void:
 	check(String(dlg[1]["lines"][0]["text"]).contains("Seed Charm"), "hint follows open quests (capture first)")
 	sim.campaign.quests.complete(1, "first_capture")
 	sim.submit_command(1, {"t": "interact_nearby"})
-	check(String(dlg[2]["lines"][0]["text"]).contains("caves"), "next hint after capture")
+	check(String(dlg[2]["lines"][0]["text"]).contains("Workbench"), "next hint after capture (crafting)")
 	check(dlg[2]["lines"].size() == 2, "every third talk adds a recipe hint")
-	for id in ["reach_caves", "find_ruin", "mushroom_caverns"]:
+	for id in ["first_craft", "reach_caves", "find_ruin", "forge_bar", "mushroom_caverns"]:
 		sim.campaign.quests.complete(1, id)
 	sim.submit_command(1, {"t": "interact_nearby"})
 	check(String(dlg[3]["lines"][0]["text"]).contains("Guardian"), "boss advice")
@@ -753,3 +753,39 @@ func test_coop_boss() -> void:
 	for pid in [1, 2, 3]:
 		check(sim.players[pid].inventory.count("thornroot_blade") == 1, "player %d gets loot" % pid)
 	check(b.saplings.size() == 3, "one sapling per participant")
+
+
+## Step 4a + 4b together: crafting quests, recipe, mushroom caverns quest and marker.
+func test_step4a_links() -> void:
+	var sim := new_sim(2)
+	var q := sim.campaign.quests
+	var p: PlayerState = sim.players[1]
+	p.inventory.add("wood", 10)
+	check(sim.submit_command(1, {"t": "craft", "recipe": "workbench"}), "craft a workbench")
+	check(q.is_done(1, "first_craft") and not q.is_done(2, "first_craft"), "first_craft completes for the crafter")
+	check(not q.is_done(1, "forge_bar"), "forge_bar still open")
+	sim.crafted.emit(1, "iron_bar", 1)
+	check(q.is_done(1, "forge_bar"), "any metal bar completes forge_bar")
+	var rec := {}
+	for r in Content.recipes:
+		if r["id"] == "heartwood_ember":
+			rec = r
+	check(not rec.is_empty() and rec["out"] == "heartwood_ember", "Heartwood Ember has a recipe")
+	check(Registry.items.has("gold_bar") and Registry.items.has("glow_mushroom"), "ember recipe ingredients exist")
+	# Glow Mushroom Caverns: find a cavern cell and stand in it.
+	var gen := sim.world.generator
+	var found := Vector2i(-1, -1)
+	for x in range(0, sim.world.width, 3):
+		var sh := gen.surface_height(x)
+		for y in range(sh + 30, mini(sh + 120, sim.world.height - 2), 3):
+			if gen.biome_at(x, y) == "mushroom":
+				found = Vector2i(x, y)
+				break
+		if found.x >= 0:
+			break
+	check(found.x >= 0, "the world has a Glow Mushroom Cavern")
+	if found.x >= 0:
+		sim.campaign._teleport(p, Vector2(found.x * T, found.y * T))
+		settle(sim, 40)
+		check(q.is_done(1, "mushroom_caverns"), "entering the caverns completes the quest")
+		check(sim.campaign.markers_for(1).any(func(m): return m.get("kind", "") == "mushroom"), "cavern gets a map marker")
