@@ -130,6 +130,7 @@ func submit_input(pid: int, inp: Dictionary) -> void:
 		"secondary": bool(inp.get("secondary", false)),
 		"aim": aim,
 		"down": bool(inp.get("down", false)),
+		"sprint": bool(inp.get("sprint", false)),
 	}
 
 
@@ -177,6 +178,37 @@ func submit_command(pid: int, cmd: Dictionary) -> bool:
 				inventory_changed.emit(pid)
 				return true
 	return false
+
+
+# ---------------------------------------------------------------- modifiers
+
+## A player stat = data value (player.json) x product of modifier `mul` + sum of
+## modifier `add`, for modifiers whose `stat` matches. Accessories, buffs and gear
+## will just add entries (data: {"id": "x", "stat": "max_speed", "mul": 1.1}).
+func player_stat(p: PlayerState, stat: String) -> float:
+	var base := float(_pcfg.get(stat, 0.0))
+	var mul := 1.0
+	var add := 0.0
+	for m in p.modifiers:
+		if m.get("stat", "") == stat:
+			mul *= float(m.get("mul", 1.0))
+			add += float(m.get("add", 0.0))
+	return base * mul + add
+
+
+func add_modifier(pid: int, mod: Dictionary) -> bool:
+	var p: PlayerState = players.get(pid)
+	if p == null or not mod.has("stat"):
+		return false
+	remove_modifier(pid, String(mod.get("id", "")))
+	p.modifiers.append(mod.duplicate())
+	return true
+
+
+func remove_modifier(pid: int, id: String) -> void:
+	var p: PlayerState = players.get(pid)
+	if p != null and id != "":
+		p.modifiers = p.modifiers.filter(func(m): return m.get("id", "") != id)
 
 
 # --------------------------------------------------------------------- tick
@@ -261,6 +293,7 @@ func _update_movement(p: PlayerState, dt: float) -> void:
 
 func _free_movement(p: PlayerState, dt: float, mv: float, want_jump: bool, knocked: bool) -> void:
 	var c := _pcfg
+	var inp: Dictionary = p.input
 	if p.on_ground:
 		p.coyote = float(c["coyote_time"])
 	else:
@@ -271,17 +304,17 @@ func _free_movement(p: PlayerState, dt: float, mv: float, want_jump: bool, knock
 		p.jump_buffer = maxf(0.0, p.jump_buffer - dt)
 	p.jump_was_held = want_jump
 	if p.jump_buffer > 0.0 and p.coyote > 0.0:
-		p.vel.y = -float(c["jump_speed"])
+		p.vel.y = -player_stat(p, "jump_speed")
 		p.coyote = 0.0
 		p.jump_buffer = 0.0
 		p.jumping = true
-		p.jump_hold = float(c["jump_hold_time"])
+		p.jump_hold = player_stat(p, "jump_hold_time")
 		p.on_ground = false
 	# Terraria-style variable jump: while the button stays held the upward speed is
 	# kept for a short time, releasing early ends the rise (short hop).
 	var holding := false
 	if p.jumping and want_jump and p.jump_hold > 0.0 and p.vel.y < 0.0:
-		p.vel.y = -float(c["jump_speed"])
+		p.vel.y = -player_stat(p, "jump_speed")
 		p.jump_hold -= dt
 		holding = true
 	else:
@@ -289,10 +322,18 @@ func _free_movement(p: PlayerState, dt: float, mv: float, want_jump: bool, knock
 	if p.vel.y >= 0.0:
 		p.jumping = false
 
-	var max_speed := float(c["max_speed"])
+	var max_speed := player_stat(p, "max_speed")
+	# Sprint: hold the key while moving. Faster top speed, reached with a gentler ramp.
+	p.sprinting = bool(inp.get("sprint", false)) and mv != 0.0 and not knocked
+	var ramp := false
+	if p.sprinting:
+		max_speed *= float(c.get("sprint_speed_mult", 1.6))
+		ramp = absf(p.vel.x) > player_stat(p, "max_speed") - 1.0 and signf(p.vel.x) == signf(mv)
 	if mv != 0.0:
 		var reversing := signf(p.vel.x) == -signf(mv) and absf(p.vel.x) > 1.0
-		var a := float(c["ground_accel"] if p.on_ground else c["air_accel"])
+		var a := player_stat(p, "ground_accel" if p.on_ground else "air_accel")
+		if ramp:
+			a = minf(a, float(c.get("sprint_accel", 520)))
 		if reversing and p.on_ground:
 			a = float(c["ground_friction"])
 		p.vel.x = move_toward(p.vel.x, mv * max_speed, a * dt)
@@ -303,9 +344,9 @@ func _free_movement(p: PlayerState, dt: float, mv: float, want_jump: bool, knock
 			f *= 0.25
 		p.vel.x = move_toward(p.vel.x, 0.0, f * dt)
 
-	var g := float(c["gravity"])
+	var g := player_stat(p, "gravity")
 	if p.vel.y > 0.0:
-		g *= float(c["fall_gravity_mult"])
+		g *= player_stat(p, "fall_gravity_mult")
 	if not holding:
 		p.vel.y = minf(p.vel.y + g * dt, float(c["terminal_velocity"]))
 
@@ -317,7 +358,8 @@ func _collide_player(p: PlayerState, dt: float) -> void:
 	if rx["blocked"]:
 		p.vel.x = 0.0
 	if rx["lift"] > 0.0:
-		p.step_offset += rx["lift"]
+		# Cosmetic only (camera): the body already stands on the higher block.
+		p.step_offset = minf(p.step_offset + rx["lift"], 16.0)
 	var ry := TilePhysics.move_y(world, p.pos, p.size, p.vel.y * dt)
 	p.pos = ry["pos"]
 	if ry["blocked"]:

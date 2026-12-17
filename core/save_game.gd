@@ -8,6 +8,11 @@ const PATH := "user://save_slot1.json"
 const VERSION := 1
 
 
+static func delete() -> void:
+	if exists():
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(PATH))
+
+
 static func exists() -> bool:
 	return FileAccess.file_exists(PATH)
 
@@ -26,7 +31,7 @@ static func write(sim: Simulation) -> bool:
 	var players := []
 	for pid in sim.players:
 		var p: PlayerState = sim.players[pid]
-		players.append({"id": pid, "pos": [p.pos.x, p.pos.y], "inv": p.inventory.to_array(), "sel": p.selected_slot, "party": p.party.duplicate(true), "active": p.active_uid, "stats": p.stats})
+		players.append({"id": pid, "pos": [p.pos.x, p.pos.y], "inv": p.inventory.to_array(), "sel": p.selected_slot, "party": p.party.duplicate(true), "starter_kit": 2, "active": p.active_uid, "stats": p.stats})
 	var d := {
 		"v": VERSION,
 		"seed": sim.world.seed_value,
@@ -49,6 +54,17 @@ static func apply_player(save: Dictionary, p: PlayerState, sim: Simulation = nul
 			# Position is deliberately NOT restored: you always restart at the spawn point.
 			p.inventory.from_array(sp["inv"])
 			p.selected_slot = int(sp.get("sel", 0))
+			# Saves made before step 2 (or by the first step 2 build) have no "starter_kit": 2
+			# marker: hand over the new starting items once (the wild Ember Fox is placed
+			# near the spawn when the player joins).
+			if sim != null and int(sp.get("starter_kit", 0)) < 2:
+				var granted := false
+				for st in Registry.game["start_inventory"]:
+					if p.inventory.count(st["id"]) == 0 and not (Registry.items[st["id"]].has("tool") or Registry.items[st["id"]].has("places")):
+						p.inventory.add(st["id"], int(st["n"]))
+						granted = true
+				if granted:
+					sim.notice.emit(p.id, "Old save updated: sword, staff and Seed Charms added", "info")
 			if sim != null:
 				sim.combat.restore_party(p, sp.get("party", []), int(sp.get("active", 0)))
 			for k in sp.get("stats", {}):

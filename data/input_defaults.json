@@ -109,5 +109,8 @@
  ],
  "debug_heal": [
   "key:F9"
+ ],
+ "sprint": [
+  "key:Shift"
  ]
 }

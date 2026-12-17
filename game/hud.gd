@@ -16,9 +16,10 @@ var drag_from := -1
 var dragging := false
 var drag_pos := Vector2.ZERO
 var _press_pos := Vector2.ZERO
-var hint_time := 14.0
+var hint_time := 22.0
 var touch_mode := false
 var paused := false
+var confirm_new := false
 var _c: Control
 
 const SLOT := 44.0
@@ -163,8 +164,10 @@ func handle_click(pos: Vector2, button: int) -> void:
 
 
 const PLAYER_COLORS := [Color("#3a7bd5"), Color("#d5503a"), Color("#3ad56b"), Color("#b23ad5")]
-const MAP_W := 128
-const MAP_H := 72
+const MAP_VIEW_W := 128  # tiles shown in the minimap window
+const MAP_VIEW_H := 72
+const MAP_W := 176  # image is larger than the window so it can scroll smoothly between refreshes
+const MAP_H := 104
 
 var notices: Array = []  # {text, kind, t}
 var hurt_flash := 0.0
@@ -259,10 +262,17 @@ func _draw_hud() -> void:
 		ny += 24.0 * ui_scale
 	if hint_time > 0.0:
 		var a := minf(1.0, hint_time / 3.0)
-		var txt := "A/D move  Space jump  1-0/wheel select  LMB use item (mine, swing, cast, throw charm)  RMB place  Q summon/recall monster  R next monster  Tab inventory"
+		var txt := "A/D move  Shift sprint  Space jump  1-0/wheel select  LMB use item (mine, swing, cast, throw charm)  RMB place  Q summon/recall monster  R next monster  Tab inventory"
 		if touch_mode:
 			txt = "On-screen arrows to move, jump button, touch & hold the world to use the selected item, tap hotbar to select"
-		_txt(Vector2(0, hb.position.y - 10.0 * ui_scale - (0.0 if not inventory_open else 0.0)), txt, HORIZONTAL_ALIGNMENT_CENTER, vs.x, int(12.0 * ui_scale), Color(1, 1, 1, a), true)
+		var names: Array = []
+		for i in p.inventory.hotbar_size:
+			var hs := p.inventory.get_stack(i)
+			if not hs.is_empty() and hs["id"] != "monster_token":
+				names.append("%d %s" % [(i + 1) % 10, Registry.item_def(hs["id"]).get("name", hs["id"])])
+		var top_y := (hb.position.y if not inventory_open else slot_rect(p.inventory.size() - 1).position.y) - 10.0 * ui_scale
+		_txt(Vector2(0, top_y), txt, HORIZONTAL_ALIGNMENT_CENTER, vs.x, int(12.0 * ui_scale), Color(1, 1, 1, a), true)
+		_txt(Vector2(0, top_y - 20.0 * ui_scale), "Hotbar:  " + "   ".join(names), HORIZONTAL_ALIGNMENT_CENTER, vs.x, int(13.0 * ui_scale), Color(1, 0.9, 0.5, a), true)
 	if dragging and drag_from >= 0:
 		var ds := p.inventory.get_stack(drag_from)
 		if not ds.is_empty():
@@ -276,12 +286,36 @@ func _draw_hud() -> void:
 		_txt(Vector2(0, vs.y * 0.42 + 36), "Respawning in %d..." % ceili(maxf(p.respawn_timer, 0.0)), HORIZONTAL_ALIGNMENT_CENTER, vs.x, 20, Color.WHITE, true)
 	if paused:
 		_c.draw_rect(Rect2(Vector2.ZERO, vs), Color(0, 0, 0, 0.5))
-		_txt(Vector2(0, vs.y * 0.5), "PAUSED  -  press Esc to resume", HORIZONTAL_ALIGNMENT_CENTER, vs.x, 28, Color.WHITE)
+		_txt(Vector2(0, vs.y * 0.5 - 70), "PAUSED", HORIZONTAL_ALIGNMENT_CENTER, vs.x, 28, Color.WHITE)
+		for b in ["resume", "new_world"]:
+			var br := pause_button_rect(b)
+			var btn_text := "Resume (Esc)"
+			var col := Color(0.15, 0.2, 0.3, 0.95)
+			if b == "new_world":
+				btn_text = "New World (erases this save)" if not confirm_new else "Click again to erase and start over"
+				col = Color(0.35, 0.12, 0.12, 0.95) if confirm_new else Color(0.2, 0.15, 0.15, 0.95)
+			_c.draw_rect(br, col)
+			_c.draw_rect(br, Color(1, 1, 1, 0.6), false, 2.0)
+			_txt(br.position + Vector2(0, br.size.y * 0.65), btn_text, HORIZONTAL_ALIGNMENT_CENTER, br.size.x, 16, Color.WHITE)
 	if debug:
 		var y := vs.y - 12.0 - debug_lines.size() * 16.0
 		for line in debug_lines:
 			_txt(Vector2(12, y - 60), line, HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color(0.7, 1, 0.7), true)
 			y += 16.0
+
+
+func pause_button_rect(which: String) -> Rect2:
+	var vs := _vs()
+	var w := 360.0
+	var y := vs.y * 0.5 - 40.0 if which == "resume" else vs.y * 0.5 + 20.0
+	return Rect2((vs.x - w) * 0.5, y, w, 44.0)
+
+
+func pause_button_at(pos: Vector2) -> String:
+	for b in ["resume", "new_world"]:
+		if pause_button_rect(b).has_point(pos):
+			return b
+	return ""
 
 
 func party_rec(uid: int) -> Dictionary:
@@ -370,7 +404,7 @@ func _tile_color(id: int) -> Color:
 var _map_col := -1  # -1 = idle; otherwise the next column of the pass in progress
 var _pass_origin := Vector2i.ZERO
 var _shown_origin := Vector2i.ZERO
-const MAP_COLS_PER_FRAME := 16
+const MAP_COLS_PER_FRAME := 12
 
 
 ## Redraws the minimap image a few columns per frame (a full pass in one frame costs
@@ -417,13 +451,20 @@ func _draw_minimap_and_tracker() -> void:
 		return
 	var r := minimap_rect()
 	_c.draw_rect(r.grow(3), Color(0.05, 0.05, 0.08, 0.92))
+	# The image is refreshed in the background a few columns per frame; the window is
+	# scrolled by the player's exact (fractional) position every frame, so it moves
+	# smoothly no matter how often the pixels are refreshed.
+	var pf := p.center() / float(Registry.TILE_SIZE)
+	var src := Vector2(pf.x - MAP_VIEW_W * 0.5 - float(_shown_origin.x), pf.y - MAP_VIEW_H * 0.5 - float(_shown_origin.y))
+	src.x = clampf(src.x, 0.0, float(MAP_W - MAP_VIEW_W))
+	src.y = clampf(src.y, 0.0, float(MAP_H - MAP_VIEW_H))
 	if _map_tex != null:
-		_c.draw_texture_rect(_map_tex, r, false)
-	var sc := r.size.x / float(MAP_W)
+		_c.draw_texture_rect_region(_map_tex, r, Rect2(src, Vector2(MAP_VIEW_W, MAP_VIEW_H)))
+	var sc := r.size.x / float(MAP_VIEW_W)
 	var dot := func(wpos: Vector2, col: Color, size: float) -> void:
-		var tx := wpos.x / Registry.TILE_SIZE - float(_shown_origin.x)
-		var ty := wpos.y / Registry.TILE_SIZE - float(_shown_origin.y)
-		if tx >= 0 and ty >= 0 and tx < MAP_W and ty < MAP_H:
+		var tx := wpos.x / Registry.TILE_SIZE - float(_shown_origin.x) - src.x
+		var ty := wpos.y / Registry.TILE_SIZE - float(_shown_origin.y) - src.y
+		if tx >= 0 and ty >= 0 and tx < MAP_VIEW_W and ty < MAP_VIEW_H:
 			_c.draw_rect(Rect2(r.position + Vector2(tx, ty) * sc - Vector2(size, size) * 0.5, Vector2(size, size)), col)
 	for id in sim.creatures:
 		var c: CreatureState = sim.creatures[id]

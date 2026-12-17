@@ -128,21 +128,36 @@ func _melee_scan(p: PlayerState) -> void:
 		return
 	var origin := shoulder(p)
 	var reach := float(w.get("reach", 36))
+	var shape: String = w.get("shape", "arc")
 	var half_arc := deg_to_rad(float(w.get("arc_deg", 100)) * 0.5)
 	for id in creatures.keys():
 		var c: CreatureState = creatures.get(id)
 		if c == null or c.owner_pid != 0 or c.mode == "capturing" or p.swing_hits.has(id):
 			continue
-		var cp := _closest_point(c.rect(), origin)
-		var v := cp - origin
-		if v.length() > reach:
-			continue
-		if v.length() > 4.0 and absf(p.swing_dir.angle_to(v)) > half_arc:
+		if not melee_shape_hits(shape, origin, p.swing_dir, reach, half_arc, float(w.get("width", 12)), c.rect()):
 			continue
 		p.swing_hits.append(id)
 		var kb := float(w.get("knockback", 150))
 		var side := 1.0 if c.center().x >= p.center().x else -1.0
 		hurt_creature(c, float(w["damage"]), String(w.get("element", "")), p.id, Vector2(side * kb, -kb * 0.35))
+
+
+## Weapon hitbox shapes (data: weapon.shape). "arc" = a fan in front of the player
+## (reach, arc_deg); "thrust" = a narrow lane straight ahead (reach, width).
+static func melee_shape_hits(shape: String, origin: Vector2, dir: Vector2, reach: float, half_arc: float, width: float, rect: Rect2) -> bool:
+	if shape == "thrust":
+		var d := rect.get_center() - origin
+		var along := d.dot(dir)
+		var perp_dir := Vector2(-dir.y, dir.x)
+		var perp := absf(d.dot(perp_dir))
+		var ext_along := rect.size.x * 0.5 * absf(dir.x) + rect.size.y * 0.5 * absf(dir.y)
+		var ext_perp := rect.size.x * 0.5 * absf(perp_dir.x) + rect.size.y * 0.5 * absf(perp_dir.y)
+		return along >= -ext_along and along <= reach + ext_along and perp <= width * 0.5 + ext_perp
+	var cp := _closest_point(rect, origin)
+	var v := cp - origin
+	if v.length() > reach:
+		return false
+	return v.length() <= 4.0 or absf(dir.angle_to(v)) <= half_arc
 
 
 static func _closest_point(r: Rect2, pt: Vector2) -> Vector2:
@@ -190,7 +205,7 @@ func try_throw_charm(p: PlayerState, item: Dictionary, aim: Vector2) -> bool:
 	# Ballistic arc that lands on the cursor (clamped to throw range).
 	var g := 420.0
 	var target := aim
-	var maxr := 14.0 * T
+	var maxr := float(cp.get("range", 14)) * T
 	var delta := target - origin
 	if delta.length() > maxr:
 		target = origin + delta.normalized() * maxr

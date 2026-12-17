@@ -196,6 +196,23 @@ func _run() -> void:
 	_key(KEY_1, true)
 	_key(KEY_1, false)
 	await _physics(2)
+	# 6c. pause menu buttons (real mouse): New World needs two clicks
+	_key(KEY_ESCAPE, true)
+	_key(KEY_ESCAPE, false)
+	await _physics(3)
+	ok(main.paused, "Esc pauses")
+	var nb: Vector2 = main.hud.pause_button_rect("new_world").get_center()
+	_mouse_move(nb)
+	_mouse_btn(nb, MOUSE_BUTTON_LEFT, true)
+	_mouse_btn(nb, MOUSE_BUTTON_LEFT, false)
+	await _physics(2)
+	ok(main.hud.confirm_new and main.paused, "first New World click only asks to confirm")
+	await _shot("14_pause_menu")
+	var rb: Vector2 = main.hud.pause_button_rect("resume").get_center()
+	_mouse_btn(rb, MOUSE_BUTTON_LEFT, true)
+	_mouse_btn(rb, MOUSE_BUTTON_LEFT, false)
+	await _physics(2)
+	ok(not main.paused and not main.hud.confirm_new, "Resume button unpauses and clears the confirmation")
 	# 7. touch: first touch activates touch controls; hold right arrow
 	var vs := get_viewport().get_visible_rect().size
 	main.touch.active = false

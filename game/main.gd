@@ -197,6 +197,20 @@ func _process(delta: float) -> void:
 
 
 func _input(event: InputEvent) -> void:
+	if paused and event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+		match hud.pause_button_at(event.position):
+			"resume":
+				paused = false
+				hud.paused = false
+				hud.confirm_new = false
+			"new_world":
+				if hud.confirm_new:
+					_start_new_world()
+				else:
+					hud.confirm_new = true
+			_:
+				hud.confirm_new = false
+		return
 	if collector.on_event(event, get_viewport()):
 		get_viewport().set_input_as_handled()
 		return
@@ -206,6 +220,7 @@ func _input(event: InputEvent) -> void:
 		else:
 			paused = not paused
 			hud.paused = paused
+			hud.confirm_new = false
 		return
 	if paused:
 		return
@@ -283,6 +298,13 @@ func _debug_next_give(rare: bool) -> void:
 	if rare and not Registry.creatures[k].get("variants", []).is_empty():
 		v = Registry.creatures[k]["variants"][0]["id"]
 	_send_command({"t": "debug_give", "kind": k, "variant": v})
+
+
+func _start_new_world() -> void:
+	_use_saves = false  # do not re-save the old world on the way out
+	SaveGame.delete()
+	opts.erase("new")
+	get_tree().reload_current_scene()
 
 
 func _on_damage(info: Dictionary) -> void:
