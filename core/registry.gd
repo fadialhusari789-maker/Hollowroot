@@ -18,6 +18,12 @@ static var player: Dictionary = {}
 static var game: Dictionary = {}
 static var combat: Dictionary = {}
 static var creatures: Dictionary = {}  # id -> creature definition (data/creatures.json)
+## Extra data files, loaded after the base file (step 4a content lives in its own files so
+## parallel work never edits the same JSON). Items with "patch": true are merged into an
+## existing item definition instead of replacing it.
+const TILE_FILES := ["tiles.json", "tiles_step4a.json"]
+const ITEM_FILES := ["items.json", "items_step4a.json"]
+static var objects: Dictionary = {}  # id -> multi-tile object definition (data/objects.json)
 
 # Flat lookup tables indexed by numeric tile id (hot paths: physics, lighting).
 static var solid := PackedByteArray()
@@ -25,6 +31,15 @@ static var light_emit := PackedByteArray()
 static var hardness := PackedFloat32Array()
 static var needs_support := PackedByteArray()
 static var ore := PackedByteArray()  # 1 = tile style "ore" (Crystal Bat highlights these)
+## Which tool breaks a tile: 0 pickaxe, 1 axe, 2 either (furniture, leaves, wood blocks).
+static var tool_kind := PackedByteArray()
+## Multi-tile objects (chest, door...) are expanded into one tile id per cell. These arrays
+## say which cell of which object a tile is ("" / -1 for ordinary tiles).
+static var obj_kind := PackedStringArray()
+static var obj_state := PackedStringArray()
+static var obj_ox := PackedInt32Array()
+static var obj_oy := PackedInt32Array()
+static var _obj_tile := {}  # "kind|state|ox|oy" -> tile id
 
 
 static func ensure_loaded() -> void:
@@ -38,15 +53,21 @@ static func reload() -> void:
 	tile_index.clear()
 	items.clear()
 	creatures.clear()
+	objects.clear()
+	_obj_tile.clear()
 	_variant_cache.clear()
-	var tdata: Dictionary = _read_json("tiles.json")
-	for t in tdata.get("tiles", []):
-		tile_index[t["id"]] = tiles.size()
-		tiles.append(t)
+	for tf in TILE_FILES:
+		for t in _read_json(tf).get("tiles", []):
+			tile_index[t["id"]] = tiles.size()
+			tiles.append(t)
 	assert(tiles.size() > 0 and tiles[0]["id"] == "air", "tiles.json must start with 'air'")
-	var idata: Dictionary = _read_json("items.json")
-	for it in idata.get("items", []):
-		items[it["id"]] = it
+	_expand_objects()
+	for itf in ITEM_FILES:
+		for it in _read_json(itf).get("items", []):
+			if it.get("patch", false) and items.has(it["id"]):
+				items[it["id"]] = deep_merge(items[it["id"]], it)
+			else:
+				items[it["id"]] = it
 	worldgen = _read_json("worldgen.json")
 	player = _read_json("player.json")
 	game = _read_json("game.json")
@@ -58,6 +79,11 @@ static func reload() -> void:
 	hardness.resize(tiles.size())
 	needs_support.resize(tiles.size())
 	ore.resize(tiles.size())
+	tool_kind.resize(tiles.size())
+	obj_kind.resize(tiles.size())
+	obj_state.resize(tiles.size())
+	obj_ox.resize(tiles.size())
+	obj_oy.resize(tiles.size())
 	for i in tiles.size():
 		var t: Dictionary = tiles[i]
 		solid[i] = 1 if t.get("solid", false) else 0
@@ -65,7 +91,46 @@ static func reload() -> void:
 		hardness[i] = float(t.get("hardness", -1))
 		needs_support[i] = 1 if t.get("needs_support", false) else 0
 		ore[i] = 1 if t.get("style", "") == "ore" else 0
+		tool_kind[i] = {"pickaxe": 0, "axe": 1, "any": 2}.get(String(t.get("tool", "pickaxe")), 0)
+		obj_kind[i] = String(t.get("obj", ""))
+		obj_state[i] = String(t.get("obj_state", ""))
+		obj_ox[i] = int(t.get("ox", -1))
+		obj_oy[i] = int(t.get("oy", -1))
+		if t.has("obj"):
+			_obj_tile["%s|%s|%d|%d" % [t["obj"], t["obj_state"], t["ox"], t["oy"]]] = i
 	_loaded = true
+
+
+## One tile per cell of every multi-tile object state (data/objects.json). Cell (ox, oy) is
+## counted from the object's top-left. World saves and network messages use the generated
+## string ids, so nothing special is needed to store an object.
+static func _expand_objects() -> void:
+	for o in _read_json("objects.json").get("objects", []):
+		objects[o["id"]] = o
+		var sz: Array = o["size"]
+		for state in o["states"]:
+			var st: Dictionary = o["states"][state]
+			for oy in int(sz[1]):
+				for ox in int(sz[0]):
+					var t := {
+						"id": "%s.%s@%d,%d" % [o["id"], state, ox, oy],
+						"name": o["name"], "solid": st.get("solid", false),
+						"hardness": o.get("hardness", 0.4), "light": st.get("light", 0),
+						"style": "object", "obj": o["id"], "obj_state": state, "ox": ox, "oy": oy,
+						"tool": "any", "drops": o["item"],
+					}
+					tile_index[t["id"]] = tiles.size()
+					tiles.append(t)
+
+
+static func object_tile(kind: String, state: String, ox: int, oy: int) -> int:
+	ensure_loaded()
+	return _obj_tile.get("%s|%s|%d|%d" % [kind, state, ox, oy], 0)
+
+
+static func object_def(kind: String) -> Dictionary:
+	ensure_loaded()
+	return objects.get(kind, {})
 
 
 static func tile_id(name: String) -> int:

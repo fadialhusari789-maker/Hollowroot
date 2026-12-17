@@ -68,6 +68,16 @@ var mount_cid := 0  # creature id of the mount being ridden, 0 = none
 var climb_on := false  # Root Crawler "Wall Cling" toggled on
 var cling := ""  # "", "wall" or "ceil" while actually attached
 var stats := {"kills": 0, "captures": 0, "deaths": 0}
+# World and progression (step 4a).
+var equip: Dictionary = {}  # equipment slot id -> {"id": item, "n": 1}
+var skills: Dictionary = {}  # skill node id -> rank
+var skill_points := 0
+var xp := 0
+var level := 1
+var open_chest := Vector2i(-1, -1)  # top-left tile of the chest this player has open
+var known_recipes: Dictionary = {}  # recipe id -> true (first craft gives XP)
+var secondary_prev := false
+var hint_cd := 0.0
 
 
 func center() -> Vector2:

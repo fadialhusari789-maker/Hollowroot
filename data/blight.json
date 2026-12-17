@@ -1,0 +1,27 @@
+{
+  "_doc": "The Blight (step 4b): the Hollow King's grey roots. Stage 0 = only the rim of the Grove arena. Beating a boss raises the stage: Blight Hearts appear and spread grey root tiles. Heartwood Embers cleanse tiles and destroy hearts.",
+  "convert": {"grass": "blight_grass", "dirt": "blight_root", "stone": "blight_root"},
+  "stages": [
+    {"stage": 0, "hearts": []},
+    {"stage": 1, "hearts": [
+      {"id": "grove_east", "anchor": "arena", "dx": 44, "depth": 5},
+      {"id": "under_spawn", "anchor": "spawn", "dx": 34, "depth": 26},
+      {"id": "ruin_hollow", "anchor": "ruin", "dx": 18, "depth": -6}
+    ]}
+  ],
+  "spread": {"interval": 1.5, "tiles_per_step": 7, "start_radius": 2.0, "max_radius": 9.0, "grow_per_second": 0.05},
+  "effect": {"check_interval": 0.25, "range": 2, "modifiers": [{"id": "blighted_speed", "stat": "max_speed", "mul": 0.85}, {"id": "blighted_jump", "stat": "jump_speed", "mul": 0.92}], "notice": "The grey roots drag at your feet"},
+  "hollowed": {
+    "kinds": ["slime", "hollow_husk", "moss_crawler", "cave_bat"],
+    "near_heart": 22,
+    "chance": 0.7,
+    "patches": {
+      "slime": {"hp": 40, "attack": {"damage": 11}, "art": {"colors": {"body": "#8a8580", "shine": "#d0c8bc", "dark": "#4a4440"}}},
+      "hollow_husk": {"hp": 60, "attack": {"damage": 15}, "art": {"colors": {"body": "#7a7670", "dark": "#3e3a36", "eye": "#ffa630"}}},
+      "moss_crawler": {"hp": 70, "attack": {"damage": 13}, "art": {"colors": {"body": "#7a746c", "dark": "#45403a", "eye": "#ffa630"}}},
+      "cave_bat": {"hp": 28, "attack": {"damage": 9}, "art": {"colors": {"body": "#7a7470", "wing": "#4e4844", "eye": "#ffa630"}}}
+    },
+    "replace": {"capture": {}}, "common": {"drops": [{"item": "heartwood_ember", "min": 1, "max": 1, "chance": 0.12}], "hostile": true},
+    "name_prefix": "Hollowed "
+  }
+}

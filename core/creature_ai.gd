@@ -48,6 +48,8 @@ func update(c: CreatureState, dt: float) -> void:
 		sys.abilities.drive_mount(c, dt)
 		if not sys.creatures.has(c.id):
 			return
+	elif def.get("ai", {}).get("style", "") == "boss":
+		sim.campaign.boss.drive(c, dt)  # step 4b: the boss brain ignores hit-stun
 	elif c.stun <= 0.0:
 		if c.owner_pid != 0:
 			_ally_brain(c, def, dt)

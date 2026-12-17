@@ -142,7 +142,7 @@ func update_player(p: PlayerState, dt: float) -> void:
 	else:
 		p.energy_delay = maxf(0.0, p.energy_delay - dt)
 		if p.energy_delay <= 0.0 and p.energy < p.energy_max:
-			p.energy = minf(p.energy_max, p.energy + float(cc["regen_per_s"]) * dt)
+			p.energy = minf(p.energy_max, p.energy + float(cc["regen_per_s"]) * sim.player_stat(p, "energy_regen") * dt)
 
 
 ## Puts the human's body where the form is (collision box = the monster's box).

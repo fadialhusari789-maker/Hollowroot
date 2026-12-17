@@ -1,0 +1,293 @@
+{
+ "branches": [
+  {
+   "id": "melee",
+   "name": "Melee",
+   "color": "#e0904a"
+  },
+  {
+   "id": "capture",
+   "name": "Monster Capture",
+   "color": "#5fd06a"
+  },
+  {
+   "id": "elements",
+   "name": "Elemental Styles",
+   "color": "#6fb0ff"
+  }
+ ],
+ "respec_cost": [
+  {
+   "id": "copper_ore",
+   "n": 5
+  }
+ ],
+ "nodes": [
+  {
+   "id": "m_edge",
+   "branch": "melee",
+   "name": "Sharp Edge",
+   "text": "Melee damage +8% per rank",
+   "max_rank": 3,
+   "cost": 1,
+   "col": 0,
+   "row": 0,
+   "requires": [],
+   "modifiers": [
+    {
+     "stat": "melee_damage",
+     "mul": 1.08
+    }
+   ]
+  },
+  {
+   "id": "m_quick",
+   "branch": "melee",
+   "name": "Quick Hands",
+   "text": "Swing weapons 7% faster per rank",
+   "max_rank": 3,
+   "cost": 1,
+   "col": 0,
+   "row": 1,
+   "requires": [
+    {
+     "id": "m_edge",
+     "rank": 1
+    }
+   ],
+   "modifiers": [
+    {
+     "stat": "melee_speed",
+     "mul": 1.07
+    }
+   ]
+  },
+  {
+   "id": "m_hide",
+   "branch": "melee",
+   "name": "Tough Hide",
+   "text": "+2 defense per rank",
+   "max_rank": 3,
+   "cost": 1,
+   "col": 1,
+   "row": 1,
+   "requires": [
+    {
+     "id": "m_edge",
+     "rank": 1
+    }
+   ],
+   "modifiers": [
+    {
+     "stat": "defense",
+     "add": 2
+    }
+   ]
+  },
+  {
+   "id": "m_heart",
+   "branch": "melee",
+   "name": "Hero's Heart",
+   "text": "+15 max health per rank",
+   "max_rank": 2,
+   "cost": 1,
+   "col": 1,
+   "row": 2,
+   "requires": [
+    {
+     "id": "m_hide",
+     "rank": 2
+    }
+   ],
+   "modifiers": [
+    {
+     "stat": "hp",
+     "add": 15
+    }
+   ]
+  },
+  {
+   "id": "c_hands",
+   "branch": "capture",
+   "name": "Gentle Hands",
+   "text": "Seed Charms 8% stronger per rank",
+   "max_rank": 3,
+   "cost": 1,
+   "col": 0,
+   "row": 0,
+   "requires": [],
+   "modifiers": [
+    {
+     "stat": "capture_power",
+     "mul": 1.08
+    }
+   ]
+  },
+  {
+   "id": "c_bond",
+   "branch": "capture",
+   "name": "Wild Bond",
+   "text": "+15 Wild Energy per rank",
+   "max_rank": 3,
+   "cost": 1,
+   "col": 0,
+   "row": 1,
+   "requires": [
+    {
+     "id": "c_hands",
+     "rank": 1
+    }
+   ],
+   "modifiers": [
+    {
+     "stat": "energy_max",
+     "add": 15
+    }
+   ]
+  },
+  {
+   "id": "c_stream",
+   "branch": "capture",
+   "name": "Steady Stream",
+   "text": "Wild Energy refills 15% faster per rank",
+   "max_rank": 2,
+   "cost": 1,
+   "col": 0,
+   "row": 2,
+   "requires": [
+    {
+     "id": "c_bond",
+     "rank": 1
+    }
+   ],
+   "modifiers": [
+    {
+     "stat": "energy_regen",
+     "mul": 1.15
+    }
+   ]
+  },
+  {
+   "id": "c_wind",
+   "branch": "capture",
+   "name": "Second Wind",
+   "text": "Health regenerates 40% faster per rank",
+   "max_rank": 2,
+   "cost": 1,
+   "col": 1,
+   "row": 2,
+   "requires": [
+    {
+     "id": "c_bond",
+     "rank": 1
+    }
+   ],
+   "modifiers": [
+    {
+     "stat": "hp_regen",
+     "mul": 1.4
+    }
+   ]
+  },
+  {
+   "id": "e_fire",
+   "branch": "elements",
+   "name": "Fire Affinity",
+   "text": "Fire damage +10% per rank",
+   "max_rank": 3,
+   "cost": 1,
+   "col": 0,
+   "row": 0,
+   "requires": [],
+   "modifiers": [
+    {
+     "stat": "fire_damage",
+     "mul": 1.1
+    }
+   ]
+  },
+  {
+   "id": "e_spore",
+   "branch": "elements",
+   "name": "Spore Affinity",
+   "text": "Spore damage +10% per rank",
+   "max_rank": 3,
+   "cost": 1,
+   "col": 1,
+   "row": 0,
+   "requires": [],
+   "modifiers": [
+    {
+     "stat": "spore_damage",
+     "mul": 1.1
+    }
+   ]
+  },
+  {
+   "id": "e_reserve",
+   "branch": "elements",
+   "name": "Arcane Reserve",
+   "text": "+10 max mana per rank",
+   "max_rank": 3,
+   "cost": 1,
+   "col": 0,
+   "row": 1,
+   "requires": [
+    {
+     "id": "e_fire",
+     "rank": 1
+    }
+   ],
+   "modifiers": [
+    {
+     "stat": "mp",
+     "add": 10
+    }
+   ]
+  },
+  {
+   "id": "e_focus",
+   "branch": "elements",
+   "name": "Elemental Focus",
+   "text": "All spell damage +8% per rank",
+   "max_rank": 2,
+   "cost": 1,
+   "col": 1,
+   "row": 1,
+   "requires": [
+    {
+     "id": "e_spore",
+     "rank": 1
+    }
+   ],
+   "modifiers": [
+    {
+     "stat": "magic_damage",
+     "mul": 1.08
+    }
+   ]
+  },
+  {
+   "id": "e_efficient",
+   "branch": "elements",
+   "name": "Efficient Casting",
+   "text": "Spells cost 10% less mana per rank",
+   "max_rank": 2,
+   "cost": 1,
+   "col": 0,
+   "row": 2,
+   "requires": [
+    {
+     "id": "e_reserve",
+     "rank": 1
+    }
+   ],
+   "modifiers": [
+    {
+     "stat": "mana_cost",
+     "mul": 0.9
+    }
+   ]
+  }
+ ]
+}

@@ -36,6 +36,10 @@
     {
       "id": "sap_salve",
       "n": 3
+    },
+    {
+      "id": "copper_axe",
+      "n": 1
     }
   ],
   "hotbar_size": 10,
@@ -57,5 +61,10 @@
     "title": "The Ancient Guardian",
     "text": "Defeat the Grove Guardian"
   },
-  "debug_commands": true
+  "debug_commands": true,
+  "bag_size": 32,
+  "chest_size": 32,
+  "craft_range_tiles": 7,
+  "chest_range_tiles": 7,
+  "interact_range_tiles": 5
 }

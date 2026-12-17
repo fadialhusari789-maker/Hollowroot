@@ -31,7 +31,8 @@ static func write(sim: Simulation) -> bool:
 	var players := []
 	for pid in sim.players:
 		var p: PlayerState = sim.players[pid]
-		players.append({"id": pid, "pos": [p.pos.x, p.pos.y], "inv": p.inventory.to_array(), "sel": p.selected_slot, "party": p.party.duplicate(true), "starter_kit": 2, "active": p.active_uid, "stats": p.stats})
+		players.append({"id": pid, "pos": [p.pos.x, p.pos.y], "inv": p.inventory.to_array(), "sel": p.selected_slot, "party": p.party.duplicate(true), "starter_kit": 3, "active": p.active_uid, "stats": p.stats,
+			"equip": p.equip.duplicate(true), "skills": p.skills.duplicate(), "skill_points": p.skill_points, "xp": p.xp, "level": p.level, "recipes": p.known_recipes.keys(), "spawn": [p.spawn_pos.x, p.spawn_pos.y]})
 	var d := {
 		"v": VERSION,
 		"seed": sim.world.seed_value,
@@ -39,7 +40,9 @@ static func write(sim: Simulation) -> bool:
 		"height": sim.world.height,
 		"time": sim.time_of_day,
 		"edits": sim.world.edits_to_array(),
+		"chests": sim.objects.to_array(),
 		"players": players,
+		"campaign": sim.campaign.to_dict(),
 	}
 	var f := FileAccess.open(PATH, FileAccess.WRITE)
 	if f == null:
@@ -69,3 +72,20 @@ static func apply_player(save: Dictionary, p: PlayerState, sim: Simulation = nul
 				sim.combat.restore_party(p, sp.get("party", []), int(sp.get("active", 0)))
 			for k in sp.get("stats", {}):
 				p.stats[k] = int(sp["stats"][k])
+			# Step 4a: equipment, skills, XP, bed spawn. The axe is handed over once to older saves.
+			p.equip = sp.get("equip", {}).duplicate(true)
+			p.skills = {}
+			for k in sp.get("skills", {}):
+				p.skills[k] = int(sp["skills"][k])
+			p.skill_points = int(sp.get("skill_points", 0))
+			p.xp = int(sp.get("xp", 0))
+			p.level = maxi(1, int(sp.get("level", 1)))
+			for r in sp.get("recipes", []):
+				p.known_recipes[String(r)] = true
+			if sim != null:
+				if int(sp.get("starter_kit", 0)) < 3 and p.inventory.count("copper_axe") == 0:
+					p.inventory.add("copper_axe", 1)
+				Equipment.recompute(sim, p)
+				if sp.has("spawn"):
+					p.spawn_pos = Vector2(float(sp["spawn"][0]), float(sp["spawn"][1]))
+					p.pos = p.spawn_pos

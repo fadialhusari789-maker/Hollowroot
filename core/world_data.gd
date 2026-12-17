@@ -21,6 +21,12 @@ var generator: WorldGen
 var chunks: Dictionary = {}  # chunk key (int) -> PackedInt32Array
 var edits: Dictionary = {}  # packed (x,y) -> tile id (STRING-able via Registry)
 var _sky_top: Dictionary = {}  # x -> y of first sky-blocking tile (lazily filled)
+## Fixed structures (boss arena, ruins) stamped over the generated terrain. They are a
+## pure function of the seed (core/structures.gd), so they are NOT edits: never saved,
+## identical on every machine. edit key -> tile id, plus per-chunk index for speed.
+var structure_tiles: Dictionary = {}
+var _structure_by_chunk: Dictionary = {}  # chunk key -> Array of [index, tile id]
+var surface_override: Dictionary = {}  # x -> first solid y where a structure changed the ground
 
 
 func _init(p_seed: int, p_width: int, p_height: int) -> void:
@@ -57,6 +63,8 @@ func get_chunk(cx: int, cy: int) -> PackedInt32Array:
 	if c == null:
 		c = generator.generate_chunk(cx, cy)
 		chunks[k] = c
+		for e in _structure_by_chunk.get(k, []):
+			c[e[0]] = e[1]
 		_apply_edits_to_chunk(cx, cy, c)
 	return c
 
@@ -105,13 +113,40 @@ func set_tile(x: int, y: int, id: int) -> bool:
 	return true
 
 
+## Registers structure tiles (edit key -> tile id). Call before chunks are generated;
+## chunks that already exist are patched too (edits still win).
+func add_structure_tiles(cells: Dictionary, surface: Dictionary = {}) -> void:
+	for k in cells:
+		structure_tiles[k] = cells[k]
+		var x: int = k & 0xFFFFFF
+		var y: int = k >> 24
+		var ck := chunk_key(x >> CHUNK_SHIFT, y >> CHUNK_SHIFT)
+		var idx := ((y & CHUNK_MASK) << CHUNK_SHIFT) | (x & CHUNK_MASK)
+		if not _structure_by_chunk.has(ck):
+			_structure_by_chunk[ck] = []
+		_structure_by_chunk[ck].append([idx, cells[k]])
+		if chunks.has(ck) and not edits.has(k):
+			chunks[ck][idx] = cells[k]
+	for x in surface:
+		surface_override[x] = surface[x]
+		_sky_top.erase(x)
+
+
+## The tile a cell has without any player edit (terrain + structures).
+func base_tile(x: int, y: int) -> int:
+	var k := edit_key(x, y)
+	if structure_tiles.has(k):
+		return structure_tiles[k]
+	return generator.tile_at(x, y)
+
+
 ## First y (from the top) in column x whose tile blocks sunlight; world height if none.
 func sky_top(x: int) -> int:
 	if x < 0 or x >= width:
 		return 0
 	var v = _sky_top.get(x)
 	if v == null:
-		v = generator.surface_height(x)
+		v = surface_override.get(x, generator.surface_height(x))
 		_sky_top[x] = v
 	return v
 

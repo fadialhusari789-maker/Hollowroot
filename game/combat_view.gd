@@ -265,7 +265,7 @@ func _draw_creature(c: CreatureState) -> void:
 		captured_scale = clampf(1.0 - float(c.cap["t"]) / 0.35, 0.0, 1.0)
 	# Soft blink while the ally has iframes.
 	var st := {"t": c.phase, "vel": c.vel, "on_ground": c.on_ground, "mode": c.mode, "flash": c.flash, "facing": c.facing, "scale": captured_scale,
-		"act": c.act, "shield": c.abil.has("shield_t"), "ridden": c.rider_pid != 0}
+		"act": c.act, "shield": c.abil.has("shield_t"), "ridden": c.rider_pid != 0, "abil": c.abil}
 	st.merge(_pose_of(c), true)
 	CreatureArt.draw(self, def["art"], st, center)
 	if c.variant != "":

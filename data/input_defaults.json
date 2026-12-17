@@ -112,5 +112,32 @@
  ],
  "sprint": [
   "key:Shift"
+ ],
+ "sort_inventory": [
+  "key:X"
+ ],
+ "quick_stack": [
+  "key:Z"
+ ],
+ "skills": [
+  "key:K"
+ ],
+ "quest_log": [
+  "key:J"
+ ],
+ "world_map": [
+  "key:M"
+ ],
+ "map_marker": [
+  "key:N"
+ ],
+ "debug_boss_tp": [
+  "key:F10"
+ ],
+ "debug_boss_phase": [
+  "key:F11"
+ ],
+ "debug_blight": [
+  "key:F12"
  ]
 }

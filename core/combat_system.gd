@@ -81,13 +81,13 @@ func update_player(p: PlayerState, dt: float) -> void:
 	p.hp_regen_delay = maxf(0.0, p.hp_regen_delay - dt)
 	p.mp_regen_delay = maxf(0.0, p.mp_regen_delay - dt)
 	if p.hp_regen_delay <= 0.0 and p.hp < p.hp_max:
-		p.hp_acc += float(_pc.get("hp_regen", 1.0)) * dt
+		p.hp_acc += sim.player_stat(p, "hp_regen") * dt
 		if p.hp_acc >= 1.0:
 			var n := int(p.hp_acc)
 			p.hp_acc -= n
 			p.hp = mini(p.hp_max, p.hp + n)
 	if p.mp_regen_delay <= 0.0 and p.mp < p.mp_max:
-		p.mp = minf(float(p.mp_max), p.mp + float(_pc.get("mp_regen", 5.0)) * dt)
+		p.mp = minf(float(p.mp_max), p.mp + sim.player_stat(p, "mp_regen") * dt)
 	if p.swing_time > 0.0 and p.swing_kind == "melee":
 		_melee_scan(p)
 
@@ -108,8 +108,9 @@ func _aim_dir(p: PlayerState, aim: Vector2) -> Vector2:
 func try_melee(p: PlayerState, w: Dictionary, aim: Vector2) -> bool:
 	if p.attack_cd > 0.0 or p.swing_time > 0.0:
 		return false
-	p.attack_cd = float(w.get("cooldown", 0.4))
-	p.swing_total = float(w.get("duration", 0.25))
+	var speed := maxf(sim.player_stat(p, "melee_speed"), 0.1)
+	p.attack_cd = float(w.get("cooldown", 0.4)) / speed
+	p.swing_total = float(w.get("duration", 0.25)) / speed
 	p.swing_time = p.swing_total
 	p.swing_kind = "melee"
 	p.swing_weapon = w
@@ -139,7 +140,11 @@ func _melee_scan(p: PlayerState) -> void:
 		p.swing_hits.append(id)
 		var kb := float(w.get("knockback", 150))
 		var side := 1.0 if c.center().x >= p.center().x else -1.0
-		hurt_creature(c, float(w["damage"]), String(w.get("element", "")), p.id, Vector2(side * kb, -kb * 0.35))
+		var el := String(w.get("element", ""))
+		var dmg := float(w["damage"]) * sim.player_stat(p, "melee_damage")
+		if el != "" and Registry.player.has(el + "_damage"):
+			dmg *= sim.player_stat(p, el + "_damage")
+		hurt_creature(c, dmg, el, p.id, Vector2(side * kb, -kb * 0.35))
 
 
 ## Weapon hitbox shapes (data: weapon.shape). "arc" = a fan in front of the player
@@ -167,7 +172,7 @@ static func _closest_point(r: Rect2, pt: Vector2) -> Vector2:
 func try_cast(p: PlayerState, s: Dictionary, aim: Vector2) -> bool:
 	if p.attack_cd > 0.0:
 		return false
-	var cost := float(s.get("mana", 5))
+	var cost := float(s.get("mana", 5)) * sim.player_stat(p, "mana_cost")
 	if p.mp < cost:
 		if p.use_cd <= 0.0:
 			p.use_cd = 0.8
@@ -186,11 +191,19 @@ func try_cast(p: PlayerState, s: Dictionary, aim: Vector2) -> bool:
 	_spawn_projectile({
 		"kind": "bolt", "team": "players", "owner_pid": p.id, "owner_cid": 0,
 		"pos": shoulder(p) + dir * 16.0, "vel": dir * float(s.get("speed", 320)),
-		"damage": float(s["damage"]), "element": String(s.get("element", "")),
+		"damage": float(s["damage"]) * sim.player_stat(p, "magic_damage") * _element_stat(p, String(s.get("element", ""))),
+		"element": String(s.get("element", "")),
 		"ttl": float(s.get("ttl", 1.0)), "radius": float(s.get("radius", 5)),
 		"gravity": 0.0, "kb": float(s.get("knockback", 80)), "pierce": false,
 	})
 	return true
+
+
+## Per-element damage stat (fire_damage, spore_damage...) from skills; 1.0 for no element.
+func _element_stat(p: PlayerState, element: String) -> float:
+	if element == "" or not _pc.has(element + "_damage"):
+		return 1.0
+	return sim.player_stat(p, element + "_damage")
 
 
 func try_throw_charm(p: PlayerState, item: Dictionary, aim: Vector2) -> bool:
@@ -221,7 +234,7 @@ func try_throw_charm(p: PlayerState, item: Dictionary, aim: Vector2) -> bool:
 	_spawn_projectile({
 		"kind": "charm", "team": "players", "owner_pid": p.id, "owner_cid": 0, "item": item["id"],
 		"pos": origin, "vel": vel, "damage": 0.0, "element": "", "ttl": 2.5, "radius": 6.0,
-		"gravity": g, "kb": 0.0, "pierce": false, "power": float(cp.get("power", 1.0)),
+		"gravity": g, "kb": 0.0, "pierce": false, "power": float(cp.get("power", 1.0)) * sim.player_stat(p, "capture_power"),
 	})
 	return true
 
@@ -382,6 +395,10 @@ func _free_spot_near(pos: Vector2, size: Vector2) -> Vector2:
 func hurt_player(p: PlayerState, dmg: int, from: Vector2, kb: float, src_cid: int = 0) -> bool:
 	if p.dead or p.iframes > 0.0 or dmg <= 0:
 		return false
+	# Armor: damage is scaled by scale / (scale + defense), never below 1.
+	var dfn := sim.player_stat(p, "defense")
+	if dfn > 0.0:
+		dmg = maxi(1, roundi(float(dmg) * Content.defense_scale / (Content.defense_scale + dfn)))
 	var blocked: float = abilities.shield_block(p)
 	if blocked > 0.0:
 		dmg = maxi(1, ceili(float(dmg) * (1.0 - blocked)))
@@ -966,7 +983,7 @@ func debug_command(p: PlayerState, cmd: Dictionary) -> bool:
 		"debug_give_all":
 			var n := 0
 			for k in Registry.creatures:
-				if not Registry.creatures[k].has("abilities") or _party_has(p, k) or p.party.size() >= int(_cc["party"]["max_size"]):
+				if not Registry.creatures[k].has("abilities") or Registry.creatures[k].get("boss_only", false) or _party_has(p, k) or p.party.size() >= int(_cc["party"]["max_size"]):
 					continue
 				var d3: Dictionary = Registry.creatures[k]
 				add_to_party(p, k, int(d3["hp"]), int(d3["hp"]))
