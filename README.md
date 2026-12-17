@@ -49,3 +49,5 @@ Output goes to `build/`. Web: serve the folder (`python3 -m http.server -d build
 ### Automatic builds (recommended for the Android APK)
 
 `.github/workflows/export.yml` builds Linux, Windows, Web and a debug-signed Android APK in GitHub Actions (Actions tab > latest run > Artifacts; run it manually with "Run workflow"). Install the APK on a phone by opening the downloaded file (allow "install unknown apps" for your browser once).
+
+**Getting the builds:** the zipped Windows, Linux and Web builds are shared in the Hollowroot project files (they are not committed to git). The Web build also appears as an artifact on each GitHub Actions run (Actions tab > "Export builds" > latest run > Artifacts > `hollowroot-Web`), and the Android APK as `hollowroot-android-apk` on the same page (the APK workflow has not been tested yet).
