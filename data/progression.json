@@ -1,0 +1,26 @@
+{
+ "xp_per_point": [
+  20,
+  30,
+  40,
+  55,
+  70,
+  90,
+  110,
+  130,
+  150,
+  170
+ ],
+ "xp_growth": 1.1,
+ "kill_xp_per_hp": 0.25,
+ "kill_xp_min": 3,
+ "capture_xp": 20,
+ "recipe_xp": 4,
+ "max_level": 40,
+ "mine_xp": {
+  "copper_ore": 1,
+  "iron_ore": 2,
+  "gold_ore": 3,
+  "lumen_ore": 2
+ }
+}

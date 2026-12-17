@@ -51,6 +51,7 @@ func _ready() -> void:
 	sim = Simulation.new(sd, w, h)
 	if not save.is_empty():
 		sim.world.apply_edits_array(save.get("edits", []))
+		sim.objects.from_array(save.get("chests", []))
 		sim.time_of_day = float(save.get("time", sim.time_of_day))
 	if opts.has("time"):
 		sim.time_of_day = float(opts["time"])
@@ -236,10 +237,16 @@ func _input(event: InputEvent) -> void:
 		return
 	if story_hud.blocking() and not event.is_action_pressed("pause"):
 		return
+	if event is InputEventMouseButton and event.pressed and (event.button_index == MOUSE_BUTTON_WHEEL_UP or event.button_index == MOUSE_BUTTON_WHEEL_DOWN):
+		if hud.screens.wheel(event.position, -1 if event.button_index == MOUSE_BUTTON_WHEEL_UP else 1):
+			get_viewport().set_input_as_handled()
+			return
 	if collector.on_event(event, get_viewport()):
 		get_viewport().set_input_as_handled()
 		return
 	if event.is_action_pressed("pause"):
+		if hud.screens.close_all():
+			return
 		if hud.inventory_open:
 			hud.toggle_inventory()
 		else:
@@ -253,6 +260,12 @@ func _input(event: InputEvent) -> void:
 		hud.toggle_inventory()
 	elif event.is_action_pressed("debug"):
 		hud.debug = not hud.debug
+	elif event.is_action_pressed("sort_inventory"):
+		_send_command({"t": "sort_inventory"})
+	elif event.is_action_pressed("quick_stack"):
+		_send_command({"t": "quick_stack"})
+	elif event.is_action_pressed("skills"):
+		hud.screens.skills_open = not hud.screens.skills_open
 	elif event.is_action_pressed("debug_night"):
 		sim.time_of_day = float(Registry.game["debug_night_time"])
 	elif event.is_action_pressed("debug_day"):

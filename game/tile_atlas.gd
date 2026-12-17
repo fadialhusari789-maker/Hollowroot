@@ -9,6 +9,8 @@ const VARIANTS := 4
 
 static var _texture: ImageTexture
 static var _tileset: TileSet
+static var _obj_images := {}  # "kind|state" -> full object image
+static var _obj_icons := {}  # kind -> ImageTexture
 
 
 static func texture() -> ImageTexture:
@@ -61,6 +63,12 @@ static func _make_tile(def: Dictionary, id: int, variant: int) -> Image:
 	var style: String = def.get("style", "block")
 	if style == "torch":
 		return _make_torch(img)
+	if style == "object":
+		var full := object_image(String(def["obj"]), String(def["obj_state"]))
+		img.blit_rect(full, Rect2i(int(def["ox"]) * T, int(def["oy"]) * T, T, T), Vector2i.ZERO)
+		return img
+	if style in ["mushroom", "stalk", "cap", "leaves", "log"]:
+		return _make_nature(def, img, rng, style)
 	var base := Color(String(def.get("color", "#ff00ff")))
 	var speck := Color(String(def.get("speck", "#000000")))
 	for y in T:
@@ -85,6 +93,13 @@ static func _make_tile(def: Dictionary, id: int, variant: int) -> Image:
 				for dx in rng.randi_range(2, 3):
 					img.set_pixel(cx + dx - 1, cy + dy, ore)
 			img.set_pixel(cx, cy, _shade(ore, 1.3))
+	elif style == "plank":
+		var dark := _shade(base, 0.8)
+		for y in [3, 7, 11, 15]:
+			for x in T:
+				img.set_pixel(x, y, dark)
+		for y in T:
+			img.set_pixel(7 if (y / 4) % 2 == 0 else 12, y, dark)
 	elif style == "grass":
 		var g := Color(String(def.get("top_color", "#4fb43c")))
 		for x in T:
@@ -117,3 +132,138 @@ static func _make_torch(img: Image) -> Image:
 	img.set_pixel(6, 4, Color("#ff8a2a"))
 	img.set_pixel(9, 4, Color("#ff8a2a"))
 	return img
+
+
+static func _make_nature(def: Dictionary, img: Image, rng: RandomNumberGenerator, style: String) -> Image:
+	var base := Color(String(def.get("color", "#ff00ff")))
+	var dark := Color(String(def.get("speck", "#000000")))
+	match style:
+		"log":
+			# Trunk 10 px wide, bark lines, a little root flare is implied by the variants.
+			for y in T:
+				for x in range(3, 13):
+					var f := 1.0 + (0.1 if x < 6 else (-0.12 if x > 10 else 0.0)) + rng.randf_range(-0.04, 0.04)
+					img.set_pixel(x, y, _shade(base, f))
+				for x in [5, 8, 10]:
+					if rng.randf() < 0.6:
+						img.set_pixel(x, y, dark)
+			for i in 3:
+				var by := rng.randi_range(1, 13)
+				img.set_pixel(7, by, dark)
+				img.set_pixel(8, by + 1, dark)
+		"leaves":
+			for y in T:
+				for x in T:
+					if rng.randf() < 0.86:
+						var f := 1.0 + rng.randf_range(-0.18, 0.12)
+						img.set_pixel(x, y, _shade(base, f if rng.randf() < 0.7 else f * 0.7))
+		"mushroom":
+			var cap := Color(String(def.get("color", "#6ff2d8")))
+			for y in range(9, 16):
+				for x in [7, 8]:
+					img.set_pixel(x, y, Color("#d8cfee"))
+			for y in range(4, 9):
+				var half := 2 + (y - 4) if y < 7 else 5
+				for x in range(8 - half, 8 + half):
+					img.set_pixel(x, y, _shade(cap, 1.0 - (y - 4) * 0.05))
+			for p in [Vector2i(6, 6), Vector2i(10, 5), Vector2i(8, 7)]:
+				img.set_pixel(p.x, p.y, Color("#c870f0"))
+		"stalk":
+			for y in T:
+				for x in range(5, 11):
+					img.set_pixel(x, y, _shade(base, 1.0 + (0.1 if x < 7 else (-0.1 if x > 8 else 0.0))))
+				if rng.randf() < 0.5:
+					img.set_pixel(8, y, dark)
+		"cap":
+			var spot := Color(String(def.get("speck", "#c870f0")))
+			for y in T:
+				for x in T:
+					img.set_pixel(x, y, _shade(base, 1.0 + rng.randf_range(-0.08, 0.08)))
+			for i in 4:
+				var sx := rng.randi_range(1, 13)
+				var sy := rng.randi_range(1, 13)
+				img.set_pixel(sx, sy, spot)
+				img.set_pixel(sx + 1, sy, spot)
+	return img
+
+
+## Placeholder art for a whole multi-tile object state; every cell is a slice of it.
+static func object_image(kind: String, state: String) -> Image:
+	var key := kind + "|" + state
+	if _obj_images.has(key):
+		return _obj_images[key]
+	var def := Registry.object_def(kind)
+	var sz: Array = def["size"]
+	var w := int(sz[0]) * T
+	var h := int(sz[1]) * T
+	var img := Image.create(w, h, false, Image.FORMAT_RGBA8)
+	img.fill(Color(0, 0, 0, 0))
+	var wood := Color("#a8763a")
+	var wood_d := Color("#7a5230")
+	var wood_l := Color("#c8964e")
+	var iron := Color("#4a4f5a")
+	match String(def.get("art", kind)):
+		"workbench":
+			img.fill_rect(Rect2i(1, 4, w - 2, 5), wood_l)
+			img.fill_rect(Rect2i(1, 4, w - 2, 1), Color("#e0b070"))
+			img.fill_rect(Rect2i(2, 9, 3, 7), wood_d)
+			img.fill_rect(Rect2i(w - 5, 9, 3, 7), wood_d)
+			img.fill_rect(Rect2i(8, 1, 6, 3), iron)
+		"furnace":
+			img.fill_rect(Rect2i(2, 4, w - 4, h - 4), Color("#80848c"))
+			img.fill_rect(Rect2i(2, 4, w - 4, 3), Color("#a0a4ac"))
+			img.fill_rect(Rect2i(w / 2 - 7, h - 15, 14, 11), Color("#2a1a14"))
+			img.fill_rect(Rect2i(w / 2 - 5, h - 12, 10, 8), Color("#ff8a2a"))
+			img.fill_rect(Rect2i(w / 2 - 3, h - 10, 6, 6), Color("#ffe27a"))
+			img.fill_rect(Rect2i(w - 12, 0, 6, 6), Color("#5a5e66"))
+		"anvil":
+			img.fill_rect(Rect2i(3, 3, w - 6, 5), iron)
+			img.fill_rect(Rect2i(3, 3, w - 6, 1), Color("#8a90a0"))
+			img.fill_rect(Rect2i(w / 2 - 4, 8, 8, 4), iron)
+			img.fill_rect(Rect2i(w / 2 - 8, 12, 16, 4), Color("#3a3e48"))
+		"chest":
+			img.fill_rect(Rect2i(2, 8, w - 4, h - 9), wood)
+			img.fill_rect(Rect2i(2, 8, w - 4, 8), wood_l)
+			img.fill_rect(Rect2i(2, 15, w - 4, 2), wood_d)
+			img.fill_rect(Rect2i(2, 8, 2, h - 9), iron)
+			img.fill_rect(Rect2i(w - 4, 8, 2, h - 9), iron)
+			img.fill_rect(Rect2i(w / 2 - 2, 14, 4, 5), Color("#f2d338"))
+		"table":
+			img.fill_rect(Rect2i(1, 4, w - 2, 5), wood_l)
+			img.fill_rect(Rect2i(1, 4, w - 2, 1), Color("#e0b070"))
+			img.fill_rect(Rect2i(3, 9, 3, h - 9), wood_d)
+			img.fill_rect(Rect2i(w - 6, 9, 3, h - 9), wood_d)
+		"chair":
+			img.fill_rect(Rect2i(4, 1, 3, h - 2), wood_d)
+			img.fill_rect(Rect2i(4, h - 10, 9, 3), wood_l)
+			img.fill_rect(Rect2i(11, h - 8, 2, 8), wood_d)
+		"bed":
+			img.fill_rect(Rect2i(0, h - 9, w, 5), wood_d)
+			img.fill_rect(Rect2i(0, h - 16, 4, 12), wood)
+			img.fill_rect(Rect2i(w - 4, h - 13, 4, 9), wood)
+			img.fill_rect(Rect2i(4, h - 14, w - 8, 6), Color("#c04a4a"))
+			img.fill_rect(Rect2i(4, h - 14, 12, 5), Color("#f0e8e0"))
+			img.fill_rect(Rect2i(1, h - 4, 3, 4), wood_d)
+			img.fill_rect(Rect2i(w - 4, h - 4, 3, 4), wood_d)
+		"door":
+			if state == "closed":
+				img.fill_rect(Rect2i(3, 0, 10, h), wood)
+				img.fill_rect(Rect2i(3, 0, 10, 2), wood_d)
+				img.fill_rect(Rect2i(5, 3, 6, h / 2 - 4), wood_l)
+				img.fill_rect(Rect2i(5, h / 2 + 1, 6, h / 2 - 4), wood_l)
+				img.fill_rect(Rect2i(10, h / 2 - 1, 2, 3), Color("#f2d338"))
+			else:
+				img.fill_rect(Rect2i(0, 0, 3, h), wood_d)
+				img.fill_rect(Rect2i(0, 0, 3, 2), wood)
+		_:
+			img.fill_rect(Rect2i(1, 1, w - 2, h - 2), wood)
+	_obj_images[key] = img
+	return img
+
+
+## Texture of a whole object for inventory icons and drops.
+static func object_icon(kind: String) -> ImageTexture:
+	if not _obj_icons.has(kind):
+		var state: String = Registry.object_def(kind)["states"].keys()[0]
+		_obj_icons[kind] = ImageTexture.create_from_image(object_image(kind, state))
+	return _obj_icons[kind]

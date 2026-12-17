@@ -6,6 +6,13 @@
         "dps": 3.0,
         "time": 2.0
       }
+    },
+    "spore": {
+      "color": "#9be36b",
+      "burn": {
+        "dps": 2.5,
+        "time": 3.0
+      }
     }
   },
   "party": {

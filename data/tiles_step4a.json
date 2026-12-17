@@ -1,0 +1,100 @@
+{
+ "tiles": [
+  {
+   "id": "log",
+   "name": "Tree Trunk",
+   "solid": false,
+   "hardness": 1.2,
+   "tool": "axe",
+   "color": "#6b4a2b",
+   "speck": "#4e331b",
+   "style": "log",
+   "drops": "wood",
+   "tree": "trunk"
+  },
+  {
+   "id": "leaves",
+   "name": "Leaves",
+   "solid": false,
+   "hardness": 0.12,
+   "tool": "any",
+   "color": "#2f8f3a",
+   "speck": "#1f6a2a",
+   "style": "leaves",
+   "tree": "canopy"
+  },
+  {
+   "id": "plank",
+   "name": "Wood Block",
+   "solid": true,
+   "hardness": 0.5,
+   "tool": "any",
+   "color": "#b8864e",
+   "speck": "#946a3a",
+   "style": "plank",
+   "drops": "plank"
+  },
+  {
+   "id": "mush_stone",
+   "name": "Spore Stone",
+   "solid": true,
+   "hardness": 1.0,
+   "color": "#5a5f8c",
+   "speck": "#464a74",
+   "style": "block",
+   "drops": "spore_stone"
+  },
+  {
+   "id": "mush_grass",
+   "name": "Glow Moss",
+   "solid": true,
+   "hardness": 0.6,
+   "color": "#4a4470",
+   "speck": "#383359",
+   "top_color": "#35d8b8",
+   "style": "grass",
+   "drops": "spore_stone",
+   "light": 4
+  },
+  {
+   "id": "glow_mushroom",
+   "name": "Glow Mushroom",
+   "solid": false,
+   "hardness": 0.0,
+   "light": 11,
+   "style": "mushroom",
+   "needs_support": true,
+   "tool": "any",
+   "drops": "glow_mushroom",
+   "color": "#6ff2d8"
+  },
+  {
+   "id": "mush_stalk",
+   "name": "Giant Mushroom Stem",
+   "solid": false,
+   "hardness": 0.3,
+   "tool": "any",
+   "light": 6,
+   "style": "stalk",
+   "color": "#c9b8e8",
+   "speck": "#a896cf",
+   "drops": "glow_mushroom",
+   "tree": "trunk",
+   "drop_chance": 0.6
+  },
+  {
+   "id": "mush_cap",
+   "name": "Giant Mushroom Cap",
+   "solid": false,
+   "hardness": 0.25,
+   "tool": "any",
+   "light": 13,
+   "style": "cap",
+   "color": "#3ad0c8",
+   "speck": "#c870f0",
+   "drops": "glow_mushroom",
+   "tree": "canopy",
+   "drop_chance": 0.3
+  }
+ ]
+}

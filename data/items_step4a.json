@@ -1,0 +1,581 @@
+{
+ "items": [
+  {
+   "id": "copper_ore",
+   "patch": true,
+   "material": true
+  },
+  {
+   "id": "iron_ore",
+   "patch": true,
+   "material": true
+  },
+  {
+   "id": "gold_ore",
+   "patch": true,
+   "material": true
+  },
+  {
+   "id": "gel",
+   "patch": true,
+   "material": true
+  },
+  {
+   "id": "bat_wing",
+   "patch": true,
+   "material": true
+  },
+  {
+   "id": "wood",
+   "name": "Wood",
+   "max_stack": 999,
+   "color": "#b8864e",
+   "material": true,
+   "icon": "log"
+  },
+  {
+   "id": "copper_bar",
+   "name": "Copper Bar",
+   "max_stack": 999,
+   "color": "#d9803a",
+   "material": true,
+   "icon": "bar"
+  },
+  {
+   "id": "iron_bar",
+   "name": "Iron Bar",
+   "max_stack": 999,
+   "color": "#c9b8a8",
+   "material": true,
+   "icon": "bar"
+  },
+  {
+   "id": "gold_bar",
+   "name": "Gold Bar",
+   "max_stack": 999,
+   "color": "#f2d338",
+   "material": true,
+   "icon": "bar"
+  },
+  {
+   "id": "glow_mushroom",
+   "name": "Glow Mushroom",
+   "max_stack": 999,
+   "color": "#6ff2d8",
+   "material": true,
+   "icon": "mushroom"
+  },
+  {
+   "id": "plank",
+   "name": "Wood Block",
+   "max_stack": 999,
+   "color": "#b8864e",
+   "places": "plank"
+  },
+  {
+   "id": "spore_stone",
+   "name": "Spore Stone",
+   "max_stack": 999,
+   "color": "#5a5f8c",
+   "places": "mush_stone"
+  },
+  {
+   "id": "workbench",
+   "name": "Workbench",
+   "max_stack": 99,
+   "color": "#9a6a3a",
+   "places_object": "workbench"
+  },
+  {
+   "id": "furnace",
+   "name": "Furnace",
+   "max_stack": 99,
+   "color": "#80848c",
+   "places_object": "furnace"
+  },
+  {
+   "id": "anvil",
+   "name": "Anvil",
+   "max_stack": 99,
+   "color": "#4a4f5a",
+   "places_object": "anvil"
+  },
+  {
+   "id": "chest",
+   "name": "Chest",
+   "max_stack": 99,
+   "color": "#a8763a",
+   "places_object": "chest"
+  },
+  {
+   "id": "table",
+   "name": "Table",
+   "max_stack": 99,
+   "color": "#b8864e",
+   "places_object": "table"
+  },
+  {
+   "id": "chair",
+   "name": "Chair",
+   "max_stack": 99,
+   "color": "#b8864e",
+   "places_object": "chair"
+  },
+  {
+   "id": "bed",
+   "name": "Bed",
+   "max_stack": 99,
+   "color": "#c04a4a",
+   "places_object": "bed"
+  },
+  {
+   "id": "door",
+   "name": "Door",
+   "max_stack": 99,
+   "color": "#8a5a2e",
+   "places_object": "door"
+  },
+  {
+   "id": "copper_axe",
+   "name": "Copper Axe",
+   "max_stack": 1,
+   "color": "#d9803a",
+   "tool": {
+    "type": "axe",
+    "power": 1.0,
+    "reach": 6.0
+   }
+  },
+  {
+   "id": "iron_pickaxe",
+   "name": "Iron Pickaxe",
+   "max_stack": 1,
+   "color": "#c9b8a8",
+   "tool": {
+    "type": "pickaxe",
+    "power": 1.45,
+    "reach": 6.5
+   }
+  },
+  {
+   "id": "iron_axe",
+   "name": "Iron Axe",
+   "max_stack": 1,
+   "color": "#c9b8a8",
+   "tool": {
+    "type": "axe",
+    "power": 1.45,
+    "reach": 6.5
+   }
+  },
+  {
+   "id": "gold_pickaxe",
+   "name": "Gold Pickaxe",
+   "max_stack": 1,
+   "color": "#f2d338",
+   "tool": {
+    "type": "pickaxe",
+    "power": 2.0,
+    "reach": 7.0
+   }
+  },
+  {
+   "id": "gold_axe",
+   "name": "Gold Axe",
+   "max_stack": 1,
+   "color": "#f2d338",
+   "tool": {
+    "type": "axe",
+    "power": 2.0,
+    "reach": 7.0
+   }
+  },
+  {
+   "id": "iron_sword",
+   "name": "Iron Sword",
+   "max_stack": 1,
+   "color": "#c9b8a8",
+   "weapon": {
+    "type": "melee",
+    "shape": "arc",
+    "damage": 18,
+    "knockback": 200,
+    "cooldown": 0.36,
+    "duration": 0.24,
+    "hit_start": 0.3,
+    "reach": 54,
+    "arc_deg": 120
+   }
+  },
+  {
+   "id": "gold_sword",
+   "name": "Gold Sword",
+   "max_stack": 1,
+   "color": "#f2d338",
+   "weapon": {
+    "type": "melee",
+    "shape": "arc",
+    "damage": 25,
+    "knockback": 215,
+    "cooldown": 0.33,
+    "duration": 0.22,
+    "hit_start": 0.3,
+    "reach": 57,
+    "arc_deg": 125
+   }
+  },
+  {
+   "id": "iron_spear",
+   "name": "Iron Spear",
+   "max_stack": 1,
+   "color": "#c9b8a8",
+   "weapon": {
+    "type": "melee",
+    "shape": "thrust",
+    "damage": 16,
+    "knockback": 140,
+    "cooldown": 0.46,
+    "duration": 0.28,
+    "hit_start": 0.3,
+    "reach": 80,
+    "width": 12
+   }
+  },
+  {
+   "id": "gold_spear",
+   "name": "Gold Spear",
+   "max_stack": 1,
+   "color": "#f2d338",
+   "weapon": {
+    "type": "melee",
+    "shape": "thrust",
+    "damage": 22,
+    "knockback": 150,
+    "cooldown": 0.42,
+    "duration": 0.26,
+    "hit_start": 0.3,
+    "reach": 90,
+    "width": 13
+   }
+  },
+  {
+   "id": "spore_staff",
+   "name": "Spore Staff",
+   "max_stack": 1,
+   "color": "#9be36b",
+   "spell": {
+    "mana": 5,
+    "damage": 13,
+    "speed": 320,
+    "cooldown": 0.34,
+    "element": "spore",
+    "ttl": 1.2,
+    "radius": 5,
+    "knockback": 70
+   }
+  },
+  {
+   "id": "magma_staff",
+   "name": "Magma Staff",
+   "max_stack": 1,
+   "color": "#ff5a1a",
+   "spell": {
+    "mana": 9,
+    "damage": 24,
+    "speed": 380,
+    "cooldown": 0.36,
+    "element": "fire",
+    "ttl": 1.2,
+    "radius": 6,
+    "knockback": 110
+   }
+  },
+  {
+   "id": "vine_charm",
+   "name": "Vine Charm",
+   "max_stack": 99,
+   "color": "#2fa04a",
+   "capture": {
+    "power": 1.5,
+    "speed": 330,
+    "cooldown": 0.55,
+    "range": 14
+   }
+  },
+  {
+   "id": "glow_tonic",
+   "name": "Glow Tonic",
+   "max_stack": 99,
+   "color": "#6ff2d8",
+   "heal": {
+    "target": "self",
+    "amount": 60,
+    "cooldown": 1.0
+   }
+  },
+  {
+   "id": "copper_helmet",
+   "name": "Copper Helmet",
+   "max_stack": 1,
+   "color": "#d9803a",
+   "armor": {
+    "slot": "head",
+    "defense": 2,
+    "set": "copper"
+   }
+  },
+  {
+   "id": "copper_chestplate",
+   "name": "Copper Chestplate",
+   "max_stack": 1,
+   "color": "#d9803a",
+   "armor": {
+    "slot": "body",
+    "defense": 3,
+    "set": "copper"
+   }
+  },
+  {
+   "id": "copper_greaves",
+   "name": "Copper Greaves",
+   "max_stack": 1,
+   "color": "#d9803a",
+   "armor": {
+    "slot": "legs",
+    "defense": 2,
+    "set": "copper"
+   }
+  },
+  {
+   "id": "iron_helmet",
+   "name": "Iron Helmet",
+   "max_stack": 1,
+   "color": "#c9b8a8",
+   "armor": {
+    "slot": "head",
+    "defense": 3,
+    "set": "iron"
+   }
+  },
+  {
+   "id": "iron_chestplate",
+   "name": "Iron Chestplate",
+   "max_stack": 1,
+   "color": "#c9b8a8",
+   "armor": {
+    "slot": "body",
+    "defense": 5,
+    "set": "iron"
+   }
+  },
+  {
+   "id": "iron_greaves",
+   "name": "Iron Greaves",
+   "max_stack": 1,
+   "color": "#c9b8a8",
+   "armor": {
+    "slot": "legs",
+    "defense": 3,
+    "set": "iron"
+   }
+  },
+  {
+   "id": "gold_helmet",
+   "name": "Gold Helmet",
+   "max_stack": 1,
+   "color": "#f2d338",
+   "armor": {
+    "slot": "head",
+    "defense": 4,
+    "set": "gold"
+   }
+  },
+  {
+   "id": "gold_chestplate",
+   "name": "Gold Chestplate",
+   "max_stack": 1,
+   "color": "#f2d338",
+   "armor": {
+    "slot": "body",
+    "defense": 6,
+    "set": "gold"
+   }
+  },
+  {
+   "id": "gold_greaves",
+   "name": "Gold Greaves",
+   "max_stack": 1,
+   "color": "#f2d338",
+   "armor": {
+    "slot": "legs",
+    "defense": 4,
+    "set": "gold"
+   }
+  },
+  {
+   "id": "speed_boots",
+   "name": "Swift Boots",
+   "max_stack": 1,
+   "color": "#4ab0ff",
+   "icon": "boots",
+   "accessory": {
+    "text": "Run 15% faster",
+    "modifiers": [
+     {
+      "stat": "max_speed",
+      "mul": 1.15
+     },
+     {
+      "stat": "ground_accel",
+      "mul": 1.15
+     }
+    ]
+   }
+  },
+  {
+   "id": "jump_charm",
+   "name": "Spring Charm",
+   "max_stack": 1,
+   "color": "#7ce08a",
+   "icon": "charm",
+   "accessory": {
+    "text": "Jump higher",
+    "modifiers": [
+     {
+      "stat": "jump_speed",
+      "mul": 1.14
+     },
+     {
+      "stat": "jump_hold_time",
+      "mul": 1.15
+     }
+    ]
+   }
+  },
+  {
+   "id": "health_ring",
+   "name": "Health Ring",
+   "max_stack": 1,
+   "color": "#e04a4a",
+   "icon": "ring",
+   "accessory": {
+    "text": "+25 max health",
+    "modifiers": [
+     {
+      "stat": "hp",
+      "add": 25
+     }
+    ]
+   }
+  },
+  {
+   "id": "mana_charm",
+   "name": "Mana Charm",
+   "max_stack": 1,
+   "color": "#4a7bff",
+   "icon": "charm",
+   "accessory": {
+    "text": "+20 max mana, faster mana regen",
+    "modifiers": [
+     {
+      "stat": "mp",
+      "add": 20
+     },
+     {
+      "stat": "mp_regen",
+      "mul": 1.25
+     }
+    ]
+   }
+  },
+  {
+   "id": "mining_ring",
+   "name": "Miner's Ring",
+   "max_stack": 1,
+   "color": "#d9a066",
+   "icon": "ring",
+   "accessory": {
+    "text": "Mine 30% faster",
+    "modifiers": [
+     {
+      "stat": "mine_speed",
+      "mul": 1.3
+     }
+    ]
+   }
+  },
+  {
+   "id": "torch_pouch",
+   "name": "Torch Pouch",
+   "max_stack": 1,
+   "color": "#ffb23a",
+   "icon": "pouch",
+   "accessory": {
+    "text": "Placed torches are not used up",
+    "modifiers": [
+     {
+      "stat": "torch_free",
+      "add": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "wild_heart",
+   "name": "Wild Heart",
+   "max_stack": 1,
+   "color": "#e04ab0",
+   "icon": "heart",
+   "accessory": {
+    "text": "+40 Wild Energy, it refills 30% faster",
+    "modifiers": [
+     {
+      "stat": "energy_max",
+      "add": 40
+     },
+     {
+      "stat": "energy_regen",
+      "mul": 1.3
+     }
+    ]
+   }
+  },
+  {
+   "id": "glow_cap_charm",
+   "name": "Glow Cap Charm",
+   "max_stack": 1,
+   "color": "#6ff2d8",
+   "icon": "charm",
+   "accessory": {
+    "text": "You glow softly in the dark",
+    "modifiers": [
+     {
+      "stat": "light",
+      "add": 8
+     }
+    ]
+   }
+  },
+  {
+   "id": "capture_gloves",
+   "name": "Tamer's Gloves",
+   "max_stack": 1,
+   "color": "#c9a05a",
+   "icon": "gloves",
+   "accessory": {
+    "text": "Seed Charms are 20% stronger",
+    "modifiers": [
+     {
+      "stat": "capture_power",
+      "mul": 1.2
+     }
+    ]
+   }
+  },
+  {
+   "id": "torch",
+   "patch": true,
+   "free_stat": "torch_free"
+  }
+ ]
+}

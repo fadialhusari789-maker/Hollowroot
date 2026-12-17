@@ -1,0 +1,189 @@
+{
+ "tables": {
+  "starter": {
+   "rolls": [
+    {
+     "id": "wood",
+     "min": 15,
+     "max": 25
+    },
+    {
+     "id": "torch",
+     "min": 10,
+     "max": 15
+    },
+    {
+     "id": "seed_charm",
+     "min": 4,
+     "max": 6
+    },
+    {
+     "id": "copper_bar",
+     "min": 2,
+     "max": 4
+    },
+    {
+     "id": "sap_salve",
+     "min": 1,
+     "max": 2
+    }
+   ]
+  },
+  "cave": {
+   "rolls": [
+    {
+     "id": "gel",
+     "min": 4,
+     "max": 10
+    },
+    {
+     "id": "torch",
+     "min": 8,
+     "max": 18
+    },
+    {
+     "id": "seed_charm",
+     "min": 3,
+     "max": 5
+    },
+    {
+     "id": "iron_bar",
+     "min": 3,
+     "max": 7,
+     "chance": 0.7
+    },
+    {
+     "id": "sap_salve",
+     "min": 1,
+     "max": 3,
+     "chance": 0.7
+    },
+    {
+     "id": "copper_bar",
+     "min": 3,
+     "max": 6,
+     "chance": 0.6
+    }
+   ],
+   "pick_one": [
+    {
+     "id": "speed_boots",
+     "w": 1
+    },
+    {
+     "id": "jump_charm",
+     "w": 1
+    },
+    {
+     "id": "health_ring",
+     "w": 1
+    },
+    {
+     "id": "mining_ring",
+     "w": 1
+    },
+    {
+     "id": "capture_gloves",
+     "w": 1
+    }
+   ]
+  },
+  "deep": {
+   "rolls": [
+    {
+     "id": "gold_bar",
+     "min": 3,
+     "max": 6
+    },
+    {
+     "id": "iron_bar",
+     "min": 4,
+     "max": 9
+    },
+    {
+     "id": "glow_tonic",
+     "min": 1,
+     "max": 2,
+     "chance": 0.6
+    },
+    {
+     "id": "torch",
+     "min": 10,
+     "max": 20
+    },
+    {
+     "id": "vine_charm",
+     "min": 2,
+     "max": 4,
+     "chance": 0.6
+    },
+    {
+     "id": "sap_salve",
+     "min": 2,
+     "max": 4
+    }
+   ],
+   "pick_one": [
+    {
+     "id": "mana_charm",
+     "w": 1
+    },
+    {
+     "id": "health_ring",
+     "w": 1
+    },
+    {
+     "id": "mining_ring",
+     "w": 1
+    },
+    {
+     "id": "speed_boots",
+     "w": 1
+    },
+    {
+     "id": "jump_charm",
+     "w": 1
+    }
+   ]
+  },
+  "mushroom": {
+   "rolls": [
+    {
+     "id": "glow_mushroom",
+     "min": 8,
+     "max": 14
+    },
+    {
+     "id": "vine_charm",
+     "min": 3,
+     "max": 5
+    },
+    {
+     "id": "glow_tonic",
+     "min": 2,
+     "max": 3
+    },
+    {
+     "id": "gold_bar",
+     "min": 2,
+     "max": 4,
+     "chance": 0.5
+    }
+   ],
+   "pick_one": [
+    {
+     "id": "glow_cap_charm",
+     "w": 1
+    },
+    {
+     "id": "wild_heart",
+     "w": 1
+    },
+    {
+     "id": "mana_charm",
+     "w": 1
+    }
+   ]
+  }
+ }
+}

@@ -113,6 +113,15 @@
  "sprint": [
   "key:Shift"
  ],
+ "sort_inventory": [
+  "key:X"
+ ],
+ "quick_stack": [
+  "key:Z"
+ ],
+ "skills": [
+  "key:K"
+ ],
  "quest_log": [
   "key:J"
  ],

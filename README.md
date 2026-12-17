@@ -79,6 +79,7 @@ Useful options (after `--` when using the editor's run arguments): `--seed=123 -
 ## Tests
 
 ```
+godot --headless --path . --script tests/run_tests_4a.gd       # step 4a: trees, objects, chests, crafting, equipment, skills, caverns, loot
 godot --headless --path . --script tests/run_tests.gd          # game logic, 830+ checks (combat, capture, party, monsters, abilities, shapeshift)
 godot --headless --path . --script tests/run_tests_4b.gd       # boss, Blight, quests, story, markers (200+ checks)
 xvfb-run -a godot --path . --rendering-driver opengl3 res://tools/story_shots.tscn -- --no-save --new --out=/tmp/sshots   # step 4b screenshots
