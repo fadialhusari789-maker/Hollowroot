@@ -234,7 +234,8 @@ func _draw_boss_bar() -> void:
 	if b.player_scale > 1:
 		title += "   (x%d wardens)" % b.player_scale
 	_txt(Vector2(r.position.x, r.position.y - 6.0 * ui_scale), title, HORIZONTAL_ALIGNMENT_CENTER, r.size.x, int(15.0 * ui_scale), Color(1, 0.8, 0.4))
-	_c.draw_rect(r.grow(3), Color(0.05, 0.04, 0.03, 0.92))
+	if not UiSkin.nine(_c, "skin_bar", 4, r.grow(5.0), 1.0):
+		_c.draw_rect(r.grow(3), Color(0.05, 0.04, 0.03, 0.92))
 	var frac := float(c.hp) / float(maxi(c.hp_max, 1))
 	var col := Color("#c0412a") if b.phase < 2 else Color("#ff8a2a")
 	_c.draw_rect(r, col.darkened(0.65))
@@ -288,9 +289,12 @@ func _draw_box(box: Dictionary) -> void:
 	var w := minf(720.0 * ui_scale, vs.x - 40.0)
 	var h := 128.0 * ui_scale
 	var r := Rect2((vs.x - w) * 0.5, vs.y * (0.74 if box["cutscene"] else 0.70) - h * 0.5, w, h)
-	_c.draw_rect(r, Color(0.06, 0.07, 0.06, 0.94))
 	var name_col := Color(String(line.get("color", "#ffffff")))
-	_c.draw_rect(r, name_col.darkened(0.2), false, 2.0)
+	if UiSkin.panel(_c, r.grow(8.0 * ui_scale)):
+		pass  # rusty wood-and-iron dialogue box with roots over the corners
+	else:
+		_c.draw_rect(r, Color(0.06, 0.07, 0.06, 0.94))
+		_c.draw_rect(r, name_col.darkened(0.2), false, 2.0)
 	var y := r.position.y + 24.0 * ui_scale
 	if String(line.get("name", "")) != "":
 		_txt(Vector2(r.position.x + 16 * ui_scale, y), String(line["name"]), HORIZONTAL_ALIGNMENT_LEFT, -1, int(16.0 * ui_scale), name_col)
@@ -309,9 +313,13 @@ func _draw_note() -> void:
 	var w := minf(460.0 * ui_scale, vs.x - 40.0)
 	var r := Rect2((vs.x - w) * 0.5, vs.y * 0.22, w, 250.0 * ui_scale)
 	_c.draw_rect(Rect2(Vector2.ZERO, vs), Color(0, 0, 0, 0.35))
-	_c.draw_rect(r, Color("#e8dcb0"))
-	_c.draw_rect(r.grow(-6), Color("#f2e8c4"))
-	_c.draw_rect(r, Color("#8a6a3a"), false, 3.0)
+	if UiSkin.panel(_c, r.grow(10.0 * ui_scale)):
+		_c.draw_rect(r.grow(-6), Color("#f2e8c4"))
+		_c.draw_rect(r.grow(-6), Color("#8a6a3a"), false, 2.0)
+	else:
+		_c.draw_rect(r, Color("#e8dcb0"))
+		_c.draw_rect(r.grow(-6), Color("#f2e8c4"))
+		_c.draw_rect(r, Color("#8a6a3a"), false, 3.0)
 	_c.draw_string(ThemeDB.fallback_font, r.position + Vector2(20, 34) * ui_scale, String(note["title"]), HORIZONTAL_ALIGNMENT_LEFT, -1, int(18.0 * ui_scale), Color("#4a3018"))
 	_wrap(r.position + Vector2(20, 66) * ui_scale, String(note["text"]), r.size.x - 40.0 * ui_scale, int(15.0 * ui_scale), Color("#3a2810"))
 	_c.draw_string(ThemeDB.fallback_font, Vector2(r.position.x, r.end.y - 10.0), "E / click: close  ", HORIZONTAL_ALIGNMENT_RIGHT, r.size.x, int(11.0 * ui_scale), Color("#7a5a30"))
@@ -321,8 +329,9 @@ func _draw_log() -> void:
 	var vs := _c.size
 	var w := minf(620.0 * ui_scale, vs.x - 40.0)
 	var r := Rect2((vs.x - w) * 0.5, vs.y * 0.12, w, vs.y * 0.72)
-	_c.draw_rect(r, Color(0.06, 0.07, 0.09, 0.95))
-	_c.draw_rect(r, Color(0.7, 0.55, 0.25, 0.9), false, 2.0)
+	if not UiSkin.panel(_c, r.grow(8.0 * ui_scale)):
+		_c.draw_rect(r, Color(0.06, 0.07, 0.09, 0.95))
+		_c.draw_rect(r, Color(0.7, 0.55, 0.25, 0.9), false, 2.0)
 	_txt(r.position + Vector2(18, 30) * ui_scale, "Quest Log", HORIZONTAL_ALIGNMENT_LEFT, -1, int(20.0 * ui_scale), Color(1, 0.85, 0.4))
 	_txt(Vector2(r.position.x, r.position.y + 30 * ui_scale), "Click a quest to pin it.  J / Esc: close  ", HORIZONTAL_ALIGNMENT_RIGHT, r.size.x, int(11.0 * ui_scale), Color(1, 1, 1, 0.6), false)
 	_log_rows = []
@@ -388,7 +397,8 @@ func _draw_map() -> void:
 	var vs := _c.size
 	_map_rect = Rect2(vs.x * 0.06, vs.y * 0.08, vs.x * 0.88, vs.y * 0.8)
 	var r := _map_rect
-	_c.draw_rect(r.grow(4), Color(0.04, 0.04, 0.06, 0.96))
+	if not UiSkin.panel(_c, r.grow(18.0)):
+		_c.draw_rect(r.grow(4), Color(0.04, 0.04, 0.06, 0.96))
 	var p: PlayerState = sim.players[pid]
 	var view_tiles := r.size / map_zoom
 	_map_origin = p.center() / T - view_tiles * 0.5

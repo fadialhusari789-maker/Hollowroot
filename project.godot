@@ -7,8 +7,8 @@ config_version=5
 [application]
 
 config/name="Hollowroot"
-config/description="Hollowroot demo - step 1: move, mine, build."
-run/main_scene="res://game/main.tscn"
+config/description="Hollowroot demo (step 6: art and sound)."
+run/main_scene="res://game/title.tscn"
 config/features=PackedStringArray("4.3", "GL Compatibility")
 config/icon="res://icon.svg"
 

@@ -14,7 +14,8 @@ static func _c(colors: Dictionary, key: String, flash: float) -> Color:
 ## pose, pose_p (0..1 progress of the idle quirk / reaction pose), act, shield, ridden}
 static func draw(ci: CanvasItem, art: Dictionary, s: Dictionary, pos: Vector2 = Vector2.ZERO) -> void:
 	var colors: Dictionary = art.get("colors", {})
-	var sc := float(s.get("scale", 1.0)) * float(art.get("draw_scale", 1.0))  # draw_scale: big bosses reuse small drawings
+	var sprite := _sprite_for(s)
+	var sc := float(s.get("scale", 1.0)) * (float(art.get("sprite_scale", 1.0)) if sprite.has("tex") else float(art.get("draw_scale", 1.0)))  # draw_scale: big bosses reuse small drawings
 	if sc <= 0.01:
 		return
 	var f := float(s.get("facing", 1))
@@ -55,6 +56,10 @@ static func draw(ci: CanvasItem, art: Dictionary, s: Dictionary, pos: Vector2 = 
 		"dizzy":
 			rot = sin(float(s["t"]) * 12.0) * 0.18
 	ci.draw_set_transform(pos + off, rot * f, Vector2(f * sc * sx, sc * sy))
+	if sprite.has("tex"):
+		_draw_sprite(ci, sprite, s)
+		ci.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+		return
 	match art.get("kind", "blob"):
 		"fox":
 			_fox(ci, colors, s)
@@ -394,3 +399,92 @@ static func _crawler(ci: CanvasItem, col: Dictionary, s: Dictionary) -> void:
 	ci.draw_rect(Rect2(11, -2, 2, 2), _c(col, "eye", fl))
 	for i in 3:
 		ci.draw_rect(Rect2(-9 + i * 6, -5, 2, 10), dark)
+
+
+# ---- Step 6: sprite sheets (fall back to the code drawings above when a sheet is missing) ----
+
+## s.sprite_id = creature kind, s.variant = rare/hollowed variant id, s.size = hitbox size, s.fly = bool.
+static func _sprite_for(s: Dictionary) -> Dictionary:
+	var kind := String(s.get("sprite_id", ""))
+	if kind == "":
+		return {}
+	var name := kind
+	var variant := String(s.get("variant", ""))
+	if variant != "":
+		name = kind + "__" + variant
+	var path := "res://art/creatures/%s.png" % name
+	if kind == "grove_guardian" or kind == "guardian":
+		var ph := clampi(int(s.get("abil", {}).get("phase", 0)), 0, 2)
+		name = "guardian_p%d" % (ph + 1)
+		path = "res://art/boss/%s.png" % name
+	var info := Sprites.info("boss" if path.contains("/boss/") else "creatures", name)
+	if info.is_empty() and variant != "":
+		# Missing rare variant sheet: use the base sheet (the code adds sparkles).
+		name = kind
+		path = "res://art/creatures/%s.png" % name
+		info = Sprites.info("creatures", name)
+	var t := Sprites.tex(path)
+	if t == null or info.is_empty():
+		return {}
+	return {"tex": t, "info": info, "boss": path.contains("/boss/")}
+
+
+static func _draw_sprite(ci: CanvasItem, sp: Dictionary, s: Dictionary) -> void:
+	var info: Dictionary = sp["info"]
+	var fw := int(info["w"])
+	var fh := int(info["h"])
+	var used: Array = info["rows"]
+	var t := float(s.get("t", 0.0))
+	var cr: Vector2i = _boss_frame(s, t) if sp["boss"] else _creature_frame(s, used, t)
+	var size: Array = s.get("size", [20, 20])
+	# Boss frames anchor the hitbox bottom-centre at (144, 272); monsters stand on the hitbox bottom.
+	var foot := Vector2(0, float(size[1]) * 0.5)
+	if sp["boss"]:
+		foot = Vector2(0, float(size[1]) * 0.5 + (fh - 272))
+	Sprites.draw_frame(ci, sp["tex"], fw, fh, cr.x, cr.y, foot, float(s.get("flash", 0.0)))
+
+
+static func _creature_frame(s: Dictionary, used: Array, t: float) -> Vector2i:
+	var act := String(s.get("act", ""))
+	var mode := String(s.get("mode", ""))
+	if act != "" and int(used[3]) > 0:
+		return Vector2i(int(t * 10.0) % int(used[3]), 3)
+	if (mode == "windup" or mode == "recover") and int(used[2]) > 0:
+		var half := maxi(1, int(used[2]) / 2)
+		return Vector2i(int(t * 8.0) % half + (half if mode == "recover" and int(used[2]) > 2 else 0), 2)
+	var vel: Vector2 = s.get("vel", Vector2.ZERO)
+	var moving := absf(vel.x) > 8.0 or bool(s.get("fly", false)) or (not bool(s.get("on_ground", true)) and vel.length() > 20.0)
+	if moving and int(used[1]) > 0:
+		return Vector2i(int(t * 12.0) % int(used[1]), 1)
+	return Vector2i(int(t * 5.0) % maxi(1, int(used[0])), 0)
+
+
+## Grove Guardian pose picker (sheet layout in docs/ART_ASSET_INVENTORY.md section 6.4).
+static func _boss_frame(s: Dictionary, t: float) -> Vector2i:
+	var mode := String(s.get("mode", ""))
+	var act := String(s.get("act", ""))
+	var wind := mode == "windup"
+	if mode == "intro":
+		return Vector2i(2 + int(t * 3.0) % 2, 3)
+	if mode == "staggered":
+		return Vector2i(0, 3)
+	if mode == "exposed":
+		return Vector2i(3, 2)
+	if mode == "roar":
+		return Vector2i(1, 2)
+	if act == "charge":
+		return Vector2i(2, 2)
+	if wind and act == "burrow":
+		return Vector2i(1, 3)
+	if act == "root_slam" or act == "slam":
+		if wind:
+			return Vector2i(0, 1)
+		if mode == "attack":
+			return Vector2i(1, 1)
+	if wind and act == "vine_sweep":
+		return Vector2i(2, 1)
+	if wind and (act == "summon" or act == "root_eruption"):
+		return Vector2i(3, 1)
+	if wind and act == "seed_volley":
+		return Vector2i(0, 2)
+	return Vector2i(int(t * 4.0) % 4, 0)

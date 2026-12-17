@@ -47,33 +47,53 @@ func _draw() -> void:
 	var hair := Color("#4a2e17")
 	var pants := Color("#33384a")
 	var shoe := Color("#241a14")
+	var sheet := Sprites.tex("res://art/player/body.png")  # step 6: 32 x 48 frames, 6 columns x 5 rows
+	var sprite := sheet != null
 	# Art is drawn in a 14x38 design space and scaled to the (data-driven) hitbox size.
 	var sc := Vector2(state.size.x / 14.0, state.size.y / 38.0)
-	draw_set_transform(Vector2.ZERO, 0.0, sc)
 	var hh := 19.0
-	# Legs (origin = box centre; feet at +hh).
-	var air := not state.on_ground
-	var swing := 0.0 if air else sin(_walk) * 5.0
-	var l1 := Vector2(-4.5 + (swing if not air else 2.0) * f, 0)
-	var l2 := Vector2(0.5 + (-swing if not air else -2.0) * f, 0)
-	draw_rect(Rect2(Vector2(l1.x, hh - 13), Vector2(4, 13)), pants)
-	draw_rect(Rect2(Vector2(l2.x, hh - 13), Vector2(4, 13)), pants.darkened(0.15))
-	draw_rect(Rect2(Vector2(l1.x - 0.5, hh - 3), Vector2(5, 3)), shoe)
-	draw_rect(Rect2(Vector2(l2.x - 0.5, hh - 3), Vector2(5, 3)), shoe)
-	# Torso.
-	draw_rect(Rect2(Vector2(-5.5, -hh + 12), Vector2(11, 13)), _shirt)
-	draw_rect(Rect2(Vector2(-5.5, -hh + 22), Vector2(11, 3)), _shirt.darkened(0.25))
-	# Head.
-	draw_rect(Rect2(Vector2(-5, -hh), Vector2(10, 12)), skin)
-	draw_rect(Rect2(Vector2(-5.5, -hh - 1), Vector2(11, 5)), hair)
-	draw_rect(Rect2(Vector2(-5.5 if f < 0 else 3.5, -hh + 2), Vector2(2, 8)), hair)
-	var eye_x := 1.5 if f > 0 else -3.5
-	draw_rect(Rect2(Vector2(eye_x, -hh + 5), Vector2(2, 2)), Color.WHITE)
-	draw_rect(Rect2(Vector2(eye_x + (1 if f > 0 else 0), -hh + 5), Vector2(1, 2)), Color("#1a1a1a"))
+	if sprite:
+		sc = Vector2.ONE
+		var col := 0
+		var row := 0
+		var tt := Time.get_ticks_msec() * 0.001
+		if state.dead:
+			row = 4
+		elif not state.on_ground:
+			row = 2 if state.vel.y < 0.0 else 3
+		elif absf(state.vel.x) > 8.0:
+			row = 1
+			col = int(fposmod(_walk / PI, 1.0) * 6.0) % 6
+		else:
+			col = int(tt * 2.0) % 2
+		draw_set_transform(Vector2.ZERO, 0.0, Vector2(f, 1.0))
+		draw_texture_rect_region(sheet, Rect2(-16, -24, 32, 48), Rect2(col * 32, row * 48, 32, 48), Color.WHITE)
+		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+	else:
+		draw_set_transform(Vector2.ZERO, 0.0, sc)
+		# Legs (origin = box centre; feet at +hh).
+		var air := not state.on_ground
+		var swing := 0.0 if air else sin(_walk) * 5.0
+		var l1 := Vector2(-4.5 + (swing if not air else 2.0) * f, 0)
+		var l2 := Vector2(0.5 + (-swing if not air else -2.0) * f, 0)
+		draw_rect(Rect2(Vector2(l1.x, hh - 13), Vector2(4, 13)), pants)
+		draw_rect(Rect2(Vector2(l2.x, hh - 13), Vector2(4, 13)), pants.darkened(0.15))
+		draw_rect(Rect2(Vector2(l1.x - 0.5, hh - 3), Vector2(5, 3)), shoe)
+		draw_rect(Rect2(Vector2(l2.x - 0.5, hh - 3), Vector2(5, 3)), shoe)
+		# Torso.
+		draw_rect(Rect2(Vector2(-5.5, -hh + 12), Vector2(11, 13)), _shirt)
+		draw_rect(Rect2(Vector2(-5.5, -hh + 22), Vector2(11, 3)), _shirt.darkened(0.25))
+		# Head.
+		draw_rect(Rect2(Vector2(-5, -hh), Vector2(10, 12)), skin)
+		draw_rect(Rect2(Vector2(-5.5, -hh - 1), Vector2(11, 5)), hair)
+		draw_rect(Rect2(Vector2(-5.5 if f < 0 else 3.5, -hh + 2), Vector2(2, 8)), hair)
+		var eye_x := 1.5 if f > 0 else -3.5
+		draw_rect(Rect2(Vector2(eye_x, -hh + 5), Vector2(2, 2)), Color.WHITE)
+		draw_rect(Rect2(Vector2(eye_x + (1 if f > 0 else 0), -hh + 5), Vector2(1, 2)), Color("#1a1a1a"))
 	# Arm + held item. While using an item the arm points at the cursor and swings.
 	var stack := state.held_stack()
 	var item: Dictionary = Registry.item_def(stack["id"]) if not stack.is_empty() else {}
-	var shoulder := Vector2(0, -hh + 14)
+	var shoulder := Vector2(0, -5) if sprite else Vector2(0, -hh + 14)
 	var using := state.swing_time > 0.0
 	var arm_dir := Vector2(0.18 * f, 1.0).normalized()
 	var melee := using and state.swing_kind == "melee" and item.has("weapon")
@@ -95,6 +115,13 @@ func _draw() -> void:
 		var wob := sin(Time.get_ticks_msec() * 0.028) * 0.55 if state.mine_active else 0.0
 		arm_dir = Vector2.from_angle(base_ang + wob * f)
 	var hand := shoulder + arm_dir * 10.0
+	if sprite:
+		_draw_sprite_arm(shoulder, hand, arm_dir, item, stack, using)
+		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+		if not is_local:
+			var font0 := ThemeDB.fallback_font
+			draw_string(font0, Vector2(-24, -state.size.y * 0.5 - 8), state.display_name, HORIZONTAL_ALIGNMENT_CENTER, 48, 10, Color(1, 1, 1, 0.9))
+		return
 	draw_line(shoulder, hand, skin, 4.0)
 	draw_circle(hand, 2.2, skin)
 	if not item.is_empty():
@@ -134,3 +161,32 @@ func _draw() -> void:
 	if not is_local:
 		var font := ThemeDB.fallback_font
 		draw_string(font, Vector2(-24, -state.size.y * 0.5 - 8), state.display_name, HORIZONTAL_ALIGNMENT_CENTER, 48, 10, Color(1, 1, 1, 0.9))
+
+
+## Step 6: arm sprite (16 x 8, shoulder pivot at (3, 4)) plus the held item's icon at the hand.
+## The body frames already hold a resting arm, so the separate arm only shows while an item is held.
+func _draw_sprite_arm(shoulder: Vector2, hand: Vector2, arm_dir: Vector2, item: Dictionary, stack: Dictionary, using: bool) -> void:
+	if item.is_empty() or item.has("monster"):
+		return
+	var f := float(state.facing)
+	var arm := Sprites.tex("res://art/player/arm.png")
+	var dir := arm_dir if using else Vector2(f * 0.8, 0.6).normalized()
+	var hnd := shoulder + dir * 10.0
+	if arm != null:
+		draw_set_transform(shoulder, dir.angle(), Vector2.ONE)
+		draw_texture_rect(arm, Rect2(-3, -4, 16, 8), false)
+		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+	var icon := Sprites.item_icon(String(stack["id"]))
+	if icon == null or item.has("places") or item.has("places_object"):
+		return
+	# Weapons, tools and staffs are drawn handle bottom-left to tip top-right (45 degrees).
+	var idir := dir if using else Vector2(f * 0.55, -0.85).normalized()
+	var centre := hnd + idir * 7.0
+	var rot := idir.angle() + PI * 0.25
+	var sx := 1.0
+	if idir.x < 0.0:
+		rot = idir.angle() + PI * 0.75
+		sx = -1.0
+	draw_set_transform(centre, rot, Vector2(sx, 1.0))
+	draw_texture_rect(icon, Rect2(-16, -16, 32, 32), false)
+	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)

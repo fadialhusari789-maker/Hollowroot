@@ -16,6 +16,8 @@ var world_root: Node2D
 var world_view: WorldView
 var light_view: LightView
 var sky_view: SkyView
+var bg_view: BackgroundView
+var audio: AudioManager
 var overlay: WorldOverlay
 var creature_view: CombatView
 var fx_view: CombatView
@@ -41,7 +43,7 @@ func _ready() -> void:
 	Registry.ensure_loaded()
 	InputBindings.apply()
 	_parse_args()
-	DisplayServer.window_set_title("Hollowroot - demo (step 4)")
+	DisplayServer.window_set_title("Hollowroot")
 
 	var save := {}
 	if _use_saves and not opts.has("new"):
@@ -61,6 +63,8 @@ func _ready() -> void:
 	add_child(sky_view)
 	sky_view.setup(sim)
 
+	bg_view = BackgroundView.new()
+	add_child(bg_view)
 	world_root = Node2D.new()
 	add_child(world_root)
 	world_view = WorldView.new()
@@ -108,6 +112,10 @@ func _ready() -> void:
 	story_hud.command.connect(_send_command)
 	touch = TouchControls.new()
 	add_child(touch)
+	audio = AudioManager.new()
+	add_child(audio)
+	audio.setup(sim, hud, LOCAL_PID)
+	hud.audio = audio
 	touch.setup(hud, opts.has("touch"))
 	if opts.has("touch"):
 		touch.ui_scale = 1.2
@@ -125,12 +133,13 @@ func _ready() -> void:
 	for pid in sim.players:
 		if not player_views.has(pid):
 			_spawn_view(pid, players_node)
-	zoom = float(opts.get("zoom", Registry.game.get("default_zoom", 0.8)))
+	zoom = float(opts.get("zoom", Settings.load_all().get("zoom", Registry.game.get("default_zoom", 1.0))))
 	camera.zoom = Vector2(zoom, zoom)
 	camera.position = local.center()
 	_cam_pos = camera.position
 	camera.reset_physics_interpolation()
 	camera.make_current()
+	bg_view.setup(sim, camera, LOCAL_PID)
 	# Warm up: generate + build everything around the spawn before the first frame.
 	var view := _view_rect()
 	for i in 12:
@@ -147,6 +156,9 @@ func _parse_args() -> void:
 		opts[kv[0]] = kv[1] if kv.size() > 1 else true
 	if opts.has("no-save"):
 		_use_saves = false
+	if Launch.new_world:
+		opts["new"] = true
+		Launch.new_world = false
 
 
 func _spawn_view(pid: int, parent: Node2D) -> void:
@@ -230,6 +242,23 @@ func _input(event: InputEvent) -> void:
 					_start_new_world()
 				else:
 					hud.confirm_new = true
+			"zoom":
+				var nz := Settings.next_zoom(zoom, 1)
+				_set_zoom(float(Settings.ZOOM_STEPS[0]) if nz == zoom else nz)
+				hud.confirm_new = false
+			"music":
+				audio.music_vol = Settings.next_volume(audio.music_vol)
+				audio.apply_volumes()
+				_save_settings()
+			"sound":
+				audio.sfx_vol = Settings.next_volume(audio.sfx_vol)
+				audio.apply_volumes()
+				_save_settings()
+				audio.play("ui_click")
+			"title":
+				if _use_saves:
+					SaveGame.write(sim)
+				get_tree().change_scene_to_file("res://game/title.tscn")
 			_:
 				hud.confirm_new = false
 		return
@@ -275,9 +304,9 @@ func _input(event: InputEvent) -> void:
 	elif event.is_action_pressed("debug_day"):
 		sim.time_of_day = float(Registry.game["debug_day_time"])
 	elif event.is_action_pressed("zoom_in"):
-		_set_zoom(zoom + 0.25)
+		_set_zoom(Settings.next_zoom(zoom, 1))
 	elif event.is_action_pressed("zoom_out"):
-		_set_zoom(zoom - 0.25)
+		_set_zoom(Settings.next_zoom(zoom, -1))
 	elif event.is_action_pressed("summon_toggle"):
 		_send_command({"t": "summon_toggle"})
 	elif event.is_action_pressed("monster_next"):
@@ -377,9 +406,29 @@ func _cycle_slot(dir: int) -> void:
 	_send_command({"t": "select_slot", "slot": (p.selected_slot + dir + n) % n})
 
 
+func _save_settings() -> void:
+	var s := Settings.load_all()
+	s["zoom"] = zoom
+	s["music_volume"] = audio.music_vol
+	s["sfx_volume"] = audio.sfx_vol
+	Settings.save_all(s)
+
+
 func _set_zoom(z: float) -> void:
 	zoom = clampf(z, 0.5, 4.0)
 	camera.zoom = Vector2(zoom, zoom)
+	_save_settings()
+	_update_pause_labels()
+
+
+func _update_pause_labels() -> void:
+	var vs := get_viewport().get_visible_rect().size
+	hud.pause_labels = {
+		"zoom": "View size: %sx   (sees %d x %d blocks)  [click: next]" % [("%.1f" % zoom).trim_suffix(".0"), int(vs.x / (16.0 * zoom)), int(vs.y / (16.0 * zoom))],
+		"music": "Music volume: %d%%" % int(audio.music_vol * 100.0),
+		"sound": "Sound volume: %d%%" % int(audio.sfx_vol * 100.0),
+		"title": "Save and go to the title screen",
+	}
 
 
 func _notification(what: int) -> void:

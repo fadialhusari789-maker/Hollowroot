@@ -20,6 +20,9 @@ var hint_time := 22.0
 var touch_mode := false
 var paused := false
 var confirm_new := false
+var audio: AudioManager  # set by main (optional)
+const PAUSE_BUTTONS := ["resume", "zoom", "music", "sound", "title", "new_world"]
+var pause_labels := {}  # button id -> label text (set by main: zoom, volumes)
 var _c: Control
 var screens: Screens
 
@@ -225,7 +228,8 @@ func _draw_hud() -> void:
 	_draw_player_bars()
 	_draw_minimap_and_tracker()
 	if inventory_open:
-		_c.draw_rect(panel_rect(), Color(0.05, 0.06, 0.09, 0.78))
+		if not UiSkin.panel(_c, panel_rect().grow(10.0 * ui_scale)):
+			_c.draw_rect(panel_rect(), Color(0.05, 0.06, 0.09, 0.78))
 		var top := slot_rect(visible_slots() - 1)
 		for i in visible_slots():
 			top = top.merge(slot_rect(i))
@@ -238,8 +242,10 @@ func _draw_hud() -> void:
 		var bg := Color(0.08, 0.09, 0.13, 0.82)
 		if is_mon and int(st.get("mon", 0)) == p.active_uid:
 			bg = Color(0.12, 0.2, 0.13, 0.85)
-		_c.draw_rect(r, bg)
-		_c.draw_rect(r, Color(1, 0.85, 0.3) if selected else (Color(0.4, 1, 0.6) if i == picked else Color(1, 1, 1, 0.25)), false, 3.0 if (selected or i == picked) else 1.0)
+		var sk := "selected" if selected else ("picked" if i == picked else ("pet" if is_mon and int(st.get("mon", 0)) == p.active_uid else ""))
+		if not UiSkin.slot(_c, r, sk):
+			_c.draw_rect(r, bg)
+			_c.draw_rect(r, Color(1, 0.85, 0.3) if selected else (Color(0.4, 1, 0.6) if i == picked else Color(1, 1, 1, 0.25)), false, 3.0 if (selected or i == picked) else 1.0)
 		if i < p.inventory.hotbar_size:
 			_txt(r.position + Vector2(4, 12) * ui_scale, str((i + 1) % 10), HORIZONTAL_ALIGNMENT_LEFT, -1, int(10.0 * ui_scale), Color(1, 1, 1, 0.6))
 		if not st.is_empty():
@@ -319,17 +325,21 @@ func _draw_hud() -> void:
 		_txt(Vector2(0, vs.y * 0.42 + 36), "Respawning in %d..." % ceili(maxf(p.respawn_timer, 0.0)), HORIZONTAL_ALIGNMENT_CENTER, vs.x, 20, Color.WHITE, true)
 	if paused:
 		_c.draw_rect(Rect2(Vector2.ZERO, vs), Color(0, 0, 0, 0.5))
-		_txt(Vector2(0, vs.y * 0.5 - 70), "PAUSED", HORIZONTAL_ALIGNMENT_CENTER, vs.x, 28, Color.WHITE)
-		for b in ["resume", "new_world"]:
+		var mouse := _c.get_local_mouse_position()
+		UiSkin.panel(_c, Rect2(pause_button_rect("resume").position - Vector2(30, 90), Vector2(420, PAUSE_BUTTONS.size() * 52.0 + 120.0)))
+		_txt(Vector2(0, pause_button_rect("resume").position.y - 40.0), "PAUSED", HORIZONTAL_ALIGNMENT_CENTER, vs.x, 28, Color(1, 0.9, 0.55), true)
+		for b in PAUSE_BUTTONS:
 			var br := pause_button_rect(b)
-			var btn_text := "Resume (Esc)"
-			var col := Color(0.15, 0.2, 0.3, 0.95)
+			var btn_text := String(pause_labels.get(b, b))
+			var hot: bool = br.has_point(mouse) or (b == "new_world" and confirm_new)
+			if not UiSkin.button(_c, br, hot):
+				_c.draw_rect(br, Color(0.35, 0.12, 0.12, 0.95) if (b == "new_world" and confirm_new) else Color(0.15, 0.2, 0.3, 0.95))
+				_c.draw_rect(br, Color(1, 1, 1, 0.6), false, 2.0)
 			if b == "new_world":
 				btn_text = "New World (erases this save)" if not confirm_new else "Click again to erase and start over"
-				col = Color(0.35, 0.12, 0.12, 0.95) if confirm_new else Color(0.2, 0.15, 0.15, 0.95)
-			_c.draw_rect(br, col)
-			_c.draw_rect(br, Color(1, 1, 1, 0.6), false, 2.0)
-			_txt(br.position + Vector2(0, br.size.y * 0.65), btn_text, HORIZONTAL_ALIGNMENT_CENTER, br.size.x, 16, Color.WHITE)
+			elif b == "resume":
+				btn_text = "Resume (Esc)"
+			_txt(br.position + Vector2(0, br.size.y * 0.65), btn_text, HORIZONTAL_ALIGNMENT_CENTER, br.size.x, 16, Color(1, 0.95, 0.85), true)
 	if debug:
 		var y := vs.y - 12.0 - debug_lines.size() * 16.0
 		for line in debug_lines:
@@ -340,12 +350,12 @@ func _draw_hud() -> void:
 func pause_button_rect(which: String) -> Rect2:
 	var vs := _vs()
 	var w := 360.0
-	var y := vs.y * 0.5 - 40.0 if which == "resume" else vs.y * 0.5 + 20.0
+	var y := vs.y * 0.5 - PAUSE_BUTTONS.size() * 26.0 + PAUSE_BUTTONS.find(which) * 52.0 + 20.0
 	return Rect2((vs.x - w) * 0.5, y, w, 44.0)
 
 
 func pause_button_at(pos: Vector2) -> String:
-	for b in ["resume", "new_world"]:
+	for b in PAUSE_BUTTONS:
 		if pause_button_rect(b).has_point(pos):
 			return b
 	return ""
@@ -416,8 +426,11 @@ func _draw_player_bars() -> void:
 		var y := 10.0 * ui_scale
 		var col: Color = PLAYER_COLORS[(int(id) - 1) % PLAYER_COLORS.size()]
 		var tag := Rect2(x, y, 40.0 * ui_scale, 40.0 * ui_scale)
-		_c.draw_rect(tag, Color(0.1, 0.1, 0.14, 0.9))
-		_c.draw_rect(tag, col, false, 2.0)
+		if UiSkin.slot(_c, tag.grow(3.0 * ui_scale), ""):
+			_c.draw_rect(tag, col, false, 2.0)
+		else:
+			_c.draw_rect(tag, Color(0.1, 0.1, 0.14, 0.9))
+			_c.draw_rect(tag, col, false, 2.0)
 		_c.draw_rect(Rect2(tag.position + Vector2(4, 4) * ui_scale, Vector2(32, 32) * ui_scale), col.darkened(0.35))
 		_c.draw_circle(tag.get_center() + Vector2(0, -3) * ui_scale, 8.0 * ui_scale, Color("#f1c27d"))
 		_c.draw_rect(Rect2(tag.position + Vector2(8, 26) * ui_scale, Vector2(24, 8) * ui_scale), col)
@@ -438,7 +451,8 @@ func _draw_player_bars() -> void:
 
 
 func _bar(r: Rect2, frac: float, col: Color, text: String) -> void:
-	_c.draw_rect(r.grow(2), Color(0.05, 0.05, 0.08, 0.9))
+	if not UiSkin.bar_frame(_c, r.grow(1.0)):
+		_c.draw_rect(r.grow(2), Color(0.05, 0.05, 0.08, 0.9))
 	_c.draw_rect(r, col.darkened(0.6))
 	_c.draw_rect(Rect2(r.position, Vector2(r.size.x * clampf(frac, 0.0, 1.0), r.size.y)), col)
 	_c.draw_rect(Rect2(r.position, Vector2(r.size.x * clampf(frac, 0.0, 1.0), r.size.y * 0.4)), Color(1, 1, 1, 0.18))
@@ -521,7 +535,8 @@ func _draw_minimap_and_tracker() -> void:
 	if p == null:
 		return
 	var r := minimap_rect()
-	_c.draw_rect(r.grow(3), Color(0.05, 0.05, 0.08, 0.92))
+	if not UiSkin.nine(_c, "skin_panel_small", 12, r.grow(10.0), 1.0):
+		_c.draw_rect(r.grow(3), Color(0.05, 0.05, 0.08, 0.92))
 	# The image is refreshed in the background a few columns per frame; the window is
 	# scrolled by the player's exact (fractional) position every frame, so it moves
 	# smoothly no matter how often the pixels are refreshed.
@@ -545,14 +560,16 @@ func _draw_minimap_and_tracker() -> void:
 		var o: PlayerState = sim.players[id]
 		var pcol: Color = PLAYER_COLORS[(int(id) - 1) % PLAYER_COLORS.size()]
 		dot.call(o.center(), Color.WHITE if id == pid else pcol, 4.0 * ui_scale)
-	_c.draw_rect(r, Color(0.7, 0.7, 0.75, 0.6), false, 1.0)
+	if not UiSkin.nine(_c, "skin_bar", 4, r.grow(1.0), 1.0):
+		_c.draw_rect(r, Color(0.7, 0.7, 0.75, 0.6), false, 1.0)
 	# Quest tracker (placeholder text from data; the real quest system comes with the boss step).
 	var tr := Rect2(r.position.x, r.end.y + 12.0 * ui_scale, r.size.x, 46.0 * ui_scale)
 	# Quest tracker: open quests from the quest log (step 4b, data/quests.json).
 	var lines: Array = sim.campaign.quests.tracker_lines(pid)
 	tr.size.y = (lines.size() * 38.0 + 8.0) * ui_scale
-	_c.draw_rect(tr, Color(0.08, 0.08, 0.12, 0.85))
-	_c.draw_rect(tr, Color(0.7, 0.55, 0.25, 0.8), false, 1.5)
+	if not UiSkin.panel(_c, tr.grow(6.0), true):
+		_c.draw_rect(tr, Color(0.08, 0.08, 0.12, 0.85))
+		_c.draw_rect(tr, Color(0.7, 0.55, 0.25, 0.8), false, 1.5)
 	var y := tr.position.y + 6.0 * ui_scale
 	for l in lines:
 		_c.draw_colored_polygon(PackedVector2Array([Vector2(tr.position.x + 12 * ui_scale, y + 4 * ui_scale), Vector2(tr.position.x + 20 * ui_scale, y + 12 * ui_scale), Vector2(tr.position.x + 12 * ui_scale, y + 20 * ui_scale), Vector2(tr.position.x + 4 * ui_scale, y + 12 * ui_scale)]), Color(1, 0.8, 0.2))
@@ -571,7 +588,7 @@ func _draw_stack(r: Rect2, st: Dictionary) -> void:
 		var sz: Array = def["size"]
 		var k := minf(r.size.x / float(sz[0]), (r.size.y - 4.0 * ui_scale) / float(sz[1])) * 0.95
 		var out := _is_summoned(sim.players[pid], int(rec["uid"]))
-		CreatureArt.draw(_c, def["art"], {"t": Time.get_ticks_msec() * 0.001, "vel": Vector2.ZERO, "on_ground": true, "mode": "idle", "flash": 0.0, "facing": 1, "scale": k}, r.get_center() + Vector2(0, -2) * ui_scale)
+		CreatureArt.draw(_c, def["art"], {"t": Time.get_ticks_msec() * 0.001, "vel": Vector2.ZERO, "on_ground": true, "mode": "idle", "flash": 0.0, "facing": 1, "scale": k, "sprite_id": rec["kind"], "variant": rec.get("variant", ""), "size": sz, "fly": String(def.get("move", {}).get("type", "")) == "fly"}, r.get_center() + Vector2(0, -2) * ui_scale)
 		if out:
 			_c.draw_circle(r.position + Vector2(r.size.x - 4, 4), 3.0 * ui_scale, Color(0.4, 1, 0.5))
 		return
@@ -626,3 +643,9 @@ func _txt(pos: Vector2, text: String, align: int, width: float, size: int, col: 
 	if outline:
 		_c.draw_string_outline(font, pos, text, align, width, size, 4, Color(0, 0, 0, col.a))
 	_c.draw_string(font, pos, text, align, width, size, col)
+
+
+## UI sound hook (screens and the skill tree call this; no-op until audio exists).
+func audio_event(key: String) -> void:
+	if audio != null:
+		audio.play(key)
