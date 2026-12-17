@@ -87,7 +87,7 @@ func test_data() -> void:
 			var id := Registry.object_tile(o["id"], st, 0, 0)
 			check(id > 0, "object tile %s/%s exists" % [o["id"], st])
 	# every craftable item (except base materials) can be reached: ingredients are obtainable
-	var obtainable := {"wood": 1, "gel": 1, "bat_wing": 1, "copper_ore": 1, "iron_ore": 1, "gold_ore": 1, "stone": 1, "glow_mushroom": 1, "torch": 1, "ember_staff": 1}
+	var obtainable := {"wood": 1, "gel": 1, "bat_wing": 1, "copper_ore": 1, "iron_ore": 1, "gold_ore": 1, "stone": 1, "glow_mushroom": 1, "torch": 1, "ember_staff": 1, "silver_ore": 1, "spore_stone": 1, "speed_boots": 1, "jump_charm": 1}
 	var changed := true
 	while changed:
 		changed = false
@@ -189,12 +189,19 @@ func test_trees() -> void:
 	sim.submit_input(1, {"primary": false, "aim": Vector2(135.5 * T, 99.5 * T)})
 	check(sim.world.get_tile(135, 99) == 0 and sim.world.get_tile(135, 95) == 0 and sim.world.get_tile(135, 93) == 0, "chopping the base fells the whole trunk")
 	check(sim.world.get_tile(133, 92) == 0 and sim.world.get_tile(137, 92) == 0, "the canopy falls with it")
+	check(sim.falling_trees.size() == 1, "the felled tree is falling, not gone")
+	var fall: Dictionary = sim.falling_trees.values()[0]
+	check(sim.drops.values().filter(func(d): return d["item"] == "wood").size() <= 1, "wood only drops once the tree lands")
+	check(TreeFallView.fall_angle(0.0) == 0.0 and absf(TreeFallView.fall_angle(1.0) - PI * 0.5) < 0.001, "fall angle runs 0 to 90 degrees")
+	check(TreeFallView.fall_angle(0.5) < TreeFallView.fall_angle(0.8), "the tree speeds up as it falls")
+	settle(sim, int(float(fall["dur"]) * 60.0) + 5)
+	check(sim.falling_trees.is_empty(), "the tree landed")
 	var wood_drops := 0
 	for d in sim.drops.values():
 		if d["item"] == "wood":
 			wood_drops += int(d["n"])
 	check(wood_drops + p.inventory.count("wood") - wood0 >= 6, "wood dropped (%d)" % wood_drops)
-	p.pos.x = 135 * T
+	p.pos.x = (135 + 3.5 * float(fall["dir"])) * T
 	settle(sim, 180)
 	check(p.inventory.count("wood") - wood0 >= 6, "wood collected (%d)" % (p.inventory.count("wood") - wood0))
 	check(p.inventory.slots[p.inventory.main_size + 0]["id"] == "wood" or p.inventory.count("wood") > 0, "wood sits in the bag")

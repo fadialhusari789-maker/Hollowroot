@@ -19,6 +19,7 @@ var sky_view: SkyView
 var overlay: WorldOverlay
 var creature_view: CombatView
 var fx_view: CombatView
+var tree_view: TreeFallView
 var story_world: StoryView  # step 4b: guide NPC, sleeping Guardian
 var story_fx: StoryView  # step 4b: boss telegraphs, hazards, prompts
 var story_hud: StoryHud  # step 4b: boss bar, dialogue, quest log, map
@@ -71,6 +72,9 @@ func _ready() -> void:
 	creature_view = CombatView.new()
 	world_root.add_child(creature_view)
 	creature_view.setup(sim, LOCAL_PID, "creatures")
+	tree_view = TreeFallView.new()
+	world_root.add_child(tree_view)
+	tree_view.setup(sim)
 	story_world = StoryView.new()
 	world_root.add_child(story_world)
 	story_world.setup(sim, LOCAL_PID, "world")

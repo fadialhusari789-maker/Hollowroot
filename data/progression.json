@@ -21,6 +21,7 @@
   "copper_ore": 1,
   "iron_ore": 2,
   "gold_ore": 3,
-  "lumen_ore": 2
+  "lumen_ore": 2,
+  "silver_ore": 3
  }
 }
