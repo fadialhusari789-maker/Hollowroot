@@ -36,6 +36,7 @@ func on_event(event: InputEvent, viewport: Viewport) -> bool:
 func poll(viewport: Viewport) -> Dictionary:
 	var move := Input.get_axis("move_left", "move_right")
 	var jump := Input.is_action_pressed("jump")
+	var down := Input.is_action_pressed("move_down")
 	var primary := Input.is_action_pressed("primary") and not _ui_press.has(MOUSE_BUTTON_LEFT)
 	var secondary := Input.is_action_pressed("secondary") and not _ui_press.has(MOUSE_BUTTON_RIGHT)
 	if mouse_screen.x < 0.0:
@@ -49,4 +50,4 @@ func poll(viewport: Viewport) -> Dictionary:
 			aim = viewport.get_canvas_transform().affine_inverse() * touch.aim_screen
 		elif not (Input.is_action_pressed("primary") or Input.is_action_pressed("secondary")):
 			aim = viewport.get_canvas_transform().affine_inverse() * touch.last_aim_screen
-	return {"move": move, "jump": jump, "primary": primary, "secondary": secondary, "aim": aim}
+	return {"move": move, "jump": jump, "primary": primary, "secondary": secondary, "aim": aim, "down": down}

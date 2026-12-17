@@ -37,7 +37,7 @@ func _ready() -> void:
 	Registry.ensure_loaded()
 	InputBindings.apply()
 	_parse_args()
-	DisplayServer.window_set_title("Hollowroot - demo (step 2)")
+	DisplayServer.window_set_title("Hollowroot - demo (step 3)")
 
 	var save := {}
 	if _use_saves and not opts.has("new"):
@@ -225,6 +225,22 @@ func _input(event: InputEvent) -> void:
 		_send_command({"t": "summon_toggle"})
 	elif event.is_action_pressed("monster_next"):
 		_send_command({"t": "cycle_monster"})
+	elif event.is_action_pressed("shapeshift"):
+		_send_command({"t": "shapeshift"})
+	elif event.is_action_pressed("ability_primary"):
+		_send_command({"t": "ability", "slot": "primary"})
+	elif event.is_action_pressed("ability_secondary"):
+		_send_command({"t": "ability", "slot": "secondary"})
+	elif event.is_action_pressed("mount"):
+		_send_command({"t": "mount_toggle"})
+	elif event.is_action_pressed("debug_spawn"):
+		_debug_next_spawn(Input.is_key_pressed(KEY_SHIFT))
+	elif event.is_action_pressed("debug_give"):
+		_debug_next_give(Input.is_key_pressed(KEY_SHIFT))
+	elif event.is_action_pressed("debug_give_all"):
+		_send_command({"t": "debug_give_all"})
+	elif event.is_action_pressed("debug_heal"):
+		_send_command({"t": "debug_heal"})
 	elif event.is_action_pressed("hotbar_next"):
 		_cycle_slot(1)
 	elif event.is_action_pressed("hotbar_prev"):
@@ -233,6 +249,40 @@ func _input(event: InputEvent) -> void:
 		for i in 10:
 			if event.is_action_pressed("slot_%d" % (i + 1)):
 				_send_command({"t": "select_slot", "slot": i})
+
+
+## Debug keys (data/game.json "debug_commands"): F6 spawns the next monster in front of
+## you (Shift = its rare variant), F7 puts the next monster straight into your party.
+var _dbg_spawn_i := 0
+var _dbg_give_i := 0
+
+
+func _demo_kinds() -> Array:
+	var out: Array = []
+	for k in Registry.creatures:
+		if Registry.creatures[k].has("abilities"):
+			out.append(k)
+	return out
+
+
+func _debug_next_spawn(rare: bool) -> void:
+	var kinds := _demo_kinds()
+	var k: String = kinds[_dbg_spawn_i % kinds.size()]
+	_dbg_spawn_i += 1
+	var v := ""
+	if rare and not Registry.creatures[k].get("variants", []).is_empty():
+		v = Registry.creatures[k]["variants"][0]["id"]
+	_send_command({"t": "debug_spawn", "kind": k, "variant": v})
+
+
+func _debug_next_give(rare: bool) -> void:
+	var kinds := _demo_kinds()
+	var k: String = kinds[_dbg_give_i % kinds.size()]
+	_dbg_give_i += 1
+	var v := ""
+	if rare and not Registry.creatures[k].get("variants", []).is_empty():
+		v = Registry.creatures[k]["variants"][0]["id"]
+	_send_command({"t": "debug_give", "kind": k, "variant": v})
 
 
 func _on_damage(info: Dictionary) -> void:
