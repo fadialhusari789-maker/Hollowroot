@@ -78,7 +78,7 @@ func _input(event: InputEvent) -> void:
 				"inv":
 					hud.toggle_inventory()
 				"ui":
-					hud.handle_click(e.position, MOUSE_BUTTON_LEFT)
+					hud.ui_press(e.position, MOUSE_BUTTON_LEFT)
 				"aim":
 					aim_finger = e.index
 					aim_screen = e.position
@@ -89,6 +89,8 @@ func _input(event: InputEvent) -> void:
 			_fingers.erase(e.index)
 			if role == "aim" and aim_finger == e.index:
 				aim_finger = -1
+			elif role == "ui":
+				hud.ui_release(e.position, MOUSE_BUTTON_LEFT)
 			get_viewport().set_input_as_handled()
 		_refresh()
 	elif event is InputEventScreenDrag:
@@ -97,6 +99,8 @@ func _input(event: InputEvent) -> void:
 		if role == "aim":
 			aim_screen = d.position
 			last_aim_screen = d.position
+		elif role == "ui":
+			hud.pointer_moved(d.position)
 		elif role == "left" or role == "right" or role == "jump":
 			# Sliding a finger between arrows switches direction.
 			var r2 := _classify(d.position)

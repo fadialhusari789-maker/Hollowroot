@@ -15,16 +15,21 @@ func on_event(event: InputEvent, viewport: Viewport) -> bool:
 	## Returns true if the event was a click on UI (consumed).
 	if event is InputEventMouse:
 		mouse_screen = (event as InputEventMouse).position
+		if hud != null and _ui_press.has(MOUSE_BUTTON_LEFT):
+			hud.pointer_moved(mouse_screen)
 	if event is InputEventMouseButton and hud != null:
 		var mb := event as InputEventMouseButton
 		if mb.pressed:
 			if hud.is_over_ui(mb.position):
 				_ui_press[mb.button_index] = true
 				if mb.button_index == MOUSE_BUTTON_LEFT or mb.button_index == MOUSE_BUTTON_RIGHT:
-					hud.handle_click(mb.position, mb.button_index)
+					hud.ui_press(mb.position, mb.button_index)
 				return true
-		else:
+		elif _ui_press.has(mb.button_index):
 			_ui_press.erase(mb.button_index)
+			if mb.button_index == MOUSE_BUTTON_LEFT or mb.button_index == MOUSE_BUTTON_RIGHT:
+				hud.ui_release(mb.position, mb.button_index)
+			return true
 	return false
 
 

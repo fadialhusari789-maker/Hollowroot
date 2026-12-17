@@ -46,6 +46,6 @@ static func write(sim: Simulation) -> bool:
 static func apply_player(save: Dictionary, p: PlayerState) -> void:
 	for sp in save.get("players", []):
 		if int(sp["id"]) == p.id:
-			p.pos = Vector2(sp["pos"][0], sp["pos"][1])
+			# Position is deliberately NOT restored: you always restart at the spawn point.
 			p.inventory.from_array(sp["inv"])
 			p.selected_slot = int(sp.get("sel", 0))

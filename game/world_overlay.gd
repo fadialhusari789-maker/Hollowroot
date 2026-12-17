@@ -44,11 +44,11 @@ func _draw() -> void:
 	var t := Vector2i(floori(aim.x / T), floori(aim.y / T))
 	if show_cursor:
 		var stack := p.held_stack()
-		var reach := 5.0
+		var reach := float(Registry.player.get("reach", 6.0))
 		if not stack.is_empty():
 			var it := Registry.item_def(stack["id"])
 			if it.has("tool"):
-				reach = float(it["tool"].get("reach", 5.0))
+				reach = float(it["tool"].get("reach", 6.0))
 		var ok := sim.in_reach(p, t, reach)
 		var c := Color(1, 1, 1, 0.9) if ok else Color(1, 0.3, 0.3, 0.45)
 		draw_rect(Rect2(t.x * T, t.y * T, T, T), c, false, 1.0)
