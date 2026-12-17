@@ -17,6 +17,9 @@ var enabled := true
 var _lut := PackedFloat32Array()
 var _image: Image
 var _tex: ImageTexture
+var backdrop := Sprite2D.new()
+var _bimage: Image
+var _btex: ImageTexture
 
 
 func setup(p_sim: Simulation) -> void:
@@ -27,6 +30,11 @@ func setup(p_sim: Simulation) -> void:
 	z_index = 50
 	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	sim.tile_changed.connect(_on_tile_changed)
+	backdrop.centered = false
+	backdrop.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	backdrop.z_index = -60  # relative to this node's z (50) -> behind the tiles
+	backdrop.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+	add_child(backdrop)
 	for l in 16:
 		var f := float(l) / 15.0
 		_lut.append(clampf(1.0 - pow(f, 0.85), 0.0, 0.985))
@@ -73,7 +81,8 @@ func force_update(view: Rect2) -> void:
 func _recompute(need: Rect2i, sky: int) -> void:
 	var t0 := Time.get_ticks_usec()
 	var r := need.grow(MARGIN)
-	var levels := Lighting.compute(sim.world, r.position.x, r.position.y, r.size.x, r.size.y, sky)
+	var wall := PackedByteArray()
+	var levels := Lighting.compute(sim.world, r.position.x, r.position.y, r.size.x, r.size.y, sky, wall)
 	var n := r.size.x * r.size.y
 	var bytes := PackedByteArray()
 	bytes.resize(n * 4)
@@ -81,7 +90,25 @@ func _recompute(need: Rect2i, sky: int) -> void:
 	var cr := int(col.r * 255.0)
 	var cg := int(col.g * 255.0)
 	var cb := int(col.b * 255.0)
+	var wbytes := PackedByteArray()
+	wbytes.resize(n * 4)
+	var surf_cache := {}
 	for i in n:
+		if wall[i] == 1:
+			var gx := r.position.x + (i % r.size.x)
+			var gy := r.position.y + (i / r.size.x)
+			var st: int = surf_cache.get(gx, -1)
+			if st < 0:
+				st = sim.world.generator.surface_height(gx)
+				surf_cache[gx] = st
+			var jitter := ((gx * 73856093) ^ (gy * 19349663)) & 7
+			var base := Vector3(0.20, 0.15, 0.11) if gy < st + 16 else Vector3(0.17, 0.18, 0.21)
+			var k := 1.0 + float(jitter - 3) * 0.018
+			var wo := i * 4
+			wbytes[wo] = int(clampf(base.x * k, 0, 1) * 255.0)
+			wbytes[wo + 1] = int(clampf(base.y * k, 0, 1) * 255.0)
+			wbytes[wo + 2] = int(clampf(base.z * k, 0, 1) * 255.0)
+			wbytes[wo + 3] = 255
 		var o := i * 4
 		bytes[o] = cr
 		bytes[o + 1] = cg
@@ -94,6 +121,13 @@ func _recompute(need: Rect2i, sky: int) -> void:
 	else:
 		_image.set_data(r.size.x, r.size.y, false, Image.FORMAT_RGBA8, bytes)
 		_tex.update(_image)
+	if _bimage == null or _bimage.get_width() != r.size.x or _bimage.get_height() != r.size.y:
+		_bimage = Image.create_from_data(r.size.x, r.size.y, false, Image.FORMAT_RGBA8, wbytes)
+		_btex = ImageTexture.create_from_image(_bimage)
+		backdrop.texture = _btex
+	else:
+		_bimage.set_data(r.size.x, r.size.y, false, Image.FORMAT_RGBA8, wbytes)
+		_btex.update(_bimage)
 	region = r
 	position = Vector2(r.position.x * T, r.position.y * T)
 	_last_sky = sky

@@ -252,6 +252,8 @@ func _update_tools(p: PlayerState, dt: float) -> void:
 	var stack := p.held_stack()
 	var item: Dictionary = Registry.item_def(stack["id"]) if not stack.is_empty() else {}
 	var mined_this_tick := false
+	if (inp["primary"] or inp["secondary"]) and absf(aim.x - p.center().x) > 4.0:
+		p.facing = 1 if aim.x > p.center().x else -1
 
 	if inp["primary"] and item.has("tool"):
 		mined_this_tick = _try_mine(p, tile, item["tool"], dt)

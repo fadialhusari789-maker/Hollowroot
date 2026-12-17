@@ -6,11 +6,13 @@ extends RefCounted
 
 const MAX_LEVEL := 15
 const AIR_FALLOFF := 1
-const SOLID_FALLOFF := 3
+const SOLID_FALLOFF := 2
 
 
 ## Returns a PackedByteArray (w*h) of light levels for the tile rect.
-static func compute(world: WorldData, x0: int, y0: int, w: int, h: int, sky_level: int) -> PackedByteArray:
+## `out_wall` (optional) receives 1 for underground non-solid cells (cave air that
+## should show a back wall instead of the sky).
+static func compute(world: WorldData, x0: int, y0: int, w: int, h: int, sky_level: int, out_wall: PackedByteArray = PackedByteArray()) -> PackedByteArray:
 	var n := w * h
 	var level := PackedByteArray()
 	level.resize(n)
@@ -19,6 +21,7 @@ static func compute(world: WorldData, x0: int, y0: int, w: int, h: int, sky_leve
 	var queue := PackedInt32Array()
 	queue.resize(n * 3)
 	var qtail := 0
+	out_wall.resize(n)
 	var solid := Registry.solid
 	var emit := Registry.light_emit
 	for ly in h:
@@ -30,8 +33,12 @@ static func compute(world: WorldData, x0: int, y0: int, w: int, h: int, sky_leve
 			var i := row + lx
 			cost[i] = SOLID_FALLOFF if solid[t] == 1 else AIR_FALLOFF
 			var l := emit[t]
-			if y < world.sky_top(x) and sky_level > l:
-				l = sky_level
+			var top := world.sky_top(x)
+			if y < top:
+				if sky_level > l:
+					l = sky_level
+			elif solid[t] == 0:
+				out_wall[i] = 1
 			if l > 0:
 				level[i] = l
 				queue[qtail] = i

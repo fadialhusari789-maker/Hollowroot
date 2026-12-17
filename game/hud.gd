@@ -118,7 +118,7 @@ func _draw_hud() -> void:
 		if not st.is_empty():
 			_draw_item(r.grow(-7.0 * ui_scale), st["id"])
 			if int(st["n"]) > 1:
-				_txt( r.position + Vector2(r.size.x - 4 * ui_scale, r.size.y - 4 * ui_scale), str(st["n"]), HORIZONTAL_ALIGNMENT_RIGHT, -1, fs, Color.WHITE, true)
+				_txt( r.position + Vector2(0, r.size.y - 4 * ui_scale), str(st["n"]), HORIZONTAL_ALIGNMENT_RIGHT, r.size.x - 4 * ui_scale, fs, Color.WHITE, true)
 	var held := p.held_stack()
 	if not held.is_empty():
 		var name: String = Registry.item_def(held["id"]).get("name", held["id"])

@@ -3,7 +3,7 @@
   "max_players": 4,
   "day_length_seconds": 600,
   "start_time_of_day": 0.3,
-  "night_light": 0.16,
+  "night_light": 0.24,
   "start_inventory": [
     {"id": "copper_pickaxe", "n": 1},
     {"id": "torch", "n": 25},
