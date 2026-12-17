@@ -286,7 +286,24 @@ static func object_image(kind: String, state: String) -> Image:
 				img.fill_rect(Rect2i(0, 0, 3, h), wood_d)
 				img.fill_rect(Rect2i(0, 0, 3, 2), wood)
 		_:
-			img.fill_rect(Rect2i(1, 1, w - 2, h - 2), wood)
+			# Generic furniture (step 4c): a panel in the object's own "color" with a light top edge.
+			var gc := Color(String(def.get("color", "#a8763a")))
+			img.fill_rect(Rect2i(1, 1, w - 2, h - 2), gc)
+			img.fill_rect(Rect2i(1, 1, w - 2, 2), gc.lightened(0.3))
+			img.fill_rect(Rect2i(1, h - 3, w - 2, 2), gc.darkened(0.3))
+			img.fill_rect(Rect2i(1, 1, 2, h - 2), gc.darkened(0.15))
+			if def.has("glow"):
+				var gl := Color(String(def["glow"]))
+				img.fill_rect(Rect2i(w / 2 - 2, h / 3, 4, 4), gl)
+				img.fill_rect(Rect2i(w / 2 - 1, h / 3 - 1, 2, 6), gl.lightened(0.4))
+	if def.has("tint"):
+		# Recolour a base art (a stone table is the wood table with a grey tint, and so on).
+		var tc := Color(String(def["tint"]))
+		for yy in h:
+			for xx in w:
+				var px := img.get_pixel(xx, yy)
+				if px.a > 0.0:
+					img.set_pixel(xx, yy, Color(px.r * tc.r, px.g * tc.g, px.b * tc.b, px.a))
 	_obj_images[key] = img
 	return img
 

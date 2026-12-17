@@ -42,6 +42,8 @@ signal creature_quirk(id: int, quirk: String, text: String)
 # World and progression (step 4a).
 signal object_event(ev: Dictionary)  # {t: "placed"|"broken"|"door"|"chest_open"|"chest_close"|"spawn_set", ...}
 signal chest_changed(pid: int)
+signal tree_fell(ev: Dictionary)  # a felled tree starts tilting over (presentation only)
+signal tree_landed(ev: Dictionary, pos: Vector2)  # it hit the ground and dropped its wood
 signal equipment_changed(pid: int)
 signal progression_changed(pid: int)
 signal xp_gained(pid: int, amount: int, reason: String)
@@ -57,6 +59,8 @@ var campaign: Campaign  # step 4b: boss, Blight, quests, guide, story (core/camp
 var creatures: Dictionary  # id -> CreatureState (owned by `combat`)
 var projectiles: Dictionary  # id -> Dictionary
 var players: Dictionary = {}  # pid -> PlayerState
+var falling_trees: Dictionary = {}  # id -> {id,x,y,dir,age,dur,tiles,loot}; wood drops when it lands
+var _next_fall_id := 1
 var drops: Dictionary = {}  # id -> {id,item,n,pos,vel,age}
 var max_players := 4
 var time_of_day := 0.3  # 0..1, 0 = midnight, 0.5 = noon
@@ -285,6 +289,7 @@ func tick(dt: float = DT) -> void:
 	combat.tick(dt)
 	campaign.tick(dt)
 	combat.abilities.attach_riders()
+	_update_falling_trees(dt)
 	_update_drops(dt)
 	_stream_chunks()
 
@@ -651,6 +656,35 @@ func try_place(pid: int, tile: Vector2i) -> bool:
 
 
 # -------------------------------------------------------------------- drops
+
+func next_fall_id() -> int:
+	_next_fall_id += 1
+	return _next_fall_id - 1
+
+
+## Tilts felled trees over; when one finishes falling its wood drops along the log.
+func _update_falling_trees(dt: float) -> void:
+	if falling_trees.is_empty():
+		return
+	var done: Array = []
+	for id in falling_trees:
+		var ev: Dictionary = falling_trees[id]
+		ev["age"] += dt
+		if ev["age"] >= ev["dur"]:
+			done.append(id)
+	for id in done:
+		var ev: Dictionary = falling_trees[id]
+		falling_trees.erase(id)
+		var pivot := Vector2((int(ev["x"]) + 0.5) * T, float(ev["y"]) * T)
+		var ang := float(ev["dir"]) * PI * 0.5
+		for l in ev["loot"]:
+			var rel := Vector2(float(l["dx"]) * T, (float(l["dy"]) + 0.5) * T)
+			var pos := pivot + rel.rotated(ang)
+			pos.y = minf(pos.y, pivot.y - 6.0)
+			var vel := Vector2(rng.randf_range(-30, 30) + float(ev["dir"]) * 25.0, rng.randf_range(-120, -60))
+			_spawn_drop(l["item"], int(l["n"]), pos, vel, 0.1)
+		tree_landed.emit(ev, pivot + Vector2(0, -float(ev["tiles"].size()) * 0.0))
+
 
 func _spawn_drop(item_id: String, n: int, pos: Vector2, vel: Vector2, delay: float) -> void:
 	var d := {"id": _next_drop_id, "item": item_id, "n": n, "pos": pos, "vel": vel, "age": -delay}

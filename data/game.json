@@ -66,5 +66,6 @@
   "chest_size": 32,
   "craft_range_tiles": 7,
   "chest_range_tiles": 7,
-  "interact_range_tiles": 5
+  "interact_range_tiles": 5,
+  "tree_fall": {"base_seconds": 0.9, "per_tile_seconds": 0.05}
 }

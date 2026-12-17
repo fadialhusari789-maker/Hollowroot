@@ -1,0 +1,195 @@
+{
+ "tiles": [
+  {
+   "id": "silver_ore",
+   "name": "Silver Ore",
+   "solid": true,
+   "hardness": 1.9,
+   "color": "#80848c",
+   "speck": "#6a6e76",
+   "ore_color": "#cfe6f2",
+   "style": "ore",
+   "drops": "silver_ore"
+  },
+  {
+   "id": "stone_brick",
+   "name": "Stone Brick",
+   "solid": true,
+   "hardness": 0.9,
+   "tool": "pickaxe",
+   "color": "#8a8e96",
+   "speck": "#5a5e66",
+   "style": "plank",
+   "drops": "stone_brick"
+  },
+  {
+   "id": "mossy_brick",
+   "name": "Mossy Stone Brick",
+   "solid": true,
+   "hardness": 0.9,
+   "tool": "pickaxe",
+   "color": "#6f8a6a",
+   "speck": "#3f5a3a",
+   "style": "plank",
+   "drops": "mossy_brick"
+  },
+  {
+   "id": "copper_brick",
+   "name": "Copper Brick",
+   "solid": true,
+   "hardness": 0.9,
+   "tool": "pickaxe",
+   "color": "#d9803a",
+   "speck": "#a05a22",
+   "style": "plank",
+   "drops": "copper_brick"
+  },
+  {
+   "id": "iron_brick",
+   "name": "Iron Brick",
+   "solid": true,
+   "hardness": 0.9,
+   "tool": "pickaxe",
+   "color": "#a8a8b0",
+   "speck": "#707078",
+   "style": "plank",
+   "drops": "iron_brick"
+  },
+  {
+   "id": "silver_brick",
+   "name": "Silver Brick",
+   "solid": true,
+   "hardness": 0.9,
+   "tool": "pickaxe",
+   "color": "#cfe3ee",
+   "speck": "#90a8b8",
+   "style": "plank",
+   "drops": "silver_brick"
+  },
+  {
+   "id": "gold_brick",
+   "name": "Gold Brick",
+   "solid": true,
+   "hardness": 0.9,
+   "tool": "pickaxe",
+   "color": "#f2d338",
+   "speck": "#b89a20",
+   "style": "plank",
+   "drops": "gold_brick"
+  },
+  {
+   "id": "dark_plank",
+   "name": "Dark Wood Block",
+   "solid": true,
+   "hardness": 0.5,
+   "tool": "any",
+   "color": "#5a3a22",
+   "speck": "#3a2414",
+   "style": "plank",
+   "drops": "dark_plank"
+  },
+  {
+   "id": "pale_plank",
+   "name": "Pale Wood Block",
+   "solid": true,
+   "hardness": 0.5,
+   "tool": "any",
+   "color": "#d8c090",
+   "speck": "#b09860",
+   "style": "plank",
+   "drops": "pale_plank"
+  },
+  {
+   "id": "glow_plank",
+   "name": "Glow Wood Block",
+   "solid": true,
+   "hardness": 0.5,
+   "tool": "any",
+   "color": "#5ad8c0",
+   "speck": "#2a9080",
+   "style": "plank",
+   "drops": "glow_plank",
+   "light": 6
+  },
+  {
+   "id": "amber_block",
+   "name": "Amber Block",
+   "solid": true,
+   "hardness": 0.6,
+   "tool": "pickaxe",
+   "color": "#e8a838",
+   "speck": "#b87818",
+   "style": "block",
+   "drops": "amber_block",
+   "light": 10
+  },
+  {
+   "id": "lumen_brick",
+   "name": "Lumen Brick",
+   "solid": true,
+   "hardness": 0.8,
+   "tool": "pickaxe",
+   "color": "#5ad0e8",
+   "speck": "#2a90a8",
+   "style": "plank",
+   "drops": "lumen_brick",
+   "light": 8
+  },
+  {
+   "id": "slime_block",
+   "name": "Slime Block",
+   "solid": true,
+   "hardness": 0.3,
+   "tool": "any",
+   "color": "#6fd36f",
+   "speck": "#4aa84a",
+   "style": "block",
+   "drops": "slime_block"
+  },
+  {
+   "id": "spore_brick",
+   "name": "Spore Brick",
+   "solid": true,
+   "hardness": 0.9,
+   "tool": "pickaxe",
+   "color": "#6a6fa0",
+   "speck": "#3a3f70",
+   "style": "plank",
+   "drops": "spore_brick"
+  },
+  {
+   "id": "sunstone_block",
+   "name": "Sunstone Block",
+   "solid": true,
+   "hardness": 0.7,
+   "tool": "pickaxe",
+   "color": "#ffe27a",
+   "speck": "#d8a830",
+   "style": "block",
+   "drops": "sunstone_block",
+   "light": 13
+  },
+  {
+   "id": "obsidian_brick",
+   "name": "Midnight Brick",
+   "solid": true,
+   "hardness": 1.2,
+   "tool": "pickaxe",
+   "color": "#2a2438",
+   "speck": "#14101e",
+   "style": "plank",
+   "drops": "obsidian_brick"
+  },
+  {
+   "id": "bone_brick",
+   "name": "Pale Brick",
+   "solid": true,
+   "hardness": 0.9,
+   "tool": "pickaxe",
+   "color": "#e8e0d0",
+   "speck": "#b8b0a0",
+   "style": "plank",
+   "drops": "bone_brick"
+  }
+ ]
+}

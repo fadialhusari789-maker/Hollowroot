@@ -36,7 +36,8 @@ static func rank(p: PlayerState, node_id: String) -> int:
 	return int(p.skills.get(node_id, 0))
 
 
-## "" if the next rank of `node_id` can be bought, otherwise why not.
+## "" if the next rank of `node_id` can be bought, otherwise why not
+## ("demo" = this part of the tree is not open in the demo).
 static func why_not(p: PlayerState, node_id: String) -> String:
 	Content.ensure_loaded()
 	var n: Dictionary = Content.skills.get(node_id, {})
@@ -44,6 +45,8 @@ static func why_not(p: PlayerState, node_id: String) -> String:
 		return "unknown"
 	if rank(p, node_id) >= int(n["max_rank"]):
 		return "maxed"
+	if not bool(n.get("in_demo", true)):
+		return "demo"
 	for req in n.get("requires", []):
 		if rank(p, req["id"]) < int(req["rank"]):
 			return "locked"

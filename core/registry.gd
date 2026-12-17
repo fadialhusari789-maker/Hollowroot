@@ -21,8 +21,9 @@ static var creatures: Dictionary = {}  # id -> creature definition (data/creatur
 ## Extra data files, loaded after the base file (step 4a content lives in its own files so
 ## parallel work never edits the same JSON). Items with "patch": true are merged into an
 ## existing item definition instead of replacing it.
-const TILE_FILES := ["tiles.json", "tiles_step4a.json"]
-const ITEM_FILES := ["items.json", "items_step4a.json"]
+const TILE_FILES := ["tiles.json", "tiles_step4a.json", "tiles_step4c.json"]
+const ITEM_FILES := ["items.json", "items_step4a.json", "items_step4c.json"]
+const OBJECT_FILES := ["objects.json", "objects_step4c.json"]
 static var objects: Dictionary = {}  # id -> multi-tile object definition (data/objects.json)
 
 # Flat lookup tables indexed by numeric tile id (hot paths: physics, lighting).
@@ -105,7 +106,10 @@ static func reload() -> void:
 ## counted from the object's top-left. World saves and network messages use the generated
 ## string ids, so nothing special is needed to store an object.
 static func _expand_objects() -> void:
-	for o in _read_json("objects.json").get("objects", []):
+	var defs: Array = []
+	for of in OBJECT_FILES:
+		defs.append_array(_read_json(of).get("objects", []))
+	for o in defs:
 		objects[o["id"]] = o
 		var sz: Array = o["size"]
 		for state in o["states"]:
