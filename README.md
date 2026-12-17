@@ -10,10 +10,13 @@
 | Jump | Space / W / Up | JUMP button |
 | Mine / place | hold Left mouse (uses the selected item); Right mouse also places | touch and hold the world |
 | Select item | 1-0 or mouse wheel, or click the hotbar | tap the hotbar |
-| Inventory | Tab or I (click a slot, then another to move/merge, right-click drops one) | BAG button |
+| Inventory | Tab or I. Drag an item onto another slot (or click a slot, then another) to move/merge; right-click drops one | BAG button, drag with a finger |
 | Zoom | + / - | |
 | Debug info | F3 | |
+| Skip to night / back to morning (testing) | F4 / F5 | |
 | Pause | Esc | |
+
+The world is shown at Terraria proportions (16 px tiles, player 20 x 42 px, so you need a 2-wide, 3-tall gap) and the default view shows about 100 x 56 tiles; zoom with + / -. A full day is 10 minutes: about 4 minutes of real darkness plus about 50 seconds of dusk and dawn each (roughly 5.5 minutes of night). Press F4 to jump to night. You always respawn at the spawn point when you load a save; the world, inventory and time are kept.
 
 Mining speed depends on the block (dirt fast, stone slower, ores slower, bedrock cannot be mined). Torches need a solid block next to them and pop off when it is mined. Lumen Crystal (cyan ore deep underground) drops torches. The game saves automatically (every 45 s and on quit) to the user data folder; start a fresh world with `--new`.
 
