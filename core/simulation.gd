@@ -45,6 +45,7 @@ const DT := 1.0 / 60.0
 
 var world: WorldData
 var combat: CombatSystem
+var campaign: Campaign  # step 4b: boss, Blight, quests, guide, story (core/campaign.gd)
 var creatures: Dictionary  # id -> CreatureState (owned by `combat`)
 var projectiles: Dictionary  # id -> Dictionary
 var players: Dictionary = {}  # pid -> PlayerState
@@ -76,6 +77,7 @@ func _init(p_seed: int = -1, p_width: int = -1, p_height: int = -1) -> void:
 	combat = CombatSystem.new(self)
 	creatures = combat.creatures
 	projectiles = combat.projectiles
+	campaign = Campaign.new(self)
 
 
 # ------------------------------------------------------------------ players
@@ -177,7 +179,8 @@ func submit_command(pid: int, cmd: Dictionary) -> bool:
 				_spawn_drop(st["id"], n, p.center() + Vector2(p.facing * 10, -10), Vector2(p.facing * 160, -140), 1.0)
 				inventory_changed.emit(pid)
 				return true
-	return false
+	# Story commands (interact, talk, quest_track, map markers, story debug keys).
+	return campaign.command(p, cmd)
 
 
 # ---------------------------------------------------------------- modifiers
@@ -224,6 +227,7 @@ func tick(dt: float = DT) -> void:
 		_update_movement(p, dt)
 		_update_tools(p, dt)
 	combat.tick(dt)
+	campaign.tick(dt)
 	combat.abilities.attach_riders()
 	_update_drops(dt)
 	_stream_chunks()
@@ -417,6 +421,8 @@ func _update_tools(p: PlayerState, dt: float) -> void:
 		combat.try_heal(p, item)
 	elif edge and item.has("monster"):
 		combat.toggle_summon(p, int(stack.get("mon", 0)))
+	elif edge and item.has("use"):
+		campaign.use_item(p, item, aim)
 	elif (inp["primary"] or inp["secondary"]) and item.has("places"):
 		if p.place_cooldown <= 0.0:
 			if try_place(p.id, tile):

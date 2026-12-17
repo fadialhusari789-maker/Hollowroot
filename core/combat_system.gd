@@ -966,7 +966,7 @@ func debug_command(p: PlayerState, cmd: Dictionary) -> bool:
 		"debug_give_all":
 			var n := 0
 			for k in Registry.creatures:
-				if not Registry.creatures[k].has("abilities") or _party_has(p, k) or p.party.size() >= int(_cc["party"]["max_size"]):
+				if not Registry.creatures[k].has("abilities") or Registry.creatures[k].get("boss_only", false) or _party_has(p, k) or p.party.size() >= int(_cc["party"]["max_size"]):
 					continue
 				var d3: Dictionary = Registry.creatures[k]
 				add_to_party(p, k, int(d3["hp"]), int(d3["hp"]))

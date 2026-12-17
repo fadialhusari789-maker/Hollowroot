@@ -518,7 +518,7 @@ func test_creature_data() -> void:
 			check(d.has(key), "%s has %s" % [id, key])
 		check(d["move"]["type"] in ["walk", "hop", "fly"], "%s move type valid" % id)
 		check(d["attack"]["type"] in ["contact", "breath", "charge"], "%s attack type valid" % id)
-		check(d["art"]["kind"] in ["fox", "blob", "bat", "biped", "crawler", "mole", "moth", "elk", "root_crawler", "boar", "toad", "crystal_bat"], "%s art kind known" % id)
+		check(d["art"]["kind"] in ["fox", "blob", "bat", "biped", "crawler", "mole", "moth", "elk", "root_crawler", "boar", "toad", "crystal_bat", "guardian", "sapling"], "%s art kind known" % id)
 		for dr in d.get("drops", []):
 			check(Registry.items.has(dr["item"]), "%s drops a real item (%s)" % [id, dr["item"]])
 		if d.has("spawn"):

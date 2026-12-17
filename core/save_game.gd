@@ -40,6 +40,7 @@ static func write(sim: Simulation) -> bool:
 		"time": sim.time_of_day,
 		"edits": sim.world.edits_to_array(),
 		"players": players,
+		"campaign": sim.campaign.to_dict(),
 	}
 	var f := FileAccess.open(PATH, FileAccess.WRITE)
 	if f == null:
