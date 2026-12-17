@@ -63,7 +63,7 @@ func _run() -> void:
 	_ticks(sim, 30)
 	await _look(p.center() + Vector2(-10, -20))
 	await _shot("s02_guide_prompt")
-	sim.submit_command(1, {"t": "interact"})
+	sim.submit_command(1, {"t": "interact_nearby"})
 	sh._typed = 999.0
 	await _frames(2)
 	await _shot("s03_guide_talk")

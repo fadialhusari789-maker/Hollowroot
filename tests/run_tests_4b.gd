@@ -587,20 +587,20 @@ func test_guide() -> void:
 	check(cut.size() == 1, "intro not repeated")
 	sim.campaign._teleport(p, sim.campaign.structures.guide_pos + Vector2(20, 0))
 	check(sim.campaign.interactable(p) == "guide", "guide in reach")
-	check(sim.submit_command(1, {"t": "interact"}), "E talks")
+	check(sim.submit_command(1, {"t": "interact_nearby"}), "E talks")
 	check(dlg.size() == 1 and dlg[0]["lines"].size() == 4 and dlg[0]["lines"][0]["name"] == "Warden Elm", "first talk = story beat")
 	check(p.inventory.count("note_oath") == 1, "guide gives the oath note")
 	check(sim.campaign.quests.is_done(1, "meet_guide"), "meet quest done")
 	check(sim.campaign.markers_for(1).any(func(m): return m["kind"] == "ruin"), "ruin marked after talking")
-	sim.submit_command(1, {"t": "interact"})
+	sim.submit_command(1, {"t": "interact_nearby"})
 	check(String(dlg[1]["lines"][0]["text"]).contains("Seed Charm"), "hint follows open quests (capture first)")
 	sim.campaign.quests.complete(1, "first_capture")
-	sim.submit_command(1, {"t": "interact"})
+	sim.submit_command(1, {"t": "interact_nearby"})
 	check(String(dlg[2]["lines"][0]["text"]).contains("caves"), "next hint after capture")
 	check(dlg[2]["lines"].size() == 2, "every third talk adds a recipe hint")
 	for id in ["reach_caves", "find_ruin", "mushroom_caverns"]:
 		sim.campaign.quests.complete(1, id)
-	sim.submit_command(1, {"t": "interact"})
+	sim.submit_command(1, {"t": "interact_nearby"})
 	check(String(dlg[3]["lines"][0]["text"]).contains("Guardian"), "boss advice")
 
 
@@ -612,12 +612,12 @@ func test_lore() -> void:
 	sim.campaign.story_event.connect(func(e): ev.append(e))
 	sim.campaign._teleport(p, Vector2((st.ruin_cx + 2) * T, st.ruin_floor * T))
 	check(sim.campaign.interactable(p) == "lore_stone", "root stone in reach")
-	sim.submit_command(1, {"t": "interact"})
+	sim.submit_command(1, {"t": "interact_nearby"})
 	var d: Array = ev.filter(func(e): return e["t"] == "dialogue")
 	check(d.size() == 1 and d[0]["lines"].size() == 5, "root stone tells its story")
 	check(String(d[0]["lines"][3]["text"]).contains("The Hollow King"), "names filled in")
 	check(p.inventory.count("note_ledger") == 1 and sim.campaign.quests.is_done(1, "find_ruin"), "ledger note + quest")
-	sim.submit_command(1, {"t": "interact"})
+	sim.submit_command(1, {"t": "interact_nearby"})
 	check(p.inventory.count("note_ledger") == 1, "note only once")
 	# Reading a note.
 	var slot := -1
@@ -664,7 +664,7 @@ func test_interact_mount() -> void:
 	elk.pos = p.pos + Vector2(10, p.size.y - elk.size.y)
 	settle(sim, 2)
 	elk.pos = p.pos + Vector2(10, p.size.y - elk.size.y)
-	check(sim.submit_command(1, {"t": "interact"}) and p.mount_cid == elk.id, "E still mounts when nothing to talk to")
+	check(sim.submit_command(1, {"t": "interact_nearby"}) and p.mount_cid == elk.id, "E still mounts when nothing to talk to")
 
 
 func test_save() -> void:

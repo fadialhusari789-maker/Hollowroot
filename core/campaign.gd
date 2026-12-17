@@ -170,9 +170,11 @@ func on_boss_defeated(kind: String, winners: Array, _pos: Vector2) -> void:
 # --------------------------------------------------------------- commands
 
 ## Commands the Simulation does not know itself. Returns true if applied.
+## ("interact_nearby" = the E key; step 4a's "interact" with tile coordinates is the
+## right-click on chests/doors and is a different command.)
 func command(p: PlayerState, cmd: Dictionary) -> bool:
 	match String(cmd.get("t", "")):
-		"interact":
+		"interact_nearby":
 			return interact(p)
 		"talk":
 			return talk(p)

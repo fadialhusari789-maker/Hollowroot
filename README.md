@@ -61,6 +61,14 @@ Every captured monster can be used two ways: **summon** it (Q, it follows and fi
 * **Debug keys** (switch off with `"debug_commands": false` in `data/game.json`): F6 spawns the next monster in front of you (Shift = its rare variant), F7 puts the next one straight into your party (Shift = rare), F8 adds all eight, F9 heals everything and refills Wild Energy. The party now holds 8 monsters.
 * **Glow Mushroom Cavern:** monsters already list `mushroom` as a habitat and spawning asks `WorldGen.biome_at(x, y)`, but the cavern itself is not generated yet: that belongs to step 4.
 
+## Boss, Blight and story (step 4b)
+
+* **Keys:** E talks to Warden Elm (the guide by the campfire near the spawn), touches the Root Stone in the ruin or wakes the Guardian when you stand next to them (anywhere else E still rides an elk). E/Space next line, Esc skips a cutscene. J quest log (click to pin), M world map (left click marker, right click removes yours, wheel zooms), N marker where you stand. Notes and the Heartwood Ember are used with the left mouse button. Debug: F10 teleport to the arena (Shift: the ruin), F11 wake the Guardian / next phase / rematch, F12 spread the Blight now + 3 embers.
+* **Grove Guardian** (clearing about 115 tiles east of the spawn): three phases (Awakened, Overgrowth at 70%, Amber Rage at 35%), seven telegraphed attacks (Root Slam + shockwaves, Root Spikes, Seed Volley, Vine Sweep, Spore Clouds, Hollowed minions, Root Eruption), exposed-heart windows for bonus damage, health x1.7 / x2.4 / x3.1 for 2-4 players. Fire burns spores, a Glow Moth flare interrupts it, a Shell Boar shield blocks it, platforms dodge shockwaves. Loot for every participant plus a capturable Guardian Sapling.
+* **Blight:** after the Guardian falls, three Blight Hearts spread grey roots; Hollowed monsters spawn near them; standing on Blight slows you; Heartwood Embers cleanse it.
+* **Quests:** 7 data-driven quests in any order, with markers on the minimap and the world map. The story is told by the intro, Warden Elm, notes, the Root Stone and the Hollow King after the boss. The King's name is one string in `data/story.json`.
+* Full walkthrough: `docs/STEP4B_TEST_SCRIPT.md`.
+
 ## Run from source
 
 1. Install Godot 4.3 (standard build): https://godotengine.org/download
@@ -72,6 +80,8 @@ Useful options (after `--` when using the editor's run arguments): `--seed=123 -
 
 ```
 godot --headless --path . --script tests/run_tests.gd          # game logic, 830+ checks (combat, capture, party, monsters, abilities, shapeshift)
+godot --headless --path . --script tests/run_tests_4b.gd       # boss, Blight, quests, story, markers (200+ checks)
+xvfb-run -a godot --path . --rendering-driver opengl3 res://tools/story_shots.tscn -- --no-save --new --out=/tmp/sshots   # step 4b screenshots
 xvfb-run -a godot --path . --rendering-driver opengl3 res://tools/input_check.tscn -- --no-save   # real keyboard/mouse/touch path
 xvfb-run -a godot --path . --rendering-driver opengl3 res://tools/shot_runner.tscn -- --no-save   # screenshots to /tmp/shots
 xvfb-run -a godot --path . --rendering-driver opengl3 res://tools/monster_shots.tscn -- --no-save --out=/tmp/mshots   # all 8 monsters, quirks, shapeshift screenshots

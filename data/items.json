@@ -205,16 +205,17 @@
       "name": "Guardian's Bark",
       "max_stack": 1,
       "color": "#8a6a3a",
-      "desc": "Accessory: +20 max health and sturdier footing. (Equip once accessory slots exist.)",
+      "desc": "Accessory: +20 max health, +2 defense.",
       "accessory": {
+        "text": "+20 max health, +2 defense",
         "modifiers": [
           {
             "stat": "hp",
             "add": 20
           },
           {
-            "stat": "knock_time",
-            "mul": 0.6
+            "stat": "defense",
+            "add": 2
           }
         ]
       }

@@ -273,7 +273,7 @@ func _input(event: InputEvent) -> void:
 		_send_command({"t": "ability", "slot": "secondary"})
 	elif event.is_action_pressed("mount"):
 		# E: talk / read / wake the Guardian when something is in reach, else ride.
-		_send_command({"t": "interact"})
+		_send_command({"t": "interact_nearby"})
 	elif event.is_action_pressed("quest_log"):
 		story_hud.toggle_log()
 	elif event.is_action_pressed("world_map"):
