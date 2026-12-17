@@ -18,7 +18,7 @@ func check(cond: bool, msg: String) -> void:
 
 func _init() -> void:
 	Registry.ensure_loaded()
-	for m in ["registry", "worldgen", "world_edits", "physics", "mining", "placing", "lighting", "inventory", "multiplayer", "determinism", "bigworld", "save", "combat_math", "creature_data", "player_damage", "melee", "spells", "enemy_ai", "capture", "party", "co_op_monsters", "spawning", "combat_determinism", "allies_fight", "party_save"]:
+	for m in ["registry", "worldgen", "world_edits", "physics", "mining", "placing", "lighting", "inventory", "multiplayer", "determinism", "bigworld", "save", "combat_math", "creature_data", "player_damage", "melee", "spells", "enemy_ai", "capture", "party", "co_op_monsters", "spawning", "combat_determinism", "allies_fight", "party_save", "old_save_migration"]:
 		print("== ", m)
 		call("test_" + m)
 	print("\nPassed %d, failed %d" % [passed, failed])
@@ -1044,3 +1044,35 @@ func test_party_save() -> void:
 	s2.combat.restore_party(s2.players[1], back, int(p.active_uid))
 	check(s2.players[1].party.size() == 1 and s2.players[1].party[0]["hp"] == 17 and s2.players[1].party[0]["kind"] == "ember_fox", "party survives save/load")
 	check(s2.players[1].active_uid == p.active_uid, "active monster restored")
+
+
+func test_old_save_migration() -> void:
+	var sim := arena()
+	var p: PlayerState = sim.players[1]
+	# A step 1 save: only pickaxe, torches and dirt, and no "party" key.
+	var old_inv := Inventory.new(40, 10)
+	old_inv.add("copper_pickaxe", 1)
+	old_inv.add("torch", 7)
+	old_inv.add("dirt", 9)
+	var save := {"v": 1, "players": [{"id": 1, "inv": old_inv.to_array(), "sel": 0}]}
+	var notes := []
+	sim.notice.connect(func(pid, text, kind): notes.append(text))
+	SaveGame.apply_player(save, p, sim)
+	check(p.inventory.count("copper_sword") == 1 and p.inventory.count("ember_staff") == 1, "old save gets the sword and staff")
+	check(p.inventory.count("seed_charm") == 8 and p.inventory.count("sap_salve") == 3, "old save gets charms and salves")
+	check(p.inventory.count("torch") == 7 and p.inventory.count("dirt") == 9, "old items are kept untouched")
+	check(notes.size() == 1, "player is told about the update")
+	# A save written by the first step 2 build (has "party", no marker) is also fixed.
+	var sim3 := arena()
+	SaveGame.apply_player({"v": 1, "players": [{"id": 1, "inv": old_inv.to_array(), "sel": 0, "party": []}]}, sim3.players[1], sim3)
+	check(sim3.players[1].inventory.count("copper_sword") == 1, "early step 2 saves get the sword too")
+	# A current save is left alone.
+	var sim2 := arena()
+	var p2: PlayerState = sim2.players[1]
+	var inv2 := Inventory.new(40, 10)
+	inv2.add("copper_pickaxe", 1)
+	SaveGame.apply_player({"v": 1, "players": [{"id": 1, "inv": inv2.to_array(), "sel": 0, "party": [], "starter_kit": 2}]}, p2, sim2)
+	check(p2.inventory.count("copper_sword") == 0, "current saves are not modified")
+	# Fox is placed near the spawn for the (old-save) player.
+	var n := new_sim(5)
+	check(n.creatures.values().any(func(c): return c.kind == "ember_fox"), "a fox is waiting for a migrated player")
