@@ -60,6 +60,10 @@ func use(pid: int, slot: String) -> bool:
 		return false
 	if c.mode == "capturing" or c.stun > 0.0 or c.hp <= 0 or c.abil.has("job"):
 		return false
+	if c.possessed and String(ab["type"]) in ["mount", "climb"]:
+		if slot == "primary":
+			_deny(p, "You ARE the %s: %s" % [nm, "you run fast and jump high" if ab["type"] == "mount" else "push into a wall and hold up to climb"])
+		return false
 	var left := float(c.cd.get(slot, 0.0))
 	if left > 0.0:
 		_deny(p, "%s: %s ready in %.1fs" % [nm, ab.get("name", slot), left])
@@ -329,7 +333,7 @@ func mountable(c: CreatureState) -> bool:
 func mount(pid: int, cid: int) -> bool:
 	var p: PlayerState = sim.players.get(pid)
 	var c: CreatureState = sys.creatures.get(cid)
-	if p == null or c == null or p.dead or p.mount_cid != 0 or not mountable(c):
+	if p == null or c == null or p.dead or p.mount_cid != 0 or p.form_cid != 0 or not mountable(c) or c.owner_pid == pid and c.possessed:
 		return false
 	var ab := ability_of(c, "primary")
 	if c.rider_pid != 0:
@@ -376,7 +380,7 @@ func dismount(pid: int, reason: String = "") -> void:
 ## "Interact" key / F on a mount: get off, or hop on the nearest ride (your own first).
 func toggle_mount(pid: int) -> bool:
 	var p: PlayerState = sim.players.get(pid)
-	if p == null or p.dead:
+	if p == null or p.dead or p.form_cid != 0:
 		return false
 	if p.mount_cid != 0:
 		dismount(pid, "player")
@@ -428,6 +432,7 @@ func drive_mount(c: CreatureState, _dt: float) -> void:
 
 ## After creatures moved: put each rider on its mount.
 func attach_riders() -> void:
+	sys.forms.attach_all()
 	for pid in sim.players:
 		var p: PlayerState = sim.players[pid]
 		if p.mount_cid == 0:
@@ -594,7 +599,7 @@ func _bounce_pads(c: CreatureState, pas: Dictionary) -> void:
 	var top := c.pos.y
 	for pid in sim.players:
 		var p: PlayerState = sim.players[pid]
-		if p.dead or p.mount_cid != 0 or p.vel.y < 60.0:
+		if p.dead or p.mount_cid != 0 or p.form_cid == c.id or p.vel.y < 60.0:
 			continue
 		var feet := p.pos.y + p.size.y
 		if feet < top - 3.0 or feet > top + 12.0:

@@ -39,5 +39,13 @@
     "shake_on_hurt": 5.0,
     "hitstop": 0.04,
     "damage_number_time": 0.8
+  },
+  "shapeshift": {
+    "energy_max": 100,
+    "drain_per_s": 4.5,
+    "regen_per_s": 9.0,
+    "regen_delay": 1.5,
+    "min_to_transform": 25,
+    "revert_iframes": 0.8
   }
 }

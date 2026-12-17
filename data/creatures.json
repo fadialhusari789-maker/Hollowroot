@@ -166,7 +166,25 @@
       }
      }
     }
-   ]
+   ],
+   "form": {
+    "speed": 200,
+    "jump_speed": 340,
+    "accel": 1400,
+    "attack": {
+     "type": "breath",
+     "name": "Flame Spit",
+     "damage": 5,
+     "projectiles": 3,
+     "spread": 0.25,
+     "speed": 260,
+     "ttl": 0.28,
+     "radius": 5,
+     "element": "fire",
+     "knockback": 70,
+     "cooldown": 0.45
+    }
+   }
   },
   {
    "id": "slime",
@@ -560,7 +578,20 @@
       }
      }
     }
-   ]
+   ],
+   "form": {
+    "speed": 150,
+    "jump_speed": 250,
+    "accel": 1300,
+    "attack": {
+     "type": "melee",
+     "name": "Claw",
+     "damage": 9,
+     "reach": 22,
+     "knockback": 120,
+     "cooldown": 0.4
+    }
+   }
   },
   {
    "id": "glow_moth",
@@ -721,7 +752,19 @@
       }
      }
     }
-   ]
+   ],
+   "form": {
+    "speed": 150,
+    "accel": 700,
+    "attack": {
+     "type": "melee",
+     "name": "Wing Flutter",
+     "damage": 4,
+     "reach": 16,
+     "knockback": 60,
+     "cooldown": 0.5
+    }
+   }
   },
   {
    "id": "moss_elk",
@@ -873,7 +916,20 @@
       }
      }
     }
-   ]
+   ],
+   "form": {
+    "speed": 290,
+    "jump_speed": 520,
+    "accel": 1500,
+    "attack": {
+     "type": "melee",
+     "name": "Kick",
+     "damage": 14,
+     "reach": 28,
+     "knockback": 260,
+     "cooldown": 0.7
+    }
+   }
   },
   {
    "id": "root_crawler",
@@ -1026,7 +1082,20 @@
       }
      }
     }
-   ]
+   ],
+   "form": {
+    "speed": 130,
+    "jump_speed": 260,
+    "accel": 1200,
+    "attack": {
+     "type": "melee",
+     "name": "Snap",
+     "damage": 9,
+     "reach": 24,
+     "knockback": 100,
+     "cooldown": 0.5
+    }
+   }
   },
   {
    "id": "shell_boar",
@@ -1194,7 +1263,20 @@
       }
      }
     }
-   ]
+   ],
+   "form": {
+    "speed": 170,
+    "jump_speed": 270,
+    "accel": 1200,
+    "attack": {
+     "type": "melee",
+     "name": "Tusk Swipe",
+     "damage": 13,
+     "reach": 26,
+     "knockback": 220,
+     "cooldown": 0.6
+    }
+   }
   },
   {
    "id": "spore_toad",
@@ -1356,7 +1438,20 @@
       }
      }
     }
-   ]
+   ],
+   "form": {
+    "speed": 140,
+    "jump_speed": 420,
+    "accel": 1200,
+    "attack": {
+     "type": "melee",
+     "name": "Tongue Lash",
+     "damage": 7,
+     "reach": 30,
+     "knockback": 90,
+     "cooldown": 0.5
+    }
+   }
   },
   {
    "id": "crystal_bat",
@@ -1526,7 +1621,19 @@
       }
      }
     }
-   ]
+   ],
+   "form": {
+    "speed": 190,
+    "accel": 800,
+    "attack": {
+     "type": "melee",
+     "name": "Bite",
+     "damage": 7,
+     "reach": 18,
+     "knockback": 80,
+     "cooldown": 0.4
+    }
+   }
   }
  ]
 }

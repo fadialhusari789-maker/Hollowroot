@@ -56,10 +56,14 @@ var party: Array = []  # [{uid, kind, hp, hp_max}] owned monsters
 var active_uid := 0  # monster the HUD/heal/summon hotkey refers to
 var summoned_id := 0  # creature entity id of the summoned monster, 0 = none
 # Monster abilities (step 3).
+var form_cid := 0  # creature id of the monster this player is shapeshifted into, 0 = human
+var base_size := Vector2(20, 42)
+var energy := 100.0  # Wild Energy (drains while shapeshifted)
+var energy_max := 100.0
+var energy_delay := 0.0
 var mount_cid := 0  # creature id of the mount being ridden, 0 = none
 var climb_on := false  # Root Crawler "Wall Cling" toggled on
 var cling := ""  # "", "wall" or "ceil" while actually attached
-var ability_msg_cd := 0.0
 var stats := {"kills": 0, "captures": 0, "deaths": 0}
 
 

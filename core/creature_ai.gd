@@ -41,6 +41,9 @@ func update(c: CreatureState, dt: float) -> void:
 			return
 	elif job > 0:
 		pass  # an ability (dig, charge) is driving this creature
+	elif c.possessed:
+		if c.stun <= 0.0:
+			sys.forms.drive(c, dt)
 	elif c.rider_pid != 0:
 		sys.abilities.drive_mount(c, dt)
 		if not sys.creatures.has(c.id):
@@ -93,7 +96,7 @@ func _find_wild_target(c: CreatureState, def: Dictionary) -> Dictionary:
 			best_d = d
 	for id in sys.creatures:
 		var o: CreatureState = sys.creatures[id]
-		if o.owner_pid == 0 or o.mode == "capturing":
+		if o.owner_pid == 0 or o.mode == "capturing" or o.possessed:
 			continue
 		if not hostile and o.owner_pid != c.aggro_pid:
 			continue
@@ -462,7 +465,7 @@ func _physics(c: CreatureState, def: Dictionary, dt: float) -> void:
 			c.vel.x = 0.0
 		elif c.stun > 0.0:
 			c.vel.x = move_toward(c.vel.x, 0.0, 380.0 * dt)
-		elif m["type"] == "hop":
+		elif m["type"] == "hop" and not c.possessed:
 			c.hop_t -= dt
 			if c.on_ground:
 				c.vel.x = move_toward(c.vel.x, 0.0, 900.0 * dt)
@@ -482,7 +485,7 @@ func _physics(c: CreatureState, def: Dictionary, dt: float) -> void:
 		if aid.get("climb_walls", false) and c.desired.x != 0.0 and c.stun <= 0.0 and not capturing \
 				and TilePhysics.hits_solid(world, c.pos + Vector2(signf(c.desired.x), 0), c.size):
 			wall_climb = true
-			c.vel.y = -float(aid.get("climb_speed", 55))
+			c.vel.y = float(c.abil.get("wall_vy", -float(aid.get("climb_speed", 55))))
 		if not wall_climb:
 			c.vel.y = minf(c.vel.y + float(m.get("gravity", 1100)) * dt, 560.0)
 		var rx2 := TilePhysics.move_x(world, c.pos, c.size, c.vel.x * dt, step if c.on_ground else 0.0, c.on_ground)

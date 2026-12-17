@@ -11,6 +11,7 @@ var creatures: Dictionary = {}  # id -> CreatureState
 var projectiles: Dictionary = {}  # id -> Dictionary
 var ai: CreatureAI
 var abilities: Abilities
+var forms: Shapeshift
 ## Tests: force the capture roll (0 = always succeeds, 0.99 = (almost) always fails).
 var capture_roll_override := -1.0
 var _next_creature_id := 1
@@ -30,6 +31,7 @@ func _init(p_sim: Simulation) -> void:
 	_cc = Registry.combat
 	ai = CreatureAI.new(self)
 	abilities = Abilities.new(self)
+	forms = Shapeshift.new(self)
 
 
 # ------------------------------------------------------------ player setup
@@ -39,6 +41,7 @@ func init_player(p: PlayerState) -> void:
 	p.hp = p.hp_max
 	p.mp_max = int(_pc.get("mp", 40))
 	p.mp = float(p.mp_max)
+	forms.init_player(p)
 
 
 ## Puts the starting wild monsters near a (new) player so the first capture is quick.
@@ -71,6 +74,9 @@ func update_player(p: PlayerState, dt: float) -> void:
 		p.respawn_timer -= dt
 		if p.respawn_timer <= 0.0:
 			respawn_player(p)
+		return
+	forms.update_player(p, dt)
+	if p.dead:
 		return
 	p.hp_regen_delay = maxf(0.0, p.hp_regen_delay - dt)
 	p.mp_regen_delay = maxf(0.0, p.mp_regen_delay - dt)
@@ -366,6 +372,8 @@ func hurt_player(p: PlayerState, dmg: int, from: Vector2, kb: float, src_cid: in
 		dmg = maxi(1, ceili(float(dmg) * (1.0 - blocked)))
 		kb *= (1.0 - blocked) * 0.4
 		sim.ability_event.emit({"t": "shield_block", "pid": p.id, "pos": p.center(), "amount": dmg})
+	if p.form_cid != 0:
+		return forms.hurt(p, dmg, from, kb, src_cid)
 	p.hp = maxi(0, p.hp - dmg)
 	p.hp_acc = 0.0
 	p.iframes = float(_pc.get("iframes", 0.9))
@@ -392,6 +400,7 @@ func _kill_player(p: PlayerState) -> void:
 	p.mine_progress = 0.0
 	p.mine_target = Vector2i(-1, -1)
 	p.swing_time = 0.0
+	forms.revert(p.id, "dead")
 	abilities.dismount(p.id, "dead")
 	abilities.clear_climb(p)
 	if p.summoned_id != 0:
@@ -467,6 +476,8 @@ func remove_creature(id: int, reason: String) -> void:
 		return
 	if c.rider_pid != 0:
 		abilities.dismount(c.rider_pid, "gone")
+	if c.possessed:
+		forms.revert(c.owner_pid, "ko" if reason == "died" else "gone", false)
 	creatures.erase(id)
 	if c.owner_pid != 0:
 		var p: PlayerState = sim.players.get(c.owner_pid)
@@ -718,7 +729,7 @@ func _projectile_hit_check(pr: Dictionary) -> bool:
 				return true
 		for id in creatures.keys():
 			var c: CreatureState = creatures.get(id)
-			if c == null or c.owner_pid == 0 or pr["hits"].has(id) or not c.rect().grow(rad).has_point(pos):
+			if c == null or c.owner_pid == 0 or c.possessed or pr["hits"].has(id) or not c.rect().grow(rad).has_point(pos):
 				continue
 			pr["hits"].append(id)
 			hurt_creature(c, pr["damage"], pr["element"], 0, Vector2(kb_dir.x * pr["kb"], -pr["kb"] * 0.3))
@@ -950,6 +961,7 @@ func debug_command(p: PlayerState, cmd: Dictionary) -> bool:
 		"debug_heal":
 			p.hp = p.hp_max
 			p.mp = float(p.mp_max)
+			p.energy = p.energy_max
 			for r in p.party:
 				r["hp"] = r["hp_max"]
 			var out: CreatureState = creatures.get(p.summoned_id)

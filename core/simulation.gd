@@ -148,10 +148,14 @@ func submit_command(pid: int, cmd: Dictionary) -> bool:
 				if not sel.is_empty() and sel["id"] == "monster_token":
 					combat.select_monster(p, int(sel.get("mon", 0)))
 				return true
+		"shapeshift":
+			return combat.forms.toggle(pid, int(cmd.get("uid", 0)))
 		"summon_toggle":
+			if p.form_cid != 0:
+				return combat.forms.revert(pid, "player")
 			return combat.toggle_summon(p, int(cmd.get("uid", p.active_uid)))
 		"cycle_monster":
-			return combat.cycle_monster(p)
+			return p.form_cid == 0 and combat.cycle_monster(p)
 		"ability":
 			return combat.abilities.use(pid, String(cmd.get("slot", "primary")))
 		"mount_toggle":
@@ -228,6 +232,10 @@ func _update_movement(p: PlayerState, dt: float) -> void:
 	if knocked:
 		mv = 0.0
 		want_jump = false
+	# Shapeshifted: the monster body moves (driven by this player's input), see Shapeshift.
+	if p.form_cid != 0:
+		p.jump_was_held = want_jump
+		return
 	# Riding: the mount moves, Abilities.attach_riders() puts the player on it.
 	if p.mount_cid != 0:
 		p.jump_was_held = want_jump
@@ -335,6 +343,10 @@ func _cancel_mining(p: PlayerState) -> void:
 
 
 func _update_tools(p: PlayerState, dt: float) -> void:
+	if p.form_cid != 0:
+		combat.forms.tools(p)
+		p.primary_prev = bool(p.input["primary"])
+		return
 	p.place_cooldown = maxf(0.0, p.place_cooldown - dt)
 	p.swing_time = maxf(0.0, p.swing_time - dt)
 	p.mine_active = false

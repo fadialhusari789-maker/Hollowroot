@@ -47,6 +47,7 @@ var spawned_at := 0
 # Abilities (step 3). All timers/jobs live here so the state is plain data.
 var cd: Dictionary = {}  # slot -> seconds left
 var abil: Dictionary = {}  # shield_t, flare_t, ping_t, job {...}, ores [...]
+var possessed := false  # a player is shapeshifted into this creature (its input drives it)
 var rider_pid := 0  # player currently riding this creature (mounts only)
 var act := ""  # short ability pose for the view (breath, dig, puff, charge...)
 var act_t := 0.0
