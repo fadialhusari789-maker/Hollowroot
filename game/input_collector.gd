@@ -8,10 +8,13 @@ var touch: TouchControls
 var hud: Hud
 ## Buttons whose press began over UI must not act on the world until released.
 var _ui_press := {}
+var mouse_screen := Vector2(-1, -1)
 
 
 func on_event(event: InputEvent, viewport: Viewport) -> bool:
 	## Returns true if the event was a click on UI (consumed).
+	if event is InputEventMouse:
+		mouse_screen = (event as InputEventMouse).position
 	if event is InputEventMouseButton and hud != null:
 		var mb := event as InputEventMouseButton
 		if mb.pressed:
@@ -30,7 +33,9 @@ func poll(viewport: Viewport) -> Dictionary:
 	var jump := Input.is_action_pressed("jump")
 	var primary := Input.is_action_pressed("primary") and not _ui_press.has(MOUSE_BUTTON_LEFT)
 	var secondary := Input.is_action_pressed("secondary") and not _ui_press.has(MOUSE_BUTTON_RIGHT)
-	var aim := viewport.get_canvas_transform().affine_inverse() * viewport.get_mouse_position()
+	if mouse_screen.x < 0.0:
+		mouse_screen = viewport.get_mouse_position()
+	var aim := viewport.get_canvas_transform().affine_inverse() * mouse_screen
 	if touch != null and touch.active:
 		move = clampf(move + touch.move, -1.0, 1.0)
 		jump = jump or touch.jump

@@ -18,6 +18,10 @@ var _lut := PackedFloat32Array()
 var _image: Image
 var _tex: ImageTexture
 var backdrop := Sprite2D.new()
+var glow := Sprite2D.new()
+var _gimage: Image
+var _gtex: ImageTexture
+const GLOW_COLOR := Color(1.0, 0.62, 0.28)
 var _bimage: Image
 var _btex: ImageTexture
 
@@ -35,6 +39,14 @@ func setup(p_sim: Simulation) -> void:
 	backdrop.z_index = -60  # relative to this node's z (50) -> behind the tiles
 	backdrop.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	add_child(backdrop)
+	glow.centered = false
+	glow.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	glow.z_index = 1
+	glow.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+	var mat := CanvasItemMaterial.new()
+	mat.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+	glow.material = mat
+	add_child(glow)
 	for l in 16:
 		var f := float(l) / 15.0
 		_lut.append(clampf(1.0 - pow(f, 0.85), 0.0, 0.985))
@@ -83,7 +95,10 @@ func _recompute(need: Rect2i, sky: int) -> void:
 	var r := need.grow(MARGIN)
 	var wall := PackedByteArray()
 	var levels := Lighting.compute(sim.world, r.position.x, r.position.y, r.size.x, r.size.y, sky, wall)
+	var emit_levels := Lighting.compute(sim.world, r.position.x, r.position.y, r.size.x, r.size.y, 0)
 	var n := r.size.x * r.size.y
+	var gbytes := PackedByteArray()
+	gbytes.resize(n * 4)
 	var bytes := PackedByteArray()
 	bytes.resize(n * 4)
 	var col := Color(0.015, 0.02, 0.05)
@@ -110,6 +125,14 @@ func _recompute(need: Rect2i, sky: int) -> void:
 			wbytes[wo + 2] = int(clampf(base.z * k, 0, 1) * 255.0)
 			wbytes[wo + 3] = 255
 		var o := i * 4
+		var el := emit_levels[i]
+		if el > 0:
+			var gk := float(el) / 15.0
+			gk = gk * gk * 0.55
+			gbytes[o] = int(GLOW_COLOR.r * gk * 255.0)
+			gbytes[o + 1] = int(GLOW_COLOR.g * gk * 255.0)
+			gbytes[o + 2] = int(GLOW_COLOR.b * gk * 255.0)
+			gbytes[o + 3] = 255
 		bytes[o] = cr
 		bytes[o + 1] = cg
 		bytes[o + 2] = cb
@@ -128,6 +151,13 @@ func _recompute(need: Rect2i, sky: int) -> void:
 	else:
 		_bimage.set_data(r.size.x, r.size.y, false, Image.FORMAT_RGBA8, wbytes)
 		_btex.update(_bimage)
+	if _gimage == null or _gimage.get_width() != r.size.x or _gimage.get_height() != r.size.y:
+		_gimage = Image.create_from_data(r.size.x, r.size.y, false, Image.FORMAT_RGBA8, gbytes)
+		_gtex = ImageTexture.create_from_image(_gimage)
+		glow.texture = _gtex
+	else:
+		_gimage.set_data(r.size.x, r.size.y, false, Image.FORMAT_RGBA8, gbytes)
+		_gtex.update(_gimage)
 	region = r
 	position = Vector2(r.position.x * T, r.position.y * T)
 	_last_sky = sky

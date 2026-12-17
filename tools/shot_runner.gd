@@ -64,7 +64,7 @@ func _run() -> void:
 	# dig down by aiming at tile below feet
 	var c := p.center()
 	var tx := floori(c.x / 16.0)
-	var ty := floori((p.pos.y + p.size.y) / 16.0)
+	var ty := floori((p.pos.y + p.size.y + 1.0) / 16.0)
 	main.collector.poll(get_viewport())
 	for i in 6:
 		for k in 200:
