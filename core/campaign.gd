@@ -18,6 +18,7 @@ var sim: Simulation
 var structures: Structures
 var boss: BossSystem
 var blight: Blight
+var miniboss: MiniBoss  # step 7: landmark mini-bosses
 var quests: Quests
 var world_flags: Dictionary = {}
 var player_flags: Dictionary = {}  # pid -> {flag: true}
@@ -39,6 +40,7 @@ static func load_data() -> void:
 			"quests": Registry._read_json("quests.json"),
 			"story": Registry._read_json("story.json"),
 		}
+		data["story"]["notes"].merge(Registry._read_json("notes_step7.json").get("notes", {}))
 		for c in data["boss"].get("creatures", []):
 			if not Registry.creatures.has(c["id"]):
 				Registry.creatures[c["id"]] = c
@@ -49,6 +51,8 @@ func _init(p_sim: Simulation) -> void:
 	sim = p_sim
 	load_data()
 	structures = Structures.new(sim.world, data["boss"], data["story"])
+	structures.landmarks.attach(sim)
+	miniboss = MiniBoss.new(self)
 	boss = BossSystem.new(self, data["boss"])
 	blight = Blight.new(self, data["blight"])
 	quests = Quests.new(self, data["quests"])
@@ -127,6 +131,8 @@ func give(p: PlayerState, item: String, n: int) -> void:
 # ------------------------------------------------------------------- tick
 
 func tick(dt: float) -> void:
+	structures.landmarks.tick(dt)
+	miniboss.tick(dt)
 	boss.tick(dt)
 	blight.tick(dt)
 	quests.tick(dt)

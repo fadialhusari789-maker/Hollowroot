@@ -21,9 +21,10 @@ static var creatures: Dictionary = {}  # id -> creature definition (data/creatur
 ## Extra data files, loaded after the base file (step 4a content lives in its own files so
 ## parallel work never edits the same JSON). Items with "patch": true are merged into an
 ## existing item definition instead of replacing it.
-const TILE_FILES := ["tiles.json", "tiles_step4a.json", "tiles_step4c.json"]
-const ITEM_FILES := ["items.json", "items_step4a.json", "items_step4c.json", "items_step6b.json", "items_step6c.json", "items_step6d.json"]
-const OBJECT_FILES := ["objects.json", "objects_step4c.json"]
+const TILE_FILES := ["tiles.json", "tiles_step4a.json", "tiles_step4c.json", "tiles_step7.json"]
+const ITEM_FILES := ["items.json", "items_step4a.json", "items_step4c.json", "items_step6b.json", "items_step6c.json", "items_step6d.json", "items_step7.json"]
+const OBJECT_FILES := ["objects.json", "objects_step4c.json", "objects_step7.json"]
+const CREATURE_FILES := ["creatures.json", "creatures_step7.json"]
 static var objects: Dictionary = {}  # id -> multi-tile object definition (data/objects.json)
 
 # Flat lookup tables indexed by numeric tile id (hot paths: physics, lighting).
@@ -40,6 +41,10 @@ static var obj_kind := PackedStringArray()
 static var obj_state := PackedStringArray()
 static var obj_ox := PackedInt32Array()
 static var obj_oy := PackedInt32Array()
+## Step 7: back-wall tiles (never solid, drawn behind), hazard behaviour per tile (slow, hurt, plate...).
+static var is_wall := PackedByteArray()
+static var hazard: Array = []  # tile id -> Dictionary ({} = none)
+static var has_hazard := PackedByteArray()
 static var _obj_tile := {}  # "kind|state|ox|oy" -> tile id
 
 
@@ -73,8 +78,9 @@ static func reload() -> void:
 	player = _read_json("player.json")
 	game = _read_json("game.json")
 	combat = _read_json("combat.json")
-	for c in _read_json("creatures.json").get("creatures", []):
-		creatures[c["id"]] = c
+	for cf in CREATURE_FILES:
+		for c in _read_json(cf).get("creatures", []):
+			creatures[c["id"]] = c
 	solid.resize(tiles.size())
 	light_emit.resize(tiles.size())
 	hardness.resize(tiles.size())
@@ -85,6 +91,10 @@ static func reload() -> void:
 	obj_state.resize(tiles.size())
 	obj_ox.resize(tiles.size())
 	obj_oy.resize(tiles.size())
+	is_wall.resize(tiles.size())
+	has_hazard.resize(tiles.size())
+	hazard.clear()
+	hazard.resize(tiles.size())
 	for i in tiles.size():
 		var t: Dictionary = tiles[i]
 		solid[i] = 1 if t.get("solid", false) else 0
@@ -97,6 +107,9 @@ static func reload() -> void:
 		obj_state[i] = String(t.get("obj_state", ""))
 		obj_ox[i] = int(t.get("ox", -1))
 		obj_oy[i] = int(t.get("oy", -1))
+		is_wall[i] = 1 if t.get("wall", false) else 0
+		has_hazard[i] = 1 if t.has("hazard") else 0
+		hazard[i] = t.get("hazard", {})
 		if t.has("obj"):
 			_obj_tile["%s|%s|%d|%d" % [t["obj"], t["obj_state"], t["ox"], t["oy"]]] = i
 	_loaded = true

@@ -1,0 +1,1025 @@
+{
+ "_doc": "Landmark stamps (ASCII grids). Authoring tool: tools/step7/landmarks.py. See docs/STEP7_LANDMARKS.md.",
+ "landmarks": [
+  {
+   "id": "library",
+   "name": "Ruined Library",
+   "kind": "surface",
+   "area": "library",
+   "w": 30,
+   "h": 20,
+   "ground_row": 18,
+   "rows": [
+    ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+    ",,,,,,,,,,,,,,,,,,,,,,,,AAAAAA",
+    "AAAAA,,,,AAAAAAA,,AA,,,AA,AAAA",
+    "AJJ........E......,M...,,....A",
+    "AFFFF......EFFF..........FFF.A",
+    "A.FFF......EFFF..........FFF.A",
+    "A..........E.................A",
+    "A..........K.................A",
+    "AH........LK.................A",
+    "A....O.....K.....J..N........A",
+    "BCD.......BBBBBBBBBBBBBBBBBBBB",
+    "AJJ......C.....JEJ....P....JJA",
+    "A..FF...C...FFF.E.F.F.F.F.F..,",
+    "A......C........E.F.F.F.F.F..,",
+    "......C.........E............A",
+    ".....C.......................A",
+    "....C.......G.....H......H...A",
+    "...C...O.J.IIOI.......O....I.A",
+    "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+    "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+   ],
+   "legend": {
+    ".": {
+     "tile": "air",
+     "wall": "wall_library"
+    },
+    ",": {
+     "tile": "air"
+    },
+    "A": {
+     "tile": "library_brick"
+    },
+    "B": {
+     "tile": "library_plank"
+    },
+    "C": {
+     "tile": "library_plank",
+     "wall": "wall_library"
+    },
+    "D": {
+     "tile": "crumble_floor",
+     "wall": "wall_library"
+    },
+    "E": {
+     "tile": "library_brick",
+     "wall": "wall_library"
+    },
+    "F": {
+     "tile": "bookshelf",
+     "wall": "wall_library"
+    },
+    "G": {
+     "obj": "reading_desk",
+     "state": "idle",
+     "wall": "wall_library"
+    },
+    "H": {
+     "obj": "library_chest",
+     "state": "idle",
+     "wall": "wall_library",
+     "table": "library"
+    },
+    "I": {
+     "tile": "rubble",
+     "wall": "wall_library"
+    },
+    "J": {
+     "tile": "cobweb",
+     "wall": "wall_library"
+    },
+    "K": {
+     "tile": "boss_gate",
+     "wall": "wall_library"
+    },
+    "L": {
+     "obj": "book_pedestal",
+     "state": "idle",
+     "wall": "wall_library"
+    },
+    "M": {
+     "obj": "chandelier",
+     "state": "idle",
+     "wall": "wall_library"
+    },
+    "N": {
+     "tile": "air",
+     "wall": "wall_library",
+     "boss": 1
+    },
+    "O": {
+     "tile": "air",
+     "wall": "wall_library",
+     "spawn": "dust_spider"
+    },
+    "P": {
+     "tile": "air",
+     "wall": "wall_library",
+     "sfx": "landmark_discovered"
+    }
+   },
+   "place": {
+    "start": 150,
+    "spacing": 330,
+    "count": 3,
+    "min_spawn": 120,
+    "biomes": [
+     "",
+     "autumn"
+    ],
+    "jitter": 60
+   },
+   "gates": [
+    [
+     11,
+     7
+    ],
+    [
+     11,
+     8
+    ],
+    [
+     11,
+     9
+    ]
+   ],
+   "boss": "archive_warden",
+   "arena": [
+    11,
+    2,
+    29,
+    10
+   ],
+   "ambient_sfx": "bookshelf_slide",
+   "spawn_cd": 120,
+   "puzzle": null,
+   "discover": "Ruined Library"
+  },
+  {
+   "id": "cabin",
+   "name": "Warden's Cabin",
+   "kind": "surface",
+   "area": "cabin",
+   "w": 14,
+   "h": 16,
+   "ground_row": 9,
+   "rows": [
+    ",,AAAAAAAAAA,,",
+    "AAAAAAAAAAAAAA",
+    "AF...........A",
+    "A...JE..D...JA",
+    "A............A",
+    "A....BBBBBBBBA",
+    "C...B...I.G..A",
+    "...B.H.......A",
+    "..B...N......A",
+    "AAAAAAAAKKAAAA",
+    "  AAAAAA..A   ",
+    "  AM......A   ",
+    "  A....J..A   ",
+    "  A.L.....A   ",
+    "  A.......A   ",
+    "  AAAAAAAAA   "
+   ],
+   "legend": {
+    ".": {
+     "tile": "air",
+     "wall": "wall_cabin"
+    },
+    ",": {
+     "tile": "air"
+    },
+    "A": {
+     "tile": "dark_plank"
+    },
+    "B": {
+     "tile": "dark_plank",
+     "wall": "wall_cabin"
+    },
+    "C": {
+     "obj": "cabin_door",
+     "state": "closed",
+     "wall": "wall_cabin"
+    },
+    "D": {
+     "obj": "bed",
+     "state": "idle",
+     "wall": "wall_cabin"
+    },
+    "E": {
+     "obj": "weapon_rack",
+     "state": "idle",
+     "wall": "wall_cabin"
+    },
+    "F": {
+     "obj": "stag_trophy",
+     "state": "idle",
+     "wall": "wall_cabin"
+    },
+    "G": {
+     "obj": "cabin_fireplace",
+     "state": "idle",
+     "wall": "wall_cabin"
+    },
+    "H": {
+     "obj": "wardens_desk",
+     "state": "idle",
+     "wall": "wall_cabin"
+    },
+    "I": {
+     "obj": "wall_map",
+     "state": "idle",
+     "wall": "wall_cabin"
+    },
+    "J": {
+     "tile": "wall_torch",
+     "wall": "wall_cabin"
+    },
+    "K": {
+     "tile": "trapdoor"
+    },
+    "L": {
+     "obj": "cabin_chest",
+     "state": "idle",
+     "wall": "wall_cabin",
+     "table": "cabin"
+    },
+    "M": {
+     "tile": "cobweb",
+     "wall": "wall_cabin"
+    },
+    "N": {
+     "tile": "air",
+     "wall": "wall_cabin",
+     "sfx": "landmark_discovered"
+    }
+   },
+   "place": {
+    "start": 90,
+    "spacing": 280,
+    "count": 4,
+    "min_spawn": 40,
+    "biomes": [
+     "",
+     "autumn"
+    ],
+    "jitter": 50,
+    "near_trees": true
+   },
+   "gates": [],
+   "boss": "",
+   "spawn_cd": 0,
+   "discover": "Warden's Cabin",
+   "bed": true
+  },
+  {
+   "id": "shrine",
+   "name": "Sunken Shrine",
+   "kind": "surface",
+   "area": "shrine",
+   "w": 26,
+   "h": 17,
+   "ground_row": 2,
+   "rows": [
+    ",,,,,,,,,,,,,,,,,,,,,,,,,,",
+    ",,,,,,,,,,,,,,,,,,,,,,,,,,",
+    " ,,,AAAAAAAAAAAAAAAAAAAAAA",
+    "AB...AAAAAAAAAAAAAAAAAAAAA",
+    "AAB.M.AAAAAAAAAAAC.......A",
+    "AAAB...AAAAAAAAAA..I...J.A",
+    "AAAAB...AAAAAAAAA........K",
+    "AAAAAB...AAAAAAAA.BBBB.BBA",
+    "AAAAAAB....C....FGGGGGGGGA",
+    "AAAAAAAB....D...FGGGGGGGGA",
+    "AAAAAAAAB.....E.FGGGGGGGGK",
+    "AAAAAAAAABBBBBBBAGGGGGGGGA",
+    "AAAAAAAAAAAAAAAAAGGGGGGGGA",
+    "AAAAAAAAAAAAAAAAAGGHHLGGGA",
+    "AAAAAAAAAAAAAAAAABBBBBBBBA",
+    "AAAAAAAAAAAAAAAAABBBBBBBBA",
+    "AAAAAAAAAAAAAAAAAAAAAAAAAA"
+   ],
+   "legend": {
+    ".": {
+     "tile": "air",
+     "wall": "wall_shrine"
+    },
+    ",": {
+     "tile": "air"
+    },
+    "A": {
+     "tile": "shrine_stone"
+    },
+    "B": {
+     "tile": "shrine_stone",
+     "wall": "wall_shrine"
+    },
+    "C": {
+     "tile": "wall_torch",
+     "wall": "wall_shrine"
+    },
+    "D": {
+     "obj": "seaglass_lantern",
+     "state": "idle",
+     "wall": "wall_shrine"
+    },
+    "E": {
+     "tile": "pressure_plate",
+     "wall": "wall_shrine"
+    },
+    "F": {
+     "tile": "air",
+     "wall": "wall_shrine",
+     "gate": 1
+    },
+    "G": {
+     "tile": "water_still",
+     "wall": "wall_shrine"
+    },
+    "H": {
+     "tile": "floor_spikes",
+     "wall": "wall_shrine"
+    },
+    "I": {
+     "obj": "shrine_altar",
+     "state": "idle",
+     "wall": "wall_shrine"
+    },
+    "J": {
+     "obj": "shrine_chest",
+     "state": "idle",
+     "wall": "wall_shrine",
+     "table": "shrine"
+    },
+    "K": {
+     "tile": "dart_trap_left",
+     "wall": "wall_shrine"
+    },
+    "L": {
+     "tile": "air",
+     "wall": "wall_shrine",
+     "boss": 1
+    },
+    "M": {
+     "tile": "air",
+     "wall": "wall_shrine",
+     "sfx": "landmark_discovered"
+    }
+   },
+   "place": {
+    "start": 220,
+    "spacing": 480,
+    "count": 2,
+    "min_spawn": 130,
+    "biomes": [
+     "",
+     "autumn"
+    ],
+    "jitter": 60
+   },
+   "gates": [
+    [
+     16,
+     8
+    ],
+    [
+     16,
+     9
+    ],
+    [
+     16,
+     10
+    ]
+   ],
+   "boss": "tide_guardian",
+   "arena": [
+    16,
+    3,
+    25,
+    15
+   ],
+   "spawn_cd": 0,
+   "discover": "Sunken Shrine"
+  },
+  {
+   "id": "dungeon",
+   "name": "Dungeon",
+   "kind": "underground",
+   "area": "dungeon",
+   "w": 36,
+   "h": 20,
+   "ground_row": 0,
+   "rows": [
+    "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+    "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+    "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+    "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+    "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+    "A.....J...J.....J.....J.B.J.....J..A",
+    "A.......................B..........Q",
+    "A..................................A",
+    "P...........................R..I...Q",
+    "A.....S....LLLLMK....M....K...K....A",
+    "ABB.......BBBBBBBNNNNBBBBBBBBBBBBBBA",
+    "ABB......BBBBBBBB....BBBBBBBBBBBBBBA",
+    "ABB.....B.BBBBBBB....BBBBBBBBBBBBBBA",
+    "ABB....B..BBBBBBBOOOOBBBBBBBBBBBBBBA",
+    "A.....B....E.J.C.E.J.C.E.J.C..E.J..A",
+    "A....B.....................D.......A",
+    "A...B............H.....I......I....A",
+    "A..B........KG.....FK...KG.........A",
+    "ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBA",
+    "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+   ],
+   "legend": {
+    ".": {
+     "tile": "air",
+     "wall": "wall_dungeon"
+    },
+    ",": {
+     "tile": "air"
+    },
+    "A": {
+     "tile": "dungeon_brick"
+    },
+    "B": {
+     "tile": "dungeon_brick",
+     "wall": "wall_dungeon"
+    },
+    "C": {
+     "tile": "iron_bars",
+     "wall": "wall_dungeon"
+    },
+    "D": {
+     "obj": "cell_door",
+     "state": "closed",
+     "wall": "wall_dungeon",
+     "locked": 1
+    },
+    "E": {
+     "tile": "shackles",
+     "wall": "wall_dungeon"
+    },
+    "F": {
+     "tile": "skull_pile",
+     "wall": "wall_dungeon"
+    },
+    "G": {
+     "tile": "straw",
+     "wall": "wall_dungeon"
+    },
+    "H": {
+     "obj": "dungeon_chest",
+     "state": "idle",
+     "wall": "wall_dungeon",
+     "table": "dungeon_key"
+    },
+    "I": {
+     "obj": "dungeon_chest",
+     "state": "idle",
+     "wall": "wall_dungeon",
+     "table": "dungeon"
+    },
+    "J": {
+     "tile": "wall_torch",
+     "wall": "wall_dungeon"
+    },
+    "K": {
+     "tile": "air",
+     "wall": "wall_dungeon",
+     "spawn": "dungeon_skeleton"
+    },
+    "L": {
+     "tile": "spike_timed",
+     "wall": "wall_dungeon"
+    },
+    "M": {
+     "tile": "pressure_plate",
+     "wall": "wall_dungeon"
+    },
+    "N": {
+     "tile": "crumble_floor"
+    },
+    "O": {
+     "tile": "floor_spikes",
+     "wall": "wall_dungeon"
+    },
+    "P": {
+     "tile": "dart_trap_right"
+    },
+    "Q": {
+     "tile": "dart_trap_left"
+    },
+    "R": {
+     "obj": "dungeon_chest",
+     "state": "idle",
+     "wall": "wall_dungeon",
+     "table": "dungeon_vault_key"
+    },
+    "S": {
+     "tile": "air",
+     "wall": "wall_dungeon",
+     "sfx": "landmark_discovered"
+    }
+   },
+   "place": {
+    "start": 200,
+    "spacing": 440,
+    "count": 2,
+    "min_spawn": 60,
+    "depth": [
+     42,
+     70
+    ],
+    "jitter": 70
+   },
+   "gates": [],
+   "boss": "",
+   "spawn_cd": 90,
+   "discover": "Dungeon",
+   "shaft": {
+    "x": 4,
+    "width": 3
+   },
+   "spawn_radius": 34
+  },
+  {
+   "id": "vault",
+   "name": "Treasure Vault",
+   "kind": "underground",
+   "area": "vault",
+   "w": 20,
+   "h": 14,
+   "ground_row": 0,
+   "rows": [
+    "AAAAAAAAAAAAAAAAAAAA",
+    "AAAAAAAAAAAAAAAAAAAA",
+    "AAAAAAAAAAAAAAAAAAAA",
+    "AAAAAAAAAAAAAAAAAAAA",
+    "AAAAAAAAAAAAAAAAAAAA",
+    "AAAAAAAAAAAAAAAAAAAA",
+    "AAAAAAAAAAAAAAAAAAAA",
+    "A.......BBJ......J.A",
+    "A.G.H.I.BB........PA",
+    "AJ.....JC..........A",
+    "...........K..L.K.PA",
+    "............MMQM..MA",
+    ".RD.E.F...ANNNAAAAAA",
+    "ABBBBBBBBBBOOOBBBBBA"
+   ],
+   "legend": {
+    ".": {
+     "tile": "air",
+     "wall": "wall_vault"
+    },
+    ",": {
+     "tile": "air"
+    },
+    "A": {
+     "tile": "vault_brick"
+    },
+    "B": {
+     "tile": "vault_brick",
+     "wall": "wall_vault"
+    },
+    "C": {
+     "obj": "vault_door",
+     "state": "closed",
+     "wall": "wall_vault"
+    },
+    "D": {
+     "tile": "vault_rune_c",
+     "wall": "wall_vault"
+    },
+    "E": {
+     "tile": "vault_rune_a",
+     "wall": "wall_vault"
+    },
+    "F": {
+     "tile": "vault_rune_b",
+     "wall": "wall_vault"
+    },
+    "G": {
+     "tile": "rune_hint_a",
+     "wall": "wall_vault"
+    },
+    "H": {
+     "tile": "rune_hint_b",
+     "wall": "wall_vault"
+    },
+    "I": {
+     "tile": "rune_hint_c",
+     "wall": "wall_vault"
+    },
+    "J": {
+     "tile": "wall_torch",
+     "wall": "wall_vault"
+    },
+    "K": {
+     "obj": "vault_chest",
+     "state": "idle",
+     "wall": "wall_vault",
+     "table": "vault"
+    },
+    "L": {
+     "obj": "vault_pedestal",
+     "state": "idle",
+     "wall": "wall_vault"
+    },
+    "M": {
+     "tile": "treasure_pile",
+     "wall": "wall_vault"
+    },
+    "N": {
+     "tile": "crumble_floor",
+     "wall": "wall_vault"
+    },
+    "O": {
+     "tile": "floor_spikes",
+     "wall": "wall_vault"
+    },
+    "P": {
+     "tile": "dart_trap_left",
+     "wall": "wall_vault"
+    },
+    "Q": {
+     "tile": "pressure_plate",
+     "wall": "wall_vault"
+    },
+    "R": {
+     "tile": "air",
+     "wall": "wall_vault",
+     "sfx": "landmark_discovered"
+    }
+   },
+   "place": {
+    "start": 260,
+    "spacing": 380,
+    "count": 2,
+    "min_spawn": 80,
+    "depth": [
+     90,
+     130
+    ],
+    "jitter": 90
+   },
+   "gates": [],
+   "boss": "",
+   "spawn_cd": 0,
+   "discover": "Treasure Vault",
+   "puzzle": {
+    "order": [
+     "a",
+     "b",
+     "c"
+    ],
+    "door": [
+     8,
+     9
+    ],
+    "linked": "vault_door"
+   },
+   "tunnel": {
+    "x": -1,
+    "len": 14
+   }
+  },
+  {
+   "id": "hut",
+   "name": "Mushroom Hut",
+   "kind": "cavern",
+   "area": "hut",
+   "w": 14,
+   "h": 12,
+   "ground_row": 7,
+   "rows": [
+    ",AAAAAAAAAAAA,",
+    "A...H..H.....A",
+    "A............A",
+    "A.....J......A",
+    "C............A",
+    ".D.E.......G.A",
+    ".......IF....A",
+    "AAAAAAAAAAAAAA",
+    "     BBBB     ",
+    "     BBBB     ",
+    "     BBBB     ",
+    "     BBBB     "
+   ],
+   "legend": {
+    ".": {
+     "tile": "air",
+     "wall": "wall_hut"
+    },
+    ",": {
+     "tile": "air"
+    },
+    "A": {
+     "tile": "hut_plank"
+    },
+    "B": {
+     "tile": "mush_stalk"
+    },
+    "C": {
+     "obj": "hut_door",
+     "state": "closed",
+     "wall": "wall_hut"
+    },
+    "D": {
+     "obj": "cauldron",
+     "state": "idle",
+     "wall": "wall_hut"
+    },
+    "E": {
+     "obj": "jar_shelf",
+     "state": "idle",
+     "wall": "wall_hut"
+    },
+    "F": {
+     "obj": "mushroom_bed",
+     "state": "idle",
+     "wall": "wall_hut"
+    },
+    "G": {
+     "obj": "mushroom_chest",
+     "state": "idle",
+     "wall": "wall_hut",
+     "table": "hut"
+    },
+    "H": {
+     "tile": "hanging_herbs",
+     "wall": "wall_hut"
+    },
+    "I": {
+     "tile": "spore_vent",
+     "wall": "wall_hut"
+    },
+    "J": {
+     "tile": "air",
+     "wall": "wall_hut",
+     "sfx": "landmark_discovered"
+    }
+   },
+   "place": {
+    "per_cavern": 1,
+    "jitter": 20
+   },
+   "gates": [],
+   "boss": "",
+   "spawn_cd": 0,
+   "discover": "Mushroom Hut"
+  },
+  {
+   "id": "crypt",
+   "name": "Marsh Crypt",
+   "kind": "surface",
+   "area": "crypt",
+   "w": 16,
+   "h": 14,
+   "ground_row": 4,
+   "rows": [
+    ",,,BBBBB,,,,,,,,",
+    ",,,B,,,,,,,,,,,,",
+    ",,,B,,,,,,,,,,,,",
+    ",,,B,H,,,,,,,,,,",
+    "AAAAC...AAAAAAAA",
+    "AAAAAC...F....FA",
+    "AAAAAAC........A",
+    "AAAAAAAC....D..A",
+    "AAAAAAAAC.EG...A",
+    "AAAAAAAAACCCCCCA",
+    "AAAAAAAAAAAAAAAA",
+    "AAAAAAAAAAAAAAAA",
+    "AAAAAAAAAAAAAAAA",
+    "AAAAAAAAAAAAAAAA"
+   ],
+   "legend": {
+    ".": {
+     "tile": "air",
+     "wall": "wall_crypt"
+    },
+    ",": {
+     "tile": "air"
+    },
+    "A": {
+     "tile": "grave_soil"
+    },
+    "B": {
+     "tile": "crypt_brick"
+    },
+    "C": {
+     "tile": "crypt_brick",
+     "wall": "wall_crypt"
+    },
+    "D": {
+     "obj": "marsh_chest",
+     "state": "idle",
+     "wall": "wall_crypt",
+     "table": "marsh"
+    },
+    "E": {
+     "tile": "skull_pile",
+     "wall": "wall_crypt"
+    },
+    "F": {
+     "tile": "wall_torch",
+     "wall": "wall_crypt"
+    },
+    "G": {
+     "tile": "air",
+     "wall": "wall_crypt",
+     "boss": 1
+    },
+    "H": {
+     "tile": "air",
+     "wall": "wall_crypt",
+     "sfx": "landmark_discovered"
+    }
+   },
+   "place": {
+    "biomes": [
+     "marsh"
+    ],
+    "per_biome": 2,
+    "jitter": 15
+   },
+   "gates": [],
+   "boss": "gravedigger",
+   "arena": [
+    8,
+    4,
+    15,
+    13
+   ],
+   "spawn_cd": 0,
+   "discover": "Marsh Crypt"
+  },
+  {
+   "id": "spirit_shrine",
+   "name": "Spirit Gate Shrine",
+   "kind": "surface",
+   "area": "spirit_shrine",
+   "w": 16,
+   "h": 12,
+   "ground_row": 9,
+   "rows": [
+    ",,,,,,,,,,,,,,,,",
+    ",,,,,,,,,,,,,,,,",
+    ",,,,,,,,,,,,,,,,",
+    ",,,FFFFFFFFFF,,,",
+    ",,,F,,,,,,,,F,,,",
+    ",,,F,,,H,,,,F,,,",
+    ",,,F,,,,,,,,F,,,",
+    ",C,F,B,,,D,,FC,,",
+    "E,,F,,,G,,,,F,,E",
+    "AAAAAAAAAAAAAAAA",
+    "AAAAAAAAAAAAAAAA",
+    "AAAAAAAAAAAAAAAA"
+   ],
+   "legend": {
+    ".": {
+     "tile": "air",
+     "wall": "wall_spirit"
+    },
+    ",": {
+     "tile": "air"
+    },
+    "A": {
+     "tile": "stone_path"
+    },
+    "B": {
+     "obj": "autumn_shrine_altar",
+     "state": "idle",
+     "wall": "wall_spirit"
+    },
+    "C": {
+     "obj": "fox_statue",
+     "state": "idle",
+     "wall": "wall_spirit"
+    },
+    "D": {
+     "obj": "autumn_chest",
+     "state": "idle",
+     "wall": "wall_spirit",
+     "table": "autumn"
+    },
+    "E": {
+     "tile": "stone_lantern"
+    },
+    "F": {
+     "tile": "shrine_wood"
+    },
+    "G": {
+     "tile": "air",
+     "wall": "wall_spirit",
+     "boss": 1
+    },
+    "H": {
+     "tile": "air",
+     "wall": "wall_spirit",
+     "sfx": "landmark_discovered"
+    }
+   },
+   "place": {
+    "biomes": [
+     "autumn"
+    ],
+    "per_biome": 2,
+    "jitter": 15
+   },
+   "gates": [],
+   "boss": "lantern_keeper",
+   "arena": [
+    0,
+    0,
+    15,
+    11
+   ],
+   "spawn_cd": 0,
+   "discover": "Spirit Gate Shrine"
+  },
+  {
+   "id": "brass_hall",
+   "name": "Brass Overseer's Hall",
+   "kind": "hall",
+   "area": "clockwork",
+   "w": 30,
+   "h": 14,
+   "ground_row": 0,
+   "rows": [
+    "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+    "A............................A",
+    "A...C.....C.........C.....C..A",
+    "A............................A",
+    "A............................A",
+    "A............................A",
+    "A............................A",
+    "A....BBB..............BBBBB..A",
+    "..D...........................",
+    "........................E.....",
+    "............F...F.............",
+    "..........I...H...............",
+    "ABBBBBBBGBBBBBBBBBBBBGBBBBBBBA",
+    "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+   ],
+   "legend": {
+    ".": {
+     "tile": "air",
+     "wall": "wall_clockwork"
+    },
+    ",": {
+     "tile": "air"
+    },
+    "A": {
+     "tile": "riveted_wall"
+    },
+    "B": {
+     "tile": "brass_plate",
+     "wall": "wall_clockwork"
+    },
+    "C": {
+     "tile": "brass_lamp",
+     "wall": "wall_clockwork"
+    },
+    "D": {
+     "obj": "broken_automaton",
+     "state": "idle",
+     "wall": "wall_clockwork"
+    },
+    "E": {
+     "obj": "steam_engine",
+     "state": "idle",
+     "wall": "wall_clockwork"
+    },
+    "F": {
+     "obj": "brass_chest",
+     "state": "idle",
+     "wall": "wall_clockwork",
+     "table": "brass"
+    },
+    "G": {
+     "tile": "steam_vent"
+    },
+    "H": {
+     "tile": "air",
+     "wall": "wall_clockwork",
+     "boss": 1
+    },
+    "I": {
+     "tile": "air",
+     "wall": "wall_clockwork",
+     "sfx": "landmark_discovered"
+    }
+   },
+   "place": {
+    "biomes": [
+     "clockwork"
+    ],
+    "per_biome": 1,
+    "jitter": 0
+   },
+   "gates": [],
+   "boss": "brass_overseer",
+   "arena": [
+    1,
+    1,
+    28,
+    12
+   ],
+   "spawn_cd": 0,
+   "discover": "Brass Overseer's Hall"
+  }
+ ]
+}

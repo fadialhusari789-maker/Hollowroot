@@ -80,6 +80,62 @@
       ],
       "night_tint": "#2a3050",
       "_doc": "Not picked by any zone yet; for the Spiritfall / marsh biomes."
+    },
+    "marsh": {
+      "layers": [
+        {
+          "file": "g_marsh_far",
+          "fallback": "g_surface_far",
+          "speed": 0.05,
+          "dip": 0.1
+        },
+        {
+          "file": "g_marsh_mid",
+          "fallback": "g_deep_canopy",
+          "speed": 0.2,
+          "dip": 0.0,
+          "alpha": 0.6
+        }
+      ],
+      "night_tint": "#2a3a4a",
+      "day_tint": "#9ab0b8"
+    },
+    "autumn": {
+      "layers": [
+        {
+          "file": "g_autumn_far",
+          "fallback": "g_surface_far",
+          "speed": 0.05,
+          "dip": 0.1
+        },
+        {
+          "file": "g_autumn_mid",
+          "fallback": "g_surface_mid",
+          "speed": 0.15,
+          "dip": 0.14
+        },
+        {
+          "file": "g_autumn_trees",
+          "fallback": "g_deep_canopy",
+          "speed": 0.3,
+          "dip": 0.2,
+          "alpha": 0.5
+        }
+      ],
+      "night_tint": "#3a2a40",
+      "day_tint": "#ffc890"
+    },
+    "clockwork": {
+      "layers": [
+        {
+          "file": "g_clockwork",
+          "fallback": "g_cave",
+          "speed": 0.12,
+          "dip": 0.0
+        }
+      ],
+      "night_tint": "#ffffff",
+      "day_tint": "#d8a870"
     }
   }
 }

@@ -307,7 +307,7 @@ func _wander(c: CreatureState, def: Dictionary, dt: float) -> void:
 
 func _move_toward(c: CreatureState, def: Dictionary, tpos: Vector2, chase: bool, boost: float = 1.0) -> void:
 	var m: Dictionary = def["move"]
-	var speed := float(m["chase_speed"] if chase else m["speed"]) * boost
+	var speed := float(m["chase_speed"] if chase else m["speed"]) * boost * float(c.abil.get("speed_mult", 1.0))
 	var d := tpos - c.center()
 	var dir := 0.0 if absf(d.x) < 5.0 else signf(d.x)
 	if m["type"] == "fly":
