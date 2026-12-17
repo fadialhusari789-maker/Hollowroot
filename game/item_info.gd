@@ -49,6 +49,11 @@ static func draw_icon(c: CanvasItem, r: Rect2, id: String, ui_scale: float = 1.0
 	var col := Color(String(d.get("color", "#ffffff")))
 	var cx := r.get_center()
 	var k := r.size.x
+	var real := Sprites.item_icon(id)  # step 6: pixel-art icon (32 x 32) wins over every placeholder
+	if real != null:
+		var side := minf(r.size.x, r.size.y)
+		c.draw_texture_rect(real, Rect2(cx - Vector2(side, side) * 0.5, Vector2(side, side)), false)
+		return true
 	if d.has("places_object"):
 		var tex := TileAtlas.object_icon(String(d["places_object"]))
 		var sz := tex.get_size()

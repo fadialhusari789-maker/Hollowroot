@@ -1,0 +1,17 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://dd61vq0lwen2g"
+
+[deps]
+
+files=["res://audio/audio_index.channels.translation", "res://audio/audio_index.seconds.translation", "res://audio/audio_index.loop.translation", "res://audio/audio_index.bpm.translation", "res://audio/audio_index.description.translation"]
+
+source_file="res://audio/audio_index.csv"
+dest_files=["res://audio/audio_index.channels.translation", "res://audio/audio_index.seconds.translation", "res://audio/audio_index.loop.translation", "res://audio/audio_index.bpm.translation", "res://audio/audio_index.description.translation"]
+
+[params]
+
+compress=true
+delimiter=0

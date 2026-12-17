@@ -1,0 +1,37 @@
+{
+  "_doc": "Step 6 parallax backgrounds. Each set is a list of layers (file in art/bg, scroll speed 0..1, vertical anchor drift). `set` chosen by where the local player is: surface, cave, mushroom, arena. Add a set or layer by editing this file.",
+  "fade_seconds": 1.2,
+  "sets": {
+    "surface": {
+      "layers": [
+        {"file": "surface_far", "speed": 0.05, "dip": 0.10},
+        {"file": "surface_mid", "speed": 0.15, "dip": 0.14},
+        {"file": "surface_trees_back", "speed": 0.30, "dip": 0.20},
+        {"file": "surface_trees_front", "speed": 0.50, "dip": 0.26}
+      ],
+      "night_tint": "#2a3050"
+    },
+    "cave": {
+      "layers": [
+        {"file": "cave_far", "speed": 0.10, "dip": 0.0},
+        {"file": "cave_near", "speed": 0.25, "dip": 0.0}
+      ],
+      "night_tint": "#ffffff"
+    },
+    "mushroom": {
+      "layers": [
+        {"file": "cave_far", "speed": 0.10, "dip": 0.0},
+        {"file": "mushroom_far", "speed": 0.10, "dip": 0.0},
+        {"file": "mushroom_near", "speed": 0.25, "dip": 0.0}
+      ],
+      "night_tint": "#ffffff"
+    },
+    "arena": {
+      "layers": [
+        {"file": "surface_far", "speed": 0.05, "dip": 0.10},
+        {"file": "arena_ruin", "speed": 0.20, "dip": 0.0}
+      ],
+      "night_tint": "#40305a"
+    }
+  }
+}

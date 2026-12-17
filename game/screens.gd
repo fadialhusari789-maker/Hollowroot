@@ -15,6 +15,7 @@ var tab := "craft"  # left panel: "craft" or "chest"
 var cat := "all"
 var scroll := 0
 var skills_open := false
+var skill_view: SkillTreeView
 var elems: Array = []  # {r: Rect2, k: String, a: Variant}
 var drag: Dictionary = {}  # {w, i/s} slot being dragged (started on one of these panels)
 var picked: Dictionary = {}  # click-click pick
@@ -109,6 +110,8 @@ func layout() -> void:
 	var s := _s()
 	var vs := hud._vs()
 	var p := player()
+	if skill_view != null:
+		skill_view.visible = skills_open
 	if p == null:
 		return
 	if skills_open:
@@ -217,29 +220,21 @@ func _layout_skills(vs: Vector2, s: float) -> void:
 	left_rect = r
 	_add(Rect2(r.end.x - 90.0 * s, r.position.y + 8.0 * s, 80.0 * s, 26.0 * s), "btn", "skills")
 	_add(Rect2(r.end.x - 330.0 * s, r.position.y + 8.0 * s, 230.0 * s, 26.0 * s), "btn", "respec")
-	var g := _skill_grid(r, s)
+	_add(Rect2(r.end.x - 430.0 * s, r.position.y + 8.0 * s, 92.0 * s, 26.0 * s), "btn", "skills_reset")
+	if skill_view == null:
+		skill_view = SkillTreeView.new()
+		hud._c.add_child(skill_view)
+		skill_view.setup(self)
+	var view := Rect2(r.position + Vector2(10.0, 78.0 * s), r.size - Vector2(20.0, 78.0 * s + 12.0))
+	skill_view.view = view
+	skill_view.position = view.position
+	skill_view.size = view.size
+	skill_view.visible = true
+	skill_view.clamp_pan()
 	for id in Content.skill_order:
-		var n: Dictionary = Content.skills[id]
-		_add(_skill_rect(g, n), "skill", id)
-
-
-## Geometry of the whole skill tree on one screen: every branch is a column block of
-## 3 x 7 compact node boxes, so all ~100 nodes are visible at once.
-func _skill_grid(r: Rect2, s: float) -> Dictionary:
-	var bcount := maxi(Content.skill_branches.size(), 1)
-	var colw := (r.size.x - 24.0 * s) / float(bcount)
-	var top := r.position.y + 112.0 * s
-	var avail := r.end.y - 62.0 * s - top
-	var pitch_y := avail / 7.0
-	return {"colw": colw, "top": top, "pitch_y": pitch_y, "node_h": pitch_y * 0.78, "pitch_x": (colw - 10.0 * s) / 3.0, "node_w": (colw - 10.0 * s) / 3.0 - 6.0 * s, "x0": r.position.x + 12.0 * s}
-
-
-func _skill_rect(g: Dictionary, n: Dictionary) -> Rect2:
-	var bi := 0
-	for i in Content.skill_branches.size():
-		if Content.skill_branches[i]["id"] == n["branch"]:
-			bi = i
-	return Rect2(g["x0"] + bi * g["colw"] + int(n["col"]) * g["pitch_x"], g["top"] + int(n["row"]) * g["pitch_y"], g["node_w"], g["node_h"])
+		var nr := skill_view.node_rect(id)
+		if nr.intersects(view):
+			_add(nr.intersection(view), "skill", id)
 
 
 func elem_at(pos: Vector2) -> Dictionary:
@@ -366,6 +361,9 @@ func _click(e: Dictionary, button: int) -> void:
 					skills_open = not skills_open
 				"respec":
 					_cmd({"t": "skill_respec"})
+				"skills_reset":
+					if skill_view != null:
+						skill_view.reset_view()
 				"loot_all":
 					_cmd({"t": "chest_loot_all"})
 				"deposit_all":
@@ -405,6 +403,10 @@ func _click(e: Dictionary, button: int) -> void:
 func wheel(pos: Vector2, dir: int) -> bool:
 	if not is_over(pos):
 		return false
+	if skills_open and skill_view != null:
+		if skill_view.view.has_point(pos):
+			skill_view.zoom_at(pos, dir)
+		return true
 	if hud.inventory_open and tab == "craft" and left_rect.has_point(pos):
 		scroll = clampi(scroll + dir * 2, 0, maxi(0, _craft_rows.size() - 1))
 	return true
@@ -420,23 +422,27 @@ func close_all() -> bool:
 # ---------------------------------------------------------------------- drawing
 
 func _panel(r: Rect2) -> void:
+	if UiSkin.panel(hud._c, r):
+		return
 	hud._c.draw_rect(r, Color(0.05, 0.06, 0.09, 0.84))
 	hud._c.draw_rect(r, Color(1, 1, 1, 0.18), false, 1.0)
 
 
 func _button(r: Rect2, label: String, hot: bool = false, dim: bool = false) -> void:
 	var s := _s()
-	hud._c.draw_rect(r, Color(0.2, 0.28, 0.4, 0.95) if hot else Color(0.13, 0.16, 0.22, 0.95))
-	hud._c.draw_rect(r, Color(1, 1, 1, 0.45 if not dim else 0.2), false, 1.0)
+	if not UiSkin.button(hud._c, r, hot):
+		hud._c.draw_rect(r, Color(0.2, 0.28, 0.4, 0.95) if hot else Color(0.13, 0.16, 0.22, 0.95))
+		hud._c.draw_rect(r, Color(1, 1, 1, 0.45 if not dim else 0.2), false, 1.0)
 	hud._txt(r.position + Vector2(0, r.size.y * 0.72), label, HORIZONTAL_ALIGNMENT_CENTER, r.size.x, int(12.0 * s), Color(1, 1, 1, 0.95 if not dim else 0.5))
 
 
 func _slot_box(r: Rect2, ref: Dictionary) -> void:
 	var s := _s()
 	var st := stack_of(ref)
-	hud._c.draw_rect(r, Color(0.08, 0.09, 0.13, 0.9))
 	var sel := (not picked.is_empty() and picked == ref)
-	hud._c.draw_rect(r, Color(0.4, 1, 0.6) if sel else Color(1, 1, 1, 0.28), false, 2.0 if sel else 1.0)
+	if not UiSkin.slot(hud._c, r, "picked" if sel else ""):
+		hud._c.draw_rect(r, Color(0.08, 0.09, 0.13, 0.9))
+		hud._c.draw_rect(r, Color(0.4, 1, 0.6) if sel else Color(1, 1, 1, 0.28), false, 2.0 if sel else 1.0)
 	if st.is_empty():
 		if ref["w"] == "eq":
 			var sl := Content.equip_slot(String(ref["s"]))
@@ -530,13 +536,15 @@ func _draw_left(p: PlayerState, mouse: Vector2) -> void:
 		match String(e["k"]):
 			"tab":
 				var on: bool = e["a"] == tab
-				hud._c.draw_rect(rr, Color(0.22, 0.3, 0.45, 0.95) if on else Color(0.1, 0.12, 0.17, 0.95))
-				hud._c.draw_rect(rr, Color(1, 1, 1, 0.5 if on else 0.2), false, 1.0)
+				if not UiSkin.button(hud._c, rr, on):
+					hud._c.draw_rect(rr, Color(0.22, 0.3, 0.45, 0.95) if on else Color(0.1, 0.12, 0.17, 0.95))
+					hud._c.draw_rect(rr, Color(1, 1, 1, 0.5 if on else 0.2), false, 1.0)
 				hud._txt(rr.position + Vector2(0, rr.size.y * 0.72), "Crafting" if e["a"] == "craft" else "Chest", HORIZONTAL_ALIGNMENT_CENTER, rr.size.x, int(13.0 * s), Color.WHITE)
 			"cat":
 				var on2: bool = e["a"] == cat
-				hud._c.draw_rect(rr, Color(0.28, 0.36, 0.2, 0.95) if on2 else Color(0.1, 0.12, 0.17, 0.95))
-				hud._c.draw_rect(rr, Color(1, 1, 1, 0.4 if on2 else 0.15), false, 1.0)
+				if not UiSkin.button(hud._c, rr, on2):
+					hud._c.draw_rect(rr, Color(0.28, 0.36, 0.2, 0.95) if on2 else Color(0.1, 0.12, 0.17, 0.95))
+					hud._c.draw_rect(rr, Color(1, 1, 1, 0.4 if on2 else 0.15), false, 1.0)
 				hud._txt(rr.position + Vector2(0, rr.size.y * 0.72), CAT_LABELS.get(e["a"], e["a"]), HORIZONTAL_ALIGNMENT_CENTER, rr.size.x, int(9.0 * s), Color.WHITE)
 			"scroll":
 				_button(rr, "^" if int(e["a"]) < 0 else "v", false)
@@ -572,10 +580,16 @@ func _draw_recipe_row(rr: Rect2, row: Dictionary, mouse: Vector2) -> void:
 	var st: Dictionary = row["st"]
 	var ok: bool = st["craftable"]
 	var hot := rr.has_point(mouse)
-	hud._c.draw_rect(rr, Color(0.16, 0.26, 0.16, 0.95) if ok else Color(0.1, 0.11, 0.15, 0.95))
-	if hot:
-		hud._c.draw_rect(rr, Color(1, 1, 1, 0.12))
-	hud._c.draw_rect(rr, Color(0.5, 1, 0.55, 0.6) if ok else Color(1, 1, 1, 0.15), false, 1.0)
+	if UiSkin.button(hud._c, rr, ok):
+		if hot:
+			hud._c.draw_rect(rr.grow(-2), Color(1, 1, 1, 0.12))
+		if not ok:
+			hud._c.draw_rect(rr.grow(-2), Color(0, 0, 0, 0.35))
+	else:
+		hud._c.draw_rect(rr, Color(0.16, 0.26, 0.16, 0.95) if ok else Color(0.1, 0.11, 0.15, 0.95))
+		if hot:
+			hud._c.draw_rect(rr, Color(1, 1, 1, 0.12))
+		hud._c.draw_rect(rr, Color(0.5, 1, 0.55, 0.6) if ok else Color(1, 1, 1, 0.15), false, 1.0)
 	var ic := Rect2(rr.position + Vector2(3, 3) * s, Vector2(rr.size.y - 6 * s, rr.size.y - 6 * s))
 	hud._draw_item(ic, rec["out"])
 	var n := int(rec.get("n", 1))
@@ -623,8 +637,9 @@ func _draw_drag_and_tip(p: PlayerState, mouse: Vector2) -> void:
 		var vs := hud._vs()
 		pos.x = minf(pos.x, vs.x - w - 6)
 		pos.y = minf(pos.y, vs.y - h - 6)
-		hud._c.draw_rect(Rect2(pos, Vector2(w, h)), Color(0.04, 0.05, 0.08, 0.95))
-		hud._c.draw_rect(Rect2(pos, Vector2(w, h)), Color(1, 0.85, 0.3, 0.6), false, 1.0)
+		if not UiSkin.panel(hud._c, Rect2(pos, Vector2(w, h)).grow(6.0 * s), true):
+			hud._c.draw_rect(Rect2(pos, Vector2(w, h)), Color(0.04, 0.05, 0.08, 0.95))
+			hud._c.draw_rect(Rect2(pos, Vector2(w, h)), Color(1, 0.85, 0.3, 0.6), false, 1.0)
 		hud._txt(pos + Vector2(8, 15) * s, ItemInfo.title(st["id"]), HORIZONTAL_ALIGNMENT_LEFT, -1, int(13.0 * s), Color(1, 0.9, 0.5))
 		for k in lines.size():
 			hud._txt(pos + Vector2(8, (30 + k * 14)) * s, lines[k], HORIZONTAL_ALIGNMENT_LEFT, w - 12 * s, int(10.0 * s), Color(1, 1, 1, 0.88))
@@ -636,102 +651,18 @@ func _draw_skills(p: PlayerState, mouse: Vector2) -> void:
 	var s := _s()
 	var c := hud._c
 	var r := left_rect
-	c.draw_rect(Rect2(Vector2.ZERO, hud._vs()), Color(0, 0, 0, 0.45))
-	_panel(r)
-	hud._txt(r.position + Vector2(16, 28) * s, "Skills", HORIZONTAL_ALIGNMENT_LEFT, -1, int(22.0 * s), Color(1, 0.9, 0.5))
-	hud._txt(r.position + Vector2(16, 50) * s, "Level %d    XP %d / %d    Skill points: %d" % [p.level, p.xp, Progression.xp_for_next(p.level), p.skill_points], HORIZONTAL_ALIGNMENT_LEFT, -1, int(13.0 * s), Color.WHITE)
-	hud._txt(r.position + Vector2(16, 68) * s, "Earn XP from kills, captures, mining ore and crafting something for the first time. Click a skill to spend a point.", HORIZONTAL_ALIGNMENT_LEFT, r.size.x - 360 * s, int(10.0 * s), Color(1, 1, 1, 0.6))
-	var g := _skill_grid(r, s)
-	for bi in Content.skill_branches.size():
-		var b: Dictionary = Content.skill_branches[bi]
-		var bcol := Color(String(b["color"]))
-		var bx: float = g["x0"] + bi * g["colw"]
-		hud._txt(Vector2(bx + 2 * s, g["top"] - 10 * s), b["name"], HORIZONTAL_ALIGNMENT_LEFT, -1, int(15.0 * s), bcol)
-		# The demo limit: a dashed line under the last row the demo lets you reach.
-		var dm := int(b.get("demo_max_row", 999))
-		var ly: float = g["top"] + (dm + 1) * g["pitch_y"] - (g["pitch_y"] - g["node_h"]) * 0.5
-		if dm < 6:
-			var x := bx + 2 * s
-			while x < bx + g["colw"] - 8 * s:
-				c.draw_line(Vector2(x, ly), Vector2(x + 7 * s, ly), Color(1, 0.55, 0.35, 0.8), 2.0)
-				x += 12 * s
-			var lbl := "DEMO ENDS HERE" if dm >= 0 else "FULL GAME ONLY"
-			var lw := 8.0 * s * 0.62 * lbl.length() + 8.0 * s
-			var lx := bx + (4.0 if dm >= 0 else 74.0) * s
-			c.draw_rect(Rect2(lx, ly - 6 * s, lw, 12 * s), Color(0.05, 0.04, 0.06, 0.95))
-			hud._txt(Vector2(lx + 4 * s, ly + 3.5 * s), lbl, HORIZONTAL_ALIGNMENT_LEFT, -1, int(8.0 * s), Color(1, 0.65, 0.45, 0.95))
-	var rects := {}
+	c.draw_rect(Rect2(Vector2.ZERO, hud._vs()), Color(0, 0, 0, 0.55))
+	_panel(r.grow(8.0))
+	hud._txt(r.position + Vector2(18, 30) * s, "The Heartroot  -  Skills", HORIZONTAL_ALIGNMENT_LEFT, -1, int(22.0 * s), Color(1, 0.9, 0.5), true)
+	hud._txt(r.position + Vector2(18, 52) * s, "Level %d    XP %d / %d    Skill points: %d" % [p.level, p.xp, Progression.xp_for_next(p.level), p.skill_points], HORIZONTAL_ALIGNMENT_LEFT, -1, int(13.0 * s), Color.WHITE, true)
+	hud._txt(r.position + Vector2(18, 70) * s, "Glowing seeds can be unlocked: click one to spend a point.  Wheel: zoom   Drag: move around   Hover: see a skill and its roots.", HORIZONTAL_ALIGNMENT_LEFT, r.size.x - 480 * s, int(10.0 * s), Color(1, 1, 1, 0.65))
 	for e in elems:
-		if e["k"] == "skill":
-			rects[e["a"]] = e["r"]
-	for id in Content.skill_order:
-		var n: Dictionary = Content.skills[id]
-		for req in n["requires"]:
-			if rects.has(id) and rects.has(req["id"]):
-				var a: Rect2 = rects[req["id"]]
-				var bb: Rect2 = rects[id]
-				var on := Progression.rank(p, req["id"]) >= int(req["rank"])
-				var col := Color(0.9, 0.8, 0.3, 0.8) if on else Color(1, 1, 1, 0.16 if n.get("in_demo", true) else 0.08)
-				c.draw_line(Vector2(a.get_center().x, a.end.y), Vector2(bb.get_center().x, bb.position.y), col, 2.0)
-	var hover_node := ""
-	for e in elems:
+		if e["k"] != "btn":
+			continue
 		var rr: Rect2 = e["r"]
-		match String(e["k"]):
-			"btn":
-				var a2 := String(e["a"])
-				var cost_txt := ", ".join(Content.respec_cost.map(func(q): return "%d %s" % [int(q["n"]), ItemInfo.title(q["id"])]))
-				var label := "Close (K)" if a2 == "skills" else "Respec: refund all (%s)" % cost_txt
-				_button(rr, label, rr.has_point(mouse))
-			"skill":
-				var id2: String = e["a"]
-				var n2: Dictionary = Content.skills[id2]
-				var rank := Progression.rank(p, id2)
-				var why := Progression.why_not(p, id2)
-				var bcol2 := Color("#888888")
-				for b in Content.skill_branches:
-					if b["id"] == n2["branch"]:
-						bcol2 = Color(String(b["color"]))
-				var bg := Color(0.1, 0.12, 0.17, 0.95)
-				if why == "maxed":
-					bg = Color(0.14, 0.3, 0.16, 0.95)
-				elif why == "":
-					bg = Color(0.26, 0.22, 0.1, 0.95)
-				elif why == "locked":
-					bg = Color(0.08, 0.08, 0.1, 0.95)
-				elif why == "demo":
-					bg = Color(0.1, 0.07, 0.12, 0.9)
-				var dim := why == "locked" or why == "demo"
-				c.draw_rect(rr, bg)
-				c.draw_rect(rr, bcol2 if not dim else Color(1, 1, 1, 0.12), false, 2.0 if why == "" else 1.0)
-				# name on up to two lines, then rank pips
-				var words: PackedStringArray = String(n2["name"]).split(" ")
-				var l1 := words[0]
-				var l2 := ""
-				if words.size() > 1:
-					l2 = " ".join(words.slice(1))
-				elif l1.length() > 10:
-					l2 = l1.substr(9)
-					l1 = l1.substr(0, 9)
-				var fs := int(maxf(rr.size.y * 0.165, 8.0))
-				var tcol := Color.WHITE if not dim else Color(1, 1, 1, 0.38)
-				hud._txt(rr.position + Vector2(4 * s, rr.size.y * 0.30), l1, HORIZONTAL_ALIGNMENT_LEFT, rr.size.x - 6 * s, fs, tcol)
-				if l2 != "":
-					hud._txt(rr.position + Vector2(4 * s, rr.size.y * 0.54), l2, HORIZONTAL_ALIGNMENT_LEFT, rr.size.x - 6 * s, fs, tcol)
-				var mr := int(n2["max_rank"])
-				var pw := minf(11.0 * s, (rr.size.x - 8 * s) / float(mr) - 2.0 * s)
-				for k in mr:
-					c.draw_rect(Rect2(rr.position + Vector2(4 * s + k * (pw + 2.0 * s), rr.size.y - 9 * s), Vector2(pw, 5 * s)), bcol2 if k < rank else Color(1, 1, 1, 0.15))
-				if why == "demo":
-					hud._txt(rr.position + Vector2(rr.size.x - 12 * s, 11 * s), "x", HORIZONTAL_ALIGNMENT_LEFT, -1, int(9.0 * s), Color(1, 0.55, 0.4, 0.8))
-				if rr.has_point(mouse):
-					hover_node = id2
-	if hover_node != "":
-		var n3: Dictionary = Content.skills[hover_node]
-		var why3 := Progression.why_not(p, hover_node)
-		var msg := String(n3["text"])
-		var extra: String = {"maxed": "Maxed out", "demo": "Not in the demo: unlocks in the full game", "locked": "Locked: needs " + ", ".join((n3["requires"] as Array).map(func(q): return "%s rank %d" % [Content.skills[q["id"]]["name"], int(q["rank"])])), "points": "Not enough skill points", "": "Click to spend %d point" % int(n3.get("cost", 1))}.get(why3, "")
-		var tr := Rect2(r.position.x + 16 * s, r.end.y - 52 * s, r.size.x - 32 * s, 40 * s)
-		c.draw_rect(tr, Color(0.04, 0.05, 0.08, 0.95))
-		c.draw_rect(tr, Color(1, 0.85, 0.3, 0.6), false, 1.0)
-		hud._txt(tr.position + Vector2(10, 16) * s, "%s: %s" % [n3["name"], msg], HORIZONTAL_ALIGNMENT_LEFT, tr.size.x - 20 * s, int(13.0 * s), Color.WHITE)
-		hud._txt(tr.position + Vector2(10, 32) * s, extra, HORIZONTAL_ALIGNMENT_LEFT, tr.size.x - 20 * s, int(11.0 * s), Color(1, 0.85, 0.4))
+		var a2 := String(e["a"])
+		var cost_txt := ", ".join(Content.respec_cost.map(func(q): return "%d %s" % [int(q["n"]), ItemInfo.title(q["id"])]))
+		var label := "Close (K)" if a2 == "skills" else ("Reset view" if a2 == "skills_reset" else "Respec: refund all (%s)" % cost_txt)
+		_button(rr, label, rr.has_point(mouse))
+	if skill_view != null:
+		skill_view.queue_redraw()

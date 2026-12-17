@@ -267,7 +267,8 @@ func _draw_creature(c: CreatureState) -> void:
 		captured_scale = clampf(1.0 - float(c.cap["t"]) / 0.35, 0.0, 1.0)
 	# Soft blink while the ally has iframes.
 	var st := {"t": c.phase, "vel": c.vel, "on_ground": c.on_ground, "mode": c.mode, "flash": c.flash, "facing": c.facing, "scale": captured_scale,
-		"act": c.act, "shield": c.abil.has("shield_t"), "ridden": c.rider_pid != 0, "abil": c.abil}
+		"act": c.act, "shield": c.abil.has("shield_t"), "ridden": c.rider_pid != 0, "abil": c.abil,
+		"sprite_id": c.kind, "variant": c.variant, "size": [c.size.x, c.size.y], "fly": String(def.get("move", {}).get("type", "")) == "fly"}
 	st.merge(_pose_of(c), true)
 	CreatureArt.draw(self, def["art"], st, center)
 	if c.variant != "":
@@ -320,6 +321,11 @@ func _draw_orb(c: CreatureState) -> void:
 	var shaking: bool = int(cp["shake_i"]) < int(cp["shakes"]) and t > 0.2
 	var rot := sin(u * TAU * 1.5) * 0.45 * (1.0 - u) if shaking else 0.0
 	draw_set_transform(pos, rot, Vector2.ONE)
+	var orb := Sprites.tex("res://art/fx/capture_orb.png")
+	if orb != null:
+		draw_texture_rect_region(orb, Rect2(-12, -12, 24, 24), Rect2((0 if not shaking else (1 if sin(u * TAU * 3.0) > 0.0 else 2)) * 24, 0, 24, 24))
+		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+		return
 	draw_circle(Vector2.ZERO, 11.0 + 2.0 * sin(_time * 10.0), Color(0.4, 1, 0.5, 0.25))
 	draw_circle(Vector2.ZERO, 9.0, Color("#3fae55"))
 	draw_circle(Vector2.ZERO, 9.0, Color("#1e6a30"), false, 1.5)
@@ -331,6 +337,19 @@ func _draw_orb(c: CreatureState) -> void:
 func _draw_projectile(pr: Dictionary) -> void:
 	var pos: Vector2 = pr["pos"]
 	var vel: Vector2 = pr["vel"]
+	var fxn: String = String({"bolt": "ember_bolt", "flame": "flame_puff", "charm": "capture_charm"}.get(pr["kind"], ""))
+	if pr["kind"] == "bolt" and String(pr.get("element", "")) in ["nature", "spore", "poison"]:
+		fxn = "spore_bolt"
+	var fxt: Texture2D = Sprites.tex("res://art/fx/%s.png" % fxn) if fxn != "" else null
+	if fxt != null:
+		var fi := int(float(pr["age"]) * 14.0) % 4
+		if pr["kind"] == "flame":
+			fi = clampi(int(clampf(float(pr["age"]) / 0.35, 0.0, 0.99) * 4.0), 0, 3)
+		var ang := vel.angle() if pr["kind"] == "bolt" and vel.length() > 0.1 else (float(pr["age"]) * 14.0 if pr["kind"] == "charm" else 0.0)
+		draw_set_transform(pos, ang, Vector2.ONE)
+		draw_texture_rect_region(fxt, Rect2(-8, -8, 16, 16), Rect2(fi * 16, 0, 16, 16))
+		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+		return
 	match pr["kind"]:
 		"bolt":
 			for i in 5:
@@ -395,4 +414,9 @@ func _draw_fx(e: Dictionary) -> void:
 		"star":
 			col.a = 1.0 - k
 			var s: float = e["size"]
+			var star := Sprites.tex("res://art/fx/star.png")
+			if star != null:
+				var sz := maxf(8.0, s * 3.2)
+				draw_texture_rect_region(star, Rect2(pos - Vector2(sz, sz) * 0.5, Vector2(sz, sz)), Rect2(minf(floorf(k * 4.0), 3.0) * 8.0, 0, 8, 8), Color(1, 1, 1, col.a))
+				return
 			draw_colored_polygon(PackedVector2Array([pos + Vector2(0, -s * 1.6), pos + Vector2(s * 0.5, -s * 0.5), pos + Vector2(s * 1.6, 0), pos + Vector2(s * 0.5, s * 0.5), pos + Vector2(0, s * 1.6), pos + Vector2(-s * 0.5, s * 0.5), pos + Vector2(-s * 1.6, 0), pos + Vector2(-s * 0.5, -s * 0.5)]), col)

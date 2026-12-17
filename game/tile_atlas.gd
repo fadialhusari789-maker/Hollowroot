@@ -61,6 +61,12 @@ static func _make_tile(def: Dictionary, id: int, variant: int) -> Image:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = id * 7919 + variant * 104729
 	var style: String = def.get("style", "block")
+	# Step 6: real pixel art (art/tiles/<id>.png = 4 variants side by side) wins over the code drawing.
+	var art := Sprites.tile_art(String(def.get("id", "")))
+	if art != null and art.get_width() >= T * (variant + 1):
+		art.convert(Image.FORMAT_RGBA8)
+		img.blit_rect(art, Rect2i(variant * T, 0, T, T), Vector2i.ZERO)
+		return img
 	if style == "torch":
 		return _make_torch(img)
 	if style == "object":
@@ -226,6 +232,11 @@ static func object_image(kind: String, state: String) -> Image:
 	var sz: Array = def["size"]
 	var w := int(sz[0]) * T
 	var h := int(sz[1]) * T
+	var real := Sprites.object_art(kind, state)
+	if real != null and real.get_width() == w and real.get_height() == h:
+		real.convert(Image.FORMAT_RGBA8)
+		_obj_images[key] = real
+		return real
 	var img := Image.create(w, h, false, Image.FORMAT_RGBA8)
 	img.fill(Color(0, 0, 0, 0))
 	var wood := Color("#a8763a")

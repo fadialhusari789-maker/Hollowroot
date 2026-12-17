@@ -1,0 +1,16 @@
+{
+  "_doc": "Title / loading screen text. tips cycle under the loading bar.",
+  "min_loading_seconds": 2.2,
+  "tips": [
+    "Capture a weakened monster with a Seed Charm, then summon it with Q or become it with T.",
+    "Press Tab to open your bag. Drag items between slots, right-click to drop one.",
+    "Chop trees with an axe: the whole tree falls and drops wood where it lands.",
+    "Torches show the way underground. Lumen crystals glow on their own.",
+    "Rare monsters shimmer with gold sparks. They are tougher, but worth catching.",
+    "The Blight spreads grey roots over the land. A Heartwood Ember burns it back.",
+    "Press K for the skill tree and J for your quest log.",
+    "Sleep in a bed to set your spawn point.",
+    "Warden Elm waits by the campfire near where you woke up."
+  ],
+  "credit": "Art, music and sound generated with ChatGPT for this project. Demo build."
+}

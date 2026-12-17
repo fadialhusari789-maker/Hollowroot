@@ -31,7 +31,10 @@ func _draw() -> void:
 		var def := Registry.item_def(d["item"])
 		var pos: Vector2 = d["pos"] + Vector2(0, sin(bob_t + float(id)) * 1.2)
 		var placed: String = def.get("places", "")
-		if def.has("places_object"):
+		var icon := Sprites.item_icon(String(d["item"]))
+		if icon != null:
+			draw_texture_rect(icon, Rect2(pos - Vector2(8, 8), Vector2(16, 16)), false)
+		elif def.has("places_object"):
 			var otex := TileAtlas.object_icon(String(def["places_object"]))
 			var osz := otex.get_size()
 			var osc := 12.0 / maxf(osz.x, osz.y)
