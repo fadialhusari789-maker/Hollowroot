@@ -1,0 +1,390 @@
+{
+ "npcs": {
+  "scholar": {
+   "frames": 4,
+   "w": 36,
+   "h": 50,
+   "cols": 4
+  },
+  "ranger": {
+   "frames": 4,
+   "w": 37,
+   "h": 52,
+   "cols": 4
+  },
+  "blacksmith": {
+   "frames": 4,
+   "w": 42,
+   "h": 52,
+   "cols": 4
+  },
+  "gatherer": {
+   "frames": 4,
+   "w": 35,
+   "h": 51,
+   "cols": 4
+  }
+ },
+ "creatures1": {
+  "tome_mimic": {
+   "frames": 6,
+   "w": 36,
+   "h": 35,
+   "cols": 6
+  },
+  "floating_spellbook": {
+   "frames": 6,
+   "w": 41,
+   "h": 30,
+   "cols": 6
+  },
+  "skeleton_swordsman": {
+   "frames": 6,
+   "w": 40,
+   "h": 43,
+   "cols": 6
+  },
+  "water_wisp": {
+   "frames": 6,
+   "w": 40,
+   "h": 34,
+   "cols": 6
+  }
+ },
+ "creatures2": {
+  "bat": {
+   "frames": 6,
+   "w": 44,
+   "h": 33,
+   "cols": 6
+  },
+  "slime": {
+   "frames": 6,
+   "w": 36,
+   "h": 36,
+   "cols": 6
+  },
+  "viking_skeleton": {
+   "frames": 6,
+   "w": 43,
+   "h": 48,
+   "cols": 6
+  },
+  "ant": {
+   "frames": 6,
+   "w": 43,
+   "h": 28,
+   "cols": 6
+  }
+ },
+ "fx": {
+  "fire": {
+   "frames": 6,
+   "w": 37,
+   "h": 27,
+   "cols": 6
+  },
+  "ice": {
+   "frames": 6,
+   "w": 36,
+   "h": 27,
+   "cols": 6
+  },
+  "lightning": {
+   "frames": 6,
+   "w": 34,
+   "h": 34,
+   "cols": 6
+  },
+  "light": {
+   "frames": 5,
+   "w": 30,
+   "h": 33,
+   "cols": 6
+  },
+  "slash": {
+   "frames": 5,
+   "w": 38,
+   "h": 25,
+   "cols": 6
+  },
+  "void": {
+   "frames": 5,
+   "w": 33,
+   "h": 24,
+   "cols": 6
+  }
+ },
+ "knight": {
+  "r0": {
+   "frames": 4,
+   "w": 33,
+   "h": 29,
+   "cols": 6
+  },
+  "r1": {
+   "frames": 6,
+   "w": 29,
+   "h": 36,
+   "cols": 6
+  },
+  "r2": {
+   "frames": 6,
+   "w": 39,
+   "h": 36,
+   "cols": 6
+  },
+  "r3": {
+   "frames": 4,
+   "w": 38,
+   "h": 36,
+   "cols": 6
+  },
+  "r4": {
+   "frames": 2,
+   "w": 38,
+   "h": 28,
+   "cols": 6
+  },
+  "r5": {
+   "frames": 6,
+   "w": 41,
+   "h": 32,
+   "cols": 6
+  }
+ },
+ "wizard": {
+  "r0": {
+   "frames": 4,
+   "w": 28,
+   "h": 28,
+   "cols": 6
+  },
+  "r1": {
+   "frames": 6,
+   "w": 35,
+   "h": 36,
+   "cols": 6
+  },
+  "r2": {
+   "frames": 6,
+   "w": 40,
+   "h": 36,
+   "cols": 6
+  },
+  "r3": {
+   "frames": 4,
+   "w": 43,
+   "h": 36,
+   "cols": 6
+  },
+  "r4": {
+   "frames": 2,
+   "w": 35,
+   "h": 27,
+   "cols": 6
+  },
+  "r5": {
+   "frames": 6,
+   "w": 42,
+   "h": 28,
+   "cols": 6
+  }
+ },
+ "archer": {
+  "r0": {
+   "frames": 4,
+   "w": 28,
+   "h": 27,
+   "cols": 6
+  },
+  "r1": {
+   "frames": 6,
+   "w": 38,
+   "h": 36,
+   "cols": 6
+  },
+  "r2": {
+   "frames": 6,
+   "w": 39,
+   "h": 36,
+   "cols": 6
+  },
+  "r3": {
+   "frames": 4,
+   "w": 31,
+   "h": 36,
+   "cols": 6
+  },
+  "r4": {
+   "frames": 2,
+   "w": 33,
+   "h": 28,
+   "cols": 6
+  },
+  "r5": {
+   "frames": 6,
+   "w": 44,
+   "h": 25,
+   "cols": 6
+  }
+ },
+ "archmage": {
+  "r0": {
+   "frames": 4,
+   "w": 29,
+   "h": 37,
+   "cols": 6
+  },
+  "r1": {
+   "frames": 6,
+   "w": 33,
+   "h": 34,
+   "cols": 6
+  },
+  "r2": {
+   "frames": 4,
+   "w": 34,
+   "h": 37,
+   "cols": 6
+  },
+  "r3": {
+   "frames": 4,
+   "w": 29,
+   "h": 35,
+   "cols": 6
+  },
+  "r4": {
+   "frames": 2,
+   "w": 32,
+   "h": 36,
+   "cols": 6
+  },
+  "r5": {
+   "frames": 6,
+   "w": 32,
+   "h": 28,
+   "cols": 6
+  }
+ },
+ "flora": {
+  "mushrooms_a": {
+   "frames": 4,
+   "w": 37,
+   "h": 38,
+   "cols": 4
+  },
+  "mushrooms_b": {
+   "frames": 4,
+   "w": 40,
+   "h": 38,
+   "cols": 4
+  },
+  "ferns": {
+   "frames": 4,
+   "w": 72,
+   "h": 48,
+   "cols": 4
+  },
+  "vines": {
+   "frames": 4,
+   "w": 58,
+   "h": 52,
+   "cols": 4
+  },
+  "flowers": {
+   "frames": 4,
+   "w": 43,
+   "h": 41,
+   "cols": 4
+  },
+  "shrubs": {
+   "frames": 4,
+   "w": 50,
+   "h": 40,
+   "cols": 4
+  }
+ },
+ "hud": {
+  "bar_health": {
+   "w": 95,
+   "h": 16
+  },
+  "bar_mana": {
+   "w": 77,
+   "h": 17
+  },
+  "bar_energy": {
+   "w": 60,
+   "h": 18
+  },
+  "minimap_frame": {
+   "w": 52,
+   "h": 52
+  },
+  "slot_potion": {
+   "w": 18,
+   "h": 18
+  },
+  "slot_empty": {
+   "w": 18,
+   "h": 18
+  },
+  "equip_helm": {
+   "w": 18,
+   "h": 17
+  },
+  "equip_chest": {
+   "w": 18,
+   "h": 17
+  },
+  "equip_weapon": {
+   "w": 18,
+   "h": 17
+  },
+  "equip_ring": {
+   "w": 18,
+   "h": 17
+  },
+  "dialogue_frame": {
+   "w": 130,
+   "h": 41
+  },
+  "portrait_frame": {
+   "w": 19,
+   "h": 18
+  },
+  "btn_attack": {
+   "w": 18,
+   "h": 18
+  },
+  "btn_cast": {
+   "w": 18,
+   "h": 18
+  },
+  "btn_dash": {
+   "w": 18,
+   "h": 18
+  },
+  "btn_dpad": {
+   "w": 22,
+   "h": 22
+  },
+  "buff_leaf": {
+   "w": 12,
+   "h": 12
+  },
+  "buff_attack": {
+   "w": 12,
+   "h": 12
+  },
+  "buff_shield": {
+   "w": 12,
+   "h": 12
+  },
+  "buff_speed": {
+   "w": 12,
+   "h": 12
+  }
+ }
+}

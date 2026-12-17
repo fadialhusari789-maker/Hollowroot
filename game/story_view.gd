@@ -81,22 +81,31 @@ func _draw_guide() -> void:
 		var fl := sin(_t * (9.0 + i * 3.0) + i) * 2.0
 		draw_colored_polygon(PackedVector2Array([f + Vector2(-6 + i * 4, -2), f + Vector2(-3 + i * 4 + fl, -13 - i * 2 + absf(fl)), f + Vector2(i * 4, -2)]), Color(1, 0.55 + i * 0.12, 0.15, 0.9))
 	draw_circle(f + Vector2(0, -6), 14.0 + sin(_t * 7.0), Color(1, 0.6, 0.2, 0.12))
-	# Warden Elm: hooded robe, beard, staff with a leaf.
+	# Warden Elm: the Gemini Ranger (4 idle frames, art/npc/warden_elm.png); code-drawn if the file is missing.
 	var bob := sin(_t * 1.6) * 0.8
-	var robe := Color("#4c6a3a")
-	draw_colored_polygon(PackedVector2Array([g + Vector2(-9, 0), g + Vector2(-7, -28 + bob), g + Vector2(7, -28 + bob), g + Vector2(9, 0)]), robe)
-	draw_circle(g + Vector2(0, -32 + bob), 7.0, Color("#3b5530"))
-	draw_circle(g + Vector2(1.5, -31 + bob), 4.5, Color("#d9b48a"))
-	draw_colored_polygon(PackedVector2Array([g + Vector2(-2, -29 + bob), g + Vector2(5, -29 + bob), g + Vector2(2, -21 + bob)]), Color("#e8e4dc"))
-	draw_rect(Rect2(g.x + 2, g.y - 33 + bob, 1.5, 1.5), Color(0.1, 0.1, 0.1))
-	draw_line(g + Vector2(-12, 0), g + Vector2(-12, -40), Color("#7a5230"), 2.5)
-	draw_circle(g + Vector2(-12, -42), 3.5, Color("#7ccf5a"))
+	var elm := Sprites.tex("res://art/npc/warden_elm.png")
+	var tag_up := 48.0
+	if elm != null:
+		var fw := 36.0
+		var fr := int(_t * 2.5) % 4
+		var sc := 0.85
+		draw_texture_rect_region(elm, Rect2(g.x - fw * sc * 0.5, g.y - 56.0 * sc + 1.0, fw * sc, 56.0 * sc), Rect2(fr * fw, 0, fw, 56.0))
+		tag_up = 56.0 * sc + 4.0
+	else:
+		var robe := Color("#4c6a3a")
+		draw_colored_polygon(PackedVector2Array([g + Vector2(-9, 0), g + Vector2(-7, -28 + bob), g + Vector2(7, -28 + bob), g + Vector2(9, 0)]), robe)
+		draw_circle(g + Vector2(0, -32 + bob), 7.0, Color("#3b5530"))
+		draw_circle(g + Vector2(1.5, -31 + bob), 4.5, Color("#d9b48a"))
+		draw_colored_polygon(PackedVector2Array([g + Vector2(-2, -29 + bob), g + Vector2(5, -29 + bob), g + Vector2(2, -21 + bob)]), Color("#e8e4dc"))
+		draw_rect(Rect2(g.x + 2, g.y - 33 + bob, 1.5, 1.5), Color(0.1, 0.1, 0.1))
+		draw_line(g + Vector2(-12, 0), g + Vector2(-12, -40), Color("#7a5230"), 2.5)
+		draw_circle(g + Vector2(-12, -42), 3.5, Color("#7ccf5a"))
 	# Name tag + "!" while there is something new to say.
 	var p: PlayerState = sim.players.get(pid)
-	_txt(g + Vector2(0, -48), String(sim.campaign.story()["guide_npc"]["name"]), 10, Color(0.75, 1, 0.65))
+	_txt(g + Vector2(0, -tag_up), String(sim.campaign.story()["guide_npc"]["name"]), 10, Color(0.75, 1, 0.65))
 	if p != null and not sim.campaign.player_flag(pid, "met_guide"):
 		var k := 0.5 + 0.5 * sin(_t * 5.0)
-		_txt(g + Vector2(0, -60 - k * 3.0), "!", 18, Color(1, 0.9, 0.3))
+		_txt(g + Vector2(0, -tag_up - 12.0 - k * 3.0), "!", 18, Color(1, 0.9, 0.3))
 
 
 func _draw_mound() -> void:
