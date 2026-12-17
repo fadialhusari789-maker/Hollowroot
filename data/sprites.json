@@ -318,5 +318,230 @@
     4
    ]
   }
- }
+ },
+ "gemini_boss": {
+  "guardian_p1": {
+   "w": 288,
+   "h": 288,
+   "cols": 4,
+   "rows": [
+    4,
+    4,
+    4,
+    4
+   ]
+  },
+  "guardian_p2": {
+   "w": 288,
+   "h": 288,
+   "cols": 4,
+   "rows": [
+    4,
+    4,
+    4,
+    4
+   ]
+  },
+  "guardian_p3": {
+   "w": 288,
+   "h": 288,
+   "cols": 4,
+   "rows": [
+    4,
+    4,
+    4,
+    4
+   ]
+  }
+ },
+ "gemini_creatures": {
+  "slime": {
+   "w": 32,
+   "h": 24,
+   "cols": 6,
+   "rows": [
+    4,
+    6,
+    4,
+    0
+   ]
+  },
+  "slime__hollowed": {
+   "w": 32,
+   "h": 24,
+   "cols": 6,
+   "rows": [
+    4,
+    6,
+    4,
+    0
+   ]
+  },
+  "cave_bat": {
+   "w": 40,
+   "h": 32,
+   "cols": 6,
+   "rows": [
+    4,
+    6,
+    4,
+    0
+   ]
+  },
+  "cave_bat__hollowed": {
+   "w": 40,
+   "h": 32,
+   "cols": 6,
+   "rows": [
+    4,
+    6,
+    4,
+    0
+   ]
+  },
+  "crystal_bat": {
+   "w": 40,
+   "h": 32,
+   "cols": 6,
+   "rows": [
+    4,
+    6,
+    4,
+    0
+   ]
+  },
+  "crystal_bat__prism": {
+   "w": 40,
+   "h": 32,
+   "cols": 6,
+   "rows": [
+    4,
+    6,
+    4,
+    0
+   ]
+  },
+  "ember_fox": {
+   "w": 48,
+   "h": 32,
+   "cols": 6,
+   "rows": [
+    4,
+    6,
+    4,
+    4
+   ]
+  },
+  "ember_fox__sun": {
+   "w": 48,
+   "h": 32,
+   "cols": 6,
+   "rows": [
+    4,
+    6,
+    4,
+    4
+   ]
+  },
+  "moss_elk": {
+   "w": 64,
+   "h": 56,
+   "cols": 6,
+   "rows": [
+    4,
+    6,
+    4,
+    4
+   ]
+  },
+  "moss_elk__moonlit": {
+   "w": 64,
+   "h": 56,
+   "cols": 6,
+   "rows": [
+    4,
+    6,
+    4,
+    4
+   ]
+  },
+  "grove_sapling": {
+   "w": 32,
+   "h": 40,
+   "cols": 6,
+   "rows": [
+    4,
+    6,
+    4,
+    0
+   ]
+  },
+  "hollow_husk": {
+   "w": 40,
+   "h": 48,
+   "cols": 6,
+   "rows": [
+    4,
+    6,
+    4,
+    0
+   ]
+  },
+  "hollow_husk__hollowed": {
+   "w": 40,
+   "h": 48,
+   "cols": 6,
+   "rows": [
+    4,
+    6,
+    4,
+    0
+   ]
+  },
+  "moss_crawler": {
+   "w": 40,
+   "h": 24,
+   "cols": 6,
+   "rows": [
+    4,
+    6,
+    4,
+    0
+   ]
+  },
+  "moss_crawler__hollowed": {
+   "w": 40,
+   "h": 24,
+   "cols": 6,
+   "rows": [
+    4,
+    6,
+    4,
+    0
+   ]
+  },
+  "root_crawler": {
+   "w": 40,
+   "h": 32,
+   "cols": 6,
+   "rows": [
+    4,
+    6,
+    4,
+    4
+   ]
+  },
+  "root_crawler__crimson": {
+   "w": 40,
+   "h": 32,
+   "cols": 6,
+   "rows": [
+    4,
+    6,
+    4,
+    4
+   ]
+  }
+ },
+ "prefer_gemini": true
 }
