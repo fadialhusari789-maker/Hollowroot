@@ -188,10 +188,17 @@ func _update_movement(p: PlayerState, dt: float) -> void:
 		p.coyote = 0.0
 		p.jump_buffer = 0.0
 		p.jumping = true
+		p.jump_hold = float(c["jump_hold_time"])
 		p.on_ground = false
-	if p.jumping and not want_jump and p.vel.y < -float(c["jump_cut_threshold"]):
-		p.vel.y *= float(c["jump_cut_mult"])
-		p.jumping = false
+	# Terraria-style variable jump: while the button stays held the upward speed is
+	# kept for a short time, releasing early ends the rise (short hop).
+	var holding := false
+	if p.jumping and want_jump and p.jump_hold > 0.0 and p.vel.y < 0.0:
+		p.vel.y = -float(c["jump_speed"])
+		p.jump_hold -= dt
+		holding = true
+	else:
+		p.jump_hold = 0.0
 	if p.vel.y >= 0.0:
 		p.jumping = false
 
@@ -210,7 +217,8 @@ func _update_movement(p: PlayerState, dt: float) -> void:
 	var g := float(c["gravity"])
 	if p.vel.y > 0.0:
 		g *= float(c["fall_gravity_mult"])
-	p.vel.y = minf(p.vel.y + g * dt, float(c["terminal_velocity"]))
+	if not holding:
+		p.vel.y = minf(p.vel.y + g * dt, float(c["terminal_velocity"]))
 
 	var rx := TilePhysics.move_x(world, p.pos, p.size, p.vel.x * dt, float(c["step_height"]) if p.on_ground else 0.0, p.on_ground)
 	p.pos = rx["pos"]
@@ -279,7 +287,7 @@ func _reach_for(p: PlayerState) -> float:
 		var it := Registry.item_def(stack["id"])
 		if it.has("tool"):
 			return float(it["tool"].get("reach", 5.0))
-	return 5.0
+	return float(_pcfg.get("reach", 6.0))
 
 
 func _try_mine(p: PlayerState, tile: Vector2i, tool: Dictionary, dt: float) -> bool:

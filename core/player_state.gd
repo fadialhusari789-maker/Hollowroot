@@ -7,7 +7,7 @@ var id: int
 var display_name: String = "Player"
 var pos := Vector2.ZERO  # top-left of the collision box, in pixels
 var vel := Vector2.ZERO
-var size := Vector2(14, 38)
+var size := Vector2(20, 42)
 var on_ground := false
 var facing := 1
 var step_offset := 0.0  # cosmetic smoothing after auto step-up (px, view only)
@@ -20,6 +20,7 @@ var coyote := 0.0
 var jump_buffer := 0.0
 var jump_was_held := false
 var jumping := false
+var jump_hold := 0.0
 
 # Tools.
 var inventory: Inventory

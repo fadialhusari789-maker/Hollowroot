@@ -41,7 +41,10 @@ func _draw() -> void:
 	var hair := Color("#4a2e17")
 	var pants := Color("#33384a")
 	var shoe := Color("#241a14")
-	var hh := state.size.y * 0.5  # half height (19)
+	# Art is drawn in a 14x38 design space and scaled to the (data-driven) hitbox size.
+	var sc := Vector2(state.size.x / 14.0, state.size.y / 38.0)
+	draw_set_transform(Vector2.ZERO, 0.0, sc)
+	var hh := 19.0
 	# Legs (origin = box centre; feet at +hh).
 	var air := not state.on_ground
 	var swing := 0.0 if air else sin(_walk) * 5.0
@@ -68,7 +71,7 @@ func _draw() -> void:
 	var using := state.swing_time > 0.0
 	var arm_dir := Vector2(0.18 * f, 1.0).normalized()
 	if using:
-		var to_aim: Vector2 = (state.input["aim"] as Vector2) - (position + shoulder)
+		var to_aim: Vector2 = (state.input["aim"] as Vector2) - (position + shoulder * sc)
 		if to_aim.length() < 1.0:
 			to_aim = Vector2(f, 0)
 		var base_ang := to_aim.angle()
@@ -89,6 +92,7 @@ func _draw() -> void:
 			draw_line(tip + perp * 5.5, tip + perp * 5.5 + dir * 3.0, col, 2.5)
 		else:
 			draw_rect(Rect2(hand + Vector2(-3, -9), Vector2(7, 7)), col)
+	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 	if not is_local:
 		var font := ThemeDB.fallback_font
-		draw_string(font, Vector2(-24, -hh - 8), state.display_name, HORIZONTAL_ALIGNMENT_CENTER, 48, 10, Color(1, 1, 1, 0.9))
+		draw_string(font, Vector2(-24, -state.size.y * 0.5 - 8), state.display_name, HORIZONTAL_ALIGNMENT_CENTER, 48, 10, Color(1, 1, 1, 0.9))

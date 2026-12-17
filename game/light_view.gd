@@ -5,12 +5,12 @@ extends Sprite2D
 ## sky brightness step changed), never every frame.
 
 const T := Registry.TILE_SIZE
-const MARGIN := 14  # tiles of slack around the view
+const MARGIN := 12  # tiles of slack around the view
 
 var sim: Simulation
 var region := Rect2i()
 var _dirty := true
-var _last_sky := -1
+var _last_sky := -1.0
 var _cooldown := 0.0
 var last_compute_ms := 0.0
 var enabled := true
@@ -47,14 +47,15 @@ func setup(p_sim: Simulation) -> void:
 	mat.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
 	glow.material = mat
 	add_child(glow)
-	for l in 16:
-		var f := float(l) / 15.0
-		_lut.append(clampf(1.0 - pow(f, 0.85), 0.0, 0.985))
+	var gamma: float = Registry.game["lighting"]["gamma"]
+	for l in 257:
+		var f := float(l) / 256.0
+		_lut.append(clampf(1.0 - pow(f, gamma), 0.0, 0.985))
 
 
-func sky_level() -> int:
+func sky_level() -> float:
 	var night: float = Registry.game["night_light"]
-	return int(round(lerpf(night, 1.0, sim.daylight()) * 15.0))
+	return snappedf(lerpf(night, 1.0, sim.daylight()), 0.02)
 
 
 func _on_tile_changed(x: int, y: int, _o: int, _n: int) -> void:
@@ -90,12 +91,12 @@ func force_update(view: Rect2) -> void:
 	_recompute(need, sky_level())
 
 
-func _recompute(need: Rect2i, sky: int) -> void:
+func _recompute(need: Rect2i, sky: float) -> void:
 	var t0 := Time.get_ticks_usec()
 	var r := need.grow(MARGIN)
 	var wall := PackedByteArray()
 	var levels := Lighting.compute(sim.world, r.position.x, r.position.y, r.size.x, r.size.y, sky, wall)
-	var emit_levels := Lighting.compute(sim.world, r.position.x, r.position.y, r.size.x, r.size.y, 0)
+	var emit_levels := Lighting.compute(sim.world, r.position.x, r.position.y, r.size.x, r.size.y, 0.0, PackedByteArray(), false)
 	var n := r.size.x * r.size.y
 	var gbytes := PackedByteArray()
 	gbytes.resize(n * 4)
@@ -126,9 +127,8 @@ func _recompute(need: Rect2i, sky: int) -> void:
 			wbytes[wo + 3] = 255
 		var o := i * 4
 		var el := emit_levels[i]
-		if el > 0:
-			var gk := float(el) / 15.0
-			gk = gk * gk * 0.55
+		if el > 0.02:
+			var gk := pow(el, 1.6) * 0.6
 			gbytes[o] = int(GLOW_COLOR.r * gk * 255.0)
 			gbytes[o + 1] = int(GLOW_COLOR.g * gk * 255.0)
 			gbytes[o + 2] = int(GLOW_COLOR.b * gk * 255.0)
@@ -136,7 +136,7 @@ func _recompute(need: Rect2i, sky: int) -> void:
 		bytes[o] = cr
 		bytes[o + 1] = cg
 		bytes[o + 2] = cb
-		bytes[o + 3] = int(_lut[levels[i]] * 255.0)
+		bytes[o + 3] = int(_lut[int(clampf(levels[i], 0.0, 1.0) * 256.0)] * 255.0)
 	if _image == null or _image.get_width() != r.size.x or _image.get_height() != r.size.y:
 		_image = Image.create_from_data(r.size.x, r.size.y, false, Image.FORMAT_RGBA8, bytes)
 		_tex = ImageTexture.create_from_image(_image)

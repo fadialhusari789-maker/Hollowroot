@@ -12,6 +12,10 @@ var inventory_open := false
 var debug := false
 var debug_lines: PackedStringArray = []
 var picked := -1
+var drag_from := -1
+var dragging := false
+var drag_pos := Vector2.ZERO
+var _press_pos := Vector2.ZERO
 var hint_time := 14.0
 var touch_mode := false
 var paused := false
@@ -77,6 +81,44 @@ func toggle_inventory() -> void:
 	picked = -1
 
 
+## Pointer press on UI. Left press on an item starts a (potential) drag; the action
+## happens on release: moved far = drag and drop, else a click (select / click-click move).
+func ui_press(pos: Vector2, button: int) -> void:
+	if button == MOUSE_BUTTON_RIGHT:
+		handle_click(pos, button)
+		return
+	_press_pos = pos
+	drag_pos = pos
+	dragging = false
+	drag_from = -1
+	var i := slot_at(pos)
+	var p: PlayerState = sim.players.get(pid)
+	if i >= 0 and p != null and not p.inventory.get_stack(i).is_empty():
+		drag_from = i
+
+
+func pointer_moved(pos: Vector2) -> void:
+	drag_pos = pos
+	if drag_from >= 0 and not dragging and pos.distance_to(_press_pos) > 8.0 * ui_scale:
+		dragging = true
+		picked = -1
+
+
+func ui_release(pos: Vector2, button: int) -> void:
+	if button == MOUSE_BUTTON_RIGHT:
+		return
+	if dragging and drag_from >= 0:
+		var j := slot_at(pos)
+		if j >= 0 and j != drag_from:
+			command.emit({"t": "move_slot", "from": drag_from, "to": j})
+		drag_from = -1
+		dragging = false
+		return
+	drag_from = -1
+	dragging = false
+	handle_click(pos, button)
+
+
 func handle_click(pos: Vector2, button: int) -> void:
 	var i := slot_at(pos)
 	if i < 0:
@@ -116,7 +158,10 @@ func _draw_hud() -> void:
 		if i < p.inventory.hotbar_size:
 			_txt( r.position + Vector2(4, 12) * ui_scale, str((i + 1) % 10), HORIZONTAL_ALIGNMENT_LEFT, -1, int(10.0 * ui_scale), Color(1, 1, 1, 0.6))
 		if not st.is_empty():
-			_draw_item(r.grow(-7.0 * ui_scale), st["id"])
+			if dragging and i == drag_from:
+				_c.draw_rect(r, Color(0, 0, 0, 0.5))
+			else:
+				_draw_item(r.grow(-7.0 * ui_scale), st["id"])
 			if int(st["n"]) > 1:
 				_txt( r.position + Vector2(0, r.size.y - 4 * ui_scale), str(st["n"]), HORIZONTAL_ALIGNMENT_RIGHT, r.size.x - 4 * ui_scale, fs, Color.WHITE, true)
 	var held := p.held_stack()
@@ -125,11 +170,16 @@ func _draw_hud() -> void:
 		_txt( slot_rect(0).position + Vector2(0, (SLOT + 22) * ui_scale if not inventory_open else (SLOT * 4 + 62) * ui_scale), name, HORIZONTAL_ALIGNMENT_LEFT, -1, int(13.0 * ui_scale), Color(1, 1, 1, 0.85), true)
 	if hint_time > 0.0:
 		var a := minf(1.0, hint_time / 3.0)
-		var txt := "A/D move   Space jump   Hold LMB mine / place (uses selected item)   1-0 or wheel: select   Tab: inventory   +/-: zoom"
+		var txt := "A/D move   Space jump   Hold LMB mine / place (uses selected item)   1-0 or wheel: select   Tab: inventory (drag items)   +/-: zoom   F4: night"
 		if touch_mode:
 			txt = "On-screen arrows to move, jump button, touch & hold the world to mine / place, tap hotbar to select"
 		var vs := _c.size
 		_txt( Vector2(0, vs.y - 18), txt, HORIZONTAL_ALIGNMENT_CENTER, vs.x, int(14.0 * ui_scale), Color(1, 1, 1, a), true)
+	if dragging and drag_from >= 0:
+		var ds := p.inventory.get_stack(drag_from)
+		if not ds.is_empty():
+			var sz := (SLOT - 10.0) * ui_scale
+			_draw_item(Rect2(drag_pos - Vector2(sz, sz) * 0.5, Vector2(sz, sz)), ds["id"])
 	if paused:
 		var vs2 := _c.size
 		_c.draw_rect(Rect2(Vector2.ZERO, vs2), Color(0, 0, 0, 0.5))

@@ -21,7 +21,8 @@ var hud: Hud
 var touch: TouchControls
 var collector := InputCollector.new()
 var player_views: Dictionary = {}
-var zoom := 2.0
+var zoom := 0.8
+var _cam_pos := Vector2.ZERO
 var paused := false
 var opts: Dictionary = {}
 var last_input: Dictionary = {}
@@ -95,9 +96,10 @@ func _ready() -> void:
 	for pid in sim.players:
 		if not player_views.has(pid):
 			_spawn_view(pid, players_node)
-	zoom = float(opts.get("zoom", 2.0))
+	zoom = float(opts.get("zoom", Registry.game.get("default_zoom", 0.8)))
 	camera.zoom = Vector2(zoom, zoom)
 	camera.position = local.center()
+	_cam_pos = camera.position
 	camera.reset_physics_interpolation()
 	camera.make_current()
 	# Warm up: generate + build everything around the spawn before the first frame.
@@ -152,7 +154,13 @@ func _physics_process(delta: float) -> void:
 		player_views[pid].sync_to_state(delta)
 	var p: PlayerState = sim.players.get(LOCAL_PID)
 	if p != null:
-		camera.position = p.center() + Vector2(0, -6)
+		# Gentle follow: the target includes the (smoothly decaying) step-up offset, and
+		# the camera eases towards it, so auto step-ups do not jerk the view.
+		var target := p.center() + Vector2(0, -6 + p.step_offset)
+		var k_x := 1.0 - exp(-delta * 18.0)
+		var k_y := 1.0 - exp(-delta * 9.0)
+		_cam_pos = Vector2(lerpf(_cam_pos.x, target.x, k_x), lerpf(_cam_pos.y, target.y, k_y))
+		camera.position = _cam_pos
 
 
 func _process(delta: float) -> void:
@@ -167,7 +175,7 @@ func _process(delta: float) -> void:
 			"FPS %d   physics tick %d" % [Engine.get_frames_per_second(), sim.tick_count],
 			"pos tile (%d, %d)  vel (%d, %d)  ground %s" % [p.center().x / T, p.center().y / T, p.vel.x, p.vel.y, p.on_ground],
 			"chunks loaded %d  chunk nodes %d  drops %d  edits %d" % [sim.world.chunks.size(), world_view.layers.size(), sim.drops.size(), sim.world.edits.size()],
-			"light recompute %.1f ms  sky level %d  time %.2f" % [light_view.last_compute_ms, light_view.sky_level(), sim.time_of_day],
+			"light recompute %.1f ms  sky light %.2f  time %.2f (F4 night, F5 day)" % [light_view.last_compute_ms, light_view.sky_level(), sim.time_of_day],
 			"seed %d  world %dx%d" % [sim.world.seed_value, sim.world.width, sim.world.height],
 		])
 	_autosave += delta
@@ -193,6 +201,10 @@ func _input(event: InputEvent) -> void:
 		hud.toggle_inventory()
 	elif event.is_action_pressed("debug"):
 		hud.debug = not hud.debug
+	elif event.is_action_pressed("debug_night"):
+		sim.time_of_day = float(Registry.game["debug_night_time"])
+	elif event.is_action_pressed("debug_day"):
+		sim.time_of_day = float(Registry.game["debug_day_time"])
 	elif event.is_action_pressed("zoom_in"):
 		_set_zoom(zoom + 0.25)
 	elif event.is_action_pressed("zoom_out"):
@@ -214,7 +226,7 @@ func _cycle_slot(dir: int) -> void:
 
 
 func _set_zoom(z: float) -> void:
-	zoom = clampf(z, 1.0, 4.0)
+	zoom = clampf(z, 0.5, 4.0)
 	camera.zoom = Vector2(zoom, zoom)
 
 

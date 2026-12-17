@@ -144,7 +144,7 @@ func test_physics() -> void:
 		sim.tick()
 		min_y = minf(min_y, p.pos.y)
 	var jump_tiles := (y_ground - min_y) / T
-	check(jump_tiles > 3.0 and jump_tiles < 6.0, "full jump height reasonable (%.2f tiles)" % jump_tiles)
+	check(jump_tiles > 4.0 and jump_tiles < 7.0, "full jump height reasonable (%.2f tiles)" % jump_tiles)
 	# Short hop is lower than full jump.
 	settle(sim, 30)
 	y_ground = p.pos.y
@@ -153,7 +153,7 @@ func test_physics() -> void:
 		input(sim, 1, 0.0, i < 3)
 		sim.tick()
 		min2 = minf(min2, p.pos.y)
-	check((y_ground - min2) / T < jump_tiles - 1.0, "releasing jump early gives a shorter hop")
+	check((y_ground - min2) / T < jump_tiles - 1.0, "releasing jump early gives a shorter hop (%.2f vs %.2f tiles)" % [(y_ground - min2) / T, jump_tiles])
 	# Wall of height 2 blocks, height 1 is stepped over.
 	settle(sim, 30)
 	var px := floori(p.center().x / T)
@@ -306,25 +306,39 @@ func test_lighting() -> void:
 	for x in range(sp.x - 12, sp.x + 13):
 		for y in range(cy - 5, cy + 6):
 			sim.world.set_tile(x, y, 0)
-	var lv := Lighting.compute(sim.world, sp.x - 20, cy - 10, 41, 21, 15)
+	for x in range(sp.x - 40, sp.x + 41):  # remove natural light sources (lumen ore) nearby
+		for y in range(cy - 25, cy + 26):
+			if Registry.light_emit[sim.world.get_tile(x, y)] > 0:
+				sim.world.set_tile(x, y, Registry.tile_id("stone"))
+	var lv := Lighting.compute(sim.world, sp.x - 20, cy - 10, 41, 21, 1.0)
 	var idx := func(x: int, y: int) -> int: return (y - (cy - 10)) * 41 + (x - (sp.x - 20))
-	check(lv[idx.call(sp.x, cy)] == 0, "deep chamber is dark without light")
+	check(lv[idx.call(sp.x, cy)] < 0.01, "deep chamber is dark without light (%.3f)" % lv[idx.call(sp.x, cy)])
 	sim.world.set_tile(sp.x, cy, torch)
-	lv = Lighting.compute(sim.world, sp.x - 20, cy - 10, 41, 21, 15)
-	check(lv[idx.call(sp.x, cy)] == 14, "torch tile has full light")
-	check(lv[idx.call(sp.x + 5, cy)] == 9, "light falls off 1 per tile in air")
-	check(lv[idx.call(sp.x + 11, cy)] == 3, "light still reaches 11 tiles")
-	check(lv[idx.call(sp.x + 18, cy)] == 0, "light does not go through rock far away")
+	lv = Lighting.compute(sim.world, sp.x - 20, cy - 10, 41, 21, 1.0)
+	var l0: float = lv[idx.call(sp.x, cy)]
+	var l3: float = lv[idx.call(sp.x + 3, cy)]
+	var l5: float = lv[idx.call(sp.x + 5, cy)]
+	var l11: float = lv[idx.call(sp.x + 11, cy)]
+	check(absf(l0 - 14.0 / 15.0) < 0.01, "torch tile has full light")
+	check(l0 > l3 and l3 > l5 and l5 > l11 and l11 > 0.05, "light falls off smoothly with distance")
+	check(l5 > 0.3 and l5 < 0.75, "light at 5 tiles is a medium value (%.2f)" % l5)
+	check(lv[idx.call(sp.x + 18, cy)] < 0.05, "light fades out through rock")
+	# Round, not diamond: diagonal at distance ~7 is about as bright as straight at 7.
+	var diag: float = lv[idx.call(sp.x + 5, cy + 5)]
+	var straight: float = lv[idx.call(sp.x + 7, cy)]
+	check(absf(diag - straight) < 0.12, "light spreads in a circle (%.2f vs %.2f)" % [diag, straight])
 	# Sunlight: above ground at day vs night.
 	var top := sim.world.sky_top(sp.x + 30)
-	var day := Lighting.compute(sim.world, sp.x + 28, top - 5, 5, 5, 15)
-	var night := Lighting.compute(sim.world, sp.x + 28, top - 5, 5, 5, 3)
-	check(day[2] == 15 and night[2] == 3, "sky light level follows daylight")
+	var day := Lighting.compute(sim.world, sp.x + 28, top - 5, 5, 5, 1.0)
+	var night := Lighting.compute(sim.world, sp.x + 28, top - 5, 5, 5, 0.2)
+	check(absf(day[2] - 1.0) < 0.01 and absf(night[2] - 0.2) < 0.01, "sky light level follows daylight")
 	check(sim.daylight() >= 0.0 and sim.daylight() <= 1.0, "daylight in range")
 	sim.time_of_day = 0.5
 	check(sim.daylight() > 0.99, "noon is bright")
 	sim.time_of_day = 0.0
 	check(sim.daylight() < 0.01, "midnight is dark")
+	sim.time_of_day = float(Registry.game["debug_night_time"])
+	check(sim.daylight() < 0.05, "debug night time is night")
 
 
 func test_inventory() -> void:
