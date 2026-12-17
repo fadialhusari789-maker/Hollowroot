@@ -20,10 +20,17 @@ func _init() -> void:
 	var f := FileAccess.open("res://data/items_step6c.json", FileAccess.READ)
 	var d = JSON.parse_string(f.get_as_text())
 	var seen := {}
+	# Step 6d re-maps many of these ids to newer Gemini icons (data/items_step6d.json); those win.
+	var over := {}
+	var f6d := FileAccess.open("res://data/items_step6d.json", FileAccess.READ)
+	if f6d != null:
+		for it6 in JSON.parse_string(f6d.get_as_text())["items"]:
+			over[String(it6["id"])] = true
 	for it in d["items"]:
 		var id := String(it["id"])
 		check(Registry.items.has(id), "mapped item exists: " + id)
-		check(String(Registry.item_def(id).get("sprite", "")) == String(it["sprite"]), "sprite key patched on " + id)
+		if not over.has(id):
+			check(String(Registry.item_def(id).get("sprite", "")) == String(it["sprite"]), "sprite key patched on " + id)
 		var tex := Sprites.item_icon(id)
 		check(tex != null, "icon loads for " + id)
 		if tex != null:
@@ -43,7 +50,8 @@ func _init() -> void:
 					if c.a > 0.5 and c.r > 0.9 and c.b > 0.9 and c.g < 0.15:
 						bad += 1
 			check(bad == 0, "no magenta left in " + id)
-		seen[String(it["sprite"])] = int(seen.get(String(it["sprite"]), 0)) + 1
+		if not over.has(id):
+			seen[String(it["sprite"])] = int(seen.get(String(it["sprite"]), 0)) + 1
 	for k in seen:
 		check(int(seen[k]) == 1, "each Gemini icon used once: " + String(k))
 	var elm := Sprites.tex("res://art/npc/warden_elm.png")

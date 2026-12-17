@@ -52,7 +52,11 @@ static func button(ci: CanvasItem, r: Rect2, hot: bool) -> bool:
 ## state: "" normal, "selected", "picked", "pet".
 static func slot(ci: CanvasItem, r: Rect2, state: String = "") -> bool:
 	var f := "skin_slot" if state == "" else "skin_slot_" + state
-	var t := Sprites.tex("res://art/ui/%s.png" % f)
+	# Step 6d: Gemini wood / gold frames for normal and selected slots when the files exist.
+	var g := "skin_g_slot" if state == "" else ("skin_g_slot_selected" if state == "selected" else "")
+	var t: Texture2D = Sprites.tex("res://art/ui/%s.png" % g) if g != "" else null
+	if t == null:
+		t = Sprites.tex("res://art/ui/%s.png" % f)
 	if t == null:
 		return false
 	ci.draw_texture_rect(t, r, false)

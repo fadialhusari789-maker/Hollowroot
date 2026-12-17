@@ -1,0 +1,335 @@
+{
+ "_doc": "Step 6d: Gemini sheet icons (g2_*.png, made by tools/import_gemini_gear.py). Patches the 'sprite' key; delete an entry to fall back to the older icon.",
+ "items": [
+  {
+   "id": "copper_pickaxe",
+   "patch": true,
+   "sprite": "g2_pickaxe_copper"
+  },
+  {
+   "id": "copper_axe",
+   "patch": true,
+   "sprite": "g2_axe_copper"
+  },
+  {
+   "id": "silver_pickaxe",
+   "patch": true,
+   "sprite": "g2_pickaxe_stone"
+  },
+  {
+   "id": "silver_axe",
+   "patch": true,
+   "sprite": "g2_axe_stone"
+  },
+  {
+   "id": "iron_pickaxe",
+   "patch": true,
+   "sprite": "g2_pickaxe_iron"
+  },
+  {
+   "id": "iron_axe",
+   "patch": true,
+   "sprite": "g2_axe_iron"
+  },
+  {
+   "id": "gold_pickaxe",
+   "patch": true,
+   "sprite": "g2_pickaxe_gold"
+  },
+  {
+   "id": "gold_axe",
+   "patch": true,
+   "sprite": "g2_axe_gold"
+  },
+  {
+   "id": "mushroom_pickaxe",
+   "patch": true,
+   "sprite": "g2_pickaxe_crystal"
+  },
+  {
+   "id": "mushroom_axe",
+   "patch": true,
+   "sprite": "g2_axe_crystal"
+  },
+  {
+   "id": "wood_sword",
+   "patch": true,
+   "sprite": "g2_sword_wood"
+  },
+  {
+   "id": "copper_sword",
+   "patch": true,
+   "sprite": "g2_sword_copper"
+  },
+  {
+   "id": "silver_sword",
+   "patch": true,
+   "sprite": "g2_sword_stone"
+  },
+  {
+   "id": "iron_sword",
+   "patch": true,
+   "sprite": "g2_sword_iron"
+  },
+  {
+   "id": "gold_sword",
+   "patch": true,
+   "sprite": "g2_sword_gold"
+  },
+  {
+   "id": "mushroom_blade",
+   "patch": true,
+   "sprite": "g2_sword_crystal"
+  },
+  {
+   "id": "wood_helmet",
+   "patch": true,
+   "sprite": "g2_helm_leather"
+  },
+  {
+   "id": "wood_chestplate",
+   "patch": true,
+   "sprite": "g2_chest_leather"
+  },
+  {
+   "id": "wood_greaves",
+   "patch": true,
+   "sprite": "g2_boots_leather"
+  },
+  {
+   "id": "copper_helmet",
+   "patch": true,
+   "sprite": "g2_helm_copper"
+  },
+  {
+   "id": "copper_chestplate",
+   "patch": true,
+   "sprite": "g2_chest_copper"
+  },
+  {
+   "id": "copper_greaves",
+   "patch": true,
+   "sprite": "g2_boots_copper"
+  },
+  {
+   "id": "iron_helmet",
+   "patch": true,
+   "sprite": "g2_helm_iron"
+  },
+  {
+   "id": "iron_chestplate",
+   "patch": true,
+   "sprite": "g2_chest_iron"
+  },
+  {
+   "id": "iron_greaves",
+   "patch": true,
+   "sprite": "g2_boots_iron"
+  },
+  {
+   "id": "gold_helmet",
+   "patch": true,
+   "sprite": "g2_helm_gold"
+  },
+  {
+   "id": "gold_chestplate",
+   "patch": true,
+   "sprite": "g2_chest_gold"
+  },
+  {
+   "id": "gold_greaves",
+   "patch": true,
+   "sprite": "g2_boots_gold"
+  },
+  {
+   "id": "silver_helmet",
+   "patch": true,
+   "sprite": "g2_helm_crystal"
+  },
+  {
+   "id": "silver_chestplate",
+   "patch": true,
+   "sprite": "g2_chest_crystal"
+  },
+  {
+   "id": "silver_greaves",
+   "patch": true,
+   "sprite": "g2_boots_crystal"
+  },
+  {
+   "id": "mushroom_helmet",
+   "patch": true,
+   "sprite": "g2_helm_mushroom"
+  },
+  {
+   "id": "mushroom_chestplate",
+   "patch": true,
+   "sprite": "g2_chest_mushroom"
+  },
+  {
+   "id": "mushroom_greaves",
+   "patch": true,
+   "sprite": "g2_boots_mushroom"
+  },
+  {
+   "id": "copper_bar",
+   "patch": true,
+   "sprite": "g2_bar_copper"
+  },
+  {
+   "id": "iron_bar",
+   "patch": true,
+   "sprite": "g2_bar_iron"
+  },
+  {
+   "id": "gold_bar",
+   "patch": true,
+   "sprite": "g2_bar_gold"
+  },
+  {
+   "id": "wood",
+   "patch": true,
+   "sprite": "g2_log"
+  },
+  {
+   "id": "health_potion",
+   "patch": true,
+   "sprite": "g2_flask_red"
+  },
+  {
+   "id": "super_potion",
+   "patch": true,
+   "sprite": "g2_flask_blue"
+  },
+  {
+   "id": "glow_tonic",
+   "patch": true,
+   "sprite": "g2_flask_green"
+  },
+  {
+   "id": "greater_potion",
+   "patch": true,
+   "sprite": "g2_vial_purple"
+  },
+  {
+   "id": "sap_salve",
+   "patch": true,
+   "sprite": "g2_honey_jar"
+  },
+  {
+   "id": "greater_salve",
+   "patch": true,
+   "sprite": "g2_flask_gold"
+  },
+  {
+   "id": "hearty_meal",
+   "patch": true,
+   "sprite": "g2_bread"
+  },
+  {
+   "id": "bat_stew",
+   "patch": true,
+   "sprite": "g2_drumstick"
+  },
+  {
+   "id": "glow_berry",
+   "patch": true,
+   "sprite": "g2_grapes"
+  },
+  {
+   "id": "torch_pouch",
+   "patch": true,
+   "sprite": "g2_pouch"
+  },
+  {
+   "id": "note_oath",
+   "patch": true,
+   "sprite": "g2_scroll"
+  },
+  {
+   "id": "note_ledger",
+   "patch": true,
+   "sprite": "g2_scroll"
+  },
+  {
+   "id": "note_memory",
+   "patch": true,
+   "sprite": "g2_scroll"
+  },
+  {
+   "id": "gold_ring",
+   "patch": true,
+   "sprite": "g2_ring_ruby"
+  },
+  {
+   "id": "heart_pendant",
+   "patch": true,
+   "sprite": "g2_pendant_sapphire"
+  },
+  {
+   "id": "vine_charm",
+   "patch": true,
+   "sprite": "g2_brooch_leaf"
+  },
+  {
+   "id": "silver_ring",
+   "patch": true,
+   "sprite": "g2_circlet"
+  },
+  {
+   "id": "star_pendant",
+   "patch": true,
+   "sprite": "g2_medallion_star"
+  },
+  {
+   "id": "pack_whistle",
+   "patch": true,
+   "sprite": "g2_horn"
+  },
+  {
+   "id": "life_crystal",
+   "patch": true,
+   "sprite": "g2_gem_diamond"
+  },
+  {
+   "id": "spore_pendant",
+   "patch": true,
+   "sprite": "g2_rune_spiral"
+  },
+  {
+   "id": "warrior_emblem",
+   "patch": true,
+   "sprite": "g2_rune_fire"
+  },
+  {
+   "id": "mage_emblem",
+   "patch": true,
+   "sprite": "g2_rune_lightning"
+  },
+  {
+   "id": "tamer_emblem",
+   "patch": true,
+   "sprite": "g2_rune_leaf"
+  },
+  {
+   "id": "mining_ring",
+   "patch": true,
+   "sprite": "g2_gem_topaz"
+  },
+  {
+   "id": "mana_charm",
+   "patch": true,
+   "sprite": "g2_gem_sapphire"
+  },
+  {
+   "id": "health_ring",
+   "patch": true,
+   "sprite": "g2_gem_ruby"
+  },
+  {
+   "id": "glow_cap_charm",
+   "patch": true,
+   "sprite": "g2_gem_emerald"
+  }
+ ]
+}
