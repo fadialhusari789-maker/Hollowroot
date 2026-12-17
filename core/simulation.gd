@@ -56,6 +56,7 @@ var world: WorldData
 var combat: CombatSystem
 var objects: WorldObjects
 var campaign: Campaign  # step 4b: boss, Blight, quests, guide, story (core/campaign.gd)
+var hazards: Hazards  # step 7: tile hazards, traps, rune puzzle (core/hazards.gd)
 var creatures: Dictionary  # id -> CreatureState (owned by `combat`)
 var projectiles: Dictionary  # id -> Dictionary
 var players: Dictionary = {}  # pid -> PlayerState
@@ -95,6 +96,7 @@ func _init(p_seed: int = -1, p_width: int = -1, p_height: int = -1) -> void:
 	damage_dealt.connect(func(info): Progression.on_damage(self, info))
 	capture_resolved.connect(func(cid, pid, ok, uid): Progression.on_capture(self, cid, pid, ok, uid))
 	campaign = Campaign.new(self)
+	hazards = Hazards.new(self)
 
 
 # ------------------------------------------------------------------ players
@@ -297,6 +299,7 @@ func tick(dt: float = DT) -> void:
 		_update_tools(p, dt)
 	combat.tick(dt)
 	campaign.tick(dt)
+	hazards.tick(dt)
 	combat.abilities.attach_riders()
 	_update_falling_trees(dt)
 	_update_drops(dt)
@@ -399,7 +402,7 @@ func _free_movement(p: PlayerState, dt: float, mv: float, want_jump: bool, knock
 	if p.vel.y >= 0.0:
 		p.jumping = false
 
-	var max_speed := player_stat(p, "max_speed") * (p.admin_speed if p.admin else 1.0)
+	var max_speed := player_stat(p, "max_speed") * (p.admin_speed if p.admin else 1.0) * p.env_slow
 	# Sprint: hold the key while moving. Faster top speed, reached with a gentler ramp.
 	p.sprinting = bool(inp.get("sprint", false)) and mv != 0.0 and not knocked
 	var ramp := false
@@ -424,6 +427,12 @@ func _free_movement(p: PlayerState, dt: float, mv: float, want_jump: bool, knock
 	var g := player_stat(p, "gravity")
 	if p.vel.y > 0.0:
 		g *= player_stat(p, "fall_gravity_mult")
+	if p.in_liquid:
+		# water: buoyant, slow sinking, jump swims upward
+		g *= 0.35
+		p.vel.y = clampf(p.vel.y, -150.0, 90.0)
+		if want_jump:
+			p.vel.y = maxf(p.vel.y - 520.0 * dt, -130.0)
 	if not holding:
 		p.vel.y = minf(p.vel.y + g * dt, float(c["terminal_velocity"]))
 

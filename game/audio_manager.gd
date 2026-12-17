@@ -417,6 +417,8 @@ func _choose_music(p: PlayerState) -> void:
 		want = "boss_2" if boss.phase >= 2 else "boss_1"
 	elif camp.structures != null and camp.structures.in_arena(p.center(), 4.0) and boss.state == "dormant" and false:
 		want = "boss_intro"
+	elif camp.structures != null and camp.structures.landmarks != null and camp.structures.landmarks.fight_near(p.center()):
+		want = "miniboss"
 	elif String(ad.get("music", "")) != "" and cfg.get("music", {}).has(String(ad["music"])):
 		want = String(ad["music"])
 	elif zone == "mushroom":

@@ -45,7 +45,7 @@ BIOMES = {
         "tint": "#ffc890",
     },
     "clockwork": {
-        "center": 0.5, "half": 0.09, "min_depth": 100, "max_depth": 168, "edge_noise": 6.0,
+        "center": 0.72, "half": 0.09, "min_depth": 100, "max_depth": 168, "edge_noise": 6.0,
         "cell_w": 40, "cell_h": 26, "hall_w": [22, 32], "hall_h": [11, 14], "tunnel_h": 4,
         "floor_vent_chance": 12, "floor_conveyor_chance": 14, "lamp_every": 9,
         "ores": [

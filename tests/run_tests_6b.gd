@@ -146,6 +146,8 @@ func test_trees() -> void:
 		var x: int = gen.tree_x(k)
 		if x < 0:
 			continue
+		if gen.surface_biome(x) != "":
+			continue  # marsh and Spiritfall trees are different (step 7)
 		found += 1
 		var sh: int = gen.surface_height(x)
 		var h: int = gen.tree_height(x)

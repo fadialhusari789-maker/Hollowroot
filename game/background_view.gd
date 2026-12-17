@@ -38,6 +38,8 @@ func pick_set(p: PlayerState) -> String:
 	var zone: String = sim.combat.zone_of(p)
 	if zone == "surface":
 		return "surface"
+	if zone in ["marsh", "autumn", "clockwork"] and _cfg.get("sets", {}).has(zone):
+		return zone
 	return "mushroom" if zone == "mushroom" else "cave"
 
 

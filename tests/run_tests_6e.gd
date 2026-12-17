@@ -43,7 +43,7 @@ func _init() -> void:
 	# all 12 existing creatures have hurt and die sounds
 	Registry.ensure_loaded()
 	for k in Registry.creatures:
-		check(m["creatures"].has(k) and m["creatures"][k].has("hurt") and m["creatures"][k].has("die"), "creature has hurt+die: " + k)
+		check((m["creatures"].has(k) and m["creatures"][k].has("hurt") and m["creatures"][k].has("die")) or (sfx.has(k + "_hurt") and sfx.has(k + "_die")), "creature has hurt+die: " + k)
 	# new monsters' own sounds
 	for k in ["peat_lurker", "marsh_wisp", "grave_hound", "bone_heron", "scarecrow_stalker", "leaf_whirl", "spirit_fox", "chestnut_beetle", "gear_mite", "cog_beetle", "kettle_drone", "rust_automaton"]:
 		for ev in ["idle", "attack", "hurt", "die"]:

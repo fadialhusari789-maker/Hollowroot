@@ -116,6 +116,11 @@ static func places(sim: Simulation) -> Array:
 		var sh: int = gen.surface_height(zx)
 		out.append({"name": "Glow Mushroom Caverns %d" % zi, "x": zx, "y": sh + (int(mc["min_depth"]) + int(mc["max_depth"])) / 2})
 		zi += 1
+	# Step 7: every landmark, the three new biomes and the Overseer hall
+	if st != null and st.landmarks != null:
+		out.append_array(st.landmarks.places())
+	for b in gen.biome_places():
+		out.append(b)
 	out.append({"name": "Deep caves (middle of the map)", "x": sim.world.width / 2, "y": gen.surface_height(sim.world.width / 2) + 120})
 	out.append({"name": "World west edge", "x": 12, "y": gen.surface_height(12) - 1})
 	out.append({"name": "World east edge", "x": sim.world.width - 12, "y": gen.surface_height(sim.world.width - 12) - 1})

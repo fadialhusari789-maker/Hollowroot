@@ -13,7 +13,7 @@ NOTES = {}
 
 
 def tile(id, name, color, solid=True, hardness=1.0, drops=None, speck=None, style="block", **kw):
-    t = {"id": id, "name": name, "solid": solid, "hardness": hardness, "color": color, "style": style}
+    t = {"id": id, "name": name, "solid": solid, "hardness": hardness, "color": color, "style": style, "placeholder": True}
     if speck:
         t["speck"] = speck
     if drops:
@@ -83,13 +83,13 @@ block("marsh_mud", "Marsh Mud", "#4a3d30", 0.5, "#382e24", hazard={"kind": "slow
 block("peat", "Peat", "#33271d", 0.6, "#241a12")
 block("grave_soil", "Grave Soil", "#5a4a48", 0.6, "#463836")
 tile("bog_water", "Bog Water", "#2f5a4cb8", False, -1, style="water", hazard={"kind": "liquid", "mul": 0.55, "drain": 1.0, "drain_after": 3.0}, liquid=True)
-block("wisp_crystal_ore", "Wisp Crystal Ore", "#3a4a48", 1.4, "#7fe8d0", style="ore", light=4)
+block("wisp_crystal_ore", "Wisp Crystal Ore", "#3a4a48", 1.4, "#7fe8d0", style="ore")
 tile("iron_fence", "Iron Fence", "#3a3f4a", False, 0.4, drops="iron_fence", style="fence", tool="any")
 block_item("iron_fence", "Iron Fence", "#3a3f4a")
 tile("gravestone", "Gravestone", "#8a8e96", False, 0.8, drops="gravestone", style="gravestone", needs_support=True)
 block_item("gravestone", "Gravestone", "#8a8e96")
 tile("dead_log", "Dead Trunk", "#4a3e36", False, 1.0, drops="dead_wood", style="log", tool="axe", tree="trunk", speck="#30281f")
-tile("dead_branch", "Dead Branches", "#3a312b", False, 0.2, style="branches", tool="any", tree="canopy")
+tile("dead_branch", "Dead Branches", "#6e5f50", False, 0.2, style="branches", tool="any", tree="canopy")
 tile("hanging_willow", "Hanging Willow", "#6a8a5a", False, 0.1, style="leaves", tool="any", tree="canopy")
 tile("marsh_reeds", "Marsh Reeds", "#7a9a5a", False, 0.0, style="reeds", tool="any", needs_support=True)
 tile("crypt_brick", "Crypt Brick", "#5a5f6a", True, 1.2, drops="crypt_brick", speck="#454a54")
@@ -109,7 +109,7 @@ tile("leaves_gold", "Golden Leaves", "#e8b830", False, 0.12, style="leaves", too
 tile("leaves_spirit", "Spirit Leaves", "#7fe0d8", False, 0.12, style="leaves", tool="any", tree="canopy", light=7)
 tile("fallen_leaves", "Fallen Leaves", "#c8702a", False, 0.0, style="litter", tool="any", needs_support=True)
 tile("autumn_grass_tall", "Tall Autumn Grass", "#d49a3a", False, 0.0, style="reeds", tool="any", needs_support=True)
-block("spirit_amber_ore", "Spirit Amber Ore", "#6a4a30", 1.4, "#ffb03a", style="ore", light=5)
+block("spirit_amber_ore", "Spirit Amber Ore", "#6a4a30", 1.4, "#ffb03a", style="ore")
 block("stone_path", "Stone Path", "#8a8478", 1.0, "#6a6458")
 tile("stone_lantern", "Stone Lantern", "#9a9488", False, 0.5, drops="stone_lantern", style="lantern", light=12, needs_support=True, tool="any")
 block_item("stone_lantern", "Stone Lantern", "#9a9488")
@@ -137,8 +137,8 @@ tile("steam_vent", "Steam Vent", "#7a7a84", True, 1.5, drops="steam_vent", style
 block_item("steam_vent", "Steam Vent", "#7a7a84")
 tile("spring_pad", "Spring Pad", "#d8884a", True, 1.0, drops="spring_pad", style="spring", hazard={"kind": "spring", "speed": 480})
 block_item("spring_pad", "Spring Pad", "#d8884a")
-block("cogstone_ore", "Cogstone Ore", "#5a4a42", 1.8, "#d0a860", style="ore", light=3)
-block("aether_ore", "Aether Ore", "#3a3a54", 2.2, "#7fd0ff", style="ore", light=7)
+block("cogstone_ore", "Cogstone Ore", "#5a4a42", 1.8, "#d0a860", style="ore")
+block("aether_ore", "Aether Ore", "#3a3a54", 2.2, "#7fd0ff", style="ore")
 tile("brass_lamp", "Brass Lamp", "#e8c860", False, 0.4, drops="brass_lamp", style="lantern", light=13, needs_support=True, tool="any")
 block_item("brass_lamp", "Brass Lamp", "#e8c860")
 tile("pipe", "Pipe", "#7a6a5a", False, 0.6, drops="pipe", style="pipe", tool="any")

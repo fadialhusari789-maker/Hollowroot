@@ -7,6 +7,7 @@
    "hardness": 0.5,
    "color": "#4a5a3c",
    "style": "grass",
+   "placeholder": true,
    "speck": "#38462c",
    "drops": "marsh_grass",
    "top_color": "#6a8a4c"
@@ -18,6 +19,7 @@
    "hardness": 0.5,
    "color": "#4a3d30",
    "style": "block",
+   "placeholder": true,
    "speck": "#382e24",
    "drops": "marsh_mud",
    "hazard": {
@@ -32,6 +34,7 @@
    "hardness": 0.6,
    "color": "#33271d",
    "style": "block",
+   "placeholder": true,
    "speck": "#241a12",
    "drops": "peat"
   },
@@ -42,6 +45,7 @@
    "hardness": 0.6,
    "color": "#5a4a48",
    "style": "block",
+   "placeholder": true,
    "speck": "#463836",
    "drops": "grave_soil"
   },
@@ -52,6 +56,7 @@
    "hardness": -1,
    "color": "#2f5a4cb8",
    "style": "water",
+   "placeholder": true,
    "hazard": {
     "kind": "liquid",
     "mul": 0.55,
@@ -67,9 +72,9 @@
    "hardness": 1.4,
    "color": "#3a4a48",
    "style": "ore",
+   "placeholder": true,
    "speck": "#7fe8d0",
-   "drops": "wisp_crystal_ore",
-   "light": 4
+   "drops": "wisp_crystal_ore"
   },
   {
    "id": "iron_fence",
@@ -78,6 +83,7 @@
    "hardness": 0.4,
    "color": "#3a3f4a",
    "style": "fence",
+   "placeholder": true,
    "drops": "iron_fence",
    "tool": "any"
   },
@@ -88,6 +94,7 @@
    "hardness": 0.8,
    "color": "#8a8e96",
    "style": "gravestone",
+   "placeholder": true,
    "drops": "gravestone",
    "needs_support": true
   },
@@ -98,6 +105,7 @@
    "hardness": 1.0,
    "color": "#4a3e36",
    "style": "log",
+   "placeholder": true,
    "speck": "#30281f",
    "drops": "dead_wood",
    "tool": "axe",
@@ -108,8 +116,9 @@
    "name": "Dead Branches",
    "solid": false,
    "hardness": 0.2,
-   "color": "#3a312b",
+   "color": "#6e5f50",
    "style": "branches",
+   "placeholder": true,
    "tool": "any",
    "tree": "canopy"
   },
@@ -120,6 +129,7 @@
    "hardness": 0.1,
    "color": "#6a8a5a",
    "style": "leaves",
+   "placeholder": true,
    "tool": "any",
    "tree": "canopy"
   },
@@ -130,6 +140,7 @@
    "hardness": 0.0,
    "color": "#7a9a5a",
    "style": "reeds",
+   "placeholder": true,
    "tool": "any",
    "needs_support": true
   },
@@ -140,6 +151,7 @@
    "hardness": 1.2,
    "color": "#5a5f6a",
    "style": "block",
+   "placeholder": true,
    "speck": "#454a54",
    "drops": "crypt_brick"
   },
@@ -150,6 +162,7 @@
    "hardness": 1.2,
    "color": "#7a7f8a",
    "style": "block",
+   "placeholder": true,
    "speck": "#5a5f6a",
    "drops": "crypt_brick"
   },
@@ -160,6 +173,7 @@
    "hardness": -1,
    "color": "#2a2d36",
    "style": "block",
+   "placeholder": true,
    "wall": true
   },
   {
@@ -169,6 +183,7 @@
    "hardness": 0.5,
    "color": "#8a5a2a",
    "style": "grass",
+   "placeholder": true,
    "speck": "#6a4220",
    "drops": "autumn_grass",
    "top_color": "#e0802a"
@@ -180,6 +195,7 @@
    "hardness": 0.5,
    "color": "#6a4326",
    "style": "block",
+   "placeholder": true,
    "speck": "#4f311c",
    "drops": "leaf_dirt"
   },
@@ -190,6 +206,7 @@
    "hardness": 1.2,
    "color": "#6a4426",
    "style": "log",
+   "placeholder": true,
    "speck": "#4a2e18",
    "drops": "wood",
    "tool": "axe",
@@ -202,6 +219,7 @@
    "hardness": 1.2,
    "color": "#d8d4c8",
    "style": "log",
+   "placeholder": true,
    "speck": "#8a8678",
    "drops": "wood",
    "tool": "axe",
@@ -214,6 +232,7 @@
    "hardness": 0.12,
    "color": "#e0802a",
    "style": "leaves",
+   "placeholder": true,
    "tool": "any",
    "tree": "canopy"
   },
@@ -224,6 +243,7 @@
    "hardness": 0.12,
    "color": "#c4402a",
    "style": "leaves",
+   "placeholder": true,
    "tool": "any",
    "tree": "canopy"
   },
@@ -234,6 +254,7 @@
    "hardness": 0.12,
    "color": "#e8b830",
    "style": "leaves",
+   "placeholder": true,
    "tool": "any",
    "tree": "canopy"
   },
@@ -244,6 +265,7 @@
    "hardness": 0.12,
    "color": "#7fe0d8",
    "style": "leaves",
+   "placeholder": true,
    "tool": "any",
    "tree": "canopy",
    "light": 7
@@ -255,6 +277,7 @@
    "hardness": 0.0,
    "color": "#c8702a",
    "style": "litter",
+   "placeholder": true,
    "tool": "any",
    "needs_support": true
   },
@@ -265,6 +288,7 @@
    "hardness": 0.0,
    "color": "#d49a3a",
    "style": "reeds",
+   "placeholder": true,
    "tool": "any",
    "needs_support": true
   },
@@ -275,9 +299,9 @@
    "hardness": 1.4,
    "color": "#6a4a30",
    "style": "ore",
+   "placeholder": true,
    "speck": "#ffb03a",
-   "drops": "spirit_amber_ore",
-   "light": 5
+   "drops": "spirit_amber_ore"
   },
   {
    "id": "stone_path",
@@ -286,6 +310,7 @@
    "hardness": 1.0,
    "color": "#8a8478",
    "style": "block",
+   "placeholder": true,
    "speck": "#6a6458",
    "drops": "stone_path"
   },
@@ -296,6 +321,7 @@
    "hardness": 0.5,
    "color": "#9a9488",
    "style": "lantern",
+   "placeholder": true,
    "drops": "stone_lantern",
    "light": 12,
    "needs_support": true,
@@ -308,6 +334,7 @@
    "hardness": 0.5,
    "color": "#7fe0d8",
    "style": "lantern",
+   "placeholder": true,
    "light": 13,
    "needs_support": true,
    "tool": "any"
@@ -319,6 +346,7 @@
    "hardness": 0.9,
    "color": "#a8362a",
    "style": "block",
+   "placeholder": true,
    "speck": "#7a2418",
    "drops": "shrine_wood"
   },
@@ -329,6 +357,7 @@
    "hardness": -1,
    "color": "#3a2a2a",
    "style": "block",
+   "placeholder": true,
    "wall": true
   },
   {
@@ -338,6 +367,7 @@
    "hardness": 1.6,
    "color": "#5a4a42",
    "style": "block",
+   "placeholder": true,
    "speck": "#3e322c",
    "drops": "riveted_wall"
   },
@@ -348,6 +378,7 @@
    "hardness": 1.5,
    "color": "#8a5638",
    "style": "block",
+   "placeholder": true,
    "speck": "#5e3a24",
    "drops": "rust_plate"
   },
@@ -358,6 +389,7 @@
    "hardness": 1.5,
    "color": "#c4a044",
    "style": "block",
+   "placeholder": true,
    "speck": "#8a6a28",
    "drops": "brass_plate"
   },
@@ -368,6 +400,7 @@
    "hardness": 1.5,
    "color": "#b08a3a",
    "style": "gear",
+   "placeholder": true,
    "speck": "#6a4e18",
    "drops": "gear_block",
    "animate": 4
@@ -379,6 +412,7 @@
    "hardness": 0.3,
    "color": "#9fd8e8a0",
    "style": "glass",
+   "placeholder": true,
    "drops": "glass_pane",
    "tool": "any"
   },
@@ -389,6 +423,7 @@
    "hardness": 1.5,
    "color": "#6a6a74",
    "style": "conveyor",
+   "placeholder": true,
    "drops": "conveyor_right",
    "hazard": {
     "kind": "conveyor",
@@ -402,6 +437,7 @@
    "hardness": 1.5,
    "color": "#6a6a74",
    "style": "conveyor",
+   "placeholder": true,
    "drops": "conveyor_left",
    "flip": true,
    "hazard": {
@@ -416,6 +452,7 @@
    "hardness": 1.5,
    "color": "#7a7a84",
    "style": "vent",
+   "placeholder": true,
    "drops": "steam_vent",
    "hazard": {
     "kind": "steam",
@@ -432,6 +469,7 @@
    "hardness": 1.0,
    "color": "#d8884a",
    "style": "spring",
+   "placeholder": true,
    "drops": "spring_pad",
    "hazard": {
     "kind": "spring",
@@ -445,9 +483,9 @@
    "hardness": 1.8,
    "color": "#5a4a42",
    "style": "ore",
+   "placeholder": true,
    "speck": "#d0a860",
-   "drops": "cogstone_ore",
-   "light": 3
+   "drops": "cogstone_ore"
   },
   {
    "id": "aether_ore",
@@ -456,9 +494,9 @@
    "hardness": 2.2,
    "color": "#3a3a54",
    "style": "ore",
+   "placeholder": true,
    "speck": "#7fd0ff",
-   "drops": "aether_ore",
-   "light": 7
+   "drops": "aether_ore"
   },
   {
    "id": "brass_lamp",
@@ -467,6 +505,7 @@
    "hardness": 0.4,
    "color": "#e8c860",
    "style": "lantern",
+   "placeholder": true,
    "drops": "brass_lamp",
    "light": 13,
    "needs_support": true,
@@ -479,6 +518,7 @@
    "hardness": 0.6,
    "color": "#7a6a5a",
    "style": "pipe",
+   "placeholder": true,
    "drops": "pipe",
    "tool": "any"
   },
@@ -489,6 +529,7 @@
    "hardness": -1,
    "color": "#2e2622",
    "style": "block",
+   "placeholder": true,
    "wall": true
   },
   {
@@ -498,6 +539,7 @@
    "hardness": 1.2,
    "color": "#7a6048",
    "style": "block",
+   "placeholder": true,
    "speck": "#5a4632",
    "drops": "library_brick"
   },
@@ -508,6 +550,7 @@
    "hardness": 0.8,
    "color": "#8a6a44",
    "style": "block",
+   "placeholder": true,
    "speck": "#6a4e2e",
    "drops": "library_plank"
   },
@@ -518,6 +561,7 @@
    "hardness": 0.5,
    "color": "#6a4426",
    "style": "bookshelf",
+   "placeholder": true,
    "drops": "old_book",
    "tool": "any"
   },
@@ -528,6 +572,7 @@
    "hardness": 0.4,
    "color": "#7a7468",
    "style": "rubble",
+   "placeholder": true,
    "drops": "stone",
    "tool": "any"
   },
@@ -538,6 +583,7 @@
    "hardness": 0.05,
    "color": "#e8e8ece0",
    "style": "cobweb",
+   "placeholder": true,
    "drops": "cobweb_silk",
    "tool": "any",
    "hazard": {
@@ -552,6 +598,7 @@
    "hardness": 0.8,
    "color": "#8a7658",
    "style": "crumble",
+   "placeholder": true,
    "hazard": {
     "kind": "crumble",
     "delay": 0.7
@@ -564,6 +611,7 @@
    "hardness": 0.0,
    "color": "#9aa0a8",
    "style": "spikes",
+   "placeholder": true,
    "hazard": {
     "kind": "hurt",
     "damage": 14
@@ -576,6 +624,7 @@
    "hardness": 0.0,
    "color": "#a8aeb8",
    "style": "spikes",
+   "placeholder": true,
    "hazard": {
     "kind": "timed_hurt",
     "damage": 14,
@@ -590,6 +639,7 @@
    "hardness": 0.0,
    "color": "#9a9488",
    "style": "plate",
+   "placeholder": true,
    "hazard": {
     "kind": "plate"
    }
@@ -601,6 +651,7 @@
    "hardness": 2.0,
    "color": "#6a6a72",
    "style": "dart",
+   "placeholder": true,
    "hazard": {
     "kind": "dart",
     "dir": -1,
@@ -615,6 +666,7 @@
    "hardness": 2.0,
    "color": "#6a6a72",
    "style": "dart",
+   "placeholder": true,
    "flip": true,
    "hazard": {
     "kind": "dart",
@@ -630,6 +682,7 @@
    "hardness": 0.2,
    "color": "#ffb23a",
    "style": "torch",
+   "placeholder": true,
    "drops": "torch",
    "light": 12,
    "needs_support": true,
@@ -642,6 +695,7 @@
    "hardness": 2.0,
    "color": "#6a707a",
    "style": "bars",
+   "placeholder": true,
    "speck": "#4a4f58",
    "drops": "iron_bars"
   },
@@ -652,6 +706,7 @@
    "hardness": 1.6,
    "color": "#4a4d5a",
    "style": "block",
+   "placeholder": true,
    "speck": "#34363f",
    "drops": "dungeon_brick"
   },
@@ -662,6 +717,7 @@
    "hardness": 0.3,
    "color": "#e0dccc",
    "style": "skulls",
+   "placeholder": true,
    "tool": "any"
   },
   {
@@ -671,6 +727,7 @@
    "hardness": 0.3,
    "color": "#5a5f68",
    "style": "shackles",
+   "placeholder": true,
    "tool": "any"
   },
   {
@@ -680,6 +737,7 @@
    "hardness": 0.1,
    "color": "#d0b058",
    "style": "litter",
+   "placeholder": true,
    "tool": "any"
   },
   {
@@ -689,6 +747,7 @@
    "hardness": 2.5,
    "color": "#8a7a52",
    "style": "block",
+   "placeholder": true,
    "speck": "#6a5a38",
    "drops": "vault_brick"
   },
@@ -699,6 +758,7 @@
    "hardness": 3.0,
    "color": "#6a6a80",
    "style": "pillar",
+   "placeholder": true,
    "speck": "#8a8ab0",
    "drops": "rune_pillar"
   },
@@ -709,6 +769,7 @@
    "hardness": 0.0,
    "color": "#ff6a4a",
    "style": "rune",
+   "placeholder": true,
    "hazard": {
     "kind": "rune",
     "rune": "a"
@@ -722,6 +783,7 @@
    "hardness": -1,
    "color": "#ff6a4a",
    "style": "rune",
+   "placeholder": true,
    "light": 5
   },
   {
@@ -731,6 +793,7 @@
    "hardness": 0.0,
    "color": "#4ac8ff",
    "style": "rune",
+   "placeholder": true,
    "hazard": {
     "kind": "rune",
     "rune": "b"
@@ -744,6 +807,7 @@
    "hardness": -1,
    "color": "#4ac8ff",
    "style": "rune",
+   "placeholder": true,
    "light": 5
   },
   {
@@ -753,6 +817,7 @@
    "hardness": 0.0,
    "color": "#ffe24a",
    "style": "rune",
+   "placeholder": true,
    "hazard": {
     "kind": "rune",
     "rune": "c"
@@ -766,6 +831,7 @@
    "hardness": -1,
    "color": "#ffe24a",
    "style": "rune",
+   "placeholder": true,
    "light": 5
   },
   {
@@ -775,6 +841,7 @@
    "hardness": 1.0,
    "color": "#f2d338",
    "style": "treasure",
+   "placeholder": true,
    "drops": "ancient_coin",
    "light": 6,
    "tool": "any"
@@ -786,6 +853,7 @@
    "hardness": 1.4,
    "color": "#7a8fa0",
    "style": "block",
+   "placeholder": true,
    "speck": "#5a6f80",
    "drops": "shrine_stone"
   },
@@ -796,6 +864,7 @@
    "hardness": -1,
    "color": "#3a78c8a8",
    "style": "water",
+   "placeholder": true,
    "hazard": {
     "kind": "liquid",
     "mul": 0.55
@@ -809,6 +878,7 @@
    "hardness": 0.4,
    "color": "#7fe8e0c0",
    "style": "glass",
+   "placeholder": true,
    "drops": "seaglass",
    "light": 9,
    "tool": "any"
@@ -820,6 +890,7 @@
    "hardness": 0.8,
    "color": "#9a6a8a",
    "style": "block",
+   "placeholder": true,
    "speck": "#7a4e6a",
    "drops": "hut_plank"
   },
@@ -830,6 +901,7 @@
    "hardness": 0.0,
    "color": "#8a7ab0",
    "style": "vent",
+   "placeholder": true,
    "hazard": {
     "kind": "timed_slow",
     "period": 5.0,
@@ -844,7 +916,8 @@
    "solid": true,
    "hardness": 3.5,
    "color": "#6a5a48",
-   "style": "bars"
+   "style": "bars",
+   "placeholder": true
   },
   {
    "id": "hanging_herbs",
@@ -853,6 +926,7 @@
    "hardness": 0.0,
    "color": "#7aa860",
    "style": "reeds",
+   "placeholder": true,
    "tool": "any"
   },
   {
@@ -862,6 +936,7 @@
    "hardness": 0.1,
    "color": "#d8b860",
    "style": "litter",
+   "placeholder": true,
    "tool": "any"
   },
   {
@@ -871,6 +946,7 @@
    "hardness": -1,
    "color": "#3e2e22",
    "style": "block",
+   "placeholder": true,
    "wall": true
   },
   {
@@ -880,6 +956,7 @@
    "hardness": -1,
    "color": "#4a3622",
    "style": "block",
+   "placeholder": true,
    "wall": true
   },
   {
@@ -889,6 +966,7 @@
    "hardness": -1,
    "color": "#26282e",
    "style": "block",
+   "placeholder": true,
    "wall": true
   },
   {
@@ -898,6 +976,7 @@
    "hardness": -1,
    "color": "#3a3322",
    "style": "block",
+   "placeholder": true,
    "wall": true
   },
   {
@@ -907,6 +986,7 @@
    "hardness": -1,
    "color": "#2e3c48",
    "style": "block",
+   "placeholder": true,
    "wall": true
   },
   {
@@ -916,6 +996,7 @@
    "hardness": -1,
    "color": "#4a3458",
    "style": "block",
+   "placeholder": true,
    "wall": true
   },
   {
@@ -925,6 +1006,7 @@
    "hardness": 0.4,
    "color": "#4a3a2c",
    "style": "plank",
+   "placeholder": true,
    "tool": "any"
   }
  ]

@@ -67,7 +67,7 @@ func _drive(c: CreatureState, mbd: Dictionary, dt: float) -> void:
 	if not bool(mb["engaged"]):
 		mb["engaged"] = true
 		mb["gap"] = 1.5
-		camp.emit_event({"t": "miniboss_awake", "pid": 0, "name": String(c.def().get("name", "")), "pos": c.center()})
+		camp.emit_event({"t": "miniboss_awake", "sfx": "boss_roar", "pid": 0, "name": String(c.def().get("name", "")), "pos": c.center()})
 	for k in mb["cd"].keys():
 		mb["cd"][k] = maxf(0.0, float(mb["cd"][k]) - dt)
 	mb["gap"] = maxf(0.0, float(mb["gap"]) - dt)
@@ -114,7 +114,7 @@ func _update_phase(c: CreatureState, mbd: Dictionary, mb: Dictionary) -> void:
 	if idx != int(mb["phase"]):
 		mb["phase"] = idx
 		c.abil["speed_mult"] = float(ph[idx].get("speed_mult", 1.0))
-		camp.emit_event({"t": "miniboss_phase", "pid": 0, "name": String(c.def().get("name", "")), "phase": idx + 1, "pos": c.center()})
+		camp.emit_event({"t": "miniboss_phase", "sfx": "boss_phase", "pid": 0, "name": String(c.def().get("name", "")), "phase": idx + 1, "pos": c.center()})
 		for pid in sim.players:
 			sim.notice.emit(pid, "%s grows fiercer!" % String(c.def().get("name", "")), "warn")
 
@@ -175,11 +175,11 @@ func _execute(c: CreatureState, atk: Dictionary, name: String, mb: Dictionary, t
 						q2.abil["mb_summoner"] = c.id
 			if bool(atk.get("once", false)):
 				mb["used"][name] = true
-			camp.emit_event({"t": "mb_summon", "pid": 0, "pos": c.center(), "sfx": "spore_puff"})
+			camp.emit_event({"t": "mb_summon", "pid": 0, "pos": c.center(), "sfx": "boss_summon"})
 		"pull":
 			mb["pull"] = float(atk.get("duration", 2.0))
 			mb["pull_atk"] = atk
-			camp.emit_event({"t": "mb_pull", "pid": 0, "pos": c.center(), "radius": float(atk["radius"]) * T})
+			camp.emit_event({"t": "mb_pull", "sfx": "spirit_gate_hum", "pid": 0, "pos": c.center(), "radius": float(atk["radius"]) * T})
 
 
 func _fire(c: CreatureState, atk: Dictionary, dir_to: Vector2, spread: float) -> void:

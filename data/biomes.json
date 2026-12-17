@@ -77,7 +77,7 @@
   "tint": "#ffc890"
  },
  "clockwork": {
-  "center": 0.5,
+  "center": 0.72,
   "half": 0.09,
   "min_depth": 100,
   "max_depth": 168,

@@ -1107,6 +1107,48 @@
     "attack": "hit_wood",
     "hurt": "hit_wood",
     "die": "leaf_whirl_die"
+   },
+   "dust_spider": {
+    "hurt": "gear_mite_hurt",
+    "die": "gear_mite_die",
+    "idle": "gear_mite_idle",
+    "attack": "gear_mite_attack"
+   },
+   "dungeon_skeleton": {
+    "hurt": "scarecrow_stalker_hurt",
+    "die": "scarecrow_stalker_die",
+    "idle": "scarecrow_stalker_idle",
+    "attack": "scarecrow_stalker_attack"
+   },
+   "archive_warden": {
+    "hurt": "rust_automaton_hurt",
+    "die": "rust_automaton_die",
+    "idle": "rust_automaton_idle",
+    "attack": "hammer_smash"
+   },
+   "tide_guardian": {
+    "hurt": "peat_lurker_hurt",
+    "die": "peat_lurker_die",
+    "idle": "peat_lurker_idle",
+    "attack": "hammer_smash"
+   },
+   "gravedigger": {
+    "hurt": "scarecrow_stalker_hurt",
+    "die": "scarecrow_stalker_die",
+    "idle": "scarecrow_stalker_idle",
+    "attack": "hammer_smash"
+   },
+   "lantern_keeper": {
+    "hurt": "spirit_fox_hurt",
+    "die": "spirit_fox_die",
+    "idle": "spirit_fox_idle",
+    "attack": "spirit_gate_hum"
+   },
+   "brass_overseer": {
+    "hurt": "rust_automaton_hurt",
+    "die": "rust_automaton_die",
+    "idle": "rust_automaton_idle",
+    "attack": "hammer_smash"
    }
   },
   "areas": {

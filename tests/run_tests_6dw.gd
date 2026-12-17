@@ -21,6 +21,8 @@ func _init() -> void:
 		var img := Sprites.tile_art(name)
 		if String(Registry.tiles[id].get("style", "")) == "object":
 			continue  # furniture is drawn from art/objects
+		if bool(Registry.tiles[id].get("placeholder", false)):
+			continue  # step 7 tiles drawn in code until the Gemini art lands (docs/STEP7_LANDMARKS.md lists them)
 		check(img != null, "tile art exists: " + name)
 		if img == null:
 			continue

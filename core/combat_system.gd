@@ -835,18 +835,28 @@ func zone_of(p: PlayerState) -> String:
 	var tx := clampi(int(p.center().x / T), 0, sim.world.width - 1)
 	var depth := int(p.center().y / T) - sim.world.generator.surface_height(tx)
 	if depth <= int(_cc["spawning"]["underground_depth"]):
-		return "surface"
-	if sim.world.generator.biome_at(tx, int(p.center().y / T)) == "mushroom":
-		return "mushroom"
+		var sb: String = sim.world.generator.surface_biome(tx)
+		return sb if sb == "marsh" or sb == "autumn" else "surface"
+	var b: String = sim.world.generator.biome_at(tx, int(p.center().y / T))
+	if b == "mushroom" or b == "clockwork":
+		return b
 	return "cave"
+
+
+## Zones that behave like the open surface (day/night, spawn on the ground).
+static func is_surface_zone(zone: String) -> bool:
+	return zone == "surface" or zone == "marsh" or zone == "autumn"
 
 
 static func habitat_weight(sp: Dictionary, zone: String) -> float:
 	var habs: Array = sp.get("habitats", [sp.get("habitat", "")])
 	var key := zone
 	if not habs.has(zone):
-		if zone == "mushroom" and habs.has("cave"):
+		if (zone == "mushroom" or zone == "clockwork") and habs.has("cave"):
 			key = "cave"
+		elif (zone == "marsh" or zone == "autumn") and habs.has("surface"):
+			key = "surface"  # ordinary forest monsters still wander in, but less often
+			return float(sp.get("weight", 1.0)) * float(sp.get("weights", {}).get(key, 1.0)) * 0.4
 		else:
 			return 0.0
 	return float(sp.get("weight", 1.0)) * float(sp.get("weights", {}).get(key, 1.0))
@@ -898,7 +908,7 @@ func _update_spawns(dt: float) -> void:
 			continue
 		var def := Registry.creature_def(kind)
 		var pos = null
-		if zone == "surface":
+		if is_surface_zone(zone):
 			var side := 1 if sim.rng.randf() < 0.5 else -1
 			var tx := int(p.center().x / T) + side * sim.rng.randi_range(int(sc["min_dist"]), int(sc["max_dist"]))
 			pos = _surface_spot(def, tx)
@@ -918,7 +928,7 @@ func _pick_spawn_kind(p: PlayerState, zone: String, day: bool) -> String:
 		var w := habitat_weight(sp, zone)
 		if w <= 0.0:
 			continue
-		if zone == "surface" and not sp.get("day" if day else "night", true):
+		if is_surface_zone(zone) and not sp.get("day" if day else "night", true):
 			continue
 		if _count_near(p, kind, float(_cc["spawning"]["near_radius"])) >= int(sp.get("max_near", 2)):
 			continue
@@ -935,7 +945,7 @@ func _pick_spawn_kind(p: PlayerState, zone: String, day: bool) -> String:
 
 
 func _ensure_starters(p: PlayerState) -> void:
-	if zone_of(p) != "surface":
+	if not is_surface_zone(zone_of(p)):
 		return
 	var sc: Dictionary = _cc["spawning"]
 	for kind in Registry.creatures:

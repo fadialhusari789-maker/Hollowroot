@@ -204,7 +204,7 @@ func _place_caverns(d: Dictionary) -> void:
 	for z in gen._zones:
 		var best := Vector2i(-1, -1)
 		var best_score := -1
-		for attempt in 40:
+		for attempt in 160:
 			var x0 := int(float(z["cx"]) + (float(_h(zi * 50 + attempt, 91) % 1000) / 1000.0 - 0.5) * float(z["hw"]) * 1.4) - w / 2
 			var sh := gen.surface_height(x0 + w / 2)
 			var yy := sh + int(mc["min_depth"]) + 10 + _h(zi * 50 + attempt, 92) % (int(mc["max_depth"]) - int(mc["min_depth"]) - 24)
@@ -258,6 +258,17 @@ func _stamp(d: Dictionary, k: int, x0: int, y0: int, ground_y: int) -> void:
 				_cells[_key(x, y)] = Registry.tile_id("dirt")
 			_cells[_key(x, ground_y)] = Registry.tile_id("dirt")
 			_surface[x] = gy_top(d, x - x0, y0)
+	if String(d.get("kind", "")) == "cavern":
+		# a flat shelf of cavern floor on both sides so the doors can be reached from the cave
+		var gy := y0 + int(d["ground_row"])
+		var shelf := Registry.tile_id("stone")
+		for side in [-1, 1]:
+			for i in range(1, 5):
+				var sx: int = x0 - i if side < 0 else x0 + w - 1 + i
+				for yy in range(gy - 7, gy):
+					_cells[_key(sx, yy)] = 0
+				_cells[_key(sx, gy)] = shelf
+				_cells[_key(sx, gy + 1)] = shelf
 	var objs: Array = []
 	for ry in h:
 		var row: String = rows[ry]
@@ -294,6 +305,9 @@ func _stamp(d: Dictionary, k: int, x0: int, y0: int, ground_y: int) -> void:
 			chest_tables[_key(o[0], o[1])] = String(spec["table"])
 	for g in d.get("gates", []):
 		lm["gates"].append(Vector2i(x0 + int(g[0]), y0 + int(g[1])))
+	lm["puzzle"] = d.get("puzzle")
+	if d.get("puzzle") != null:
+		lm["door_o"] = Vector2i(x0 + int(d["puzzle"]["door"][0]), y0 + int(d["puzzle"]["door"][1]))
 	if not lm.has("center"):
 		lm["center"] = Vector2((x0 + w * 0.5) * T, (y0 + h * 0.5) * T)
 	# entrance shaft (dungeon) and tunnel (vault)
@@ -340,6 +354,15 @@ func lm_at_tile(x: int, y: int) -> Dictionary:
 func landmark_at(pos: Vector2) -> String:
 	var lm := lm_at_tile(floori(pos.x / T), floori(pos.y / T))
 	return String(lm.get("area", "")) if not lm.is_empty() else ""
+
+
+func landmark_of(pos: Vector2) -> Dictionary:
+	var tx := floori(pos.x / T)
+	var ty := floori(pos.y / T)
+	for lm in placed:
+		if lm["rect"].has_point(Vector2i(tx, ty)):
+			return lm
+	return {}
 
 
 func chest_table(ox: int, oy: int) -> String:

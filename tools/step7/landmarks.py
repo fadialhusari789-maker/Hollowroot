@@ -97,7 +97,7 @@ def library():
     g.air(1, 11, 28, 17)  # ground floor
     g.air(1, 3, 28, 9)  # upper floor
     g.tfill(0, 10, 29, 10, P, False)  # slab between the floors
-    g.air(3, 10, 9, 10)  # stairwell hole
+    g.air(7, 10, 9, 10)  # stairwell hole (only the top of the stair needs head room)
     g.tfill(0, 2, 14, 2, B, False)  # roof, half collapsed
     g.tfill(15, 2, 29, 2, B, False)
     for x in (5, 6, 7, 8, 16, 17, 20, 21, 22, 25):
@@ -108,6 +108,7 @@ def library():
     # doorway into the hall (left) and the broken right wall
     g.fill(0, 14, 0, 17, ".")
     g.fill(29, 12, 29, 13, ",")
+    g.fill(29, 14, 29, 17, ".")  # second doorway on the right (the stairs cut the hall in two)
     # stairs up to the landing
     g.stairs_up_right(3, 17, 7, P)
     g.tfill(1, 10, 2, 10, P)
@@ -420,6 +421,8 @@ def spirit_shrine():
     g.tfill(3, 3, 12, 3, "shrine_wood", False)
     g.tfill(3, 4, 3, 8, "shrine_wood", False)
     g.tfill(12, 4, 12, 8, "shrine_wood", False)
+    g.fill(3, 6, 3, 8, ",")  # the pavilion is open at both ends
+    g.fill(12, 6, 12, 8, ",")
     g.mark(7, 8, boss=1)
     g.mark(7, 5, sfx="landmark_discovered")
     return finish(g, "spirit_shrine", "Spirit Gate Shrine", "surface", "spirit_shrine", 9,

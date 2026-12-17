@@ -963,3 +963,23 @@ func _stamp_clockwork(out: PackedInt32Array, cx: int, cy: int) -> void:
 			for dy in int(sz[1]):
 				for dx in int(sz[0]):
 					_put(out, cx, cy, ox + dx, fy - int(sz[1]) + dy, Registry.object_tile(kind, "idle", dx, dy), false)
+
+
+## Teleport targets for the three step 7 biomes (tile coordinates; the teleport finds a standing spot).
+func biome_places() -> Array:
+	var out: Array = []
+	var seen := {}
+	for b in _bands:
+		var id := String(b["id"])
+		var n := int(seen.get(id, 0)) + 1
+		seen[id] = n
+		var x := int(b["cx"])
+		var nm := "Haunted Graveyard Marsh" if id == "marsh" else "Spiritfall Forest"
+		if n > 1:
+			nm += " %d" % n
+		out.append({"name": nm, "x": x, "y": surface_height(x) - 2})
+	_cw_y0()
+	if cw_active:
+		var ex := cw_entry_x()
+		out.append({"name": "Clockwork Ruins (entry hall)", "x": ex, "y": cw_floor_y(0) - 2})
+	return out
