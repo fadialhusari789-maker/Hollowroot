@@ -40,6 +40,13 @@ tests/ tools/      headless test suite, screenshot + input drivers
 * Views: `CombatView` (two instances: creatures and fx), `CreatureArt` (placeholder drawings), HUD (player bars, minimap, tracker, monster slot, notices). They read state and signals only.
 * Co-op notes for step 5: per-player HP/MP/party/hotbar already exist, hurt/knockback/death/respawn are per player, monsters follow their owner, and capture rolls use the simulation RNG (the host decides). Not yet done: creature snapshots for clients (`CreatureState.to_snapshot()` is the starting point), projectile interpolation, and client-side prediction.
 
+## Step 3: monsters, abilities, shapeshift (all in core/, no nodes)
+
+* **Data first.** Each monster in `data/creatures.json` has `abilities` (`primary` = F, `secondary` = G, `passive` = always on while out), `form` (shapeshift numbers + click attack), `ai.style` (skittish, neutral, climb_walls, escape: burrow), `quirks`, `reactions`, `capture`, `spawn.habitats` and `variants`. A variant is a `patch` deep-merged over the base (`Registry.creature_def_v`); creatures remember their `variant`, party records and saves keep it. Ability types are a small code list in `Abilities` (breath, dig, flare, mount, climb, shield, charge, launch, ore_ping + passives light, bounce, ore_sense); adding a monster that reuses them is data only.
+* **Abilities are commands + events.** `submit_command(pid, {"t": "ability", "slot": ...})` goes through `Abilities.use`, which checks ownership (`owner_pid`), cooldown and state, changes plain state on `CreatureState`/`PlayerState` and emits `Simulation.ability_event` dictionaries (`breath`, `dig_step`, `mount`, `shield_block`, `launch`, `bounce`, `ore_ping`, `transform`, ...). Effects that touch other players are rules over positions, not special cases (shield radius, launch radius, bounce pads, shared mounts), which is what makes combos co-op safe.
+* **Shapeshift = possession.** `Shapeshift` spawns a real owned creature, marks it `possessed`, and drives it from the player's input (`CreatureAI` calls `Shapeshift.drive` instead of the brain). The player body is synced to the creature body, so enemies, projectiles, shields, light, ore sense and bounce pads all work unchanged. HP is the party record's HP; KO or energy 0 reverts (`Shapeshift.revert`). Wild Energy lives on `PlayerState`.
+* **Dynamic light** (`Lighting.compute_all(..., extra)`) takes non-tile emitters from `Simulation.dynamic_lights()`; spawn zones include `mushroom` through `WorldGen.biome_at` (step 4 fills it in).
+
 ## Known limits / next steps
 
 * Lighting recomputes the visible region on change (about 4-8 ms in GDScript). Fine now; move to a thread or incremental update if big dynamic scenes need it.

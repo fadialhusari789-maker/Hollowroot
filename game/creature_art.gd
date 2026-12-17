@@ -278,7 +278,7 @@ static func _crystal_bat(ci: CanvasItem, col: Dictionary, s: Dictionary) -> void
 		ci.draw_arc(Vector2.ZERO, 14.0 + fposmod(t * 40.0, 24.0), 0.0, TAU, 28, Color(cr.r, cr.g, cr.b, 0.5), 1.5)
 	for side in [-1.0, 1.0]:
 		ci.draw_colored_polygon(PackedVector2Array([Vector2(side * 2, -1), Vector2(side * 12, -5 + flap), Vector2(side * 10, 0 + flap * 0.4), Vector2(side * 6, 4 + flap * 0.2), Vector2(side * 3, 3)]), wing)
-		ci.draw_colored_polygon(PackedVector2Array([Vector2(side * 9, -3 + flap * 0.9), Vector2(side * 12, -7 + flap), Vector2(side * 11, -2 + flap * 0.9)]), cr)
+		ci.draw_colored_polygon(PackedVector2Array([Vector2(side * 8, -3 + flap * 0.9), Vector2(side * 11, -8 + flap), Vector2(side * 13, -5 + flap), Vector2(side * 11, -1 + flap * 0.9)]), cr)
 	ci.draw_circle(Vector2.ZERO, 5.0, _c(col, "body", fl))
 	ci.draw_colored_polygon(PackedVector2Array([Vector2(-4, -3), Vector2(-3, -9), Vector2(-1, -4)]), cr)
 	ci.draw_colored_polygon(PackedVector2Array([Vector2(1, -4), Vector2(3, -9), Vector2(4, -3)]), cr)

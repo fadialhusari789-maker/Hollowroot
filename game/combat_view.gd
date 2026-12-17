@@ -29,6 +29,8 @@ func setup(p_sim: Simulation, pid: int, p_layer: String) -> void:
 		sim.healed.connect(_on_healed)
 		sim.creature_attacked.connect(_on_attacked)
 		sim.creature_removed.connect(_on_removed)
+		sim.ability_event.connect(_on_ability)
+		sim.creature_quirk.connect(_on_quirk)
 
 
 func _process(delta: float) -> void:
@@ -85,6 +87,76 @@ func _on_damage(info: Dictionary) -> void:
 func _on_died(_id: int, _kind: String, pos: Vector2) -> void:
 	_puff(pos, 8, Color(0.85, 0.85, 0.9, 0.8))
 	_sparks(pos, 8, Color(1, 0.85, 0.4), 160.0)
+
+
+func _on_quirk(id: int, quirk: String, text: String) -> void:
+	var c: CreatureState = sim.creatures.get(id)
+	if c == null:
+		return
+	if text != "":
+		var col := Color(1, 1, 0.85) if not quirk.begins_with("react_") else Color(1, 0.9, 0.6)
+		_add("text", c.pos + Vector2(c.size.x * 0.5, -14.0), Vector2(0, -12), 1.3 if not quirk.begins_with("react_") else 0.8, col, {"text": text, "size": 12})
+	for q in c.def().get("quirks", []):
+		if q["id"] == quirk:
+			match String(q.get("fx", "")):
+				"embers":
+					_sparks(c.center() + Vector2(c.facing * 10, -4), 8, Color(1, 0.6, 0.2), 90.0)
+				"dirt":
+					for i in 6:
+						_add("spark", c.center() + Vector2(c.facing * 8, 4), Vector2(randf_range(-40, 40), randf_range(-90, -30)), 0.5, Color("#6b5445"), {"grav": 380.0, "size": 2.5})
+				"steam":
+					_puff(c.center() + Vector2(c.facing * 16, -6), 4, Color(1, 1, 1, 0.7))
+				"sparkle":
+					for i in 6:
+						_add("star", c.center() + Vector2(randf_range(-12, 12), randf_range(-10, 8)), Vector2(0, -15), 0.9, Color(0.7, 1, 1), {"size": 2.0})
+
+
+func _on_ability(ev: Dictionary) -> void:
+	var pos: Vector2 = ev.get("pos", Vector2.ZERO)
+	match String(ev["t"]):
+		"breath", "form_attack":
+			if ev["t"] == "breath":
+				_puff(pos + Vector2(ev.get("dir", Vector2.RIGHT).x * 14.0, -2), 5, Color(1, 0.6, 0.2, 0.7))
+		"dig_step":
+			for cell in ev.get("tiles", []):
+				var tp := Vector2((cell.x + 0.5) * T, (cell.y + 0.5) * T)
+				for i in 2:
+					_add("spark", tp, Vector2(randf_range(-50, 50), randf_range(-70, -10)), 0.45, Color("#8a6a4a"), {"grav": 380.0, "size": 2.5})
+		"flare":
+			_add("ring", pos, Vector2.ZERO, 0.8, Color(0.8, 1, 1), {"size": 80.0})
+			_add("text", pos + Vector2(0, -22), Vector2(0, -20), 0.9, Color(0.8, 1, 1), {"text": "Flare!", "size": 14})
+		"mount":
+			_puff(pos, 5, Color(1, 1, 1, 0.6))
+			_add("text", pos + Vector2(0, -34), Vector2(0, -20), 0.9, Color(0.8, 1, 0.8), {"text": "Giddy-up!", "size": 14})
+		"dismount":
+			_puff(pos, 3, Color(1, 1, 1, 0.5))
+		"shield_up":
+			_add("ring", pos, Vector2.ZERO, 0.5, Color(0.5, 0.95, 1), {"size": float(ev.get("radius", 4.5)) * T * 0.9})
+		"shield_block":
+			_sparks(pos, 6, Color(0.5, 0.95, 1), 120.0)
+			_add("text", pos + Vector2(0, -26), Vector2(0, -35), 0.7, Color(0.5, 0.95, 1), {"text": "Blocked!", "size": 13})
+		"charge":
+			_puff(pos, 4, Color(0.8, 0.7, 0.55, 0.7))
+		"charge_hit":
+			_sparks(pos, 10, Color(1, 0.9, 0.5), 170.0)
+			_add("text", pos + Vector2(0, -22), Vector2(0, -35), 0.7, Color(1, 0.9, 0.5), {"text": "BONK!", "size": 16})
+		"launch":
+			for i in 14:
+				_add("puff", pos + Vector2(randf_range(-14, 14), randf_range(0, 8)), Vector2(randf_range(-40, 40), randf_range(-120, -30)), 0.8, Color(0.9, 0.6, 0.95, 0.8), {"size": randf_range(3, 6)})
+			_add("text", pos + Vector2(0, -24), Vector2(0, -30), 0.8, Color(0.95, 0.7, 1), {"text": "FWOOMP!", "size": 16})
+		"bounce":
+			_add("ring", pos + Vector2(0, -8), Vector2.ZERO, 0.4, Color(0.95, 0.7, 1), {"size": 26.0})
+			_add("text", pos + Vector2(0, -22), Vector2(0, -30), 0.6, Color(0.95, 0.7, 1), {"text": "Boing!", "size": 14})
+		"ore_ping":
+			_add("ring", pos, Vector2.ZERO, 1.2, Color(0.5, 1, 1), {"size": 260.0})
+		"transform":
+			_puff(pos, 14, Color(0.8, 1, 0.8, 0.8))
+			_add("ring", pos, Vector2.ZERO, 0.6, Color(0.7, 1, 0.7), {"size": 50.0})
+			for i in 10:
+				_add("star", pos, Vector2.from_angle(TAU * float(i) / 10.0) * randf_range(40, 100), 0.8, Color(0.8, 1, 0.5), {"size": 3.0})
+		"revert":
+			_puff(pos, 10, Color(1, 1, 1, 0.7))
+			_add("ring", pos, Vector2.ZERO, 0.5, Color(1, 1, 1), {"size": 36.0})
 
 
 func _on_removed(id: int, reason: String) -> void:
@@ -144,6 +216,7 @@ func _draw() -> void:
 			_draw_projectile(sim.projectiles[id])
 		for pid in sim.players:
 			_draw_swing(sim.players[pid])
+		_draw_sensed_ores()
 		for e in fx:
 			_draw_fx(e)
 
@@ -154,15 +227,58 @@ func _txt(pos: Vector2, text: String, size: int, col: Color) -> void:
 	draw_string(font, pos - Vector2(80, 0), text, HORIZONTAL_ALIGNMENT_CENTER, 160, size, col)
 
 
+## Ore the local player's Crystal Bat senses: pulsing gold diamonds, through the rock.
+func _draw_sensed_ores() -> void:
+	var ores: Array = sim.combat.abilities.sensed_ores(local_pid)
+	if ores.is_empty():
+		return
+	var pulse := 0.6 + 0.4 * sin(_time * 5.0)
+	for v in ores:
+		var c := Vector2((v.x + 0.5) * T, (v.y + 0.5) * T)
+		var id := sim.world.get_tile(v.x, v.y)
+		var col := Color(String(Registry.tile_def(id).get("ore_color", "#ffffff")))
+		col = col.lightened(0.3)
+		col.a = 0.55 + 0.35 * pulse
+		draw_colored_polygon(PackedVector2Array([c + Vector2(0, -7), c + Vector2(7, 0), c + Vector2(0, 7), c + Vector2(-7, 0)]), col)
+		draw_polyline(PackedVector2Array([c + Vector2(0, -7), c + Vector2(7, 0), c + Vector2(0, 7), c + Vector2(-7, 0), c + Vector2(0, -7)]), Color(1, 1, 1, 0.8), 1.2)
+
+
+func _pose_of(c: CreatureState) -> Dictionary:
+	if c.quirk == "":
+		return {"pose": "", "pose_p": 0.0}
+	var prog := 1.0 - c.quirk_t / maxf(c.quirk_dur, 0.01)
+	if c.quirk.begins_with("react_"):
+		return {"pose": "react", "pose_p": prog}
+	if c.quirk == "dizzy":
+		return {"pose": "dizzy", "pose_p": prog}
+	for q in c.def().get("quirks", []):
+		if q["id"] == c.quirk:
+			return {"pose": q["pose"], "pose_p": prog}
+	return {"pose": "", "pose_p": 0.0}
+
+
 func _draw_creature(c: CreatureState) -> void:
-	var def := Registry.creature_def(c.kind)
+	var def := c.def()
 	var center := c.center()
 	var captured_scale := 1.0
 	if c.mode == "capturing":
 		captured_scale = clampf(1.0 - float(c.cap["t"]) / 0.35, 0.0, 1.0)
 	# Soft blink while the ally has iframes.
-	var st := {"t": c.phase, "vel": c.vel, "on_ground": c.on_ground, "mode": c.mode, "flash": c.flash, "facing": c.facing, "scale": captured_scale}
+	var st := {"t": c.phase, "vel": c.vel, "on_ground": c.on_ground, "mode": c.mode, "flash": c.flash, "facing": c.facing, "scale": captured_scale,
+		"act": c.act, "shield": c.abil.has("shield_t"), "ridden": c.rider_pid != 0}
+	st.merge(_pose_of(c), true)
 	CreatureArt.draw(self, def["art"], st, center)
+	if c.variant != "":
+		for i in 3:
+			var a := _time * 2.0 + float(i) * 2.1
+			var sp := center + Vector2(cos(a) * c.size.x * 0.6, sin(a * 1.3) * c.size.y * 0.6)
+			var k := 0.5 + 0.5 * sin(_time * 6.0 + float(i) * 1.7)
+			draw_colored_polygon(PackedVector2Array([sp + Vector2(0, -3.5 * k), sp + Vector2(1, -1), sp + Vector2(3.5 * k, 0), sp + Vector2(1, 1), sp + Vector2(0, 3.5 * k), sp + Vector2(-1, 1), sp + Vector2(-3.5 * k, 0), sp + Vector2(-1, -1)]), Color(1, 0.95, 0.5, 0.9))
+	if c.possessed:
+		var py := c.pos.y - 12.0
+		draw_colored_polygon(PackedVector2Array([Vector2(center.x - 5, py - 7), Vector2(center.x + 5, py - 7), Vector2(center.x, py)]), Color(1, 0.9, 0.3))
+		_txt(Vector2(center.x, py - 11), sim.players[c.owner_pid].display_name if sim.players.has(c.owner_pid) else "You", 11, Color(1, 0.95, 0.5))
+		return
 	if c.burn_time > 0.0:
 		for i in 2:
 			var ph := _time * 9.0 + float(i) * 2.0
