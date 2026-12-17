@@ -178,7 +178,7 @@ func test_sprite_mapping() -> void:
 	check(Sprites.item_icon("not_an_item") == null, "missing icon is null (code-drawn fallback)")
 	var d: Dictionary = Registry.items["copper_pickaxe"]
 	d["sprite"] = "iron_pickaxe"
-	check(Sprites.item_icon("copper_pickaxe") == Sprites.item_icon("iron_pickaxe"), "'sprite' overrides the file name")
+	check(Sprites.item_icon("copper_pickaxe") == Sprites.tex("res://art/items/iron_pickaxe.png"), "'sprite' overrides the file name")
 	d["sprite"] = "no_such_file"
 	check(Sprites.item_icon("copper_pickaxe") != null, "a missing override falls back to the id's file")
 	d.erase("sprite")

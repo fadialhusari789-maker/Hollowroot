@@ -1,0 +1,150 @@
+{
+ "_doc": "Step 6c: Gemini catalog icons. 'sprite' = art/items/<name>.png (made by tools/import_gemini.py). Items not listed keep their ChatGPT/code-drawn icon. Worn armour overlays (worn_sprite) are unchanged.",
+ "items": [
+  {
+   "id": "copper_pickaxe",
+   "patch": true,
+   "sprite": "g_pickaxe_wood"
+  },
+  {
+   "id": "silver_pickaxe",
+   "patch": true,
+   "sprite": "g_pickaxe_stone"
+  },
+  {
+   "id": "iron_pickaxe",
+   "patch": true,
+   "sprite": "g_pickaxe_iron"
+  },
+  {
+   "id": "gold_pickaxe",
+   "patch": true,
+   "sprite": "g_pickaxe_gold"
+  },
+  {
+   "id": "mushroom_pickaxe",
+   "patch": true,
+   "sprite": "g_pickaxe_crystal"
+  },
+  {
+   "id": "wood_sword",
+   "patch": true,
+   "sprite": "g_sword_rusty"
+  },
+  {
+   "id": "copper_sword",
+   "patch": true,
+   "sprite": "g_sword_stone"
+  },
+  {
+   "id": "iron_sword",
+   "patch": true,
+   "sprite": "g_sword_steel"
+  },
+  {
+   "id": "gold_sword",
+   "patch": true,
+   "sprite": "g_sword_gold"
+  },
+  {
+   "id": "silver_sword",
+   "patch": true,
+   "sprite": "g_sword_coral"
+  },
+  {
+   "id": "wood_helmet",
+   "patch": true,
+   "sprite": "g_helm_leather"
+  },
+  {
+   "id": "iron_helmet",
+   "patch": true,
+   "sprite": "g_helm_knight"
+  },
+  {
+   "id": "bat_helmet",
+   "patch": true,
+   "sprite": "g_helm_hood"
+  },
+  {
+   "id": "wood_chestplate",
+   "patch": true,
+   "sprite": "g_chest_tunic"
+  },
+  {
+   "id": "iron_chestplate",
+   "patch": true,
+   "sprite": "g_chest_chain"
+  },
+  {
+   "id": "gold_chestplate",
+   "patch": true,
+   "sprite": "g_chest_scholar"
+  },
+  {
+   "id": "silver_chestplate",
+   "patch": true,
+   "sprite": "g_chest_coral"
+  },
+  {
+   "id": "wood_greaves",
+   "patch": true,
+   "sprite": "g_boots_leather"
+  },
+  {
+   "id": "iron_greaves",
+   "patch": true,
+   "sprite": "g_boots_steel"
+  },
+  {
+   "id": "wind_boots",
+   "patch": true,
+   "sprite": "g_boots_winged"
+  },
+  {
+   "id": "silver_greaves",
+   "patch": true,
+   "sprite": "g_boots_coral"
+  },
+  {
+   "id": "minor_potion",
+   "patch": true,
+   "sprite": "g_flask_pink"
+  },
+  {
+   "id": "health_potion",
+   "patch": true,
+   "sprite": "g_flask_red"
+  },
+  {
+   "id": "greater_potion",
+   "patch": true,
+   "sprite": "g_flask_purple"
+  },
+  {
+   "id": "super_potion",
+   "patch": true,
+   "sprite": "g_flask_blue"
+  },
+  {
+   "id": "glow_tonic",
+   "patch": true,
+   "sprite": "g_flask_green"
+  },
+  {
+   "id": "glow_lantern",
+   "patch": true,
+   "sprite": "g_lantern_rune"
+  },
+  {
+   "id": "lantern_charm",
+   "patch": true,
+   "sprite": "g_lantern_iron"
+  },
+  {
+   "id": "torch",
+   "patch": true,
+   "sprite": "g_torch"
+  }
+ ]
+}
