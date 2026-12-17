@@ -15,6 +15,7 @@ var facing := 1
 var on_ground := false
 var owner_pid := 0
 var party_uid := 0  # link to the owner's party record when summoned
+var variant := ""  # "" = normal form, otherwise a rare variant id (data/creatures.json)
 
 # AI
 var mode := "idle"  # idle, wander, chase, windup, recover, capturing
@@ -43,8 +44,25 @@ var burn_acc := 0.0
 var burn_src := 0
 var spawned_at := 0
 
+# Abilities (step 3). All timers/jobs live here so the state is plain data.
+var cd: Dictionary = {}  # slot -> seconds left
+var abil: Dictionary = {}  # shield_t, flare_t, ping_t, job {...}, ores [...]
+var rider_pid := 0  # player currently riding this creature (mounts only)
+var act := ""  # short ability pose for the view (breath, dig, puff, charge...)
+var act_t := 0.0
+var quirk := ""  # idle quirk / reaction currently playing (view poses it)
+var quirk_t := 0.0
+var quirk_dur := 1.0
+var quirk_next := -1.0
+var quirk_freeze := false
+var dizzy := 0.0
+
 # Capture in progress: {pid, success, shakes, shake_i, t, shake_time, chance}
 var cap: Dictionary = {}
+
+
+func def() -> Dictionary:
+	return Registry.creature_def_v(kind, variant)
 
 
 func center() -> Vector2:
@@ -60,4 +78,4 @@ func team() -> String:
 
 
 func to_snapshot() -> Dictionary:
-	return {"id": id, "kind": kind, "pos": pos, "hp": hp, "hp_max": hp_max, "owner": owner_pid, "facing": facing, "mode": mode}
+	return {"id": id, "kind": kind, "pos": pos, "hp": hp, "hp_max": hp_max, "owner": owner_pid, "facing": facing, "mode": mode, "variant": variant, "rider": rider_pid}

@@ -159,3 +159,9 @@ func generate_chunk(cx: int, cy: int) -> PackedInt32Array:
 				continue
 			out[ly * CS + lx] = _tile_at(x, y, sh)
 	return out
+
+
+## Biome hook for monster spawning (and later visuals). "" = ordinary terrain.
+## Step 4 adds the Glow Mushroom Cavern here; monsters already list "mushroom" as a habitat.
+func biome_at(_x: int, _y: int) -> String:
+	return ""

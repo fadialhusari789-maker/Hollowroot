@@ -56,5 +56,6 @@
   "tracker": {
     "title": "The Ancient Guardian",
     "text": "Defeat the Grove Guardian"
-  }
+  },
+  "debug_commands": true
 }

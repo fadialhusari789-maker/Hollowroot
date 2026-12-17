@@ -50,6 +50,7 @@ var sim: Simulation
 var region := Rect2i()
 var _dirty := true
 var _last_sky := -1.0
+var _last_dyn := 0  # signature of the monster light sources (tile + level)
 var _cooldown := 0.0
 var last_compute_ms := 0.0
 var enabled := true
@@ -106,11 +107,22 @@ func update_view(view: Rect2, delta: float) -> void:
 	_cooldown -= delta
 	var need := _need(view)
 	var sky := sky_level()
-	if sky != _last_sky or not region.encloses(need):
+	var dyn := _dyn_signature()
+	if sky != _last_sky or not region.encloses(need) or dyn != _last_dyn:
 		_dirty = true
 	if not _dirty or _cooldown > 0.0:
 		return
 	_recompute(need, sky)
+
+
+func _dyn_signature() -> int:
+	var h := 17
+	var area := region.grow(MARGIN)
+	for e in sim.dynamic_lights():
+		if not area.has_point(Vector2i(e.x, e.y)):
+			continue
+		h = (h * 31 + e.x * 7919 + e.y * 104729 + e.z) & 0x7fffffff
+	return h
 
 
 func force_update(view: Rect2) -> void:
@@ -134,7 +146,7 @@ func _float_texture(data: PackedFloat32Array, w: int, h: int, tex: ImageTexture)
 func _recompute(need: Rect2i, sky: float) -> void:
 	var t0 := Time.get_ticks_usec()
 	var r := need.grow(MARGIN)
-	var res := Lighting.compute_all(sim.world, r.position.x, r.position.y, r.size.x, r.size.y, sky)
+	var res := Lighting.compute_all(sim.world, r.position.x, r.position.y, r.size.x, r.size.y, sky, sim.dynamic_lights())
 	texture = _float_texture(res[0], r.size.x, r.size.y, texture as ImageTexture)
 	glow.texture = _float_texture(res[1], r.size.x, r.size.y, glow.texture as ImageTexture)
 	var wimg := Image.create_from_data(r.size.x, r.size.y, false, Image.FORMAT_R8, res[2])
@@ -150,6 +162,7 @@ func _recompute(need: Rect2i, sky: float) -> void:
 	region = r
 	position = Vector2(r.position.x * T, r.position.y * T)
 	_last_sky = sky
+	_last_dyn = _dyn_signature()
 	_dirty = false
 	_cooldown = 0.04
 	last_compute_ms = float(Time.get_ticks_usec() - t0) / 1000.0

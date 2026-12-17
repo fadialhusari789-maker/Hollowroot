@@ -36,6 +36,9 @@ signal player_respawned(pid: int)
 signal healed(pid: int, target: String, amount: int, pos: Vector2)
 signal melee_swing(pid: int)
 signal notice(pid: int, text: String, kind: String)
+# Monster abilities and personality (step 3).
+signal ability_event(ev: Dictionary)  # {t: "breath"|"dig_step"|"mount"|"launch"|"bounce"|..., cid, pid, ...}
+signal creature_quirk(id: int, quirk: String, text: String)
 
 const T := Registry.TILE_SIZE
 const DT := 1.0 / 60.0
@@ -126,6 +129,7 @@ func submit_input(pid: int, inp: Dictionary) -> void:
 		"primary": bool(inp.get("primary", false)),
 		"secondary": bool(inp.get("secondary", false)),
 		"aim": aim,
+		"down": bool(inp.get("down", false)),
 	}
 
 
@@ -148,6 +152,12 @@ func submit_command(pid: int, cmd: Dictionary) -> bool:
 			return combat.toggle_summon(p, int(cmd.get("uid", p.active_uid)))
 		"cycle_monster":
 			return combat.cycle_monster(p)
+		"ability":
+			return combat.abilities.use(pid, String(cmd.get("slot", "primary")))
+		"mount_toggle":
+			return combat.abilities.toggle_mount(pid)
+		"debug_spawn", "debug_give", "debug_give_all", "debug_heal":
+			return combat.debug_command(p, cmd)
 		"move_slot":
 			p.inventory.move(int(cmd.get("from", -1)), int(cmd.get("to", -1)))
 			inventory_changed.emit(pid)
@@ -178,6 +188,7 @@ func tick(dt: float = DT) -> void:
 		_update_movement(p, dt)
 		_update_tools(p, dt)
 	combat.tick(dt)
+	combat.abilities.attach_riders()
 	_update_drops(dt)
 	_stream_chunks()
 
@@ -217,7 +228,31 @@ func _update_movement(p: PlayerState, dt: float) -> void:
 	if knocked:
 		mv = 0.0
 		want_jump = false
+	# Riding: the mount moves, Abilities.attach_riders() puts the player on it.
+	if p.mount_cid != 0:
+		p.jump_was_held = want_jump
+		return
+	# Root Crawler "Wall Cling": attached to a wall / ceiling the player steers directly.
+	var climbing := false
+	if combat.abilities.climb_active(p) and not knocked:
+		var cl: Dictionary = combat.abilities.climb_step(p, mv, want_jump, bool(inp.get("down", false)))
+		climbing = cl["active"]
+		if climbing:
+			p.vel = cl["vel"]
+			p.jumping = false
+			p.jump_hold = 0.0
+			p.coyote = 0.0
+			p.jump_buffer = 0.0
+			p.jump_was_held = want_jump
+	elif p.cling != "":
+		p.cling = ""
+	if not climbing:
+		_free_movement(p, dt, mv, want_jump, knocked)
+	_collide_player(p, dt)
 
+
+func _free_movement(p: PlayerState, dt: float, mv: float, want_jump: bool, knocked: bool) -> void:
+	var c := _pcfg
 	if p.on_ground:
 		p.coyote = float(c["coyote_time"])
 	else:
@@ -266,6 +301,9 @@ func _update_movement(p: PlayerState, dt: float) -> void:
 	if not holding:
 		p.vel.y = minf(p.vel.y + g * dt, float(c["terminal_velocity"]))
 
+
+func _collide_player(p: PlayerState, dt: float) -> void:
+	var c := _pcfg
 	var rx := TilePhysics.move_x(world, p.pos, p.size, p.vel.x * dt, float(c["step_height"]) if p.on_ground else 0.0, p.on_ground)
 	p.pos = rx["pos"]
 	if rx["blocked"]:
@@ -374,6 +412,11 @@ func _try_mine(p: PlayerState, tile: Vector2i, tool: Dictionary, dt: float) -> b
 		_cancel_mining(p)
 		p.swing_time = 0.12
 	return true
+
+
+## Breaks a tile (with drops) exactly like mining does; used by monster abilities.
+func break_tile(x: int, y: int, drop: bool = true) -> void:
+	_break_tile(x, y, drop)
 
 
 func _break_tile(x: int, y: int, drop: bool) -> void:
@@ -512,3 +555,8 @@ func _update_drops(dt: float) -> void:
 	for id in remove:
 		drops.erase(id)
 		drop_removed.emit(id)
+
+
+## Extra light emitters that are not tiles (Glow Moth ...): Array of Vector3i(x, y, level).
+func dynamic_lights() -> Array:
+	return combat.abilities.light_sources()

@@ -10,6 +10,7 @@ var sim: Simulation
 var creatures: Dictionary = {}  # id -> CreatureState
 var projectiles: Dictionary = {}  # id -> Dictionary
 var ai: CreatureAI
+var abilities: Abilities
 ## Tests: force the capture roll (0 = always succeeds, 0.99 = (almost) always fails).
 var capture_roll_override := -1.0
 var _next_creature_id := 1
@@ -28,6 +29,7 @@ func _init(p_sim: Simulation) -> void:
 	_pc = Registry.player
 	_cc = Registry.combat
 	ai = CreatureAI.new(self)
+	abilities = Abilities.new(self)
 
 
 # ------------------------------------------------------------ player setup
@@ -224,7 +226,7 @@ func try_heal(p: PlayerState, item: Dictionary) -> bool:
 	if rec.is_empty():
 		sim.notice.emit(p.id, "No monster selected to heal", "warn")
 		return false
-	var nm: String = Registry.creature_def(rec["kind"]).get("name", rec["kind"])
+	var nm: String = Registry.creature_def_v(rec["kind"], rec.get("variant", "")).get("name", rec["kind"])
 	if int(rec["hp"]) >= int(rec["hp_max"]):
 		sim.notice.emit(p.id, "%s is already healthy" % nm, "warn")
 		return false
@@ -260,11 +262,26 @@ func _party_has(p: PlayerState, kind: String) -> bool:
 	return false
 
 
+## Adds a monster to the player's party (+ its hotbar/inventory token). Returns the uid.
+func add_to_party(p: PlayerState, kind: String, hp: int, hp_max: int, variant: String = "") -> int:
+	var uid := _next_uid
+	_next_uid += 1
+	p.party.append({"uid": uid, "kind": kind, "hp": hp, "hp_max": hp_max, "variant": variant})
+	p.active_uid = uid
+	p.inventory.add_stack({"id": "monster_token", "n": 1, "mon": uid})
+	sim.inventory_changed.emit(p.id)
+	sim.party_changed.emit(p.id)
+	return uid
+
+
 func restore_party(p: PlayerState, arr: Array, active: int) -> void:
 	p.party = []
 	for r in arr:
 		if Registry.creatures.has(r.get("kind", "")):
-			p.party.append({"uid": int(r["uid"]), "kind": r["kind"], "hp": int(r["hp"]), "hp_max": int(r["hp_max"])})
+			var v := String(r.get("variant", ""))
+			if v != "" and Registry.variant_def(r["kind"], v).is_empty():
+				v = ""
+			p.party.append({"uid": int(r["uid"]), "kind": r["kind"], "hp": int(r["hp"]), "hp_max": int(r["hp_max"]), "variant": v})
 			_next_uid = maxi(_next_uid, int(r["uid"]) + 1)
 	p.active_uid = active if not party_record(p, active).is_empty() else (int(p.party[0]["uid"]) if p.party.size() > 0 else 0)
 	sim.party_changed.emit(p.id)
@@ -303,19 +320,20 @@ func toggle_summon(p: PlayerState, uid: int) -> bool:
 	if out != null and out.party_uid == uid:
 		recall(p)
 		return true
-	var nm: String = Registry.creature_def(rec["kind"]).get("name", rec["kind"])
+	var nm: String = Registry.creature_def_v(rec["kind"], rec.get("variant", "")).get("name", rec["kind"])
 	if int(rec["hp"]) <= 0:
 		sim.notice.emit(p.id, "%s has fainted. Heal it with a Sap Salve" % nm, "warn")
 		return false
 	if out != null:
 		recall(p)
-	var def := Registry.creature_def(rec["kind"])
+	var def := Registry.creature_def_v(rec["kind"], rec.get("variant", ""))
 	var sz: Array = def["size"]
 	var pos := _free_spot_near(Vector2(p.center().x - p.facing * 26.0 - sz[0] * 0.5, p.pos.y + p.size.y - sz[1] - 1.0), Vector2(sz[0], sz[1]))
-	var c := spawn_creature(rec["kind"], pos, p.id, int(rec["hp"]))
+	var c := spawn_creature(rec["kind"], pos, p.id, int(rec["hp"]), String(rec.get("variant", "")))
 	c.hp_max = int(rec["hp_max"])
 	c.party_uid = uid
 	p.summoned_id = c.id
+	say(c, "summon")
 	sim.party_changed.emit(p.id)
 	return true
 
@@ -343,6 +361,11 @@ func _free_spot_near(pos: Vector2, size: Vector2) -> Vector2:
 func hurt_player(p: PlayerState, dmg: int, from: Vector2, kb: float, src_cid: int = 0) -> bool:
 	if p.dead or p.iframes > 0.0 or dmg <= 0:
 		return false
+	var blocked: float = abilities.shield_block(p)
+	if blocked > 0.0:
+		dmg = maxi(1, ceili(float(dmg) * (1.0 - blocked)))
+		kb *= (1.0 - blocked) * 0.4
+		sim.ability_event.emit({"t": "shield_block", "pid": p.id, "pos": p.center(), "amount": dmg})
 	p.hp = maxi(0, p.hp - dmg)
 	p.hp_acc = 0.0
 	p.iframes = float(_pc.get("iframes", 0.9))
@@ -369,6 +392,8 @@ func _kill_player(p: PlayerState) -> void:
 	p.mine_progress = 0.0
 	p.mine_target = Vector2i(-1, -1)
 	p.swing_time = 0.0
+	abilities.dismount(p.id, "dead")
+	abilities.clear_climb(p)
 	if p.summoned_id != 0:
 		recall(p)
 	sim.player_died.emit(p.id)
@@ -388,10 +413,15 @@ func respawn_player(p: PlayerState) -> void:
 
 # --------------------------------------------------------------- creatures
 
-func spawn_creature(kind: String, pos: Vector2, owner: int = 0, hp: int = -1) -> CreatureState:
-	var def := Registry.creature_def(kind)
-	assert(not def.is_empty(), "unknown creature " + kind)
+## `variant`: "?" = wild creatures roll for a rare variant, owned ones are normal;
+## "" = normal form; otherwise that variant id.
+func spawn_creature(kind: String, pos: Vector2, owner: int = 0, hp: int = -1, variant: String = "?") -> CreatureState:
+	assert(not Registry.creature_def(kind).is_empty(), "unknown creature " + kind)
+	if variant == "?":
+		variant = roll_variant(kind) if owner == 0 else ""
+	var def := Registry.creature_def_v(kind, variant)
 	var c := CreatureState.new()
+	c.variant = variant
 	c.id = _next_creature_id
 	_next_creature_id += 1
 	c.kind = kind
@@ -406,20 +436,43 @@ func spawn_creature(kind: String, pos: Vector2, owner: int = 0, hp: int = -1) ->
 	c.hop_t = sim.rng.randf_range(0.3, 1.2)
 	c.mode_t = sim.rng.randf_range(0.5, 2.0)
 	c.spawned_at = sim.tick_count
+	c.quirk_next = sim.rng.randf_range(2.0, 7.0)
 	creatures[c.id] = c
 	sim.creature_spawned.emit(c.id)
 	return c
+
+
+func roll_variant(kind: String) -> String:
+	for v in Registry.creature_def(kind).get("variants", []):
+		if sim.rng.randf() < float(v.get("chance", 0.05)):
+			return String(v["id"])
+	return ""
+
+
+## Short spoken reaction / pose ("hurt", "summon", "ability", "capture_fail").
+func say(c: CreatureState, key: String) -> void:
+	var text := String(c.def().get("reactions", {}).get(key, ""))
+	if text == "" or (c.quirk.begins_with("react_") and c.quirk_t > 0.3):
+		return
+	c.quirk = "react_" + key
+	c.quirk_dur = 0.7
+	c.quirk_t = 0.7
+	c.quirk_freeze = false
+	sim.creature_quirk.emit(c.id, c.quirk, text)
 
 
 func remove_creature(id: int, reason: String) -> void:
 	var c: CreatureState = creatures.get(id)
 	if c == null:
 		return
+	if c.rider_pid != 0:
+		abilities.dismount(c.rider_pid, "gone")
 	creatures.erase(id)
 	if c.owner_pid != 0:
 		var p: PlayerState = sim.players.get(c.owner_pid)
 		if p != null and p.summoned_id == id:
 			p.summoned_id = 0
+			abilities.clear_climb(p)
 	sim.creature_removed.emit(id, reason)
 
 
@@ -428,7 +481,7 @@ func hurt_creature(c: CreatureState, base: float, element: String, src_pid: int,
 		return 0
 	if c.owner_pid != 0 and c.iframes > 0.0:
 		return 0
-	var def := Registry.creature_def(c.kind)
+	var def := c.def()
 	var mult := Combat.element_mult(def, element)
 	var dmg := Combat.damage(base, float(def.get("defense", 0)), mult)
 	if dmg <= 0:
@@ -448,6 +501,8 @@ func hurt_creature(c: CreatureState, base: float, element: String, src_pid: int,
 		c.burn_dps = float(burn["dps"])
 		c.burn_src = src_pid
 	_apply_creature_damage(c, dmg, element, src_pid, mult)
+	if c.hp > 0:
+		say(c, "hurt")
 	return dmg
 
 
@@ -477,7 +532,7 @@ func burn_tick(c: CreatureState, dt: float) -> void:
 
 
 func _kill_creature(c: CreatureState, src_pid: int) -> void:
-	var def := Registry.creature_def(c.kind)
+	var def := c.def()
 	sim.creature_died.emit(c.id, c.kind, c.center())
 	if c.owner_pid == 0:
 		for d in def.get("drops", []):
@@ -504,7 +559,7 @@ func _kill_creature(c: CreatureState, src_pid: int) -> void:
 
 func _resolve_charm_hit(pr: Dictionary, c: CreatureState) -> void:
 	var p: PlayerState = sim.players.get(pr["owner_pid"])
-	var def := Registry.creature_def(c.kind)
+	var def := c.def()
 	var cap: Dictionary = def.get("capture", {})
 	var reason := ""
 	if p == null or p.dead:
@@ -556,19 +611,13 @@ func update_capture(c: CreatureState, dt: float) -> void:
 func _finish_capture(c: CreatureState) -> void:
 	var cp: Dictionary = c.cap
 	var p: PlayerState = sim.players.get(cp["pid"])
-	var def := Registry.creature_def(c.kind)
+	var def := c.def()
 	if cp["success"] and p != null:
-		var uid := _next_uid
-		_next_uid += 1
-		p.party.append({"uid": uid, "kind": c.kind, "hp": c.hp, "hp_max": c.hp_max})
+		var uid := add_to_party(p, c.kind, c.hp, c.hp_max, c.variant)
 		p.stats["captures"] += 1
-		p.active_uid = uid
-		p.inventory.add_stack({"id": "monster_token", "n": 1, "mon": uid})
 		sim.capture_resolved.emit(c.id, p.id, true, uid)
-		sim.notice.emit(p.id, "Captured %s!" % def["name"], "good")
+		sim.notice.emit(p.id, "Captured %s!%s" % [def["name"], " (rare variant!)" if c.variant != "" else ""], "good")
 		remove_creature(c.id, "captured")
-		sim.inventory_changed.emit(p.id)
-		sim.party_changed.emit(p.id)
 	else:
 		c.mode = "idle"
 		c.cap = {}
@@ -578,6 +627,7 @@ func _finish_capture(c: CreatureState) -> void:
 			c.aggro_pid = p.id
 			c.aggro_t = 8.0
 			sim.notice.emit(p.id, "%s broke free!" % def["name"], "bad")
+		say(c, "capture_fail")
 		sim.capture_resolved.emit(c.id, int(cp.get("pid", 0)), false, 0)
 
 
@@ -736,10 +786,27 @@ func _cave_spot(def: Dictionary, p: PlayerState):
 	return null
 
 
+## "surface", "cave" or "mushroom" (Glow Mushroom Cavern: the world generator reports it
+## through `biome_at`; step 4 adds the real cavern, until then nothing returns it).
 func zone_of(p: PlayerState) -> String:
 	var tx := clampi(int(p.center().x / T), 0, sim.world.width - 1)
 	var depth := int(p.center().y / T) - sim.world.generator.surface_height(tx)
-	return "cave" if depth > int(_cc["spawning"]["underground_depth"]) else "surface"
+	if depth <= int(_cc["spawning"]["underground_depth"]):
+		return "surface"
+	if sim.world.generator.biome_at(tx, int(p.center().y / T)) == "mushroom":
+		return "mushroom"
+	return "cave"
+
+
+static func habitat_weight(sp: Dictionary, zone: String) -> float:
+	var habs: Array = sp.get("habitats", [sp.get("habitat", "")])
+	var key := zone
+	if not habs.has(zone):
+		if zone == "mushroom" and habs.has("cave"):
+			key = "cave"
+		else:
+			return 0.0
+	return float(sp.get("weight", 1.0)) * float(sp.get("weights", {}).get(key, 1.0))
 
 
 func _update_spawns(dt: float) -> void:
@@ -803,14 +870,17 @@ func _pick_spawn_kind(p: PlayerState, zone: String, day: bool) -> String:
 	var total := 0.0
 	for kind in Registry.creatures:
 		var sp: Dictionary = Registry.creatures[kind].get("spawn", {})
-		if sp.is_empty() or sp.get("habitat", "") != zone:
+		if sp.is_empty():
 			continue
-		if not sp.get("day" if day else "night", true):
+		var w := habitat_weight(sp, zone)
+		if w <= 0.0:
+			continue
+		if zone == "surface" and not sp.get("day" if day else "night", true):
 			continue
 		if _count_near(p, kind, float(_cc["spawning"]["near_radius"])) >= int(sp.get("max_near", 2)):
 			continue
-		opts.append([kind, float(sp.get("weight", 1.0))])
-		total += float(sp.get("weight", 1.0))
+		opts.append([kind, w])
+		total += w
 	if opts.is_empty():
 		return ""
 	var r := sim.rng.randf() * total
@@ -835,3 +905,57 @@ func _ensure_starters(p: PlayerState) -> void:
 		var pos = _surface_spot(def, tx)
 		if pos != null:
 			spawn_creature(kind, pos)
+
+
+# ------------------------------------------------------------ debug / testing
+
+## Testing helpers (data/game.json "debug_commands"): spawn any monster, give any
+## monster instantly, heal everything. They are ordinary commands, so a host could
+## also allow them for a co-op test session.
+func debug_command(p: PlayerState, cmd: Dictionary) -> bool:
+	if not bool(Registry.game.get("debug_commands", false)):
+		return false
+	var kind := String(cmd.get("kind", ""))
+	var variant := String(cmd.get("variant", ""))
+	match cmd["t"]:
+		"debug_spawn":
+			if not Registry.creatures.has(kind):
+				return false
+			var def := Registry.creature_def_v(kind, variant)
+			var sz := Vector2(def["size"][0], def["size"][1])
+			var pos := _free_spot_near(Vector2(p.center().x + p.facing * 110.0 - sz.x * 0.5, p.pos.y + p.size.y - sz.y - 1.0), sz)
+			if def["move"]["type"] == "fly":
+				pos.y -= 50.0
+			var c := spawn_creature(kind, pos, 0, -1, variant)
+			sim.notice.emit(p.id, "Spawned %s" % def["name"], "info")
+			return c != null
+		"debug_give":
+			if not Registry.creatures.has(kind) or p.party.size() >= int(_cc["party"]["max_size"]):
+				sim.notice.emit(p.id, "Party is full", "warn")
+				return false
+			var d2 := Registry.creature_def_v(kind, variant)
+			add_to_party(p, kind, int(d2["hp"]), int(d2["hp"]), variant)
+			sim.notice.emit(p.id, "Added %s to your party" % d2["name"], "good")
+			return true
+		"debug_give_all":
+			var n := 0
+			for k in Registry.creatures:
+				if not Registry.creatures[k].has("abilities") or _party_has(p, k) or p.party.size() >= int(_cc["party"]["max_size"]):
+					continue
+				var d3: Dictionary = Registry.creatures[k]
+				add_to_party(p, k, int(d3["hp"]), int(d3["hp"]))
+				n += 1
+			sim.notice.emit(p.id, "Added %d monsters to your party (Q summon, R next)" % n, "good")
+			return n > 0
+		"debug_heal":
+			p.hp = p.hp_max
+			p.mp = float(p.mp_max)
+			for r in p.party:
+				r["hp"] = r["hp_max"]
+			var out: CreatureState = creatures.get(p.summoned_id)
+			if out != null:
+				out.hp = out.hp_max
+			sim.party_changed.emit(p.id)
+			sim.notice.emit(p.id, "Fully healed", "good")
+			return true
+	return false

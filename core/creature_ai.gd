@@ -21,7 +21,7 @@ func update(c: CreatureState, dt: float) -> void:
 	# Do not simulate (or generate chunks) where nothing is loaded.
 	if not sim.world.has_chunk(tx >> WorldData.CHUNK_SHIFT, ty >> WorldData.CHUNK_SHIFT):
 		return
-	var def := Registry.creature_def(c.kind)
+	var def := c.def()
 	c.phase += dt
 	c.flash = maxf(0.0, c.flash - dt)
 	c.iframes = maxf(0.0, c.iframes - dt)
@@ -34,8 +34,15 @@ func update(c: CreatureState, dt: float) -> void:
 	if not sys.creatures.has(c.id):
 		return
 	c.desired = Vector2.ZERO
+	var job: int = sys.abilities.tick_creature(c, dt)
 	if c.mode == "capturing":
 		sys.update_capture(c, dt)
+		if not sys.creatures.has(c.id):
+			return
+	elif job > 0:
+		pass  # an ability (dig, charge) is driving this creature
+	elif c.rider_pid != 0:
+		sys.abilities.drive_mount(c, dt)
 		if not sys.creatures.has(c.id):
 			return
 	elif c.stun <= 0.0:
@@ -45,6 +52,9 @@ func update(c: CreatureState, dt: float) -> void:
 			_wild_brain(c, def, dt)
 		if not sys.creatures.has(c.id):
 			return
+		_quirks(c, def, dt)
+	if job == 2:
+		return
 	_physics(c, def, dt)
 
 
@@ -103,7 +113,7 @@ func _find_ally_target(c: CreatureState, owner: PlayerState, def: Dictionary, ac
 		var o: CreatureState = sys.creatures[id]
 		if o.owner_pid != 0 or o.mode == "capturing":
 			continue
-		var odef := Registry.creature_def(o.kind)
+		var odef := o.def()
 		if not odef.get("hostile", false) and o.aggro_pid == 0:
 			continue
 		# Hold back on weakened monsters that can still be captured, unless they are
@@ -121,17 +131,104 @@ func _find_ally_target(c: CreatureState, owner: PlayerState, def: Dictionary, ac
 # ------------------------------------------------------------------- brains
 
 func _wild_brain(c: CreatureState, def: Dictionary, dt: float) -> void:
+	var ai: Dictionary = def.get("ai", {})
+	if ai.get("escape", "") == "burrow" and c.aggro_pid != 0 and _burrow_escape(c, def):
+		return
 	var tgt := _find_wild_target(c, def)
 	if tgt.is_empty():
 		c.target_kind = ""
-		if c.mode in ["chase", "windup", "recover"]:
+		if c.mode in ["chase", "windup", "recover", "dash"]:
 			c.mode = "idle"
 			c.mode_t = 0.5
+			c.abil.erase("accel")
+		if ai.get("style", "") == "skittish" and _flee(c, def):
+			return
 		_wander(c, def, dt)
 		return
 	c.target_kind = tgt["kind"]
 	c.target_id = tgt["id"]
 	_engage(c, def, dt, tgt)
+
+
+## Skittish monsters (elk, moth, bat, mole) run from nearby players until hit.
+func _flee(c: CreatureState, def: Dictionary) -> bool:
+	var fd := float(def.get("ai", {}).get("flee_dist", 5)) * T
+	var best_d := INF
+	var from := Vector2.ZERO
+	for pid in sys.sim.players:
+		var p: PlayerState = sys.sim.players[pid]
+		if p.dead:
+			continue
+		var d := c.center().distance_to(p.center())
+		if d < fd and d < best_d:
+			best_d = d
+			from = p.center()
+	if best_d == INF:
+		if c.mode == "flee":
+			c.mode = "idle"
+			c.mode_t = 0.6
+		return false
+	c.mode = "flee"
+	var away := c.center() - from
+	var m: Dictionary = def["move"]
+	var sp := float(m.get("chase_speed", m.get("speed", 60)))
+	var dx := 1.0 if away.x >= 0.0 else -1.0
+	if m["type"] == "fly":
+		c.desired = Vector2(dx * sp, clampf(away.y, -1.0, 1.0) * sp * 0.4 + sin(c.phase * 6.0) * 30.0)
+	else:
+		c.desired.x = dx * sp
+		if c.blocked_x and c.on_ground:
+			c.want_jump = true
+		c.blocked_x = false
+	c.facing = int(dx)
+	return true
+
+
+## Wild Burrow Mole: when hit it digs diagonally down and away (same code as the ability).
+func _burrow_escape(c: CreatureState, def: Dictionary) -> bool:
+	if not c.on_ground or float(c.cd.get("escape", 0.0)) > 0.0:
+		return false
+	var ab: Dictionary = def.get("abilities", {}).get("primary", {})
+	if ab.get("type", "") != "dig":
+		return false
+	var away := 1
+	var tp: PlayerState = sys.sim.players.get(c.aggro_pid)
+	if tp != null:
+		away = 1 if c.center().x >= tp.center().x else -1
+	var cfg := ab.duplicate()
+	cfg["length"] = int(def["ai"].get("escape_length", 6))
+	cfg["tunnel_h"] = 2
+	var origin := Vector2i(floori(c.center().x / T), floori((c.pos.y + c.size.y - 1.0) / T))
+	sys.abilities.start_dig(c, origin, Vector2i(away, 1), cfg, 0)
+	c.cd["escape"] = 8.0
+	c.aggro_pid = 0
+	sys.say(c, "ability")
+	return true
+
+
+func _quirks(c: CreatureState, def: Dictionary, dt: float) -> void:
+	if c.quirk_t > 0.0:
+		c.quirk_t -= dt
+		if c.quirk_t <= 0.0:
+			c.quirk = ""
+			c.quirk_freeze = false
+		elif c.quirk_freeze and c.mode in ["idle", "wander"]:
+			c.desired = Vector2.ZERO
+		return
+	var qs: Array = def.get("quirks", [])
+	if qs.is_empty() or not (c.mode in ["idle", "wander"]) or c.target_kind != "":
+		return
+	c.quirk_next -= dt
+	if c.quirk_next > 0.0:
+		return
+	var q: Dictionary = qs[sys.sim.rng.randi() % qs.size()]
+	var ev: Array = q.get("every", [6.0, 12.0])
+	c.quirk_next = sys.sim.rng.randf_range(ev[0], ev[1])
+	c.quirk = q["id"]
+	c.quirk_dur = float(q.get("dur", 1.0))
+	c.quirk_t = c.quirk_dur
+	c.quirk_freeze = bool(q.get("freeze", true))
+	sys.sim.creature_quirk.emit(c.id, c.quirk, String(q.get("bubble", "")))
 
 
 func _ally_brain(c: CreatureState, def: Dictionary, dt: float) -> void:
@@ -190,7 +287,8 @@ func _wander(c: CreatureState, def: Dictionary, dt: float) -> void:
 			c.wander_dir = 1 if sys.sim.rng.randf() < 0.5 else -1
 	var m: Dictionary = def["move"]
 	if c.blocked_x:
-		c.wander_dir = -c.wander_dir
+		if not ai.get("climb_walls", false):
+			c.wander_dir = -c.wander_dir
 		c.blocked_x = false
 	if c.mode == "wander":
 		c.facing = c.wander_dir
@@ -244,6 +342,8 @@ func _engage(c: CreatureState, def: Dictionary, dt: float, tgt: Dictionary) -> v
 						c.mode = "recover"
 						c.mode_t = 0.5
 						c.retreat = (-d).normalized() + Vector2(0, -0.6)
+		"charge":
+			_charge_attack(c, def, atk, dt, tgt)
 		"breath":
 			var rng := float(atk.get("range", 5.0)) * T
 			if c.mode == "windup":
@@ -267,6 +367,48 @@ func _engage(c: CreatureState, def: Dictionary, dt: float, tgt: Dictionary) -> v
 					_move_toward(c, def, tpos, true)
 				else:
 					c.facing = 1 if d.x >= 0.0 else -1
+
+
+## Shell Boar style: paw the ground (windup), dash in a straight line, get dizzy.
+func _charge_attack(c: CreatureState, def: Dictionary, atk: Dictionary, dt: float, tgt: Dictionary) -> void:
+	var d: Vector2 = tgt["pos"] - c.center()
+	match c.mode:
+		"windup":
+			c.facing = 1 if d.x >= 0.0 else -1
+			c.mode_t -= dt
+			if c.mode_t <= 0.0:
+				c.mode = "dash"
+				c.mode_t = float(atk.get("duration", 0.9))
+				c.abil.erase("hit")
+				sys.sim.creature_attacked.emit(c.id, "charge")
+		"dash":
+			c.mode_t -= dt
+			c.desired.x = float(c.facing) * float(atk.get("speed", 250))
+			c.abil["accel"] = 3000.0
+			var done := c.mode_t <= 0.0 or c.blocked_x
+			if not c.abil.has("hit") and c.rect().grow(3.0).intersects(tgt["rect"]):
+				c.abil["hit"] = true
+				_hit_target(c, atk, tgt)
+				done = true
+			if done:
+				c.mode = "recover"
+				c.abil.erase("accel")
+				c.atk_cd = float(atk.get("cooldown", 3.5))
+				c.stun = float(atk.get("recover", 1.2))  # dizzy
+				c.quirk = "dizzy"
+				c.quirk_t = c.stun
+				c.quirk_dur = c.stun
+				c.blocked_x = false
+		"recover":
+			c.mode = "chase"
+		_:
+			c.mode = "chase"
+			if absf(d.x) <= float(atk.get("range", 9)) * T and absf(d.y) < 3.0 * T and c.atk_cd <= 0.0:
+				c.mode = "windup"
+				c.mode_t = float(atk.get("windup", 0.8))
+				c.facing = 1 if d.x >= 0.0 else -1
+			else:
+				_move_toward(c, def, tgt["pos"], true)
 
 
 func _hit_target(c: CreatureState, atk: Dictionary, tgt: Dictionary) -> void:
@@ -330,12 +472,19 @@ func _physics(c: CreatureState, def: Dictionary, dt: float) -> void:
 					c.vel = Vector2(signf(c.desired.x) * float(m["hop_speed"]), -float(m["hop_height"]))
 					c.on_ground = false
 		else:
-			c.vel.x = move_toward(c.vel.x, c.desired.x, float(m.get("accel", 500)) * dt)
+			c.vel.x = move_toward(c.vel.x, c.desired.x, float(c.abil.get("accel", m.get("accel", 500))) * dt)
 			if c.want_jump and c.on_ground:
 				c.vel.y = -float(m.get("jump_speed", 250))
 				c.on_ground = false
 		c.want_jump = false
-		c.vel.y = minf(c.vel.y + float(m.get("gravity", 1100)) * dt, 560.0)
+		var wall_climb := false
+		var aid: Dictionary = def.get("ai", {})
+		if aid.get("climb_walls", false) and c.desired.x != 0.0 and c.stun <= 0.0 and not capturing \
+				and TilePhysics.hits_solid(world, c.pos + Vector2(signf(c.desired.x), 0), c.size):
+			wall_climb = true
+			c.vel.y = -float(aid.get("climb_speed", 55))
+		if not wall_climb:
+			c.vel.y = minf(c.vel.y + float(m.get("gravity", 1100)) * dt, 560.0)
 		var rx2 := TilePhysics.move_x(world, c.pos, c.size, c.vel.x * dt, step if c.on_ground else 0.0, c.on_ground)
 		c.pos = rx2["pos"]
 		if rx2["blocked"]:

@@ -13,7 +13,7 @@ var facing := 1
 var step_offset := 0.0  # cosmetic smoothing after auto step-up (px, view only)
 
 # Input (latest state submitted by the owning client).
-var input := {"move": 0.0, "jump": false, "primary": false, "secondary": false, "aim": Vector2.ZERO}
+var input := {"move": 0.0, "jump": false, "primary": false, "secondary": false, "aim": Vector2.ZERO, "down": false}
 
 # Movement bookkeeping.
 var coyote := 0.0
@@ -55,6 +55,11 @@ var swing_hits: Array = []  # creature ids already hit by the current swing
 var party: Array = []  # [{uid, kind, hp, hp_max}] owned monsters
 var active_uid := 0  # monster the HUD/heal/summon hotkey refers to
 var summoned_id := 0  # creature entity id of the summoned monster, 0 = none
+# Monster abilities (step 3).
+var mount_cid := 0  # creature id of the mount being ridden, 0 = none
+var climb_on := false  # Root Crawler "Wall Cling" toggled on
+var cling := ""  # "", "wall" or "ceil" while actually attached
+var ability_msg_cd := 0.0
 var stats := {"kills": 0, "captures": 0, "deaths": 0}
 
 

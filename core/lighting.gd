@@ -38,20 +38,22 @@ static func gather(world: WorldData, x0: int, y0: int, w: int, h: int) -> Packed
 	return tiles
 
 
-static func compute(world: WorldData, x0: int, y0: int, w: int, h: int, sky_level: float, out_wall: PackedByteArray = PackedByteArray(), with_sky: bool = true) -> PackedFloat32Array:
-	return propagate(world, gather(world, x0, y0, w, h), x0, y0, w, h, sky_level, out_wall, with_sky)
+## `extra`: dynamic emitters that are not tiles, Array of Vector3i(tile_x, tile_y, level 0..15)
+## (Glow Moth, ...).
+static func compute(world: WorldData, x0: int, y0: int, w: int, h: int, sky_level: float, out_wall: PackedByteArray = PackedByteArray(), with_sky: bool = true, extra: Array = []) -> PackedFloat32Array:
+	return propagate(world, gather(world, x0, y0, w, h), x0, y0, w, h, sky_level, out_wall, with_sky, extra)
 
 
 ## Returns [light, emitter_only_light, wall_mask] sharing one tile gather.
-static func compute_all(world: WorldData, x0: int, y0: int, w: int, h: int, sky_level: float) -> Array:
+static func compute_all(world: WorldData, x0: int, y0: int, w: int, h: int, sky_level: float, extra: Array = []) -> Array:
 	var tiles := gather(world, x0, y0, w, h)
 	var wall := PackedByteArray()
-	var light := propagate(world, tiles, x0, y0, w, h, sky_level, wall, true)
-	var emit := propagate(world, tiles, x0, y0, w, h, 0.0, PackedByteArray(), false)
+	var light := propagate(world, tiles, x0, y0, w, h, sky_level, wall, true, extra)
+	var emit := propagate(world, tiles, x0, y0, w, h, 0.0, PackedByteArray(), false, extra)
 	return [light, emit, wall]
 
 
-static func propagate(world: WorldData, tiles: PackedInt32Array, x0: int, y0: int, w: int, h: int, sky_level: float, out_wall: PackedByteArray, with_sky: bool) -> PackedFloat32Array:
+static func propagate(world: WorldData, tiles: PackedInt32Array, x0: int, y0: int, w: int, h: int, sky_level: float, out_wall: PackedByteArray, with_sky: bool, extra: Array = []) -> PackedFloat32Array:
 	var cfg: Dictionary = Registry.game["lighting"]
 	var air_d := float(cfg["air_decay"])
 	var solid_d := float(cfg["solid_decay"])
@@ -102,6 +104,18 @@ static func propagate(world: WorldData, tiles: PackedInt32Array, x0: int, y0: in
 				if is_sky[i] == 0:
 					queue[qtail] = i
 					qtail += 1
+	for e in extra:
+		var ex: int = e.x - x0
+		var ey: int = e.y - y0
+		if ex < 0 or ey < 0 or ex >= w or ey >= h:
+			continue
+		var ei := ey * w + ex
+		var el := float(e.z) / 15.0
+		if el > level[ei] and el > min_l:
+			level[ei] = el
+			if is_sky[ei] == 0:
+				queue[qtail] = ei
+				qtail += 1
 	# Open sky only needs to seed the cells touching something that is not open sky.
 	if with_sky:
 		for ly in h:
