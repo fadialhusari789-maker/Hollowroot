@@ -207,7 +207,7 @@ Each batch has: (1) a plain note for you, (2) **PASTE TO CHATGPT** text, (3) the
 > 6. **chair__idle** = 1 x 2 tiles (16 x 32 game pixels): Simple wooden chair, tall back, faces right.
 > 7. **bed__idle** = 4 x 2 tiles (64 x 32 game pixels): Bed with wooden frame, red blanket, white pillow on the left.
 > 8. **door__closed** = 1 x 3 tiles (16 x 48 game pixels): Wooden door with panels and a gold knob. (Closed: fills the cell column. Open: a thin door edge seen from the side, left of the cell.)
-> 9. **door__open** = 1 x 3 tiles (16 x 48 game pixels): OPEN state of the door above: the door swung open seen edge-on, a thin 3-pixel wooden edge on the left side of the cell, the rest transparent.
+> 9. **door__open** = 1 x 3 tiles (16 x 48 game pixels): OPEN state of the door above: the door swung open seen edge-on, a thin 3-pixel wooden edge on the left side of the cell, the rest magenta (see-through).
 > 10. **alchemy_table__idle** = 3 x 2 tiles (48 x 32 game pixels): Table (same shape as the table) with glass flasks of green liquid on top, mint-green tint.
 > 11. **cooking_pot__idle** = 2 x 2 tiles (32 x 32 game pixels): Iron pot hanging over a small fire (same shape as furnace). Warm stone-beige tint.
 > 12. **sawmill__idle** = 3 x 2 tiles (48 x 32 game pixels): Workbench-shaped saw station with a round saw blade on top, pale-wood tint.
@@ -215,11 +215,11 @@ Each batch has: (1) a plain note for you, (2) **PASTE TO CHATGPT** text, (3) the
 > 14. **gold_chest__idle** = 2 x 2 tiles (32 x 32 game pixels): Chest with golden body and bright gold trim.
 > 15. **mushroom_chest__idle** = 2 x 2 tiles (32 x 32 game pixels): Chest in mushroom-teal wood with a small violet-spotted cap on the lid.
 > 16. **iron_door__closed** = 1 x 3 tiles (16 x 48 game pixels): Door in riveted iron plates.
-> 17. **iron_door__open** = 1 x 3 tiles (16 x 48 game pixels): OPEN state of the door above: the door swung open seen edge-on, a thin 3-pixel wooden edge on the left side of the cell, the rest transparent.
+> 17. **iron_door__open** = 1 x 3 tiles (16 x 48 game pixels): OPEN state of the door above: the door swung open seen edge-on, a thin 3-pixel wooden edge on the left side of the cell, the rest magenta (see-through).
 > 18. **gold_door__closed** = 1 x 3 tiles (16 x 48 game pixels): Door in gold with panels.
-> 19. **gold_door__open** = 1 x 3 tiles (16 x 48 game pixels): OPEN state of the door above: the door swung open seen edge-on, a thin 3-pixel wooden edge on the left side of the cell, the rest transparent.
+> 19. **gold_door__open** = 1 x 3 tiles (16 x 48 game pixels): OPEN state of the door above: the door swung open seen edge-on, a thin 3-pixel wooden edge on the left side of the cell, the rest magenta (see-through).
 > 20. **mushroom_door__closed** = 1 x 3 tiles (16 x 48 game pixels): Door made of teal mushroom wood.
-> 21. **mushroom_door__open** = 1 x 3 tiles (16 x 48 game pixels): OPEN state of the door above: the door swung open seen edge-on, a thin 3-pixel wooden edge on the left side of the cell, the rest transparent.
+> 21. **mushroom_door__open** = 1 x 3 tiles (16 x 48 game pixels): OPEN state of the door above: the door swung open seen edge-on, a thin 3-pixel wooden edge on the left side of the cell, the rest magenta (see-through).
 > 22. **stone_table__idle** = 3 x 2 tiles (48 x 32 game pixels): Table carved from grey stone.
 > 23. **mushroom_table__idle** = 3 x 2 tiles (48 x 32 game pixels): Table in teal mushroom wood.
 > 24. **stone_chair__idle** = 1 x 2 tiles (16 x 32 game pixels): Chair carved from grey stone.
