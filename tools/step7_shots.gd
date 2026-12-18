@@ -63,5 +63,6 @@ func _run() -> void:
 		for i in 30:
 			sim.tick()
 		await _look(p.center() + Vector2(0, -20), 2.0)
+		await _frames(100)  # let the background cross-fade finish
 		await _shot(key)
 	get_tree().quit()

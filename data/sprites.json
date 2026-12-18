@@ -274,6 +274,171 @@
     4,
     4
    ]
+  },
+  "marsh_wisp": {
+   "w": 28,
+   "h": 25,
+   "cols": 4,
+   "rows": [
+    2,
+    4,
+    2,
+    2
+   ]
+  },
+  "grave_hound": {
+   "w": 36,
+   "h": 28,
+   "cols": 4,
+   "rows": [
+    2,
+    4,
+    2,
+    2
+   ]
+  },
+  "bone_heron": {
+   "w": 30,
+   "h": 28,
+   "cols": 4,
+   "rows": [
+    2,
+    4,
+    2,
+    2
+   ]
+  },
+  "peat_lurker": {
+   "w": 38,
+   "h": 24,
+   "cols": 4,
+   "rows": [
+    2,
+    4,
+    2,
+    2
+   ]
+  },
+  "spirit_fox": {
+   "w": 36,
+   "h": 27,
+   "cols": 4,
+   "rows": [
+    2,
+    4,
+    2,
+    2
+   ]
+  },
+  "chestnut_beetle": {
+   "w": 32,
+   "h": 23,
+   "cols": 4,
+   "rows": [
+    2,
+    4,
+    2,
+    2
+   ]
+  },
+  "leaf_whirl": {
+   "w": 30,
+   "h": 22,
+   "cols": 4,
+   "rows": [
+    2,
+    4,
+    2,
+    2
+   ]
+  },
+  "scarecrow_stalker": {
+   "w": 30,
+   "h": 30,
+   "cols": 4,
+   "rows": [
+    2,
+    4,
+    2,
+    2
+   ]
+  },
+  "cog_beetle": {
+   "w": 28,
+   "h": 23,
+   "cols": 4,
+   "rows": [
+    2,
+    4,
+    2,
+    2
+   ]
+  },
+  "kettle_drone": {
+   "w": 34,
+   "h": 21,
+   "cols": 4,
+   "rows": [
+    2,
+    4,
+    2,
+    2
+   ]
+  },
+  "rust_automaton": {
+   "w": 36,
+   "h": 36,
+   "cols": 4,
+   "rows": [
+    2,
+    4,
+    2,
+    2
+   ]
+  },
+  "gear_mite": {
+   "w": 24,
+   "h": 23,
+   "cols": 4,
+   "rows": [
+    2,
+    4,
+    2,
+    2
+   ]
+  },
+  "gravedigger": {
+   "w": 58,
+   "h": 57,
+   "cols": 4,
+   "rows": [
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  "lantern_keeper": {
+   "w": 52,
+   "h": 52,
+   "cols": 4,
+   "rows": [
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  "brass_overseer": {
+   "w": 68,
+   "h": 60,
+   "cols": 4,
+   "rows": [
+    4,
+    4,
+    4,
+    4
+   ]
   }
  },
  "boss": {

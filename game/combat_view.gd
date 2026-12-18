@@ -372,6 +372,8 @@ func _draw_projectile(pr: Dictionary) -> void:
 		fxn = "frost_bolt"
 	elif pr["kind"] == "bolt" and String(pr.get("element", "")) in ["lightning", "electric", "shock", "spark"]:
 		fxn = "spark_bolt"
+	if bool(pr.get("dart", false)):
+		fxn = "dart"  # step 8: trap dart (art/fx/dart.png, 4 frames facing right)
 	var fxt: Texture2D = Sprites.fx_tex(fxn) if fxn != "" else null
 	if fxt != null:
 		var fi := int(float(pr["age"]) * 14.0) % 4

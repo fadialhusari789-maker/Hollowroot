@@ -93,8 +93,9 @@
           "file": "g_marsh_mid",
           "fallback": "g_deep_canopy",
           "speed": 0.2,
-          "dip": 0.0,
-          "alpha": 0.6
+          "dip": 0.14,
+          "alpha": 1.0,
+          "lift": 190
         }
       ],
       "night_tint": "#2a3a4a",
@@ -131,7 +132,8 @@
           "file": "g_clockwork",
           "fallback": "g_cave",
           "speed": 0.12,
-          "dip": 0.0
+          "dip": 0.0,
+          "alpha": 1.0
         }
       ],
       "night_tint": "#ffffff",

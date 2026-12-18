@@ -87,9 +87,9 @@ func _draw_bg() -> void:
 			var x0 := -fposmod(cam.x * sp * z, w * k)
 			# Hills sink as you go below the horizon and rise a little when you climb.
 			var dy := 0.0
-			if name == "surface" or name == "arena":
+			if name in ["surface", "arena", "marsh", "autumn"]:
 				dy = clampf((sh - cam.y) * float(l.get("dip", 0.0)) * z, -420.0, 260.0)
-			var y0 := vs.y - h * k + dy
+			var y0 := vs.y - h * k + dy - float(l.get("lift", 0.0)) * k  # "lift": raise a layer whose ground line is near its bottom edge
 			var cx := x0
 			while cx < vs.x:
 				_canvas.draw_texture_rect(t, Rect2(cx, y0, w * k, h * k), false, lt)
