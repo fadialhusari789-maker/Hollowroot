@@ -16,6 +16,12 @@ Item icons, the Warden Elm (Ranger) sprite and the cut sheets under `art/gemini/
 keys out the magenta background and scales to game size. Same licence caveat as above: AI-generated
 art, check the tool's terms and your country's rules before selling the game.
 
+## Gemini round 2/3 art (step 8)
+Tiles, 15 creature and mini-boss sheets, objects, item icons, trap/effect strips and three backgrounds were generated with
+Google Gemini for Fadi Alhusari from prompts written for this game, then cut and scaled by `tools/import_gemini_round2.py`.
+Same licence caveat as above: AI-generated art, check the tool's terms and your country's rules before selling the game.
+List and gaps: `docs/GEMINI_ROUND2.md`.
+
 ## Procedural sound pack (step 6e)
 The sound effects, ambience loops and four music loops added in step 6e (files marked in
 `audio/` that are not from the ChatGPT pack: landmark and biome sounds, weapon swings, casts and
