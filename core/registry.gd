@@ -23,7 +23,7 @@ static var creatures: Dictionary = {}  # id -> creature definition (data/creatur
 ## existing item definition instead of replacing it.
 const TILE_FILES := ["tiles.json", "tiles_step4a.json", "tiles_step4c.json", "tiles_step7.json"]
 const ITEM_FILES := ["items.json", "items_step4a.json", "items_step4c.json", "items_step6b.json", "items_step6c.json", "items_step6d.json", "items_step7.json"]
-const OBJECT_FILES := ["objects.json", "objects_step4c.json", "objects_step7.json"]
+const OBJECT_FILES := ["objects.json", "objects_step4c.json", "objects_step7.json", "objects_step6d.json"]
 const CREATURE_FILES := ["creatures.json", "creatures_step7.json"]
 static var objects: Dictionary = {}  # id -> multi-tile object definition (data/objects.json)
 

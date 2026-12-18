@@ -368,7 +368,11 @@ func _draw_projectile(pr: Dictionary) -> void:
 	var fxn: String = String({"bolt": "ember_bolt", "flame": "flame_puff", "charm": "capture_charm"}.get(pr["kind"], ""))
 	if pr["kind"] == "bolt" and String(pr.get("element", "")) in ["nature", "spore", "poison"]:
 		fxn = "spore_bolt"
-	var fxt: Texture2D = Sprites.tex("res://art/fx/%s.png" % fxn) if fxn != "" else null
+	elif pr["kind"] == "bolt" and String(pr.get("element", "")) in ["ice", "frost", "water"]:
+		fxn = "frost_bolt"
+	elif pr["kind"] == "bolt" and String(pr.get("element", "")) in ["lightning", "electric", "shock", "spark"]:
+		fxn = "spark_bolt"
+	var fxt: Texture2D = Sprites.fx_tex(fxn) if fxn != "" else null
 	if fxt != null:
 		var fi := int(float(pr["age"]) * 14.0) % 4
 		if pr["kind"] == "flame":

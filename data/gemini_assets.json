@@ -1,0 +1,1000 @@
+{
+ "_doc": "Index of cut Gemini art: id -> group dir under art/gemini, frame info, suggested use. Written by tools/import_gemini_creatures.py.",
+ "assets": {
+  "boss_blight_golem/charge": {
+   "group": "boss_blight_golem",
+   "h": 84,
+   "note": "mini-boss / boss frame, single pose",
+   "sheet": 23,
+   "w": 88
+  },
+  "boss_blight_golem/hurt": {
+   "group": "boss_blight_golem",
+   "h": 84,
+   "note": "mini-boss / boss frame, single pose",
+   "sheet": 23,
+   "w": 84
+  },
+  "boss_blight_golem/idle": {
+   "group": "boss_blight_golem",
+   "h": 81,
+   "note": "mini-boss / boss frame, single pose",
+   "sheet": 23,
+   "w": 76
+  },
+  "boss_blight_golem/punch": {
+   "group": "boss_blight_golem",
+   "h": 80,
+   "note": "mini-boss / boss frame, single pose",
+   "sheet": 23,
+   "w": 85
+  },
+  "boss_blight_golem/slam": {
+   "group": "boss_blight_golem",
+   "h": 74,
+   "note": "mini-boss / boss frame, single pose",
+   "sheet": 23,
+   "w": 86
+  },
+  "boss_blight_golem/walk": {
+   "group": "boss_blight_golem",
+   "h": 76,
+   "note": "mini-boss / boss frame, single pose",
+   "sheet": 23,
+   "w": 86
+  },
+  "boss_blight_wyvern/breath_a": {
+   "group": "boss_blight_wyvern",
+   "h": 72,
+   "note": "mini-boss / boss frame, single pose",
+   "sheet": 43,
+   "w": 92
+  },
+  "boss_blight_wyvern/breath_b": {
+   "group": "boss_blight_wyvern",
+   "h": 65,
+   "note": "mini-boss / boss frame, single pose",
+   "sheet": 43,
+   "w": 86
+  },
+  "boss_blight_wyvern/charge": {
+   "group": "boss_blight_wyvern",
+   "h": 64,
+   "note": "mini-boss / boss frame, single pose",
+   "sheet": 43,
+   "w": 87
+  },
+  "boss_blight_wyvern/fly_a": {
+   "group": "boss_blight_wyvern",
+   "h": 71,
+   "note": "mini-boss / boss frame, single pose",
+   "sheet": 43,
+   "w": 81
+  },
+  "boss_blight_wyvern/fly_b": {
+   "group": "boss_blight_wyvern",
+   "h": 61,
+   "note": "mini-boss / boss frame, single pose",
+   "sheet": 43,
+   "w": 84
+  },
+  "boss_blight_wyvern/perch": {
+   "group": "boss_blight_wyvern",
+   "h": 62,
+   "note": "mini-boss / boss frame, single pose",
+   "sheet": 43,
+   "w": 75
+  },
+  "boss_brood_spider/bite_idle": {
+   "group": "boss_brood_spider",
+   "h": 60,
+   "note": "mini-boss / boss frame, single pose",
+   "sheet": 37,
+   "w": 90
+  },
+  "boss_brood_spider/idle": {
+   "group": "boss_brood_spider",
+   "h": 60,
+   "note": "mini-boss / boss frame, single pose",
+   "sheet": 37,
+   "w": 90
+  },
+  "boss_brood_spider/rear": {
+   "group": "boss_brood_spider",
+   "h": 64,
+   "note": "mini-boss / boss frame, single pose",
+   "sheet": 37,
+   "w": 89
+  },
+  "boss_brood_spider/spit": {
+   "group": "boss_brood_spider",
+   "h": 68,
+   "note": "mini-boss / boss frame, single pose",
+   "sheet": 37,
+   "w": 91
+  },
+  "boss_brood_spider/walk_a": {
+   "group": "boss_brood_spider",
+   "h": 58,
+   "note": "mini-boss / boss frame, single pose",
+   "sheet": 37,
+   "w": 89
+  },
+  "boss_brood_spider/walk_b": {
+   "group": "boss_brood_spider",
+   "h": 57,
+   "note": "mini-boss / boss frame, single pose",
+   "sheet": 37,
+   "w": 89
+  },
+  "boss_cave_troll/hurt": {
+   "group": "boss_cave_troll",
+   "h": 80,
+   "note": "mini-boss / boss frame, single pose",
+   "sheet": 42,
+   "w": 90
+  },
+  "boss_cave_troll/idle": {
+   "group": "boss_cave_troll",
+   "h": 92,
+   "note": "mini-boss / boss frame, single pose",
+   "sheet": 42,
+   "w": 82
+  },
+  "boss_cave_troll/slam": {
+   "group": "boss_cave_troll",
+   "h": 70,
+   "note": "mini-boss / boss frame, single pose",
+   "sheet": 42,
+   "w": 85
+  },
+  "boss_cave_troll/walk_a": {
+   "group": "boss_cave_troll",
+   "h": 91,
+   "note": "mini-boss / boss frame, single pose",
+   "sheet": 42,
+   "w": 81
+  },
+  "boss_cave_troll/walk_b": {
+   "group": "boss_cave_troll",
+   "h": 74,
+   "note": "mini-boss / boss frame, single pose",
+   "sheet": 42,
+   "w": 88
+  },
+  "boss_cave_troll/windup": {
+   "group": "boss_cave_troll",
+   "h": 98,
+   "note": "mini-boss / boss frame, single pose",
+   "sheet": 42,
+   "w": 69
+  },
+  "creatures3/crystal_hedgehog": {
+   "cols": 4,
+   "frames": 4,
+   "group": "creatures3",
+   "h": 40,
+   "note": "spare creatures",
+   "sheet": 40,
+   "w": 52
+  },
+  "creatures3/fairy": {
+   "cols": 4,
+   "frames": 4,
+   "group": "creatures3",
+   "h": 50,
+   "note": "spare creatures",
+   "sheet": 40,
+   "w": 50
+  },
+  "creatures3/stump": {
+   "cols": 4,
+   "frames": 4,
+   "group": "creatures3",
+   "h": 50,
+   "note": "spare creatures",
+   "sheet": 40,
+   "w": 40
+  },
+  "enemies/bat": {
+   "cols": 4,
+   "frames": 4,
+   "group": "enemies",
+   "h": 58,
+   "note": "bat + walking mushrooms (spore area)",
+   "sheet": 12,
+   "w": 69
+  },
+  "enemies/mushroom_red": {
+   "cols": 4,
+   "frames": 4,
+   "group": "enemies",
+   "h": 55,
+   "note": "bat + walking mushrooms (spore area)",
+   "sheet": 12,
+   "w": 49
+  },
+  "enemies/mushroom_teal": {
+   "cols": 4,
+   "frames": 4,
+   "group": "enemies",
+   "h": 56,
+   "note": "bat + walking mushrooms (spore area)",
+   "sheet": 12,
+   "w": 50
+  },
+  "enemies/skeleton": {
+   "cols": 4,
+   "frames": 4,
+   "group": "enemies",
+   "h": 58,
+   "note": "dungeon / cave enemies",
+   "sheet": 13,
+   "w": 53
+  },
+  "enemies/slime_blue": {
+   "cols": 4,
+   "frames": 4,
+   "group": "enemies",
+   "h": 54,
+   "note": "slimes",
+   "sheet": 11,
+   "w": 50
+  },
+  "enemies/slime_green": {
+   "cols": 4,
+   "frames": 4,
+   "group": "enemies",
+   "h": 54,
+   "note": "slimes",
+   "sheet": 11,
+   "w": 49
+  },
+  "enemies/slime_purple": {
+   "cols": 4,
+   "frames": 4,
+   "group": "enemies",
+   "h": 53,
+   "note": "slimes",
+   "sheet": 11,
+   "w": 48
+  },
+  "enemies/stone_beetle": {
+   "cols": 4,
+   "frames": 4,
+   "group": "enemies",
+   "h": 42,
+   "note": "dungeon / cave enemies",
+   "sheet": 13,
+   "w": 62
+  },
+  "enemies/wraith": {
+   "cols": 4,
+   "frames": 4,
+   "group": "enemies",
+   "h": 54,
+   "note": "dungeon / cave enemies",
+   "sheet": 13,
+   "w": 44
+  },
+  "fox_sheet/idle": {
+   "cols": 4,
+   "frames": 4,
+   "group": "fox_sheet",
+   "h": 56,
+   "note": "orange fox",
+   "sheet": 1,
+   "w": 73
+  },
+  "fox_sheet/walk": {
+   "cols": 4,
+   "frames": 4,
+   "group": "fox_sheet",
+   "h": 54,
+   "note": "orange fox",
+   "sheet": 1,
+   "w": 78
+  },
+  "mounts/bird": {
+   "cols": 4,
+   "frames": 4,
+   "group": "mounts",
+   "h": 57,
+   "note": "mounts (saddled)",
+   "sheet": 38,
+   "w": 61
+  },
+  "mounts/horse": {
+   "cols": 4,
+   "frames": 4,
+   "group": "mounts",
+   "h": 49,
+   "note": "mounts (saddled)",
+   "sheet": 38,
+   "w": 62
+  },
+  "mounts/stag": {
+   "cols": 4,
+   "frames": 4,
+   "group": "mounts",
+   "h": 66,
+   "note": "mounts (saddled)",
+   "sheet": 38,
+   "w": 63
+  },
+  "npcs/blacksmith_b": {
+   "cols": 4,
+   "frames": 4,
+   "group": "npcs",
+   "h": 62,
+   "note": "villager",
+   "sheet": 14,
+   "w": 44
+  },
+  "npcs/herbalist": {
+   "cols": 4,
+   "frames": 4,
+   "group": "npcs",
+   "h": 60,
+   "note": "villager",
+   "sheet": 14,
+   "w": 38
+  },
+  "npcs/innkeeper": {
+   "cols": 4,
+   "frames": 4,
+   "group": "npcs",
+   "h": 61,
+   "note": "villager",
+   "sheet": 15,
+   "w": 46
+  },
+  "npcs/merchant": {
+   "cols": 4,
+   "frames": 4,
+   "group": "npcs",
+   "h": 59,
+   "note": "villager",
+   "sheet": 14,
+   "w": 36
+  },
+  "npcs/ranger_b": {
+   "cols": 4,
+   "frames": 4,
+   "group": "npcs",
+   "h": 61,
+   "note": "villager",
+   "sheet": 15,
+   "w": 48
+  },
+  "npcs/wizard": {
+   "cols": 4,
+   "frames": 4,
+   "group": "npcs",
+   "h": 62,
+   "note": "villager",
+   "sheet": 15,
+   "w": 43
+  },
+  "props_camp/bedroll_tent": {
+   "cols": 4,
+   "frames": 4,
+   "group": "props_camp",
+   "h": 46,
+   "note": "camp: unlit/lit/spit/pot fire; bedroll, sleeping bag, tent, lantern log; backpack, desk, supplies",
+   "sheet": 33,
+   "w": 65
+  },
+  "props_camp/fire": {
+   "cols": 4,
+   "frames": 4,
+   "group": "props_camp",
+   "h": 53,
+   "note": "camp: unlit/lit/spit/pot fire; bedroll, sleeping bag, tent, lantern log; backpack, desk, supplies",
+   "sheet": 33,
+   "w": 56
+  },
+  "props_camp/pack_boxes": {
+   "cols": 4,
+   "frames": 4,
+   "group": "props_camp",
+   "h": 46,
+   "note": "camp: unlit/lit/spit/pot fire; bedroll, sleeping bag, tent, lantern log; backpack, desk, supplies",
+   "sheet": 33,
+   "w": 49
+  },
+  "props_cave/cobweb_corner": {
+   "group": "props_cave",
+   "h": 46,
+   "note": "cave decoration",
+   "sheet": 29,
+   "w": 42
+  },
+  "props_cave/cobweb_span": {
+   "group": "props_cave",
+   "h": 35,
+   "note": "cave decoration",
+   "sheet": 29,
+   "w": 54
+  },
+  "props_cave/crystal_blue_l": {
+   "group": "props_cave",
+   "h": 46,
+   "note": "cave decoration",
+   "sheet": 29,
+   "w": 44
+  },
+  "props_cave/crystal_blue_m": {
+   "group": "props_cave",
+   "h": 38,
+   "note": "cave decoration",
+   "sheet": 29,
+   "w": 32
+  },
+  "props_cave/crystal_blue_s": {
+   "group": "props_cave",
+   "h": 27,
+   "note": "cave decoration",
+   "sheet": 29,
+   "w": 22
+  },
+  "props_cave/crystal_purple_l": {
+   "group": "props_cave",
+   "h": 41,
+   "note": "cave decoration",
+   "sheet": 29,
+   "w": 40
+  },
+  "props_cave/crystal_purple_s": {
+   "group": "props_cave",
+   "h": 28,
+   "note": "cave decoration",
+   "sheet": 29,
+   "w": 25
+  },
+  "props_cave/stalactite_l": {
+   "group": "props_cave",
+   "h": 65,
+   "note": "cave decoration",
+   "sheet": 29,
+   "w": 47
+  },
+  "props_cave/stalactite_s": {
+   "group": "props_cave",
+   "h": 41,
+   "note": "cave decoration",
+   "sheet": 29,
+   "w": 38
+  },
+  "props_cave/stalagmite_l": {
+   "group": "props_cave",
+   "h": 72,
+   "note": "cave decoration",
+   "sheet": 29,
+   "w": 56
+  },
+  "props_cave/stalagmite_s": {
+   "group": "props_cave",
+   "h": 42,
+   "note": "cave decoration",
+   "sheet": 29,
+   "w": 42
+  },
+  "props_cave/vine_l": {
+   "group": "props_cave",
+   "h": 76,
+   "note": "cave decoration",
+   "sheet": 29,
+   "w": 29
+  },
+  "props_cave/vine_m": {
+   "group": "props_cave",
+   "h": 51,
+   "note": "cave decoration",
+   "sheet": 29,
+   "w": 24
+  },
+  "props_cave/vine_s": {
+   "group": "props_cave",
+   "h": 40,
+   "note": "cave decoration",
+   "sheet": 29,
+   "w": 18
+  },
+  "props_chests/crystal": {
+   "cols": 4,
+   "frames": 4,
+   "group": "props_chests",
+   "h": 46,
+   "note": "chest states closed/opening/full/empty; pot states whole/crack/break/shards",
+   "sheet": 30,
+   "w": 48
+  },
+  "props_chests/iron": {
+   "cols": 4,
+   "frames": 4,
+   "group": "props_chests",
+   "h": 45,
+   "note": "chest states closed/opening/full/empty; pot states whole/crack/break/shards",
+   "sheet": 30,
+   "w": 48
+  },
+  "props_chests/pot": {
+   "cols": 4,
+   "frames": 4,
+   "group": "props_chests",
+   "h": 42,
+   "note": "chest states closed/opening/full/empty; pot states whole/crack/break/shards",
+   "sheet": 30,
+   "w": 48
+  },
+  "props_chests/wood": {
+   "cols": 4,
+   "frames": 4,
+   "group": "props_chests",
+   "h": 43,
+   "note": "chest states closed/opening/full/empty; pot states whole/crack/break/shards",
+   "sheet": 30,
+   "w": 44
+  },
+  "props_dungeon_ext/door": {
+   "cols": 4,
+   "frames": 4,
+   "group": "props_dungeon_ext",
+   "h": 59,
+   "note": "dungeon door states, portcullis states, wall torch / plate / lever",
+   "sheet": 34,
+   "w": 58
+  },
+  "props_dungeon_ext/gate": {
+   "cols": 4,
+   "frames": 4,
+   "group": "props_dungeon_ext",
+   "h": 65,
+   "note": "dungeon door states, portcullis states, wall torch / plate / lever",
+   "sheet": 34,
+   "w": 58
+  },
+  "props_dungeon_ext/torch_switch": {
+   "cols": 4,
+   "frames": 4,
+   "group": "props_dungeon_ext",
+   "h": 67,
+   "note": "dungeon door states, portcullis states, wall torch / plate / lever",
+   "sheet": 34,
+   "w": 39
+  },
+  "props_machines/crystal_altar": {
+   "cols": 4,
+   "frames": 4,
+   "group": "props_machines",
+   "h": 65,
+   "note": "winch cranks, crystal minecart, crystal altar charge-up",
+   "sheet": 41,
+   "w": 40
+  },
+  "props_machines/minecart": {
+   "cols": 4,
+   "frames": 4,
+   "group": "props_machines",
+   "h": 44,
+   "note": "winch cranks, crystal minecart, crystal altar charge-up",
+   "sheet": 41,
+   "w": 60
+  },
+  "props_machines/winch": {
+   "cols": 4,
+   "frames": 4,
+   "group": "props_machines",
+   "h": 52,
+   "note": "winch cranks, crystal minecart, crystal altar charge-up",
+   "sheet": 41,
+   "w": 50
+  },
+  "props_mining/anvil_stump": {
+   "group": "props_mining",
+   "h": 39,
+   "note": "mining / forge",
+   "sheet": 46,
+   "w": 42
+  },
+  "props_mining/coal_cart": {
+   "group": "props_mining",
+   "h": 42,
+   "note": "mining / forge",
+   "sheet": 46,
+   "w": 55
+  },
+  "props_mining/crane": {
+   "group": "props_mining",
+   "h": 58,
+   "note": "mining / forge",
+   "sheet": 46,
+   "w": 52
+  },
+  "props_mining/grindstone": {
+   "group": "props_mining",
+   "h": 42,
+   "note": "mining / forge",
+   "sheet": 46,
+   "w": 42
+  },
+  "props_mining/lantern_post": {
+   "group": "props_mining",
+   "h": 54,
+   "note": "mining / forge",
+   "sheet": 46,
+   "w": 35
+  },
+  "props_mining/ore_crates": {
+   "group": "props_mining",
+   "h": 46,
+   "note": "mining / forge",
+   "sheet": 46,
+   "w": 52
+  },
+  "props_mining/sluice": {
+   "group": "props_mining",
+   "h": 42,
+   "note": "mining / forge",
+   "sheet": 46,
+   "w": 52
+  },
+  "props_mining/tnt_crate": {
+   "group": "props_mining",
+   "h": 35,
+   "note": "mining / forge",
+   "sheet": 46,
+   "w": 46
+  },
+  "props_mining/tool_rack": {
+   "group": "props_mining",
+   "h": 48,
+   "note": "mining / forge",
+   "sheet": 46,
+   "w": 51
+  },
+  "props_mining/torch_barrel": {
+   "group": "props_mining",
+   "h": 46,
+   "note": "mining / forge",
+   "sheet": 46,
+   "w": 28
+  },
+  "props_mining/water_barrel": {
+   "group": "props_mining",
+   "h": 40,
+   "note": "mining / forge",
+   "sheet": 46,
+   "w": 39
+  },
+  "props_mining/wheelbarrow": {
+   "group": "props_mining",
+   "h": 35,
+   "note": "mining / forge",
+   "sheet": 46,
+   "w": 57
+  },
+  "props_study/item_0": {
+   "group": "props_study",
+   "h": 51,
+   "note": "instruments, tomes, astronomy desk (unsorted, see contact sheet)",
+   "sheet": 45,
+   "w": 52
+  },
+  "props_study/item_1": {
+   "group": "props_study",
+   "h": 58,
+   "note": "instruments, tomes, astronomy desk (unsorted, see contact sheet)",
+   "sheet": 45,
+   "w": 40
+  },
+  "props_study/item_10": {
+   "group": "props_study",
+   "h": 59,
+   "note": "instruments, tomes, astronomy desk (unsorted, see contact sheet)",
+   "sheet": 45,
+   "w": 48
+  },
+  "props_study/item_11": {
+   "group": "props_study",
+   "h": 39,
+   "note": "instruments, tomes, astronomy desk (unsorted, see contact sheet)",
+   "sheet": 45,
+   "w": 52
+  },
+  "props_study/item_2": {
+   "group": "props_study",
+   "h": 40,
+   "note": "instruments, tomes, astronomy desk (unsorted, see contact sheet)",
+   "sheet": 45,
+   "w": 53
+  },
+  "props_study/item_3": {
+   "group": "props_study",
+   "h": 30,
+   "note": "instruments, tomes, astronomy desk (unsorted, see contact sheet)",
+   "sheet": 45,
+   "w": 38
+  },
+  "props_study/item_4": {
+   "group": "props_study",
+   "h": 47,
+   "note": "instruments, tomes, astronomy desk (unsorted, see contact sheet)",
+   "sheet": 45,
+   "w": 46
+  },
+  "props_study/item_5": {
+   "group": "props_study",
+   "h": 47,
+   "note": "instruments, tomes, astronomy desk (unsorted, see contact sheet)",
+   "sheet": 45,
+   "w": 46
+  },
+  "props_study/item_6": {
+   "group": "props_study",
+   "h": 43,
+   "note": "instruments, tomes, astronomy desk (unsorted, see contact sheet)",
+   "sheet": 45,
+   "w": 58
+  },
+  "props_study/item_7": {
+   "group": "props_study",
+   "h": 43,
+   "note": "instruments, tomes, astronomy desk (unsorted, see contact sheet)",
+   "sheet": 45,
+   "w": 52
+  },
+  "props_study/item_8": {
+   "group": "props_study",
+   "h": 50,
+   "note": "instruments, tomes, astronomy desk (unsorted, see contact sheet)",
+   "sheet": 45,
+   "w": 46
+  },
+  "props_study/item_9": {
+   "group": "props_study",
+   "h": 52,
+   "note": "instruments, tomes, astronomy desk (unsorted, see contact sheet)",
+   "sheet": 45,
+   "w": 44
+  },
+  "props_village/barrel": {
+   "group": "props_village",
+   "h": 44,
+   "note": "outdoor / village",
+   "sheet": 28,
+   "w": 34
+  },
+  "props_village/bridge": {
+   "group": "props_village",
+   "h": 35,
+   "note": "outdoor / village",
+   "sheet": 28,
+   "w": 57
+  },
+  "props_village/clothesline": {
+   "group": "props_village",
+   "h": 40,
+   "note": "outdoor / village",
+   "sheet": 28,
+   "w": 62
+  },
+  "props_village/crate": {
+   "group": "props_village",
+   "h": 41,
+   "note": "outdoor / village",
+   "sheet": 28,
+   "w": 40
+  },
+  "props_village/fence": {
+   "group": "props_village",
+   "h": 32,
+   "note": "outdoor / village",
+   "sheet": 28,
+   "w": 59
+  },
+  "props_village/firewood": {
+   "group": "props_village",
+   "h": 32,
+   "note": "outdoor / village",
+   "sheet": 28,
+   "w": 51
+  },
+  "props_village/flower_box": {
+   "group": "props_village",
+   "h": 38,
+   "note": "outdoor / village",
+   "sheet": 28,
+   "w": 56
+  },
+  "props_village/mailbox": {
+   "group": "props_village",
+   "h": 43,
+   "note": "outdoor / village",
+   "sheet": 28,
+   "w": 27
+  },
+  "props_village/scarecrow": {
+   "group": "props_village",
+   "h": 58,
+   "note": "outdoor / village",
+   "sheet": 28,
+   "w": 45
+  },
+  "props_village/signpost": {
+   "group": "props_village",
+   "h": 52,
+   "note": "outdoor / village",
+   "sheet": 28,
+   "w": 36
+  },
+  "props_village/stepping_stones": {
+   "group": "props_village",
+   "h": 21,
+   "note": "outdoor / village",
+   "sheet": 28,
+   "w": 59
+  },
+  "props_village/well": {
+   "group": "props_village",
+   "h": 59,
+   "note": "outdoor / village",
+   "sheet": 28,
+   "w": 52
+  },
+  "traps/dart_gargoyle": {
+   "cols": 4,
+   "frames": 4,
+   "group": "traps",
+   "h": 41,
+   "note": "traps with animation states",
+   "sheet": 32,
+   "w": 52
+  },
+  "traps/fire_grate": {
+   "cols": 4,
+   "frames": 4,
+   "group": "traps",
+   "h": 42,
+   "note": "traps with animation states",
+   "sheet": 32,
+   "w": 51
+  },
+  "traps/pendulum": {
+   "cols": 4,
+   "frames": 4,
+   "group": "traps",
+   "h": 45,
+   "note": "traps with animation states",
+   "sheet": 32,
+   "w": 55
+  },
+  "traps/spikes": {
+   "cols": 4,
+   "frames": 4,
+   "group": "traps",
+   "h": 37,
+   "note": "traps with animation states",
+   "sheet": 32,
+   "w": 62
+  },
+  "vfx/explosion": {
+   "cols": 4,
+   "frames": 4,
+   "group": "vfx",
+   "h": 56,
+   "note": "melee slash arcs / explosion / heal sparkles",
+   "sheet": 27,
+   "w": 59
+  },
+  "vfx/fire": {
+   "cols": 4,
+   "frames": 4,
+   "group": "vfx",
+   "h": 38,
+   "note": "elemental: charge, small, big projectile, impact",
+   "sheet": 31,
+   "w": 72
+  },
+  "vfx/frost": {
+   "cols": 4,
+   "frames": 4,
+   "group": "vfx",
+   "h": 39,
+   "note": "elemental: charge, small, big projectile, impact",
+   "sheet": 31,
+   "w": 72
+  },
+  "vfx/heal": {
+   "cols": 4,
+   "frames": 4,
+   "group": "vfx",
+   "h": 53,
+   "note": "melee slash arcs / explosion / heal sparkles",
+   "sheet": 27,
+   "w": 58
+  },
+  "vfx/lightning": {
+   "cols": 4,
+   "frames": 4,
+   "group": "vfx",
+   "h": 41,
+   "note": "elemental: charge, small, big projectile, impact",
+   "sheet": 31,
+   "w": 72
+  },
+  "vfx/nature": {
+   "cols": 4,
+   "frames": 4,
+   "group": "vfx",
+   "h": 39,
+   "note": "elemental: charge, small, big projectile, impact",
+   "sheet": 31,
+   "w": 72
+  },
+  "vfx/slash": {
+   "cols": 4,
+   "frames": 4,
+   "group": "vfx",
+   "h": 50,
+   "note": "melee slash arcs / explosion / heal sparkles",
+   "sheet": 27,
+   "w": 59
+  },
+  "wildlife/bunny": {
+   "cols": 4,
+   "frames": 4,
+   "group": "wildlife",
+   "h": 50,
+   "note": "ambient animal",
+   "sheet": 20,
+   "w": 58
+  },
+  "wildlife/fawn": {
+   "cols": 4,
+   "frames": 4,
+   "group": "wildlife",
+   "h": 57,
+   "note": "ambient animal",
+   "sheet": 20,
+   "w": 57
+  },
+  "wildlife/fish": {
+   "cols": 4,
+   "frames": 4,
+   "group": "wildlife",
+   "h": 44,
+   "note": "water animal",
+   "sheet": 35,
+   "w": 58
+  },
+  "wildlife/jellyfish": {
+   "cols": 4,
+   "frames": 4,
+   "group": "wildlife",
+   "h": 43,
+   "note": "water animal",
+   "sheet": 35,
+   "w": 42
+  },
+  "wildlife/robin": {
+   "cols": 4,
+   "frames": 4,
+   "group": "wildlife",
+   "h": 48,
+   "note": "ambient animal",
+   "sheet": 20,
+   "w": 50
+  },
+  "wildlife/turtle": {
+   "cols": 4,
+   "frames": 4,
+   "group": "wildlife",
+   "h": 30,
+   "note": "water animal",
+   "sheet": 35,
+   "w": 54
+  }
+ }
+}

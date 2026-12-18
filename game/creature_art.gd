@@ -417,7 +417,20 @@ static func _sprite_for(s: Dictionary) -> Dictionary:
 		var ph := clampi(int(s.get("abil", {}).get("phase", 0)), 0, 2)
 		name = "guardian_p%d" % (ph + 1)
 		path = "res://art/boss/%s.png" % name
-	var info := Sprites.info("boss" if path.contains("/boss/") else "creatures", name)
+	var is_boss := path.contains("/boss/")
+	# Step 6d: Gemini sheets win when present (data/sprites.json "prefer_gemini"); the older art is the fallback.
+	if Sprites.prefer_gemini():
+		var gname := name
+		var gpath := "res://art/gemini/%s/%s.png" % ["boss" if is_boss else "creatures", gname]
+		var ginfo := Sprites.info("gemini_boss" if is_boss else "gemini_creatures", gname)
+		if ginfo.is_empty() and variant != "" and not is_boss:
+			gname = kind  # no recolour sheet: base Gemini sheet (the code adds sparkles)
+			gpath = "res://art/gemini/creatures/%s.png" % gname
+			ginfo = Sprites.info("gemini_creatures", gname)
+		var gt := Sprites.tex(gpath)
+		if gt != null and not ginfo.is_empty():
+			return {"tex": gt, "info": ginfo, "boss": is_boss}
+	var info := Sprites.info("boss" if is_boss else "creatures", name)
 	if info.is_empty() and variant != "":
 		# Missing rare variant sheet: use the base sheet (the code adds sparkles).
 		name = kind
@@ -426,7 +439,7 @@ static func _sprite_for(s: Dictionary) -> Dictionary:
 	var t := Sprites.tex(path)
 	if t == null or info.is_empty():
 		return {}
-	return {"tex": t, "info": info, "boss": path.contains("/boss/")}
+	return {"tex": t, "info": info, "boss": is_boss}
 
 
 static func _draw_sprite(ci: CanvasItem, sp: Dictionary, s: Dictionary) -> void:
