@@ -1,0 +1,266 @@
+{
+  "_doc": "Story text (step 4b). {King} and {king} are replaced by names.king_title / names.king everywhere, so renaming the Hollow King is ONE edit here. Speakers: narrator, guide, king.",
+  "names": {
+    "King": "The Hollow King",
+    "king": "the Hollow King",
+    "order": "the Rootwardens",
+    "tree": "the Elderroot",
+    "kingdom": "Aurel",
+    "guide": "Warden Elm"
+  },
+  "speakers": {
+    "narrator": {
+      "name": "",
+      "color": "#e8dcb0"
+    },
+    "guide": {
+      "name": "Warden Elm",
+      "color": "#9fe08a"
+    },
+    "king": {
+      "name": "{King}",
+      "color": "#ffb040"
+    },
+    "stone": {
+      "name": "Root Stone",
+      "color": "#7ff0c8"
+    },
+    "you": {
+      "name": "You",
+      "color": "#ffffff"
+    }
+  },
+  "cutscenes": {
+    "intro": [
+      {
+        "s": "narrator",
+        "text": "Long ago, {tree} held up the land. Its roots carved every cave beneath your feet."
+      },
+      {
+        "s": "narrator",
+        "text": "The kingdom of {kingdom} tapped its amber sap to live forever. For a while, it worked. Then the ground swallowed them whole."
+      },
+      {
+        "s": "narrator",
+        "text": "{King} fused with the dying tree to hold the land together, and founded {order} to guard what was left."
+      },
+      {
+        "s": "narrator",
+        "text": "Now you are the last Rootwarden. And the roots are turning grey."
+      },
+      {
+        "s": "guide",
+        "text": "Ah, you're up. Good. Come and talk to me, I'm the one by the fire. I'd walk over, but my knees are older than the trees."
+      }
+    ],
+    "boss_victory": [
+      {
+        "s": "narrator",
+        "text": "The Guardian sinks into the moss. Amber light leaks from the cracks in the ground."
+      },
+      {
+        "s": "king",
+        "text": "Rootwarden. You broke the Grove seal. I felt it, like a window opening after a very long winter."
+      },
+      {
+        "s": "king",
+        "text": "They told you the seals keep the land safe. They keep ME from saving it."
+      },
+      {
+        "s": "king",
+        "text": "The grey is not a curse. It is the cure, spreading. Let it in."
+      },
+      {
+        "s": "guide",
+        "text": "Warden, it's Elm. That grey you'll see now is the Blight: his roots. Three Blight Hearts just woke up. I've marked them on your map."
+      },
+      {
+        "s": "guide",
+        "text": "Near a heart, the ground turns to grey roots that slow you down, and monsters come out Hollowed: tougher, and they can't be caught."
+      },
+      {
+        "s": "guide",
+        "text": "It's not ore, so don't bother with a pickaxe. Hold a Heartwood Ember and click a heart to burn it out. You got a few from the Guardian."
+      },
+      {
+        "s": "narrator",
+        "text": "Somewhere below, grey roots begin to move. New quest: Push Back the Blight."
+      }
+    ]
+  },
+  "boss_lines": {
+    "awaken": "The Grove Guardian awakens!",
+    "phase_2": "The Guardian's moss bursts into thorns!",
+    "phase_3": "Amber light pours from its cracks!",
+    "reset": "The Guardian sinks back into the roots...",
+    "victory": "GROVE GUARDIAN DEFEATED",
+    "interrupt": "Blinded! The Guardian loses its footing",
+    "exposed": "Its heart is exposed! Strike now!",
+    "spores_burned": "The spores burn away"
+  },
+  "guide": {
+    "first": [
+      {
+        "s": "guide",
+        "text": "There you are. Last of the Rootwardens, and still in one piece. Excellent start."
+      },
+      {
+        "s": "guide",
+        "text": "Take this. Our oath. Read it when you have a moment (select it and click)."
+      },
+      {
+        "s": "guide",
+        "text": "The Grove Guardian sleeps in the clearing to the east. It is one of the old seals. Something under the ground is pushing against them."
+      },
+      {
+        "s": "guide",
+        "text": "See the grey roots around that clearing? That's the Blight, the Hollow King's roots. For now the seal holds it to a stain. If the seal breaks, it spreads."
+      },
+      {
+        "s": "guide",
+        "text": "I marked a few places on your map. M opens it, J shows your tasks. Do them in any order. You're the warden, not me."
+      }
+    ],
+    "hints": [
+      {
+        "unless": "first_capture",
+        "lines": [
+          "Monsters here are friends you haven't met yet. Knock one under half health, then throw a Seed Charm. Gently. Ish."
+        ]
+      },
+      {
+        "unless": "first_craft",
+        "lines": [
+          "Wood first. Take an axe to a tree, then open your pack (Tab) and make a Workbench. Everything else starts there."
+        ]
+      },
+      {
+        "unless": "reach_caves",
+        "lines": [
+          "The caves start right under us. Dig down or find a hole. Bring torches, the dark down there is old and rude."
+        ]
+      },
+      {
+        "unless": "find_ruin",
+        "lines": [
+          "West of here there's a ruin from the old kingdom, deep down. Stone stairs lead into it. Touch the Root Stone inside, it remembers things."
+        ]
+      },
+      {
+        "unless": "forge_bar",
+        "lines": [
+          "Ore is just a bar that hasn't met a Furnace yet. Stone, wood and torches at your Workbench make one. Then an Anvil, then real tools."
+        ]
+      },
+      {
+        "unless": "mushroom_caverns",
+        "lines": [
+          "About three hundred steps east or west, a narrow shaft drops into caverns where everything glows blue. Mushrooms. Do not lick them. I'm serious this time.",
+          "Chop the giant mushrooms down there with your axe. Glow Mushrooms make salves, tonics and a rather rude staff."
+        ]
+      },
+      {
+        "unless": "defeat_guardian",
+        "lines": [
+          "The Guardian is huge, and it drifts through dirt and stone like they're mist. Hiding in a tunnel won't save you.",
+          "Watch for amber before it strikes. A glowing lane means it's about to ram: get out of the lane. A rumbling crack under your feet means it's coming up: keep moving.",
+          "When it rises up over you, it's about to slam down: run out from under it, then jump the shockwaves. Fire burns its spores, and a Glow Moth's flare can blind it.",
+          "If you have friends, bring them. The Guardian grows sturdier for every warden it sees, but so do your odds."
+        ]
+      },
+      {
+        "unless": "push_blight",
+        "lines": [
+          "The Blight is spreading from the hearts I marked (M for your map). Grey roots slow you and turn monsters Hollowed.",
+          "Hold a Heartwood Ember and click a Blight Heart to burn it out. Hollowed monsters sometimes drop Embers, and an Anvil can make more."
+        ]
+      }
+    ],
+    "done": [
+      "You've done well, warden. Rest a little. The roots go much deeper than this, and so does he."
+    ],
+    "recipes": [
+      "Recipe hint: a Workbench is ten wood. Everything else starts there.",
+      "Recipe hint: wood and gel make torches. Wood and a Glow Mushroom make more of them.",
+      "Recipe hint: Sap Salve is two gel and a Glow Mushroom, at a Workbench. Your monsters will thank you. Silently.",
+      "Recipe hint: wood and a little gel at a Workbench make Seed Charms. You can never have too many.",
+      "Recipe hint: a Furnace is stone, wood and three torches. Ore goes in, bars come out.",
+      "Recipe hint: Heartwood Embers can be made at an Anvil: Glow Mushrooms and a gold bar. You'll want them once the grey shows up."
+    ]
+  },
+  "root_stone": [
+    {
+      "s": "stone",
+      "text": "The stone hums under your hand. Words rise in it like sap."
+    },
+    {
+      "s": "stone",
+      "text": "Year 1 of the Endless Spring. The sap of {tree} is tapped. No one in {kingdom} has aged since. The physicians are furious."
+    },
+    {
+      "s": "stone",
+      "text": "Year 212. The roots are pulling back. The wells taste of ash. {King} says the tree will heal."
+    },
+    {
+      "s": "stone",
+      "text": "Last entry. The ground is opening. {King} has gone into the trunk to hold it all together. He said: trust me."
+    },
+    {
+      "s": "narrator",
+      "text": "Something falls from a crack beside the stone: a ledger, still dry."
+    }
+  ],
+  "notes": {
+    "oath": {
+      "title": "The Rootwarden Oath",
+      "text": "We are the Rootwardens. We keep the seals. We do not open them, whatever voice asks, however kind it sounds."
+    },
+    "ledger": {
+      "title": "Sap Tithe Ledger",
+      "text": "Quarter 3. Sap tithe: 40 barrels. Complaints received: 1 (from the tree, presumably). Note to self: ask why the floor is warm."
+    },
+    "memory": {
+      "title": "The Guardian's Memory",
+      "text": "A memory, warm as bark in the sun: the Guardian was the first warden. It chose to become a seal so the rest of us would not have to."
+    }
+  },
+  "places": {
+    "guide": {
+      "label": "Warden Elm",
+      "color": "#9fe08a"
+    },
+    "arena": {
+      "label": "Grove Guardian",
+      "color": "#ffb040"
+    },
+    "ruin": {
+      "label": "Sunken Archive",
+      "color": "#7ff0c8"
+    },
+    "mushroom": {
+      "label": "Glow Caverns",
+      "color": "#6fb8ff"
+    },
+    "heart": {
+      "label": "Blight Heart",
+      "color": "#ff7a3a"
+    },
+    "player": {
+      "label": "Marker",
+      "color": "#ffffff"
+    }
+  },
+  "ruin": {
+    "offset_from_spawn": -72,
+    "depth": 30,
+    "half_width": 11,
+    "height": 8
+  },
+  "guide_npc": {
+    "offset_from_spawn": -7,
+    "talk_range": 3.5,
+    "name": "Warden Elm"
+  },
+  "interact_range": 3.5,
+  "max_player_markers": 12
+}

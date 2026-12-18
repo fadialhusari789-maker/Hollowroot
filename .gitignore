@@ -5,3 +5,4 @@ export_credentials.cfg
 *.keystore
 *.jks
 /android/
+__pycache__/

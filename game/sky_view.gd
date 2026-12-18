@@ -5,8 +5,8 @@ extends CanvasLayer
 var sim: Simulation
 var _canvas: Control
 
-const DAY_TOP := Color("#3f8fe0")
-const DAY_BOTTOM := Color("#a8dcff")
+const DAY_TOP := Color("#5fb0a0")
+const DAY_BOTTOM := Color("#d6eeb2")
 const NIGHT_TOP := Color("#03040d")
 const NIGHT_BOTTOM := Color("#0d1330")
 const DUSK := Color("#ff8a50")
@@ -53,9 +53,27 @@ func _draw_sky() -> void:
 	var r := size.x * 0.42
 	var sun := c + Vector2(cos(sun_ang), -sin(sun_ang)) * Vector2(r, size.y * 0.8)
 	var moon := c - Vector2(cos(sun_ang), -sin(sun_ang)) * Vector2(r, size.y * 0.8)
+	var sun_tex := Sprites.tex("res://art/sky/sun.png")
+	var moon_tex := Sprites.tex("res://art/sky/moon.png")
+	var cloud_tex := Sprites.tex("res://art/sky/clouds.png")
+	if cloud_tex != null and d > 0.1:
+		var cw := float(cloud_tex.get_width()) * 2.0
+		var drift := fposmod(Time.get_ticks_msec() * 0.004, cw * 1.5)
+		for row in 2:
+			var x := -fposmod(drift * (1.0 + row * 0.4) + row * cw * 0.7, cw * 1.5)
+			while x < size.x:
+				_canvas.draw_texture_rect(cloud_tex, Rect2(x, size.y * (0.10 + row * 0.12), cw, cloud_tex.get_height() * 2.0), false, Color(1, 1, 1, clampf(d, 0.0, 1.0) * (0.9 - row * 0.25)))
+				x += cw * 1.5
 	if sin(sun_ang) > -0.15:
-		_canvas.draw_circle(sun, 30, Color(1, 0.95, 0.6, 0.35))
-		_canvas.draw_circle(sun, 22, Color(1, 0.97, 0.7))
+		if sun_tex != null:
+			_canvas.draw_circle(sun, 46, Color(1, 0.95, 0.6, 0.22))
+			_canvas.draw_texture_rect(sun_tex, Rect2(sun - sun_tex.get_size() * 0.5, sun_tex.get_size()), false)
+		else:
+			_canvas.draw_circle(sun, 30, Color(1, 0.95, 0.6, 0.35))
+			_canvas.draw_circle(sun, 22, Color(1, 0.97, 0.7))
 	if sin(sun_ang) < 0.15:
-		_canvas.draw_circle(moon, 20, Color(0.85, 0.9, 1.0))
-		_canvas.draw_circle(moon + Vector2(6, -3), 18, bot.lerp(top, 0.3))
+		if moon_tex != null:
+			_canvas.draw_texture_rect(moon_tex, Rect2(moon - moon_tex.get_size() * 0.5, moon_tex.get_size()), false)
+		else:
+			_canvas.draw_circle(moon, 20, Color(0.85, 0.9, 1.0))
+			_canvas.draw_circle(moon + Vector2(6, -3), 18, bot.lerp(top, 0.3))

@@ -1,0 +1,1639 @@
+{
+ "creatures": [
+  {
+   "id": "ember_fox",
+   "name": "Ember Fox",
+   "size": [
+    26,
+    18
+   ],
+   "hp": 40,
+   "defense": 0,
+   "hostile": false,
+   "aggro_on_hit": true,
+   "kb_resist": 0.2,
+   "resist": {
+    "fire": 0.0
+   },
+   "move": {
+    "type": "walk",
+    "speed": 42,
+    "chase_speed": 105,
+    "accel": 700,
+    "jump_speed": 270,
+    "step": 16
+   },
+   "ai": {
+    "sight": 11,
+    "wander_time": [
+     1.0,
+     3.0
+    ],
+    "idle_time": [
+     1.2,
+     3.5
+    ],
+    "style": "neutral"
+   },
+   "attack": {
+    "type": "breath",
+    "damage": 6,
+    "range": 5.5,
+    "cooldown": 2.0,
+    "windup": 0.4,
+    "element": "fire",
+    "knockback": 110,
+    "projectiles": 4,
+    "spread": 0.4,
+    "speed": 230,
+    "ttl": 0.32,
+    "radius": 6
+   },
+   "capture": {
+    "threshold": 0.4,
+    "base": 0.35,
+    "max": 0.95,
+    "shake_time": 0.7
+   },
+   "art": {
+    "kind": "fox",
+    "colors": {
+     "body": "#e8782a",
+     "belly": "#f6e3c4",
+     "tail_tip": "#fff2dc",
+     "dark": "#6b3416"
+    }
+   },
+   "drops": [],
+   "spawn": {
+    "habitat": "surface",
+    "weight": 0.5,
+    "day": true,
+    "night": true,
+    "max_near": 1,
+    "start_near": 1,
+    "ensure_until_owned": true,
+    "habitats": [
+     "surface"
+    ]
+   },
+   "personality": "Cocky and warm. Sneezes embers when it gets nervous.",
+   "rarity": "starter",
+   "abilities": {
+    "primary": {
+     "type": "breath",
+     "name": "Fire Breath",
+     "desc": "Breathes a cone of fire where you aim",
+     "cooldown": 2.2,
+     "damage": 9,
+     "range": 6,
+     "projectiles": 5,
+     "spread": 0.45,
+     "speed": 240,
+     "ttl": 0.34,
+     "radius": 6,
+     "element": "fire",
+     "knockback": 120
+    }
+   },
+   "quirks": [
+    {
+     "id": "sneeze",
+     "pose": "shake",
+     "every": [
+      6,
+      12
+     ],
+     "dur": 0.8,
+     "bubble": "Achoo!",
+     "fx": "embers",
+     "freeze": true
+    },
+    {
+     "id": "chase_tail",
+     "pose": "spin",
+     "every": [
+      9,
+      18
+     ],
+     "dur": 1.2,
+     "freeze": true
+    },
+    {
+     "id": "pounce",
+     "pose": "hop",
+     "every": [
+      7,
+      14
+     ],
+     "dur": 0.9,
+     "bubble": "Hup!",
+     "freeze": false
+    }
+   ],
+   "reactions": {
+    "hurt": "Yip!",
+    "summon": "Yip yip!",
+    "ability": "Hwaaah!",
+    "capture_fail": "Hmph!"
+   },
+   "variants": [
+    {
+     "id": "sun",
+     "name": "Sun Fox",
+     "chance": 0.05,
+     "patch": {
+      "hp": 56,
+      "art": {
+       "colors": {
+        "body": "#f2c230",
+        "belly": "#fff5cf",
+        "tail_tip": "#ffffff",
+        "dark": "#8a5a12"
+       }
+      },
+      "abilities": {
+       "primary": {
+        "cooldown": 1.6,
+        "projectiles": 7,
+        "damage": 11,
+        "spread": 0.6,
+        "name": "Sunburst Breath"
+       }
+      },
+      "capture": {
+       "base": 0.2
+      }
+     }
+    }
+   ],
+   "form": {
+    "speed": 200,
+    "jump_speed": 340,
+    "accel": 1400,
+    "attack": {
+     "type": "breath",
+     "name": "Flame Spit",
+     "damage": 5,
+     "projectiles": 3,
+     "spread": 0.25,
+     "speed": 260,
+     "ttl": 0.28,
+     "radius": 5,
+     "element": "fire",
+     "knockback": 70,
+     "cooldown": 0.45
+    }
+   }
+  },
+  {
+   "id": "slime",
+   "name": "Green Slime",
+   "size": [
+    24,
+    16
+   ],
+   "hp": 24,
+   "defense": 0,
+   "hostile": true,
+   "kb_resist": 0.0,
+   "move": {
+    "type": "hop",
+    "speed": 60,
+    "chase_speed": 80,
+    "hop_interval": [
+     0.9,
+     1.8
+    ],
+    "hop_speed": 85,
+    "hop_height": 210
+   },
+   "ai": {
+    "sight": 12
+   },
+   "attack": {
+    "type": "contact",
+    "damage": 8,
+    "cooldown": 0.9,
+    "knockback": 140
+   },
+   "capture": {
+    "threshold": 0.45,
+    "base": 0.3,
+    "max": 0.9,
+    "shake_time": 0.6
+   },
+   "art": {
+    "kind": "blob",
+    "colors": {
+     "body": "#4fc46a",
+     "shine": "#a6f0b0",
+     "dark": "#2a7a3e"
+    }
+   },
+   "drops": [
+    {
+     "item": "gel",
+     "min": 1,
+     "max": 2,
+     "chance": 0.9
+    },
+    {
+     "item": "seed_charm",
+     "min": 1,
+     "max": 2,
+     "chance": 0.2
+    }
+   ],
+   "spawn": {
+    "habitat": "surface",
+    "weight": 1.0,
+    "day": true,
+    "night": false,
+    "max_near": 3
+   },
+   "personality": ""
+  },
+  {
+   "id": "hollow_husk",
+   "name": "Hollow Husk",
+   "size": [
+    20,
+    40
+   ],
+   "hp": 40,
+   "defense": 1,
+   "hostile": true,
+   "kb_resist": 0.15,
+   "move": {
+    "type": "walk",
+    "speed": 40,
+    "chase_speed": 62,
+    "accel": 500,
+    "jump_speed": 330,
+    "step": 16
+   },
+   "ai": {
+    "sight": 14
+   },
+   "attack": {
+    "type": "contact",
+    "damage": 12,
+    "cooldown": 1.1,
+    "knockback": 170
+   },
+   "art": {
+    "kind": "biped",
+    "colors": {
+     "body": "#6b7a5a",
+     "dark": "#3d4733",
+     "eye": "#ffd24a"
+    }
+   },
+   "drops": [
+    {
+     "item": "glow_berry",
+     "min": 1,
+     "max": 1,
+     "chance": 0.25
+    }
+   ],
+   "spawn": {
+    "habitat": "surface",
+    "weight": 1.0,
+    "day": false,
+    "night": true,
+    "max_near": 3
+   },
+   "personality": ""
+  },
+  {
+   "id": "cave_bat",
+   "name": "Cave Bat",
+   "size": [
+    18,
+    12
+   ],
+   "hp": 20,
+   "defense": 0,
+   "hostile": true,
+   "kb_resist": 0.0,
+   "resist": {
+    "fire": 1.5
+   },
+   "move": {
+    "type": "fly",
+    "speed": 50,
+    "chase_speed": 120,
+    "accel": 420
+   },
+   "ai": {
+    "sight": 13
+   },
+   "attack": {
+    "type": "contact",
+    "damage": 7,
+    "cooldown": 1.0,
+    "knockback": 120
+   },
+   "art": {
+    "kind": "bat",
+    "colors": {
+     "body": "#55496b",
+     "wing": "#3a3050",
+     "eye": "#ff5a5a"
+    }
+   },
+   "drops": [
+    {
+     "item": "bat_wing",
+     "min": 1,
+     "max": 1,
+     "chance": 0.5
+    }
+   ],
+   "spawn": {
+    "habitat": "cave",
+    "weight": 1.0,
+    "day": true,
+    "night": true,
+    "max_near": 3
+   },
+   "personality": ""
+  },
+  {
+   "id": "moss_crawler",
+   "name": "Moss Crawler",
+   "size": [
+    28,
+    16
+   ],
+   "hp": 50,
+   "defense": 2,
+   "hostile": true,
+   "kb_resist": 0.4,
+   "resist": {
+    "fire": 1.5
+   },
+   "move": {
+    "type": "walk",
+    "speed": 34,
+    "chase_speed": 55,
+    "accel": 400,
+    "jump_speed": 220,
+    "step": 16
+   },
+   "ai": {
+    "sight": 10
+   },
+   "attack": {
+    "type": "contact",
+    "damage": 10,
+    "cooldown": 1.0,
+    "knockback": 130
+   },
+   "art": {
+    "kind": "crawler",
+    "colors": {
+     "body": "#5a7a3a",
+     "dark": "#35491f",
+     "eye": "#e8ff6a"
+    }
+   },
+   "drops": [
+    {
+     "item": "sap_salve",
+     "min": 1,
+     "max": 1,
+     "chance": 0.35
+    }
+   ],
+   "spawn": {
+    "habitat": "cave",
+    "weight": 0.8,
+    "day": true,
+    "night": true,
+    "max_near": 2
+   },
+   "personality": ""
+  },
+  {
+   "id": "burrow_mole",
+   "name": "Burrow Mole",
+   "personality": "Grumpy but loyal. Thinks every wall is a personal challenge.",
+   "size": [
+    22,
+    14
+   ],
+   "hp": 34,
+   "defense": 1,
+   "hostile": false,
+   "aggro_on_hit": true,
+   "kb_resist": 0.1,
+   "move": {
+    "type": "walk",
+    "speed": 30,
+    "chase_speed": 75,
+    "accel": 500,
+    "jump_speed": 180,
+    "step": 16
+   },
+   "ai": {
+    "style": "skittish",
+    "flee_dist": 5,
+    "sight": 8,
+    "escape": "burrow",
+    "wander_time": [
+     1.0,
+     2.5
+    ],
+    "idle_time": [
+     1.5,
+     4.0
+    ]
+   },
+   "attack": {
+    "type": "contact",
+    "damage": 5,
+    "cooldown": 1.2,
+    "knockback": 100
+   },
+   "capture": {
+    "threshold": 0.45,
+    "base": 0.4,
+    "max": 0.92,
+    "shake_time": 0.6
+   },
+   "abilities": {
+    "primary": {
+     "type": "dig",
+     "name": "Tunnel Dig",
+     "desc": "Digs a player-sized tunnel in the direction you aim",
+     "length": 10,
+     "step_time": 0.11,
+     "tunnel_h": 3,
+     "max_hardness": 1.5,
+     "cooldown": 3.0,
+     "range": 14
+    }
+   },
+   "quirks": [
+    {
+     "id": "sniff",
+     "pose": "tilt",
+     "every": [
+      5,
+      10
+     ],
+     "dur": 1.0,
+     "bubble": "*sniff*",
+     "freeze": true
+    },
+    {
+     "id": "peek",
+     "pose": "sink",
+     "every": [
+      10,
+      18
+     ],
+     "dur": 1.4,
+     "bubble": "...",
+     "freeze": true
+    },
+    {
+     "id": "dig_dance",
+     "pose": "shake",
+     "every": [
+      8,
+      15
+     ],
+     "dur": 0.8,
+     "bubble": "Dig dig!",
+     "fx": "dirt",
+     "freeze": true
+    }
+   ],
+   "reactions": {
+    "hurt": "Hmph!",
+    "summon": "Hrmph.",
+    "ability": "Dig dig dig!",
+    "capture_fail": "Grr!"
+   },
+   "art": {
+    "kind": "mole",
+    "colors": {
+     "body": "#6b5445",
+     "belly": "#a98a73",
+     "nose": "#e58a9a",
+     "claw": "#e8e0c8",
+     "dark": "#3d2f26"
+    }
+   },
+   "drops": [
+    {
+     "item": "gel",
+     "min": 0,
+     "max": 1,
+     "chance": 0.2
+    }
+   ],
+   "spawn": {
+    "habitats": [
+     "cave",
+     "surface"
+    ],
+    "weights": {
+     "surface": 0.25,
+     "cave": 0.8
+    },
+    "day": true,
+    "night": true,
+    "max_near": 1
+   },
+   "variants": [
+    {
+     "id": "gilded",
+     "name": "Gilded Mole",
+     "chance": 0.05,
+     "patch": {
+      "hp": 50,
+      "art": {
+       "colors": {
+        "body": "#d9b23a",
+        "belly": "#fff0b0",
+        "nose": "#ff9aaa",
+        "dark": "#7a5b12"
+       }
+      },
+      "abilities": {
+       "primary": {
+        "max_hardness": 2.5,
+        "length": 14,
+        "step_time": 0.08,
+        "name": "Golden Dig"
+       }
+      },
+      "capture": {
+       "base": 0.25
+      }
+     }
+    }
+   ],
+   "form": {
+    "speed": 150,
+    "jump_speed": 250,
+    "accel": 1300,
+    "attack": {
+     "type": "melee",
+     "name": "Claw",
+     "damage": 9,
+     "reach": 22,
+     "knockback": 120,
+     "cooldown": 0.4
+    }
+   }
+  },
+  {
+   "id": "glow_moth",
+   "name": "Glow Moth",
+   "personality": "Easily distracted by itself. Believes it is the moon.",
+   "size": [
+    16,
+    14
+   ],
+   "hp": 14,
+   "defense": 0,
+   "hostile": false,
+   "aggro_on_hit": true,
+   "kb_resist": 0.0,
+   "move": {
+    "type": "fly",
+    "speed": 34,
+    "chase_speed": 85,
+    "accel": 300
+   },
+   "ai": {
+    "style": "skittish",
+    "flee_dist": 4,
+    "sight": 7,
+    "wander_time": [
+     1.0,
+     2.5
+    ],
+    "idle_time": [
+     0.8,
+     2.0
+    ]
+   },
+   "attack": {
+    "type": "contact",
+    "damage": 3,
+    "cooldown": 1.2,
+    "knockback": 60
+   },
+   "capture": {
+    "threshold": 0.7,
+    "base": 0.55,
+    "max": 0.97,
+    "shake_time": 0.5
+   },
+   "abilities": {
+    "passive": {
+     "type": "light",
+     "name": "Glow",
+     "desc": "Lights up caves around it while it follows you",
+     "level": 12,
+     "wild_level": 7
+    },
+    "primary": {
+     "type": "flare",
+     "name": "Lantern Flare",
+     "desc": "A bright flash of light for a few seconds",
+     "level": 15,
+     "time": 6.0,
+     "cooldown": 10.0
+    }
+   },
+   "quirks": [
+    {
+     "id": "loop",
+     "pose": "loop",
+     "every": [
+      5,
+      10
+     ],
+     "dur": 1.4,
+     "bubble": "Wheee",
+     "freeze": false
+    },
+    {
+     "id": "lamp_bonk",
+     "pose": "shake",
+     "every": [
+      9,
+      16
+     ],
+     "dur": 0.7,
+     "bubble": "Bonk!",
+     "freeze": true
+    },
+    {
+     "id": "dazzle",
+     "pose": "squash",
+     "every": [
+      7,
+      13
+     ],
+     "dur": 0.9,
+     "bubble": "Ooh, shiny me",
+     "fx": "sparkle",
+     "freeze": false
+    }
+   ],
+   "reactions": {
+    "hurt": "Eep!",
+    "summon": "Fwoomp!",
+    "ability": "Behold!",
+    "capture_fail": "Rude!"
+   },
+   "art": {
+    "kind": "moth",
+    "colors": {
+     "body": "#e8e4c8",
+     "wing": "#9fe8ff",
+     "wing_edge": "#d8f8ff",
+     "glow": "#bff6ff",
+     "dark": "#5a6a7a"
+    }
+   },
+   "drops": [],
+   "spawn": {
+    "habitats": [
+     "surface",
+     "cave",
+     "mushroom"
+    ],
+    "weights": {
+     "surface": 0.5,
+     "cave": 0.5,
+     "mushroom": 3.0
+    },
+    "day": false,
+    "night": true,
+    "max_near": 2
+   },
+   "variants": [
+    {
+     "id": "aurora",
+     "name": "Aurora Moth",
+     "chance": 0.05,
+     "patch": {
+      "hp": 22,
+      "art": {
+       "colors": {
+        "wing": "#ff9ae8",
+        "wing_edge": "#ffe0f8",
+        "glow": "#ffc8f4",
+        "body": "#f6e8ff"
+       }
+      },
+      "abilities": {
+       "passive": {
+        "level": 15
+       },
+       "primary": {
+        "time": 10.0,
+        "cooldown": 8.0,
+        "name": "Aurora Flare"
+       }
+      },
+      "capture": {
+       "base": 0.4
+      }
+     }
+    }
+   ],
+   "form": {
+    "speed": 150,
+    "accel": 700,
+    "attack": {
+     "type": "melee",
+     "name": "Wing Flutter",
+     "damage": 4,
+     "reach": 16,
+     "knockback": 60,
+     "cooldown": 0.5
+    }
+   }
+  },
+  {
+   "id": "moss_elk",
+   "name": "Moss Elk",
+   "personality": "Calm and dignified until someone asks it to gallop.",
+   "size": [
+    44,
+    34
+   ],
+   "hp": 80,
+   "defense": 1,
+   "hostile": false,
+   "aggro_on_hit": true,
+   "kb_resist": 0.4,
+   "move": {
+    "type": "walk",
+    "speed": 38,
+    "chase_speed": 140,
+    "accel": 700,
+    "jump_speed": 300,
+    "step": 16
+   },
+   "ai": {
+    "style": "skittish",
+    "flee_dist": 8,
+    "sight": 9,
+    "wander_time": [
+     2.0,
+     4.0
+    ],
+    "idle_time": [
+     2.0,
+     5.0
+    ]
+   },
+   "attack": {
+    "type": "contact",
+    "damage": 11,
+    "cooldown": 1.2,
+    "knockback": 220
+   },
+   "capture": {
+    "threshold": 0.3,
+    "base": 0.22,
+    "max": 0.85,
+    "shake_time": 0.9
+   },
+   "abilities": {
+    "primary": {
+     "type": "mount",
+     "name": "Ride",
+     "desc": "Ride it: faster and higher jumps. Other players can ride your elk too",
+     "speed": 290,
+     "jump_speed": 520,
+     "accel": 1500,
+     "shared": true,
+     "range": 4,
+     "saddle": 8
+    }
+   },
+   "quirks": [
+    {
+     "id": "graze",
+     "pose": "tilt",
+     "every": [
+      6,
+      12
+     ],
+     "dur": 2.0,
+     "bubble": "*munch*",
+     "freeze": true
+    },
+    {
+     "id": "yawn",
+     "pose": "squash",
+     "every": [
+      12,
+      20
+     ],
+     "dur": 1.4,
+     "bubble": "Haaah",
+     "freeze": true
+    },
+    {
+     "id": "nap",
+     "pose": "nap",
+     "every": [
+      18,
+      30
+     ],
+     "dur": 3.5,
+     "bubble": "Zzz",
+     "freeze": true
+    }
+   ],
+   "reactions": {
+    "hurt": "Hrrk!",
+    "summon": "Hoo!",
+    "ability": "Giddy-up!",
+    "capture_fail": "Hmph!"
+   },
+   "art": {
+    "kind": "elk",
+    "colors": {
+     "body": "#8a6a45",
+     "belly": "#c8a878",
+     "moss": "#5aa046",
+     "moss_dark": "#3b7a32",
+     "antler": "#d8c8a0",
+     "dark": "#4a3826"
+    }
+   },
+   "drops": [],
+   "spawn": {
+    "habitats": [
+     "surface"
+    ],
+    "weight": 0.4,
+    "day": true,
+    "night": false,
+    "max_near": 1
+   },
+   "variants": [
+    {
+     "id": "moonlit",
+     "name": "Moonlit Elk",
+     "chance": 0.04,
+     "patch": {
+      "hp": 110,
+      "art": {
+       "colors": {
+        "body": "#aab8e0",
+        "belly": "#e8f0ff",
+        "moss": "#8ad0ff",
+        "moss_dark": "#5a9ad8",
+        "antler": "#ffffff",
+        "dark": "#4a5a88"
+       }
+      },
+      "abilities": {
+       "primary": {
+        "speed": 350,
+        "jump_speed": 600,
+        "name": "Moon Ride"
+       }
+      },
+      "capture": {
+       "base": 0.14
+      }
+     }
+    }
+   ],
+   "form": {
+    "speed": 290,
+    "jump_speed": 520,
+    "accel": 1500,
+    "attack": {
+     "type": "melee",
+     "name": "Kick",
+     "damage": 14,
+     "reach": 28,
+     "knockback": 260,
+     "cooldown": 0.7
+    }
+   }
+  },
+  {
+   "id": "root_crawler",
+   "name": "Root Crawler",
+   "personality": "Has strong opinions about floors. Prefers ceilings.",
+   "size": [
+    30,
+    18
+   ],
+   "hp": 55,
+   "defense": 2,
+   "hostile": false,
+   "aggro_on_hit": true,
+   "kb_resist": 0.3,
+   "resist": {
+    "fire": 1.4
+   },
+   "move": {
+    "type": "walk",
+    "speed": 30,
+    "chase_speed": 52,
+    "accel": 400,
+    "jump_speed": 200,
+    "step": 16
+   },
+   "ai": {
+    "style": "neutral",
+    "sight": 8,
+    "climb_walls": true,
+    "climb_speed": 55,
+    "wander_time": [
+     2.0,
+     4.0
+    ],
+    "idle_time": [
+     1.5,
+     3.5
+    ]
+   },
+   "attack": {
+    "type": "contact",
+    "damage": 6,
+    "cooldown": 1.2,
+    "knockback": 120
+   },
+   "capture": {
+    "threshold": 0.4,
+    "base": 0.35,
+    "max": 0.92,
+    "shake_time": 0.7
+   },
+   "abilities": {
+    "primary": {
+     "type": "climb",
+     "name": "Wall Cling",
+     "desc": "Toggle: while it is out you can climb walls and hang from ceilings",
+     "speed": 110
+    }
+   },
+   "quirks": [
+    {
+     "id": "flip",
+     "pose": "flip",
+     "every": [
+      8,
+      14
+     ],
+     "dur": 1.3,
+     "bubble": "Whoops",
+     "freeze": true
+    },
+    {
+     "id": "wiggle",
+     "pose": "shake",
+     "every": [
+      6,
+      12
+     ],
+     "dur": 0.9,
+     "freeze": true
+    },
+    {
+     "id": "ceiling_nap",
+     "pose": "hop",
+     "every": [
+      10,
+      18
+     ],
+     "dur": 0.8,
+     "bubble": "Up we go",
+     "freeze": false
+    }
+   ],
+   "reactions": {
+    "hurt": "Skree!",
+    "summon": "Skitter!",
+    "ability": "Up!",
+    "capture_fail": "Skree!"
+   },
+   "art": {
+    "kind": "root_crawler",
+    "colors": {
+     "body": "#7a5a3a",
+     "dark": "#4a3420",
+     "root": "#a8c850",
+     "eye": "#fff08a",
+     "shell": "#8a6a45"
+    }
+   },
+   "drops": [
+    {
+     "item": "sap_salve",
+     "min": 1,
+     "max": 1,
+     "chance": 0.2
+    }
+   ],
+   "spawn": {
+    "habitats": [
+     "cave"
+    ],
+    "weight": 0.7,
+    "day": true,
+    "night": true,
+    "max_near": 2
+   },
+   "variants": [
+    {
+     "id": "crimson",
+     "name": "Crimson Crawler",
+     "chance": 0.05,
+     "patch": {
+      "hp": 75,
+      "art": {
+       "colors": {
+        "body": "#9a3a3a",
+        "dark": "#5a1e1e",
+        "root": "#ff9a6a",
+        "shell": "#b85a4a"
+       }
+      },
+      "abilities": {
+       "primary": {
+        "speed": 170,
+        "name": "Spider Cling"
+       }
+      },
+      "capture": {
+       "base": 0.2
+      }
+     }
+    }
+   ],
+   "form": {
+    "speed": 130,
+    "jump_speed": 260,
+    "accel": 1200,
+    "attack": {
+     "type": "melee",
+     "name": "Snap",
+     "damage": 9,
+     "reach": 24,
+     "knockback": 100,
+     "cooldown": 0.5
+    }
+   }
+  },
+  {
+   "id": "shell_boar",
+   "name": "Shell Boar",
+   "personality": "Stubborn. Will charge anything, including its own reflection.",
+   "size": [
+    38,
+    26
+   ],
+   "hp": 75,
+   "defense": 4,
+   "hostile": false,
+   "aggro_on_hit": true,
+   "kb_resist": 0.6,
+   "resist": {
+    "fire": 0.5
+   },
+   "move": {
+    "type": "walk",
+    "speed": 36,
+    "chase_speed": 90,
+    "accel": 600,
+    "jump_speed": 240,
+    "step": 16
+   },
+   "ai": {
+    "style": "neutral",
+    "sight": 8,
+    "wander_time": [
+     1.5,
+     3.5
+    ],
+    "idle_time": [
+     1.5,
+     3.5
+    ]
+   },
+   "attack": {
+    "type": "charge",
+    "damage": 14,
+    "windup": 0.8,
+    "speed": 250,
+    "duration": 0.9,
+    "cooldown": 3.5,
+    "recover": 1.2,
+    "knockback": 240,
+    "range": 9
+   },
+   "capture": {
+    "threshold": 0.3,
+    "base": 0.25,
+    "max": 0.85,
+    "shake_time": 0.8
+   },
+   "abilities": {
+    "primary": {
+     "type": "shield",
+     "name": "Shell Shield",
+     "desc": "Blocks most damage to you and friends standing near it",
+     "duration": 4.0,
+     "cooldown": 6.0,
+     "block": 0.85,
+     "radius": 4.5
+    },
+    "secondary": {
+     "type": "charge",
+     "name": "Boar Charge",
+     "desc": "Charges forward and smashes enemies",
+     "speed": 330,
+     "distance": 8,
+     "damage": 16,
+     "cooldown": 5.0,
+     "knockback": 260
+    }
+   },
+   "quirks": [
+    {
+     "id": "paw",
+     "pose": "hop",
+     "every": [
+      6,
+      12
+     ],
+     "dur": 1.0,
+     "bubble": "*scrape*",
+     "freeze": true
+    },
+    {
+     "id": "snort",
+     "pose": "shake",
+     "every": [
+      8,
+      14
+     ],
+     "dur": 0.7,
+     "bubble": "Hmpf!",
+     "fx": "steam",
+     "freeze": true
+    },
+    {
+     "id": "shell_roll",
+     "pose": "spin",
+     "every": [
+      14,
+      24
+     ],
+     "dur": 1.1,
+     "freeze": true
+    }
+   ],
+   "reactions": {
+    "hurt": "Oink!",
+    "summon": "Hmpf!",
+    "ability": "BONK!",
+    "capture_fail": "Hmpf!!"
+   },
+   "art": {
+    "kind": "boar",
+    "colors": {
+     "body": "#8a6a58",
+     "shell": "#5a8a5a",
+     "shell_dark": "#3a6040",
+     "tusk": "#f4efd8",
+     "snout": "#c8908a",
+     "dark": "#4a3830"
+    }
+   },
+   "drops": [],
+   "spawn": {
+    "habitats": [
+     "surface"
+    ],
+    "weight": 0.45,
+    "day": true,
+    "night": false,
+    "max_near": 1
+   },
+   "variants": [
+    {
+     "id": "crystal",
+     "name": "Crystal Boar",
+     "chance": 0.04,
+     "patch": {
+      "hp": 105,
+      "art": {
+       "colors": {
+        "shell": "#7ae0ff",
+        "shell_dark": "#3a90c8",
+        "body": "#7a7a98"
+       }
+      },
+      "abilities": {
+       "primary": {
+        "duration": 6.0,
+        "block": 0.95,
+        "name": "Crystal Shield"
+       },
+       "secondary": {
+        "damage": 24,
+        "name": "Crystal Charge"
+       }
+      },
+      "capture": {
+       "base": 0.15
+      }
+     }
+    }
+   ],
+   "form": {
+    "speed": 170,
+    "jump_speed": 270,
+    "accel": 1200,
+    "attack": {
+     "type": "melee",
+     "name": "Tusk Swipe",
+     "damage": 13,
+     "reach": 26,
+     "knockback": 220,
+     "cooldown": 0.6
+    }
+   }
+  },
+  {
+   "id": "spore_toad",
+   "name": "Spore Toad",
+   "personality": "Friendly and squishy. Proud of its bounciness.",
+   "size": [
+    26,
+    20
+   ],
+   "hp": 38,
+   "defense": 0,
+   "hostile": false,
+   "aggro_on_hit": true,
+   "kb_resist": 0.0,
+   "move": {
+    "type": "hop",
+    "speed": 40,
+    "chase_speed": 55,
+    "hop_interval": [
+     1.2,
+     2.4
+    ],
+    "hop_speed": 55,
+    "hop_height": 200
+   },
+   "ai": {
+    "style": "neutral",
+    "sight": 7
+   },
+   "attack": {
+    "type": "contact",
+    "damage": 5,
+    "cooldown": 1.2,
+    "knockback": 110
+   },
+   "capture": {
+    "threshold": 0.5,
+    "base": 0.45,
+    "max": 0.95,
+    "shake_time": 0.6
+   },
+   "abilities": {
+    "passive": {
+     "type": "bounce",
+     "name": "Bouncy",
+     "desc": "Land on its back to bounce high (works for any player)",
+     "speed": 430,
+     "speed_jump": 520
+    },
+    "primary": {
+     "type": "launch",
+     "name": "Spore Launch",
+     "desc": "A spore burst that launches you and nearby players high",
+     "speed": 560,
+     "radius": 3.5,
+     "cooldown": 2.5
+    }
+   },
+   "quirks": [
+    {
+     "id": "croak",
+     "pose": "squash",
+     "every": [
+      5,
+      9
+     ],
+     "dur": 1.0,
+     "bubble": "Ribbit",
+     "freeze": true
+    },
+    {
+     "id": "tongue",
+     "pose": "tilt",
+     "every": [
+      8,
+      14
+     ],
+     "dur": 0.8,
+     "bubble": "*slurp*",
+     "freeze": true
+    },
+    {
+     "id": "hop_dance",
+     "pose": "hop",
+     "every": [
+      9,
+      16
+     ],
+     "dur": 1.4,
+     "bubble": "Boing!",
+     "freeze": false
+    }
+   ],
+   "reactions": {
+    "hurt": "Gwek!",
+    "summon": "Ribbit!",
+    "ability": "FWOOMP!",
+    "capture_fail": "Gwek!"
+   },
+   "art": {
+    "kind": "toad",
+    "colors": {
+     "body": "#7a9a4a",
+     "belly": "#d8e8a0",
+     "spot": "#c8507a",
+     "eye": "#ffe05a",
+     "dark": "#3a5a28",
+     "spore": "#e8a0f0"
+    }
+   },
+   "drops": [
+    {
+     "item": "gel",
+     "min": 1,
+     "max": 1,
+     "chance": 0.5
+    }
+   ],
+   "spawn": {
+    "habitats": [
+     "surface",
+     "mushroom"
+    ],
+    "weights": {
+     "surface": 0.6,
+     "mushroom": 2.5
+    },
+    "day": true,
+    "night": true,
+    "max_near": 2
+   },
+   "variants": [
+    {
+     "id": "rainbow",
+     "name": "Rainbow Toad",
+     "chance": 0.05,
+     "patch": {
+      "hp": 55,
+      "art": {
+       "colors": {
+        "body": "#e86aa8",
+        "belly": "#fff0b0",
+        "spot": "#6ad8ff",
+        "spore": "#fff070"
+       }
+      },
+      "abilities": {
+       "passive": {
+        "speed": 560,
+        "speed_jump": 640
+       },
+       "primary": {
+        "speed": 720,
+        "name": "Rainbow Burst"
+       }
+      },
+      "capture": {
+       "base": 0.3
+      }
+     }
+    }
+   ],
+   "form": {
+    "speed": 140,
+    "jump_speed": 420,
+    "accel": 1200,
+    "attack": {
+     "type": "melee",
+     "name": "Tongue Lash",
+     "damage": 7,
+     "reach": 30,
+     "knockback": 90,
+     "cooldown": 0.5
+    }
+   }
+  },
+  {
+   "id": "crystal_bat",
+   "name": "Crystal Bat",
+   "personality": "Collects shiny things in its head and cannot stop talking about them.",
+   "size": [
+    20,
+    16
+   ],
+   "hp": 24,
+   "defense": 0,
+   "hostile": false,
+   "aggro_on_hit": true,
+   "kb_resist": 0.0,
+   "resist": {
+    "fire": 1.4
+   },
+   "move": {
+    "type": "fly",
+    "speed": 55,
+    "chase_speed": 130,
+    "accel": 450
+   },
+   "ai": {
+    "style": "skittish",
+    "flee_dist": 5,
+    "sight": 8,
+    "wander_time": [
+     1.0,
+     2.5
+    ],
+    "idle_time": [
+     0.8,
+     2.0
+    ]
+   },
+   "attack": {
+    "type": "contact",
+    "damage": 6,
+    "cooldown": 1.0,
+    "knockback": 100
+   },
+   "capture": {
+    "threshold": 0.35,
+    "base": 0.3,
+    "max": 0.9,
+    "shake_time": 0.6
+   },
+   "abilities": {
+    "passive": {
+     "type": "ore_sense",
+     "name": "Ore Sense",
+     "desc": "Senses ore near it. Use Crystal Ping to light it up through walls",
+     "radius": 20,
+     "interval": 0.7,
+     "linger": 2.0
+    },
+    "primary": {
+     "type": "ore_ping",
+     "name": "Crystal Ping",
+     "desc": "A sonar ping with a much bigger range",
+     "radius_mult": 1.7,
+     "duration": 5.0,
+     "cooldown": 10.0
+    }
+   },
+   "quirks": [
+    {
+     "id": "hang",
+     "pose": "flip",
+     "every": [
+      8,
+      14
+     ],
+     "dur": 1.8,
+     "bubble": "Upside down!",
+     "freeze": true
+    },
+    {
+     "id": "preen",
+     "pose": "squash",
+     "every": [
+      6,
+      11
+     ],
+     "dur": 1.0,
+     "bubble": "*preen*",
+     "fx": "sparkle",
+     "freeze": true
+    },
+    {
+     "id": "chime",
+     "pose": "shake",
+     "every": [
+      10,
+      18
+     ],
+     "dur": 0.8,
+     "bubble": "Ting!",
+     "fx": "sparkle",
+     "freeze": true
+    }
+   ],
+   "reactions": {
+    "hurt": "Skree!",
+    "summon": "Ting ting!",
+    "ability": "Ping!",
+    "capture_fail": "Skree!"
+   },
+   "art": {
+    "kind": "crystal_bat",
+    "colors": {
+     "body": "#5a5aa8",
+     "wing": "#7a6ad0",
+     "crystal": "#7ff0ff",
+     "eye": "#fff08a",
+     "dark": "#2e2a5a"
+    }
+   },
+   "drops": [
+    {
+     "item": "bat_wing",
+     "min": 1,
+     "max": 1,
+     "chance": 0.4
+    }
+   ],
+   "spawn": {
+    "habitats": [
+     "cave",
+     "mushroom"
+    ],
+    "weights": {
+     "cave": 0.6,
+     "mushroom": 2.0
+    },
+    "day": true,
+    "night": true,
+    "max_near": 2
+   },
+   "variants": [
+    {
+     "id": "prism",
+     "name": "Prism Bat",
+     "chance": 0.05,
+     "patch": {
+      "hp": 34,
+      "art": {
+       "colors": {
+        "body": "#a85a98",
+        "wing": "#d07ac0",
+        "crystal": "#ffd86a"
+       }
+      },
+      "abilities": {
+       "passive": {
+        "radius": 32,
+        "interval": 0.5
+       },
+       "primary": {
+        "radius_mult": 1.5,
+        "name": "Prism Ping"
+       }
+      },
+      "capture": {
+       "base": 0.2
+      }
+     }
+    }
+   ],
+   "form": {
+    "speed": 190,
+    "accel": 800,
+    "attack": {
+     "type": "melee",
+     "name": "Bite",
+     "damage": 7,
+     "reach": 18,
+     "knockback": 80,
+     "cooldown": 0.4
+    }
+   }
+  }
+ ]
+}

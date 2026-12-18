@@ -1,0 +1,141 @@
+{
+  "_doc": "The Blight (step 4b, explained in 4d): the Hollow King's grey roots. WHAT IT DOES: stage 0 (before the Grove Guardian) = only a grey rim around the Guardian's arena, harmless foreshadowing. Beating the Guardian raises the stage to 1: three Blight Hearts wake (marked on the map). Each heart slowly turns grass/dirt/stone within 9 tiles into grey Blight Root. Standing on grey roots slows you (15% speed, 8% jump). Wild monsters that spawn near a heart can come out Hollowed (grey, tougher, cannot be captured, may drop Heartwood Embers). Heartwood Embers (boss loot, Hollowed drops, quest reward, anvil recipe) burn the grey back to normal ground and destroy hearts. It never makes ore: hearts are unbreakable glowing knots, roots drop dirt.",
+  "convert": {
+    "grass": "blight_grass",
+    "dirt": "blight_root",
+    "stone": "blight_root"
+  },
+  "stages": [
+    {
+      "stage": 0,
+      "hearts": []
+    },
+    {
+      "stage": 1,
+      "hearts": [
+        {
+          "id": "grove_east",
+          "anchor": "arena",
+          "dx": 44,
+          "depth": 5
+        },
+        {
+          "id": "under_spawn",
+          "anchor": "spawn",
+          "dx": 34,
+          "depth": 26
+        },
+        {
+          "id": "ruin_hollow",
+          "anchor": "ruin",
+          "dx": 18,
+          "depth": -6
+        }
+      ]
+    }
+  ],
+  "spread": {
+    "interval": 1.5,
+    "tiles_per_step": 7,
+    "start_radius": 2.0,
+    "max_radius": 9.0,
+    "grow_per_second": 0.05
+  },
+  "effect": {
+    "check_interval": 0.25,
+    "range": 2,
+    "modifiers": [
+      {
+        "id": "blighted_speed",
+        "stat": "max_speed",
+        "mul": 0.85
+      },
+      {
+        "id": "blighted_jump",
+        "stat": "jump_speed",
+        "mul": 0.92
+      }
+    ],
+    "notice": "Blight roots slow you down. A Heartwood Ember burns them away."
+  },
+  "hollowed": {
+    "kinds": [
+      "slime",
+      "hollow_husk",
+      "moss_crawler",
+      "cave_bat"
+    ],
+    "near_heart": 22,
+    "chance": 0.7,
+    "patches": {
+      "slime": {
+        "hp": 40,
+        "attack": {
+          "damage": 11
+        },
+        "art": {
+          "colors": {
+            "body": "#8a8580",
+            "shine": "#d0c8bc",
+            "dark": "#4a4440"
+          }
+        }
+      },
+      "hollow_husk": {
+        "hp": 60,
+        "attack": {
+          "damage": 15
+        },
+        "art": {
+          "colors": {
+            "body": "#7a7670",
+            "dark": "#3e3a36",
+            "eye": "#ffa630"
+          }
+        }
+      },
+      "moss_crawler": {
+        "hp": 70,
+        "attack": {
+          "damage": 13
+        },
+        "art": {
+          "colors": {
+            "body": "#7a746c",
+            "dark": "#45403a",
+            "eye": "#ffa630"
+          }
+        }
+      },
+      "cave_bat": {
+        "hp": 28,
+        "attack": {
+          "damage": 9
+        },
+        "art": {
+          "colors": {
+            "body": "#7a7470",
+            "wing": "#4e4844",
+            "eye": "#ffa630"
+          }
+        }
+      }
+    },
+    "replace": {
+      "capture": {}
+    },
+    "common": {
+      "drops": [
+        {
+          "item": "heartwood_ember",
+          "min": 1,
+          "max": 1,
+          "chance": 0.12
+        }
+      ],
+      "hostile": true
+    },
+    "name_prefix": "Hollowed "
+  },
+  "stage_notice": "The Blight has woken! Three Blight Hearts are spreading grey roots (see your map, M)."
+}

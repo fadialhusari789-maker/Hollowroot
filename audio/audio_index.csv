@@ -1,0 +1,140 @@
+file,channels,seconds,loop,bpm,description
+music/music_title.ogg,2,70,yes,80,Wonder at sunset
+music/music_forest_day.ogg,2,150,yes,90,Walking under the canopy
+music/music_forest_night.ogg,2,120,yes,70,Quiet night watch
+music/music_caves.ogg,2,120,yes,60,Glass and distant water
+music/music_mushroom.ogg,2,120,yes,76,Playful drifting spores
+music/music_guide.ogg,2,60,yes,66,A fireside story
+music/music_boss_intro.ogg,2,8,no,,Awakening
+music/music_boss_1.ogg,2,100,yes,128,Roots in pursuit
+music/music_boss_2.ogg,2,100,yes,150,Amber Rage
+music/music_victory.ogg,2,10,no,,Home again
+music/music_blight.ogg,2,60,yes,,Unsettled whispers
+sfx/sfx_jump.ogg,1,0.2,no,,short soft whoosh with a tiny upward chirp.
+sfx/sfx_land.ogg,1,0.15,no,,"soft thud, cloth and boots on earth."
+sfx/sfx_step_grass_1.ogg,1,0.1,no,,soft footstep on grass.
+sfx/sfx_step_grass_2.ogg,1,0.1,no,,soft footstep on grass.
+sfx/sfx_step_grass_3.ogg,1,0.1,no,,soft footstep on grass.
+sfx/sfx_step_stone_1.ogg,1,0.1,no,,"footstep on stone, a little click."
+sfx/sfx_step_stone_2.ogg,1,0.1,no,,"footstep on stone, a little click."
+sfx/sfx_step_stone_3.ogg,1,0.1,no,,"footstep on stone, a little click."
+sfx/sfx_step_dirt_1.ogg,1,0.1,no,,dull soft footstep on dirt.
+sfx/sfx_step_dirt_2.ogg,1,0.1,no,,dull soft footstep on dirt.
+sfx/sfx_step_dirt_3.ogg,1,0.1,no,,dull soft footstep on dirt.
+sfx/sfx_hurt_player.ogg,1,0.35,no,,"short friendly grunt/oof, not scary, stylised."
+sfx/sfx_die_player.ogg,1,0.8,no,,"a sad falling ""whoop"" and a soft poof."
+sfx/sfx_respawn.ogg,1,0.8,no,,magical rising twinkle.
+sfx/sfx_mine_dirt_1.ogg,1,0.15,no,,"pick hitting dirt, dull crunch."
+sfx/sfx_mine_dirt_2.ogg,1,0.15,no,,"pick hitting dirt, dull crunch."
+sfx/sfx_mine_dirt_3.ogg,1,0.15,no,,"pick hitting dirt, dull crunch."
+sfx/sfx_mine_stone_1.ogg,1,0.15,no,,"pick on stone, a sharp tink."
+sfx/sfx_mine_stone_2.ogg,1,0.15,no,,"pick on stone, a sharp tink."
+sfx/sfx_mine_stone_3.ogg,1,0.15,no,,"pick on stone, a sharp tink."
+sfx/sfx_mine_ore_1.ogg,1,0.2,no,,"pick on ore, bright metallic ping with a tiny sparkle."
+sfx/sfx_mine_ore_2.ogg,1,0.2,no,,"pick on ore, bright metallic ping with a tiny sparkle."
+sfx/sfx_mine_ore_3.ogg,1,0.2,no,,"pick on ore, bright metallic ping with a tiny sparkle."
+sfx/sfx_mine_wood_1.ogg,1,0.15,no,,"axe chop on wood, woody knock."
+sfx/sfx_mine_wood_2.ogg,1,0.15,no,,"axe chop on wood, woody knock."
+sfx/sfx_mine_wood_3.ogg,1,0.15,no,,"axe chop on wood, woody knock."
+sfx/sfx_break_block_1.ogg,1,0.25,no,,crumble of a block breaking (earthy).
+sfx/sfx_break_block_2.ogg,1,0.25,no,,crumble of a block breaking (earthy).
+sfx/sfx_break_stone.ogg,1,0.3,no,,"stone block breaking, crack and rumble."
+sfx/sfx_place_block_1.ogg,1,0.15,no,,block placed: a solid knock.
+sfx/sfx_place_block_2.ogg,1,0.15,no,,block placed: a solid knock.
+sfx/sfx_place_torch.ogg,1,0.25,no,,a match-strike whoosh and a short flame ignite.
+sfx/sfx_pickup_item.ogg,1,0.2,no,,cheerful short pop and blip going up.
+sfx/sfx_inventory_open.ogg,1,0.2,no,,wooden creak and a soft shuffle.
+sfx/sfx_inventory_close.ogg,1,0.15,no,,soft shuffle and click.
+sfx/sfx_slot_select.ogg,1,0.05,no,,tiny soft click.
+sfx/sfx_item_drop.ogg,1,0.15,no,,small whoosh and thud.
+sfx/sfx_ui_click.ogg,1,0.08,no,,clean soft wooden click.
+sfx/sfx_ui_hover.ogg,1,0.05,no,,very light tick.
+sfx/sfx_ui_error.ogg,1,0.25,no,,"gentle low ""nope"" buzz."
+sfx/sfx_craft_success.ogg,1,0.5,no,,a hammer tap and a bright cheerful chime.
+sfx/sfx_equip.ogg,1,0.25,no,,cloth and metal fitting sound.
+sfx/sfx_level_up.ogg,1,1.5,no,,"a rising magical arpeggio, warm and triumphant, harp and celesta."
+sfx/sfx_skill_unlock.ogg,1,0.6,no,,"a gentle glowing ""ting"" rising."
+sfx/sfx_quest_new.ogg,1,0.8,no,,scroll unrolling with a soft two-note chime.
+sfx/sfx_quest_done.ogg,1,1.2,no,,"a satisfying three-note fanfare, flute and harp."
+sfx/sfx_notice.ogg,1,0.4,no,,soft informative bell.
+sfx/sfx_door_open.ogg,1,0.4,no,,wooden door creak open.
+sfx/sfx_door_close.ogg,1,0.3,no,,wooden door close thud.
+sfx/sfx_chest_open.ogg,1,0.5,no,,wooden lid creak and a coin-jingle sparkle.
+sfx/sfx_chest_close.ogg,1,0.3,no,,wooden thud.
+sfx/sfx_sleep_bed.ogg,1,1,no,,soft yawn-like descending tone and a blanket rustle.
+sfx/sfx_heal.ogg,1,0.6,no,,a warm bubbling sparkle (drinking a potion).
+sfx/sfx_eat.ogg,1,0.4,no,,crunchy bite and gulp.
+sfx/sfx_sword_swing_1.ogg,1,0.25,no,,a light whoosh of a blade through air.
+sfx/sfx_sword_swing_2.ogg,1,0.25,no,,a light whoosh of a blade through air.
+sfx/sfx_spear_thrust.ogg,1,0.25,no,,a quick sharp air stab.
+sfx/sfx_hit_flesh_1.ogg,1,0.15,no,,"soft thump impact of a hit on a creature, not violent."
+sfx/sfx_hit_flesh_2.ogg,1,0.15,no,,"soft thump impact of a hit on a creature, not violent."
+sfx/sfx_hit_flesh_3.ogg,1,0.15,no,,"soft thump impact of a hit on a creature, not violent."
+sfx/sfx_hit_crit.ogg,1,0.3,no,,a bigger punchy hit with a bright ting.
+sfx/sfx_hit_wood.ogg,1,0.15,no,,hollow knock on wood.
+sfx/sfx_staff_ember.ogg,1,0.4,no,,a fire spell cast: whoosh and crackle.
+sfx/sfx_staff_spore.ogg,1,0.4,no,,"a soft ""pwumf"" spore spell, squishy."
+sfx/sfx_projectile_hit.ogg,1,0.3,no,,a small burst of fire/impact.
+sfx/sfx_fire_breath.ogg,1,0.6,no,,"a gentle sustained fire exhale, whoosh."
+sfx/sfx_capture_throw.ogg,1,0.25,no,,a toss: whoosh and a tiny rattle.
+sfx/sfx_capture_orb_close.ogg,1,0.4,no,,"the orb closing, a soft glassy ""plink"" and a click."
+sfx/sfx_capture_shake_1.ogg,1,0.3,no,,"the orb wobbling, a hollow rattle, x3 slightly different."
+sfx/sfx_capture_shake_2.ogg,1,0.3,no,,"the orb wobbling, a hollow rattle, x3 slightly different."
+sfx/sfx_capture_shake_3.ogg,1,0.3,no,,"the orb wobbling, a hollow rattle, x3 slightly different."
+sfx/sfx_capture_success.ogg,1,1.4,no,,"a joyful sparkling jingle, a happy resolved fanfare."
+sfx/sfx_capture_fail.ogg,1,0.6,no,,"a pop and a comical ""boing"" as the monster breaks free."
+sfx/sfx_summon.ogg,1,0.6,no,,"a bright magical whoosh, sparkles upwards."
+sfx/sfx_recall.ogg,1,0.5,no,,"a reverse whoosh, sparkles drawing in."
+sfx/sfx_shapeshift.ogg,1,0.8,no,,"a magical swirling transformation, rising shimmer then a pop."
+sfx/sfx_shapeshift_end.ogg,1,0.5,no,,a descending shimmer and a soft pop.
+sfx/sfx_mount.ogg,1,0.4,no,,"a leather saddle creak and a happy ""hup""."
+sfx/sfx_creature_die.ogg,1,0.5,no,,"a cute pop and a descending squeak, not scary."
+sfx/sfx_ability_ready.ogg,1,0.2,no,,a tiny bright tick.
+sfx/sfx_fox_idle.ogg,1,0.4,no,,a small playful yip.
+sfx/sfx_fox_hurt.ogg,1,0.3,no,,a tiny yelp.
+sfx/sfx_slime_hop.ogg,1,0.25,no,,a wet squish-boing.
+sfx/sfx_slime_die.ogg,1,0.4,no,,a splat and pop.
+sfx/sfx_husk_idle.ogg,1,0.9,no,,"a hollow wooden groan, low and sad."
+sfx/sfx_bat_flap.ogg,1,0.3,yes,,fast leathery flaps (loopable x1).
+sfx/sfx_bat_screech.ogg,1,0.4,no,,a high squeak.
+sfx/sfx_crawler_skitter.ogg,1,0.4,no,,light scuttling clicks.
+sfx/sfx_mole_dig.ogg,1,0.5,yes,,"a quick scratchy dig, dirt scattering (loops x1)."
+sfx/sfx_mole_squeak.ogg,1,0.3,no,,a grumbly squeak.
+sfx/sfx_moth_flutter.ogg,1,0.4,no,,soft powdery wings and a faint chime.
+sfx/sfx_moth_flare.ogg,1,0.8,no,,"a bright glassy swell, light-blooming."
+sfx/sfx_elk_snort.ogg,1,0.5,no,,a big gentle snort.
+sfx/sfx_elk_gallop.ogg,1,0.5,yes,,a clip-clop hoof loop.
+sfx/sfx_crawler_climb.ogg,1,0.4,no,,light clicky scrabbling on wood.
+sfx/sfx_boar_charge.ogg,1,0.8,no,,a snorting charge and heavy rushing hoofs.
+sfx/sfx_boar_shield.ogg,1,0.6,no,,a glassy shield-up hum with a resonant ring.
+sfx/sfx_boar_snort.ogg,1,0.4,no,,a loud snort.
+sfx/sfx_toad_croak.ogg,1,0.5,no,,a rubbery croak.
+sfx/sfx_toad_bounce.ogg,1,0.35,no,,"a bouncy rubbery ""boing""."
+sfx/sfx_toad_launch.ogg,1,0.6,no,,a spore burst: a big pop and a rising whoosh.
+sfx/sfx_crystal_chime.ogg,1,0.5,no,,a crystal glass chime.
+sfx/sfx_crystal_ping.ogg,1,1.2,no,,a sonar ping with a long glassy tail.
+sfx/sfx_tree_creak.ogg,1,0.9,no,,a long wooden creak as a tree begins to fall.
+sfx/sfx_tree_fall.ogg,1,1,no,,a rushing leaf rustle and a branch crack.
+sfx/sfx_tree_thud.ogg,1,0.6,no,,"a huge heavy thud as the tree hits the ground, leaves settle."
+sfx/sfx_boss_intro_roar.ogg,1,3,no,,"a deep rumble and a wooden roar of an ancient tree waking: groaning timber, low resonant voice."
+sfx/sfx_boss_roar.ogg,1,1.8,no,,a bellowing wooden roar.
+sfx/sfx_boss_slam.ogg,1,1,no,,"a massive impact thud and a shockwave rumble, earth cracks."
+sfx/sfx_boss_spikes.ogg,1,0.7,no,,wooden spikes erupting: sharp crackling wood.
+sfx/sfx_boss_seed.ogg,1,0.4,no,,"a quick spit of seeds, small whips."
+sfx/sfx_boss_vine.ogg,1,0.6,no,,a whip-crack of a heavy vine.
+sfx/sfx_boss_spore.ogg,1,1,no,,a poisonous hiss and soft puff.
+sfx/sfx_boss_summon.ogg,1,1,no,,a magical earthy swell with small wooden knocks.
+sfx/sfx_boss_eruption.ogg,1,1.2,no,,roots erupting in a chain of crackles and rumbles.
+sfx/sfx_boss_burrow.ogg,1,1,no,,a heavy digging rumble as it sinks into the earth.
+sfx/sfx_boss_charge.ogg,1,1,no,,"a rushing windy charge, rising whoosh."
+sfx/sfx_boss_phase.ogg,1,2,no,,a thundering magical phase change: a swell and a crack of amber energy.
+sfx/sfx_boss_stagger.ogg,1,1.2,no,,"a heavy groan and a tumble, crumbling bark."
+sfx/sfx_boss_defeat.ogg,1,4,no,,"a long sorrowful wooden groan, collapsing, then a warm release of sparkles and a calm resolving chord."
+sfx/sfx_blight_heart_beat.ogg,1,1,yes,,"a deep slow pulsing heartbeat, loopable."
+sfx/sfx_blight_burn.ogg,1,1.2,no,,a cleansing fire whoosh and a relieved chiming sparkle.
+sfx/sfx_blight_step.ogg,1,0.3,no,,a heavy sticky step in dead roots.
+ambient/amb_forest_day.ogg,2,30,yes,,forest day
+ambient/amb_forest_night.ogg,2,30,yes,,forest night
+ambient/amb_cave.ogg,2,30,yes,,cave
+ambient/amb_mushroom.ogg,2,30,yes,,mushroom
+ambient/amb_arena.ogg,2,30,yes,,arena

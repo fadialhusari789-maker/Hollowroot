@@ -1,0 +1,172 @@
+{
+  "_doc": "Quests (step 4b). No forced order: every quest without `hidden_until` is open from the start. `goal` types: event (count an event), zone (stand in a zone), flag (a story flag), world (a world-state flag). Rewards go straight into the inventory.",
+  "quests": [
+    {
+      "id": "meet_guide",
+      "title": "An Old Friend",
+      "short": "Talk to Warden Elm (E)",
+      "text": "Talk to Warden Elm near the spawn (walk up and press E).",
+      "goal": {
+        "type": "flag",
+        "flag": "met_guide"
+      },
+      "rewards": [
+        {
+          "item": "glow_berry",
+          "n": 2
+        }
+      ],
+      "marker": "guide"
+    },
+    {
+      "id": "first_capture",
+      "title": "A Friend You Haven't Met",
+      "short": "Catch a monster (Seed Charm)",
+      "text": "Weaken a monster, then throw a Seed Charm at it.",
+      "goal": {
+        "type": "event",
+        "event": "capture",
+        "count": 1
+      },
+      "rewards": [
+        {
+          "item": "sap_salve",
+          "n": 2
+        },
+        {
+          "item": "glow_berry",
+          "n": 1
+        }
+      ]
+    },
+    {
+      "id": "first_craft",
+      "title": "Hands That Build",
+      "short": "Craft a Workbench (Tab)",
+      "text": "Chop a tree with the axe, open the inventory (Tab) and craft a Workbench.",
+      "goal": {
+        "type": "event",
+        "event": "craft_workbench",
+        "count": 1
+      },
+      "rewards": [
+        {
+          "item": "glow_berry",
+          "n": 2
+        }
+      ]
+    },
+    {
+      "id": "forge_bar",
+      "title": "Fire and Ore",
+      "short": "Smelt a metal bar",
+      "text": "Build a Furnace at a Workbench, then smelt ore into a bar there.",
+      "goal": {
+        "type": "event",
+        "events": [
+          "craft_copper_bar",
+          "craft_iron_bar",
+          "craft_gold_bar"
+        ],
+        "count": 1
+      },
+      "rewards": [
+        {
+          "item": "sap_salve",
+          "n": 2
+        }
+      ]
+    },
+    {
+      "id": "reach_caves",
+      "title": "Into the Roots",
+      "short": "Reach the caves",
+      "text": "Go underground and reach the caves.",
+      "goal": {
+        "type": "zone",
+        "zones": [
+          "cave",
+          "mushroom"
+        ]
+      },
+      "rewards": [
+        {
+          "item": "torch",
+          "n": 15
+        }
+      ]
+    },
+    {
+      "id": "find_ruin",
+      "title": "The Sunken Archive",
+      "short": "Find the ruin to the west",
+      "text": "Find the ruin west of the spawn, deep underground, and touch its Root Stone.",
+      "goal": {
+        "type": "flag",
+        "flag": "read_root_stone"
+      },
+      "rewards": [
+        {
+          "item": "heartwood_ember",
+          "n": 1
+        }
+      ],
+      "marker": "ruin"
+    },
+    {
+      "id": "mushroom_caverns",
+      "title": "Where the Dark Glows",
+      "short": "Find the glowing caverns",
+      "text": "Find the Glow Mushroom Caverns, deeper in the caves.",
+      "goal": {
+        "type": "zone",
+        "zones": [
+          "mushroom"
+        ]
+      },
+      "rewards": [
+        {
+          "item": "sap_salve",
+          "n": 2
+        }
+      ]
+    },
+    {
+      "id": "defeat_guardian",
+      "title": "The Ancient Guardian",
+      "short": "Defeat the Grove Guardian (east)",
+      "text": "Defeat the Grove Guardian in the clearing east of the spawn.",
+      "goal": {
+        "type": "world",
+        "flag": "boss_grove_guardian"
+      },
+      "rewards": [],
+      "marker": "arena",
+      "track_first": true
+    },
+    {
+      "id": "push_blight",
+      "title": "Push Back the Blight",
+      "short": "Cleanse a Blight Heart",
+      "text": "Beating the Guardian woke the Blight. Three Blight Hearts (marked on your map) slowly turn the ground around them into grey roots. Grey roots slow you, and monsters near a heart come out Hollowed (tougher, can't be captured). Hold a Heartwood Ember and click a heart to burn it out.",
+      "goal": {
+        "type": "event",
+        "event": "heart_cleansed",
+        "count": 1
+      },
+      "rewards": [
+        {
+          "item": "heartwood_ember",
+          "n": 2
+        },
+        {
+          "item": "glow_berry",
+          "n": 3
+        }
+      ],
+      "hidden_until": "boss_grove_guardian",
+      "marker": "hearts"
+    }
+  ],
+  "tracker_size": 3
+}

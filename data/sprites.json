@@ -1,0 +1,712 @@
+{
+ "creatures": {
+  "slime": {
+   "w": 32,
+   "h": 24,
+   "cols": 6,
+   "rows": [
+    4,
+    6,
+    4,
+    0
+   ]
+  },
+  "hollow_husk": {
+   "w": 40,
+   "h": 48,
+   "cols": 6,
+   "rows": [
+    4,
+    6,
+    4,
+    0
+   ]
+  },
+  "cave_bat": {
+   "w": 40,
+   "h": 32,
+   "cols": 6,
+   "rows": [
+    4,
+    6,
+    4,
+    0
+   ]
+  },
+  "moss_crawler": {
+   "w": 40,
+   "h": 24,
+   "cols": 6,
+   "rows": [
+    4,
+    6,
+    4,
+    0
+   ]
+  },
+  "ember_fox": {
+   "w": 48,
+   "h": 32,
+   "cols": 6,
+   "rows": [
+    4,
+    6,
+    4,
+    4
+   ]
+  },
+  "burrow_mole": {
+   "w": 40,
+   "h": 24,
+   "cols": 6,
+   "rows": [
+    4,
+    6,
+    4,
+    4
+   ]
+  },
+  "glow_moth": {
+   "w": 32,
+   "h": 32,
+   "cols": 6,
+   "rows": [
+    4,
+    6,
+    2,
+    4
+   ]
+  },
+  "moss_elk": {
+   "w": 64,
+   "h": 56,
+   "cols": 6,
+   "rows": [
+    4,
+    6,
+    4,
+    4
+   ]
+  },
+  "root_crawler": {
+   "w": 40,
+   "h": 32,
+   "cols": 6,
+   "rows": [
+    4,
+    6,
+    4,
+    4
+   ]
+  },
+  "shell_boar": {
+   "w": 56,
+   "h": 32,
+   "cols": 6,
+   "rows": [
+    4,
+    6,
+    4,
+    4
+   ]
+  },
+  "spore_toad": {
+   "w": 32,
+   "h": 24,
+   "cols": 6,
+   "rows": [
+    4,
+    6,
+    4,
+    4
+   ]
+  },
+  "crystal_bat": {
+   "w": 40,
+   "h": 32,
+   "cols": 6,
+   "rows": [
+    4,
+    6,
+    4,
+    4
+   ]
+  },
+  "grove_sapling": {
+   "w": 32,
+   "h": 40,
+   "cols": 6,
+   "rows": [
+    4,
+    6,
+    4,
+    0
+   ]
+  },
+  "slime__hollowed": {
+   "w": 32,
+   "h": 24,
+   "cols": 6,
+   "rows": [
+    4,
+    6,
+    4,
+    0
+   ]
+  },
+  "hollow_husk__hollowed": {
+   "w": 40,
+   "h": 48,
+   "cols": 6,
+   "rows": [
+    4,
+    6,
+    4,
+    0
+   ]
+  },
+  "cave_bat__hollowed": {
+   "w": 40,
+   "h": 32,
+   "cols": 6,
+   "rows": [
+    4,
+    6,
+    4,
+    0
+   ]
+  },
+  "moss_crawler__hollowed": {
+   "w": 40,
+   "h": 24,
+   "cols": 6,
+   "rows": [
+    4,
+    6,
+    4,
+    0
+   ]
+  },
+  "ember_fox__sun": {
+   "w": 48,
+   "h": 32,
+   "cols": 6,
+   "rows": [
+    4,
+    6,
+    4,
+    4
+   ]
+  },
+  "burrow_mole__gilded": {
+   "w": 40,
+   "h": 24,
+   "cols": 6,
+   "rows": [
+    4,
+    6,
+    4,
+    4
+   ]
+  },
+  "glow_moth__aurora": {
+   "w": 32,
+   "h": 32,
+   "cols": 6,
+   "rows": [
+    4,
+    6,
+    2,
+    4
+   ]
+  },
+  "moss_elk__moonlit": {
+   "w": 64,
+   "h": 56,
+   "cols": 6,
+   "rows": [
+    4,
+    6,
+    4,
+    4
+   ]
+  },
+  "root_crawler__crimson": {
+   "w": 40,
+   "h": 32,
+   "cols": 6,
+   "rows": [
+    4,
+    6,
+    4,
+    4
+   ]
+  },
+  "shell_boar__crystal": {
+   "w": 56,
+   "h": 32,
+   "cols": 6,
+   "rows": [
+    4,
+    6,
+    4,
+    4
+   ]
+  },
+  "spore_toad__rainbow": {
+   "w": 32,
+   "h": 24,
+   "cols": 6,
+   "rows": [
+    4,
+    6,
+    4,
+    4
+   ]
+  },
+  "crystal_bat__prism": {
+   "w": 40,
+   "h": 32,
+   "cols": 6,
+   "rows": [
+    4,
+    6,
+    4,
+    4
+   ]
+  },
+  "marsh_wisp": {
+   "w": 28,
+   "h": 25,
+   "cols": 4,
+   "rows": [
+    2,
+    4,
+    2,
+    2
+   ]
+  },
+  "grave_hound": {
+   "w": 36,
+   "h": 28,
+   "cols": 4,
+   "rows": [
+    2,
+    4,
+    2,
+    2
+   ]
+  },
+  "bone_heron": {
+   "w": 30,
+   "h": 28,
+   "cols": 4,
+   "rows": [
+    2,
+    4,
+    2,
+    2
+   ]
+  },
+  "peat_lurker": {
+   "w": 38,
+   "h": 24,
+   "cols": 4,
+   "rows": [
+    2,
+    4,
+    2,
+    2
+   ]
+  },
+  "spirit_fox": {
+   "w": 36,
+   "h": 27,
+   "cols": 4,
+   "rows": [
+    2,
+    4,
+    2,
+    2
+   ]
+  },
+  "chestnut_beetle": {
+   "w": 32,
+   "h": 23,
+   "cols": 4,
+   "rows": [
+    2,
+    4,
+    2,
+    2
+   ]
+  },
+  "leaf_whirl": {
+   "w": 30,
+   "h": 22,
+   "cols": 4,
+   "rows": [
+    2,
+    4,
+    2,
+    2
+   ]
+  },
+  "scarecrow_stalker": {
+   "w": 30,
+   "h": 30,
+   "cols": 4,
+   "rows": [
+    2,
+    4,
+    2,
+    2
+   ]
+  },
+  "cog_beetle": {
+   "w": 28,
+   "h": 23,
+   "cols": 4,
+   "rows": [
+    2,
+    4,
+    2,
+    2
+   ]
+  },
+  "kettle_drone": {
+   "w": 34,
+   "h": 21,
+   "cols": 4,
+   "rows": [
+    2,
+    4,
+    2,
+    2
+   ]
+  },
+  "rust_automaton": {
+   "w": 36,
+   "h": 36,
+   "cols": 4,
+   "rows": [
+    2,
+    4,
+    2,
+    2
+   ]
+  },
+  "gear_mite": {
+   "w": 24,
+   "h": 23,
+   "cols": 4,
+   "rows": [
+    2,
+    4,
+    2,
+    2
+   ]
+  },
+  "gravedigger": {
+   "w": 58,
+   "h": 57,
+   "cols": 4,
+   "rows": [
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  "lantern_keeper": {
+   "w": 52,
+   "h": 52,
+   "cols": 4,
+   "rows": [
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  "brass_overseer": {
+   "w": 68,
+   "h": 60,
+   "cols": 4,
+   "rows": [
+    4,
+    4,
+    4,
+    4
+   ]
+  }
+ },
+ "boss": {
+  "guardian_mound": {
+   "w": 224,
+   "h": 160,
+   "cols": 1,
+   "rows": [
+    1
+   ]
+  },
+  "guardian_p1": {
+   "w": 288,
+   "h": 288,
+   "cols": 4,
+   "rows": [
+    4,
+    4,
+    4,
+    4
+   ]
+  },
+  "guardian_p2": {
+   "w": 288,
+   "h": 288,
+   "cols": 4,
+   "rows": [
+    4,
+    4,
+    4,
+    4
+   ]
+  },
+  "guardian_p3": {
+   "w": 288,
+   "h": 288,
+   "cols": 4,
+   "rows": [
+    4,
+    4,
+    4,
+    4
+   ]
+  }
+ },
+ "gemini_boss": {
+  "guardian_p1": {
+   "w": 288,
+   "h": 288,
+   "cols": 4,
+   "rows": [
+    4,
+    4,
+    4,
+    4
+   ]
+  },
+  "guardian_p2": {
+   "w": 288,
+   "h": 288,
+   "cols": 4,
+   "rows": [
+    4,
+    4,
+    4,
+    4
+   ]
+  },
+  "guardian_p3": {
+   "w": 288,
+   "h": 288,
+   "cols": 4,
+   "rows": [
+    4,
+    4,
+    4,
+    4
+   ]
+  }
+ },
+ "gemini_creatures": {
+  "slime": {
+   "w": 32,
+   "h": 24,
+   "cols": 6,
+   "rows": [
+    4,
+    6,
+    4,
+    0
+   ]
+  },
+  "slime__hollowed": {
+   "w": 32,
+   "h": 24,
+   "cols": 6,
+   "rows": [
+    4,
+    6,
+    4,
+    0
+   ]
+  },
+  "cave_bat": {
+   "w": 40,
+   "h": 32,
+   "cols": 6,
+   "rows": [
+    4,
+    6,
+    4,
+    0
+   ]
+  },
+  "cave_bat__hollowed": {
+   "w": 40,
+   "h": 32,
+   "cols": 6,
+   "rows": [
+    4,
+    6,
+    4,
+    0
+   ]
+  },
+  "crystal_bat": {
+   "w": 40,
+   "h": 32,
+   "cols": 6,
+   "rows": [
+    4,
+    6,
+    4,
+    0
+   ]
+  },
+  "crystal_bat__prism": {
+   "w": 40,
+   "h": 32,
+   "cols": 6,
+   "rows": [
+    4,
+    6,
+    4,
+    0
+   ]
+  },
+  "ember_fox": {
+   "w": 48,
+   "h": 32,
+   "cols": 6,
+   "rows": [
+    4,
+    6,
+    4,
+    4
+   ]
+  },
+  "ember_fox__sun": {
+   "w": 48,
+   "h": 32,
+   "cols": 6,
+   "rows": [
+    4,
+    6,
+    4,
+    4
+   ]
+  },
+  "moss_elk": {
+   "w": 64,
+   "h": 56,
+   "cols": 6,
+   "rows": [
+    4,
+    6,
+    4,
+    4
+   ]
+  },
+  "moss_elk__moonlit": {
+   "w": 64,
+   "h": 56,
+   "cols": 6,
+   "rows": [
+    4,
+    6,
+    4,
+    4
+   ]
+  },
+  "grove_sapling": {
+   "w": 32,
+   "h": 40,
+   "cols": 6,
+   "rows": [
+    4,
+    6,
+    4,
+    0
+   ]
+  },
+  "hollow_husk": {
+   "w": 40,
+   "h": 48,
+   "cols": 6,
+   "rows": [
+    4,
+    6,
+    4,
+    0
+   ]
+  },
+  "hollow_husk__hollowed": {
+   "w": 40,
+   "h": 48,
+   "cols": 6,
+   "rows": [
+    4,
+    6,
+    4,
+    0
+   ]
+  },
+  "moss_crawler": {
+   "w": 40,
+   "h": 24,
+   "cols": 6,
+   "rows": [
+    4,
+    6,
+    4,
+    0
+   ]
+  },
+  "moss_crawler__hollowed": {
+   "w": 40,
+   "h": 24,
+   "cols": 6,
+   "rows": [
+    4,
+    6,
+    4,
+    0
+   ]
+  },
+  "root_crawler": {
+   "w": 40,
+   "h": 32,
+   "cols": 6,
+   "rows": [
+    4,
+    6,
+    4,
+    4
+   ]
+  },
+  "root_crawler__crimson": {
+   "w": 40,
+   "h": 32,
+   "cols": 6,
+   "rows": [
+    4,
+    6,
+    4,
+    4
+   ]
+  }
+ },
+ "prefer_gemini": true
+}

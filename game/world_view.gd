@@ -8,6 +8,7 @@ const CS := WorldData.CHUNK_SIZE
 
 var sim: Simulation
 var layers: Dictionary = {}  # chunk key -> TileMapLayer
+var wall_layers: Dictionary = {}  # chunk key -> TileMapLayer of back walls (step 7), drawn darker behind tiles
 var builds_per_frame := 3
 
 
@@ -49,6 +50,9 @@ func update_visible(view: Rect2, build_all_now: bool = false) -> void:
 	for k in drop:
 		layers[k].queue_free()
 		layers.erase(k)
+		if wall_layers.has(k):
+			wall_layers[k].queue_free()
+			wall_layers.erase(k)
 
 
 func _build_chunk(cx: int, cy: int) -> void:
@@ -63,6 +67,21 @@ func _build_chunk(cx: int, cy: int) -> void:
 			var id := data[ly * CS + lx] & WorldData.TILE_MASK
 			if id != 0:
 				layer.set_cell(Vector2i(lx, ly), 0, Vector2i(id, variant_for(cx * CS + lx, cy * CS + ly)))
+	# Step 7: back walls of the landmarks, drawn first and darker so rooms read as rooms.
+	var walls: Array = sim.world.walls_in_chunk(cx, cy)
+	if not walls.is_empty():
+		var wl := TileMapLayer.new()
+		wl.tile_set = TileAtlas.tileset()
+		wl.rendering_quadrant_size = CS
+		wl.position = layer.position
+		wl.modulate = Color(0.5, 0.5, 0.55)
+		wl.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+		for w in walls:
+			var wx: int = w[0]  # chunk-local
+			var wy: int = w[1]
+			wl.set_cell(Vector2i(wx, wy), 0, Vector2i(int(w[2]), variant_for(cx * CS + wx, cy * CS + wy)))
+		add_child(wl)
+		wall_layers[WorldData.chunk_key(cx, cy)] = wl
 	add_child(layer)
 	layers[WorldData.chunk_key(cx, cy)] = layer
 

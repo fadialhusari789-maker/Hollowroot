@@ -1,0 +1,1693 @@
+{
+ "creatures": [
+  {
+   "id": "marsh_wisp",
+   "name": "Marsh Wisp",
+   "size": [
+    18,
+    18
+   ],
+   "hp": 34,
+   "defense": 0,
+   "hostile": true,
+   "kb_resist": 0.15,
+   "move": {
+    "type": "fly",
+    "speed": 30,
+    "chase_speed": 75,
+    "accel": 280
+   },
+   "ai": {
+    "sight": 13
+   },
+   "attack": {
+    "type": "breath",
+    "damage": 7,
+    "range": 5.5,
+    "cooldown": 2.4,
+    "windup": 0.5,
+    "element": "spore",
+    "knockback": 60,
+    "projectiles": 1,
+    "spread": 0.0,
+    "speed": 200,
+    "ttl": 0.7,
+    "radius": 6
+   },
+   "art": {
+    "kind": "moth",
+    "colors": {
+     "body": "#bfeee0",
+     "wing": "#7fe8d0",
+     "wing_edge": "#d8fff4",
+     "glow": "#9ff8e0",
+     "dark": "#3a6a60"
+    }
+   },
+   "drops": [
+    {
+     "item": "ectoplasm",
+     "min": 1,
+     "max": 2,
+     "chance": 0.6
+    },
+    {
+     "item": "wisp_crystal",
+     "min": 1,
+     "max": 1,
+     "chance": 0.2
+    }
+   ],
+   "personality": "Curious, drifty, afraid of loud noises.",
+   "spawn": {
+    "habitats": [
+     "marsh"
+    ],
+    "weight": 1.0,
+    "day": false,
+    "night": true,
+    "max_near": 3
+   },
+   "capture": {
+    "threshold": 0.45,
+    "base": 0.3,
+    "max": 0.9,
+    "shake_time": 0.7
+   },
+   "aggro_on_hit": true,
+   "abilities": {
+    "passive": {
+     "type": "light",
+     "name": "Wisp Glow",
+     "desc": "A pale lantern that follows you",
+     "level": 12,
+     "wild_level": 8
+    },
+    "primary": {
+     "type": "flare",
+     "name": "Wisp Flare",
+     "desc": "A bright flash that lights the dark",
+     "level": 15,
+     "time": 5.0,
+     "cooldown": 9.0
+    }
+   },
+   "form": {
+    "speed": 150,
+    "jump_speed": 320,
+    "accel": 1200,
+    "attack": {
+     "type": "breath",
+     "name": "Ghost Flame",
+     "damage": 5,
+     "projectiles": 2,
+     "spread": 0.2,
+     "speed": 240,
+     "ttl": 0.3,
+     "radius": 5,
+     "element": "spore",
+     "knockback": 50,
+     "cooldown": 0.5
+    }
+   },
+   "rarity": "uncommon",
+   "variants": [
+    {
+     "id": "frost",
+     "name": "Frost Wisp",
+     "chance": 0.05,
+     "patch": {
+      "art": {
+       "colors": {
+        "body": "#d8f0ff",
+        "wing": "#7fc8ff",
+        "wing_edge": "#f0fbff",
+        "glow": "#bfe8ff",
+        "dark": "#3a5a78"
+       }
+      },
+      "attack": {
+       "element": "frost"
+      },
+      "hp_mult": 1.3
+     }
+    }
+   ]
+  },
+  {
+   "id": "grave_hound",
+   "name": "Grave Hound",
+   "size": [
+    28,
+    20
+   ],
+   "hp": 55,
+   "defense": 0,
+   "hostile": true,
+   "kb_resist": 0.15,
+   "move": {
+    "type": "walk",
+    "speed": 48,
+    "chase_speed": 120,
+    "accel": 800,
+    "jump_speed": 300,
+    "step": 16
+   },
+   "ai": {
+    "sight": 13
+   },
+   "attack": {
+    "type": "contact",
+    "damage": 11,
+    "cooldown": 1.0,
+    "knockback": 170
+   },
+   "art": {
+    "kind": "fox",
+    "colors": {
+     "body": "#6a6e78",
+     "belly": "#a8acb8",
+     "tail_tip": "#d0d4e0",
+     "dark": "#2e3038"
+    }
+   },
+   "drops": [
+    {
+     "item": "grave_dust",
+     "min": 1,
+     "max": 3,
+     "chance": 0.7
+    },
+    {
+     "item": "bone_blade",
+     "min": 1,
+     "max": 1,
+     "chance": 0.03
+    }
+   ],
+   "personality": "Loyal once it stops growling.",
+   "spawn": {
+    "habitats": [
+     "marsh"
+    ],
+    "weight": 1.0,
+    "day": true,
+    "night": true,
+    "max_near": 2
+   },
+   "capture": {
+    "threshold": 0.4,
+    "base": 0.28,
+    "max": 0.9,
+    "shake_time": 0.7
+   },
+   "aggro_on_hit": true,
+   "abilities": {
+    "primary": {
+     "type": "buff",
+     "name": "Howl",
+     "desc": "A howl that makes you and nearby friends run faster",
+     "stat": "max_speed",
+     "mul": 1.3,
+     "duration": 6.0,
+     "radius": 9,
+     "cooldown": 14.0
+    }
+   },
+   "form": {
+    "speed": 230,
+    "jump_speed": 320,
+    "accel": 1200,
+    "attack": {
+     "type": "melee",
+     "name": "Bite",
+     "damage": 11,
+     "reach": 24,
+     "knockback": 130,
+     "cooldown": 0.45
+    }
+   },
+   "rarity": "uncommon",
+   "variants": [
+    {
+     "id": "ember",
+     "name": "Ember Hound",
+     "chance": 0.05,
+     "patch": {
+      "art": {
+       "colors": {
+        "body": "#8a4a3a",
+        "belly": "#e0a070",
+        "tail_tip": "#ffd8a0",
+        "dark": "#3a1a14"
+       }
+      },
+      "abilities": {
+       "primary": {
+        "stat": "melee_damage",
+        "name": "Burning Howl",
+        "mul": 1.3
+       }
+      },
+      "hp_mult": 1.3
+     }
+    }
+   ]
+  },
+  {
+   "id": "bone_heron",
+   "name": "Bone Heron",
+   "size": [
+    20,
+    44
+   ],
+   "hp": 70,
+   "defense": 0,
+   "hostile": true,
+   "kb_resist": 0.15,
+   "move": {
+    "type": "walk",
+    "speed": 34,
+    "chase_speed": 70,
+    "accel": 500,
+    "jump_speed": 300,
+    "step": 16
+   },
+   "ai": {
+    "sight": 14
+   },
+   "attack": {
+    "type": "contact",
+    "damage": 13,
+    "cooldown": 1.2,
+    "knockback": 180
+   },
+   "art": {
+    "kind": "biped",
+    "colors": {
+     "body": "#e8e4d4",
+     "dark": "#8a8678",
+     "eye": "#ff5a4a"
+    }
+   },
+   "drops": [
+    {
+     "item": "heron_feather",
+     "min": 1,
+     "max": 2,
+     "chance": 0.6
+    },
+    {
+     "item": "heron_spear",
+     "min": 1,
+     "max": 1,
+     "chance": 0.03
+    }
+   ],
+   "personality": "",
+   "spawn": {
+    "habitats": [
+     "marsh"
+    ],
+    "weight": 0.9,
+    "day": true,
+    "night": true,
+    "max_near": 2
+   }
+  },
+  {
+   "id": "peat_lurker",
+   "name": "Peat Lurker",
+   "size": [
+    26,
+    18
+   ],
+   "hp": 60,
+   "defense": 0,
+   "hostile": true,
+   "kb_resist": 0.15,
+   "move": {
+    "type": "walk",
+    "speed": 22,
+    "chase_speed": 55,
+    "accel": 500,
+    "jump_speed": 280,
+    "step": 16
+   },
+   "ai": {
+    "sight": 9
+   },
+   "attack": {
+    "type": "contact",
+    "damage": 14,
+    "cooldown": 1.3,
+    "knockback": 200
+   },
+   "art": {
+    "kind": "toad",
+    "colors": {
+     "body": "#4a3d30",
+     "belly": "#7a6a50",
+     "eye": "#ffd24a",
+     "dark": "#241a12",
+     "spot": "#6a5a40"
+    }
+   },
+   "drops": [
+    {
+     "item": "peat_clump",
+     "min": 1,
+     "max": 3,
+     "chance": 0.8
+    }
+   ],
+   "personality": "",
+   "spawn": {
+    "habitats": [
+     "marsh"
+    ],
+    "weight": 0.9,
+    "day": true,
+    "night": true,
+    "max_near": 2
+   }
+  },
+  {
+   "id": "spirit_fox",
+   "name": "Spirit Fox",
+   "size": [
+    26,
+    18
+   ],
+   "hp": 48,
+   "defense": 0,
+   "hostile": true,
+   "kb_resist": 0.15,
+   "move": {
+    "type": "walk",
+    "speed": 46,
+    "chase_speed": 115,
+    "accel": 800,
+    "jump_speed": 310,
+    "step": 16
+   },
+   "ai": {
+    "sight": 13
+   },
+   "attack": {
+    "type": "breath",
+    "damage": 8,
+    "range": 5.0,
+    "cooldown": 2.2,
+    "windup": 0.45,
+    "element": "fire",
+    "knockback": 100,
+    "projectiles": 3,
+    "spread": 0.5,
+    "speed": 220,
+    "ttl": 0.32,
+    "radius": 6
+   },
+   "art": {
+    "kind": "fox",
+    "colors": {
+     "body": "#f0e6d0",
+     "belly": "#ffffff",
+     "tail_tip": "#7fe8d8",
+     "dark": "#a89878"
+    }
+   },
+   "drops": [
+    {
+     "item": "spirit_amber",
+     "min": 1,
+     "max": 1,
+     "chance": 0.3
+    }
+   ],
+   "personality": "Playful. Leaves ember paw prints.",
+   "spawn": {
+    "habitats": [
+     "autumn"
+    ],
+    "weight": 1.0,
+    "day": false,
+    "night": true,
+    "max_near": 2
+   },
+   "capture": {
+    "threshold": 0.4,
+    "base": 0.3,
+    "max": 0.9,
+    "shake_time": 0.7
+   },
+   "aggro_on_hit": true,
+   "abilities": {
+    "primary": {
+     "type": "breath",
+     "name": "Tail Flare",
+     "desc": "A wide fan of spirit fire",
+     "cooldown": 3.0,
+     "damage": 11,
+     "range": 5,
+     "projectiles": 7,
+     "spread": 0.9,
+     "speed": 230,
+     "ttl": 0.3,
+     "radius": 6,
+     "element": "fire",
+     "knockback": 120
+    }
+   },
+   "form": {
+    "speed": 210,
+    "jump_speed": 320,
+    "accel": 1200,
+    "attack": {
+     "type": "breath",
+     "name": "Flame Whip",
+     "damage": 6,
+     "projectiles": 3,
+     "spread": 0.35,
+     "speed": 250,
+     "ttl": 0.28,
+     "radius": 5,
+     "element": "fire",
+     "knockback": 70,
+     "cooldown": 0.45
+    }
+   },
+   "rarity": "uncommon",
+   "variants": [
+    {
+     "id": "blossom",
+     "name": "Blossom Fox",
+     "chance": 0.05,
+     "patch": {
+      "art": {
+       "colors": {
+        "body": "#ffd8e8",
+        "belly": "#ffffff",
+        "tail_tip": "#ff7fb0",
+        "dark": "#b87890"
+       }
+      },
+      "hp_mult": 1.3
+     }
+    }
+   ]
+  },
+  {
+   "id": "chestnut_beetle",
+   "name": "Chestnut Beetle",
+   "size": [
+    24,
+    16
+   ],
+   "hp": 80,
+   "defense": 3,
+   "hostile": true,
+   "kb_resist": 0.15,
+   "move": {
+    "type": "walk",
+    "speed": 30,
+    "chase_speed": 70,
+    "accel": 500,
+    "jump_speed": 250,
+    "step": 16
+   },
+   "ai": {
+    "sight": 13
+   },
+   "attack": {
+    "type": "charge",
+    "damage": 12,
+    "windup": 0.7,
+    "speed": 230,
+    "duration": 0.8,
+    "cooldown": 3.5,
+    "recover": 1.2,
+    "knockback": 220,
+    "range": 8
+   },
+   "art": {
+    "kind": "boar",
+    "colors": {
+     "body": "#7a4a2a",
+     "shell": "#8a5a30",
+     "shell_dark": "#4a2e18",
+     "tusk": "#d8c8a0",
+     "snout": "#5a3a20",
+     "dark": "#2e1c0e"
+    }
+   },
+   "drops": [
+    {
+     "item": "chestnut",
+     "min": 1,
+     "max": 3,
+     "chance": 0.8
+    }
+   ],
+   "personality": "Grumpy, but warms up with snacks.",
+   "spawn": {
+    "habitats": [
+     "autumn"
+    ],
+    "weight": 1.0,
+    "day": true,
+    "night": true,
+    "max_near": 2
+   },
+   "capture": {
+    "threshold": 0.45,
+    "base": 0.3,
+    "max": 0.9,
+    "shake_time": 0.7
+   },
+   "aggro_on_hit": true,
+   "abilities": {
+    "primary": {
+     "type": "charge",
+     "name": "Chestnut Roll",
+     "desc": "Curls up and rolls into enemies",
+     "speed": 320,
+     "distance": 7,
+     "damage": 15,
+     "cooldown": 5.0,
+     "knockback": 240
+    }
+   },
+   "form": {
+    "speed": 160,
+    "jump_speed": 320,
+    "accel": 1200,
+    "attack": {
+     "type": "melee",
+     "name": "Shell Bump",
+     "damage": 12,
+     "reach": 22,
+     "knockback": 220,
+     "cooldown": 0.6
+    }
+   },
+   "rarity": "uncommon",
+   "variants": [
+    {
+     "id": "golden",
+     "name": "Golden Beetle",
+     "chance": 0.05,
+     "patch": {
+      "art": {
+       "colors": {
+        "body": "#d8b030",
+        "shell": "#f0d050",
+        "shell_dark": "#a08020",
+        "tusk": "#fff0c0",
+        "snout": "#c09020",
+        "dark": "#604810"
+       }
+      },
+      "hp_mult": 1.3
+     }
+    }
+   ]
+  },
+  {
+   "id": "leaf_whirl",
+   "name": "Leaf Whirl",
+   "size": [
+    20,
+    20
+   ],
+   "hp": 40,
+   "defense": 0,
+   "hostile": true,
+   "kb_resist": 0.15,
+   "move": {
+    "type": "fly",
+    "speed": 40,
+    "chase_speed": 85,
+    "accel": 330
+   },
+   "ai": {
+    "sight": 13
+   },
+   "attack": {
+    "type": "breath",
+    "damage": 8,
+    "range": 6.0,
+    "cooldown": 2.0,
+    "windup": 0.4,
+    "element": "",
+    "knockback": 80,
+    "projectiles": 3,
+    "spread": 0.5,
+    "speed": 240,
+    "ttl": 0.4,
+    "radius": 5
+   },
+   "art": {
+    "kind": "bat",
+    "colors": {
+     "body": "#c4602a",
+     "wing": "#e0802a",
+     "eye": "#fff0a0",
+     "dark": "#7a3a18"
+    }
+   },
+   "drops": [
+    {
+     "item": "gold_maple_leaf",
+     "min": 1,
+     "max": 2,
+     "chance": 0.5
+    }
+   ],
+   "personality": "",
+   "spawn": {
+    "habitats": [
+     "autumn"
+    ],
+    "weight": 1.0,
+    "day": true,
+    "night": false,
+    "max_near": 3
+   }
+  },
+  {
+   "id": "scarecrow_stalker",
+   "name": "Scarecrow Stalker",
+   "size": [
+    20,
+    44
+   ],
+   "hp": 85,
+   "defense": 1,
+   "hostile": true,
+   "kb_resist": 0.15,
+   "move": {
+    "type": "walk",
+    "speed": 30,
+    "chase_speed": 85,
+    "accel": 600,
+    "jump_speed": 320,
+    "step": 16
+   },
+   "ai": {
+    "sight": 15
+   },
+   "attack": {
+    "type": "contact",
+    "damage": 15,
+    "cooldown": 1.1,
+    "knockback": 200
+   },
+   "art": {
+    "kind": "biped",
+    "colors": {
+     "body": "#b89850",
+     "dark": "#5a4220",
+     "eye": "#ff6a2a"
+    }
+   },
+   "drops": [
+    {
+     "item": "straw_bundle",
+     "min": 1,
+     "max": 3,
+     "chance": 0.7
+    }
+   ],
+   "personality": "",
+   "spawn": {
+    "habitats": [
+     "autumn"
+    ],
+    "weight": 1.2,
+    "day": false,
+    "night": true,
+    "max_near": 2
+   }
+  },
+  {
+   "id": "cog_beetle",
+   "name": "Cog Beetle",
+   "size": [
+    22,
+    16
+   ],
+   "hp": 75,
+   "defense": 2,
+   "hostile": true,
+   "kb_resist": 0.15,
+   "move": {
+    "type": "walk",
+    "speed": 34,
+    "chase_speed": 80,
+    "accel": 600,
+    "jump_speed": 250,
+    "step": 16
+   },
+   "ai": {
+    "sight": 13
+   },
+   "attack": {
+    "type": "contact",
+    "damage": 14,
+    "cooldown": 1.0,
+    "knockback": 180
+   },
+   "art": {
+    "kind": "crawler",
+    "colors": {
+     "body": "#b08a3a",
+     "dark": "#5a3e14",
+     "leg": "#6a4e1a",
+     "eye": "#ff4a3a"
+    }
+   },
+   "drops": [
+    {
+     "item": "brass_cog",
+     "min": 1,
+     "max": 2,
+     "chance": 0.6
+    },
+    {
+     "item": "windup_key",
+     "min": 1,
+     "max": 1,
+     "chance": 0.1
+    }
+   ],
+   "personality": "Ticks when it is happy. Stops ticking when it is sad.",
+   "spawn": {
+    "habitats": [
+     "clockwork"
+    ],
+    "weight": 1.0,
+    "max_near": 3
+   },
+   "capture": {
+    "threshold": 0.4,
+    "base": 0.28,
+    "max": 0.9,
+    "shake_time": 0.7
+   },
+   "aggro_on_hit": true,
+   "abilities": {
+    "primary": {
+     "type": "buff",
+     "name": "Wind-up",
+     "desc": "Winds up your whole party: attacks come faster",
+     "stat": "melee_speed",
+     "mul": 1.3,
+     "duration": 7.0,
+     "radius": 9,
+     "cooldown": 15.0
+    }
+   },
+   "form": {
+    "speed": 165,
+    "jump_speed": 320,
+    "accel": 1200,
+    "attack": {
+     "type": "melee",
+     "name": "Pincer",
+     "damage": 11,
+     "reach": 22,
+     "knockback": 130,
+     "cooldown": 0.45
+    }
+   },
+   "rarity": "uncommon",
+   "variants": [
+    {
+     "id": "silver",
+     "name": "Silver Cog Beetle",
+     "chance": 0.05,
+     "patch": {
+      "art": {
+       "colors": {
+        "body": "#c8ccd8",
+        "dark": "#6a6e7a",
+        "leg": "#8a8e9a",
+        "eye": "#7fe8ff"
+       }
+      },
+      "hp_mult": 1.3
+     }
+    }
+   ]
+  },
+  {
+   "id": "kettle_drone",
+   "name": "Kettle Drone",
+   "size": [
+    22,
+    20
+   ],
+   "hp": 50,
+   "defense": 0,
+   "hostile": true,
+   "kb_resist": 0.15,
+   "move": {
+    "type": "fly",
+    "speed": 48,
+    "chase_speed": 105,
+    "accel": 380
+   },
+   "ai": {
+    "sight": 13
+   },
+   "attack": {
+    "type": "breath",
+    "damage": 9,
+    "range": 5.0,
+    "cooldown": 2.4,
+    "windup": 0.5,
+    "element": "fire",
+    "knockback": 90,
+    "projectiles": 3,
+    "spread": 0.4,
+    "speed": 210,
+    "ttl": 0.3,
+    "radius": 6
+   },
+   "art": {
+    "kind": "crystal_bat",
+    "colors": {
+     "body": "#c8a060",
+     "wing": "#e8e8f0",
+     "crystal": "#fff0c8",
+     "eye": "#ff8a3a",
+     "dark": "#5a4020"
+    }
+   },
+   "drops": [
+    {
+     "item": "steam_core",
+     "min": 1,
+     "max": 1,
+     "chance": 0.3
+    },
+    {
+     "item": "brass_cog",
+     "min": 1,
+     "max": 1,
+     "chance": 0.4
+    }
+   ],
+   "personality": "Whistles when excited. Everything is exciting.",
+   "spawn": {
+    "habitats": [
+     "clockwork"
+    ],
+    "weight": 1.0,
+    "max_near": 2
+   },
+   "capture": {
+    "threshold": 0.45,
+    "base": 0.3,
+    "max": 0.9,
+    "shake_time": 0.7
+   },
+   "aggro_on_hit": true,
+   "abilities": {
+    "primary": {
+     "type": "stun",
+     "name": "Whistle",
+     "desc": "A shrill whistle that stuns enemies in front of it",
+     "radius": 7,
+     "time": 2.2,
+     "cone": 0.9,
+     "cooldown": 11.0
+    }
+   },
+   "form": {
+    "speed": 190,
+    "jump_speed": 320,
+    "accel": 1200,
+    "attack": {
+     "type": "breath",
+     "name": "Steam Jet",
+     "damage": 5,
+     "projectiles": 3,
+     "spread": 0.3,
+     "speed": 230,
+     "ttl": 0.28,
+     "radius": 5,
+     "element": "fire",
+     "knockback": 60,
+     "cooldown": 0.5
+    }
+   },
+   "rarity": "uncommon",
+   "variants": [
+    {
+     "id": "copper",
+     "name": "Copper Drone",
+     "chance": 0.05,
+     "patch": {
+      "art": {
+       "colors": {
+        "body": "#d88a5a",
+        "wing": "#f8e0c8",
+        "crystal": "#ffd8b0",
+        "eye": "#ffe24a",
+        "dark": "#6a3a20"
+       }
+      },
+      "hp_mult": 1.3
+     }
+    }
+   ]
+  },
+  {
+   "id": "rust_automaton",
+   "name": "Rust Automaton",
+   "size": [
+    24,
+    46
+   ],
+   "hp": 140,
+   "defense": 5,
+   "hostile": true,
+   "kb_resist": 0.15,
+   "move": {
+    "type": "walk",
+    "speed": 22,
+    "chase_speed": 48,
+    "accel": 400,
+    "jump_speed": 260,
+    "step": 16
+   },
+   "ai": {
+    "sight": 12
+   },
+   "attack": {
+    "type": "contact",
+    "damage": 20,
+    "cooldown": 1.4,
+    "knockback": 260
+   },
+   "art": {
+    "kind": "biped",
+    "colors": {
+     "body": "#8a5a3a",
+     "dark": "#3e2414",
+     "eye": "#ff8a3a"
+    }
+   },
+   "drops": [
+    {
+     "item": "rust_scrap",
+     "min": 2,
+     "max": 4,
+     "chance": 0.9
+    },
+    {
+     "item": "brass_cog",
+     "min": 1,
+     "max": 2,
+     "chance": 0.4
+    }
+   ],
+   "personality": "",
+   "spawn": {
+    "habitats": [
+     "clockwork"
+    ],
+    "weight": 0.8,
+    "max_near": 2
+   }
+  },
+  {
+   "id": "gear_mite",
+   "name": "Gear Mite",
+   "size": [
+    16,
+    16
+   ],
+   "hp": 38,
+   "defense": 0,
+   "hostile": true,
+   "kb_resist": 0.15,
+   "move": {
+    "type": "hop",
+    "speed": 40,
+    "chase_speed": 110,
+    "accel": 700,
+    "jump_speed": 260,
+    "step": 16
+   },
+   "ai": {
+    "sight": 13
+   },
+   "attack": {
+    "type": "contact",
+    "damage": 10,
+    "cooldown": 0.8,
+    "knockback": 150
+   },
+   "art": {
+    "kind": "blob",
+    "colors": {
+     "body": "#c8a050",
+     "dark": "#6a4e1a",
+     "eye": "#ff4a3a",
+     "shine": "#fff0b0"
+    }
+   },
+   "drops": [
+    {
+     "item": "rust_scrap",
+     "min": 1,
+     "max": 1,
+     "chance": 0.5
+    }
+   ],
+   "personality": "",
+   "spawn": {
+    "habitats": [
+     "clockwork"
+    ],
+    "weight": 1.2,
+    "max_near": 4
+   }
+  },
+  {
+   "id": "dust_spider",
+   "name": "Dust Spider",
+   "size": [
+    22,
+    12
+   ],
+   "hp": 36,
+   "defense": 0,
+   "hostile": true,
+   "kb_resist": 0.15,
+   "move": {
+    "type": "walk",
+    "speed": 40,
+    "chase_speed": 95,
+    "accel": 700,
+    "jump_speed": 280,
+    "step": 16
+   },
+   "ai": {
+    "sight": 12
+   },
+   "attack": {
+    "type": "contact",
+    "damage": 9,
+    "cooldown": 0.9,
+    "knockback": 120
+   },
+   "art": {
+    "kind": "crawler",
+    "colors": {
+     "body": "#6a6258",
+     "dark": "#2e2a24",
+     "leg": "#4a443c",
+     "eye": "#ff4a4a"
+    }
+   },
+   "drops": [
+    {
+     "item": "cobweb_silk",
+     "min": 1,
+     "max": 2,
+     "chance": 0.6
+    }
+   ],
+   "personality": ""
+  },
+  {
+   "id": "dungeon_skeleton",
+   "name": "Dungeon Skeleton",
+   "size": [
+    20,
+    40
+   ],
+   "hp": 52,
+   "defense": 1,
+   "hostile": true,
+   "kb_resist": 0.15,
+   "move": {
+    "type": "walk",
+    "speed": 36,
+    "chase_speed": 70,
+    "accel": 600,
+    "jump_speed": 320,
+    "step": 16
+   },
+   "ai": {
+    "sight": 13
+   },
+   "attack": {
+    "type": "contact",
+    "damage": 13,
+    "cooldown": 1.1,
+    "knockback": 190
+   },
+   "art": {
+    "kind": "biped",
+    "colors": {
+     "body": "#e0dccc",
+     "dark": "#8a8678",
+     "eye": "#7fe8ff"
+    }
+   },
+   "drops": [
+    {
+     "item": "torch",
+     "min": 1,
+     "max": 3,
+     "chance": 0.5
+    },
+    {
+     "item": "bone_blade",
+     "min": 1,
+     "max": 1,
+     "chance": 0.02
+    }
+   ],
+   "personality": ""
+  },
+  {
+   "id": "archive_warden",
+   "name": "Archive Warden",
+   "size": [
+    40,
+    64
+   ],
+   "hp": 600,
+   "defense": 3,
+   "hostile": true,
+   "kb_resist": 0.85,
+   "move": {
+    "type": "walk",
+    "speed": 34,
+    "chase_speed": 78,
+    "accel": 700,
+    "jump_speed": 320,
+    "step": 16
+   },
+   "ai": {
+    "sight": 18
+   },
+   "attack": {
+    "type": "contact",
+    "damage": 18,
+    "cooldown": 1.2,
+    "knockback": 240
+   },
+   "art": {
+    "kind": "biped",
+    "colors": {
+     "body": "#6a5a7a",
+     "dark": "#2e2638",
+     "eye": "#ffd24a"
+    },
+    "draw_scale": 1.6
+   },
+   "drops": [
+    {
+     "item": "gold_bar",
+     "min": 3,
+     "max": 6,
+     "chance": 1.0
+    }
+   ],
+   "personality": "",
+   "miniboss": {
+    "loot": "warden_drop",
+    "music": "miniboss",
+    "hp_per_extra_player": 0.5,
+    "phases": [
+     {
+      "from": 1.0,
+      "attacks": {
+       "slam": 3,
+       "pages": 1,
+       "summon_spiders": 0
+      }
+     },
+     {
+      "from": 0.5,
+      "attacks": {
+       "slam": 2,
+       "pages": 3,
+       "summon_spiders": 1
+      },
+      "speed_mult": 1.25
+     }
+    ],
+    "attacks": {
+     "slam": {
+      "type": "ring",
+      "radius": 5,
+      "damage": 22,
+      "windup": 0.9,
+      "cooldown": 3.5,
+      "knockback": 320
+     },
+     "pages": {
+      "type": "fan",
+      "count": 4,
+      "spread": 0.7,
+      "speed": 220,
+      "damage": 12,
+      "ttl": 1.3,
+      "radius": 6,
+      "windup": 0.6,
+      "cooldown": 4.0,
+      "element": ""
+     },
+     "summon_spiders": {
+      "type": "summon",
+      "kind": "dust_spider",
+      "count": 2,
+      "windup": 0.8,
+      "cooldown": 30.0,
+      "once": true
+     }
+    },
+    "arena_range": 24
+   }
+  },
+  {
+   "id": "tide_guardian",
+   "name": "Tide Guardian",
+   "size": [
+    44,
+    60
+   ],
+   "hp": 750,
+   "defense": 3,
+   "hostile": true,
+   "kb_resist": 0.85,
+   "move": {
+    "type": "walk",
+    "speed": 30,
+    "chase_speed": 72,
+    "accel": 700,
+    "jump_speed": 320,
+    "step": 16
+   },
+   "ai": {
+    "sight": 18
+   },
+   "attack": {
+    "type": "contact",
+    "damage": 18,
+    "cooldown": 1.2,
+    "knockback": 240
+   },
+   "art": {
+    "kind": "biped",
+    "colors": {
+     "body": "#5a8aa8",
+     "dark": "#243a50",
+     "eye": "#7fffe8"
+    },
+    "draw_scale": 1.6
+   },
+   "drops": [
+    {
+     "item": "silver_bar",
+     "min": 5,
+     "max": 9,
+     "chance": 1.0
+    }
+   ],
+   "personality": "",
+   "miniboss": {
+    "loot": "tide_drop",
+    "music": "miniboss",
+    "hp_per_extra_player": 0.5,
+    "phases": [
+     {
+      "from": 1.0,
+      "attacks": {
+       "tide_slam": 3,
+       "tide_bolt": 2
+      }
+     },
+     {
+      "from": 0.5,
+      "attacks": {
+       "tide_slam": 2,
+       "tide_bolt": 3,
+       "current": 2
+      },
+      "speed_mult": 1.2
+     }
+    ],
+    "attacks": {
+     "tide_slam": {
+      "type": "ring",
+      "radius": 5.5,
+      "damage": 22,
+      "windup": 1.0,
+      "cooldown": 3.8,
+      "knockback": 320
+     },
+     "tide_bolt": {
+      "type": "aimed",
+      "count": 3,
+      "gap": 0.28,
+      "speed": 260,
+      "damage": 14,
+      "ttl": 1.6,
+      "radius": 6,
+      "windup": 0.6,
+      "cooldown": 4.0,
+      "element": "frost"
+     },
+     "current": {
+      "type": "pull",
+      "radius": 14,
+      "strength": 380,
+      "duration": 2.0,
+      "windup": 0.7,
+      "cooldown": 9.0
+     }
+    },
+    "arena_range": 24
+   }
+  },
+  {
+   "id": "gravedigger",
+   "name": "The Gravedigger",
+   "size": [
+    34,
+    54
+   ],
+   "hp": 420,
+   "defense": 3,
+   "hostile": true,
+   "kb_resist": 0.85,
+   "move": {
+    "type": "walk",
+    "speed": 30,
+    "chase_speed": 70,
+    "accel": 600,
+    "jump_speed": 300,
+    "step": 16
+   },
+   "ai": {
+    "sight": 18
+   },
+   "attack": {
+    "type": "contact",
+    "damage": 16,
+    "cooldown": 1.2,
+    "knockback": 220
+   },
+   "art": {
+    "kind": "biped",
+    "colors": {
+     "body": "#5a4a3a",
+     "dark": "#241a12",
+     "eye": "#ff6a4a"
+    },
+    "draw_scale": 1.6
+   },
+   "drops": [
+    {
+     "item": "gravediggers_shovel",
+     "min": 1,
+     "max": 1,
+     "chance": 0.5
+    },
+    {
+     "item": "grave_dust",
+     "min": 3,
+     "max": 6,
+     "chance": 1.0
+    }
+   ],
+   "personality": "",
+   "miniboss": {
+    "loot": "marsh",
+    "music": "miniboss",
+    "hp_per_extra_player": 0.5,
+    "phases": [
+     {
+      "from": 1.0,
+      "attacks": {
+       "slam": 3,
+       "bones": 1
+      }
+     },
+     {
+      "from": 0.5,
+      "attacks": {
+       "slam": 2,
+       "bones": 2,
+       "summon": 1
+      }
+     }
+    ],
+    "attacks": {
+     "slam": {
+      "type": "ring",
+      "radius": 4.5,
+      "damage": 18,
+      "windup": 0.9,
+      "cooldown": 3.5,
+      "knockback": 280
+     },
+     "bones": {
+      "type": "fan",
+      "count": 3,
+      "spread": 0.5,
+      "speed": 210,
+      "damage": 10,
+      "ttl": 1.2,
+      "radius": 6,
+      "windup": 0.6,
+      "cooldown": 4.0,
+      "element": ""
+     },
+     "summon": {
+      "type": "summon",
+      "kind": "grave_hound",
+      "count": 2,
+      "windup": 0.8,
+      "cooldown": 30.0,
+      "once": true
+     }
+    },
+    "arena_range": 16
+   }
+  },
+  {
+   "id": "lantern_keeper",
+   "name": "The Lantern Keeper",
+   "size": [
+    30,
+    56
+   ],
+   "hp": 380,
+   "defense": 3,
+   "hostile": true,
+   "kb_resist": 0.85,
+   "move": {
+    "type": "walk",
+    "speed": 28,
+    "chase_speed": 68,
+    "accel": 600,
+    "jump_speed": 300,
+    "step": 16
+   },
+   "ai": {
+    "sight": 18
+   },
+   "attack": {
+    "type": "contact",
+    "damage": 15,
+    "cooldown": 1.2,
+    "knockback": 220
+   },
+   "art": {
+    "kind": "biped",
+    "colors": {
+     "body": "#e8c070",
+     "dark": "#7a4a20",
+     "eye": "#7fffe8"
+    },
+    "draw_scale": 1.6
+   },
+   "drops": [
+    {
+     "item": "spirit_lantern_charm",
+     "min": 1,
+     "max": 1,
+     "chance": 0.4
+    },
+    {
+     "item": "spirit_amber",
+     "min": 2,
+     "max": 4,
+     "chance": 1.0
+    }
+   ],
+   "personality": "",
+   "miniboss": {
+    "loot": "autumn",
+    "music": "miniboss",
+    "hp_per_extra_player": 0.5,
+    "phases": [
+     {
+      "from": 1.0,
+      "attacks": {
+       "slam": 2,
+       "lanterns": 2
+      }
+     },
+     {
+      "from": 0.5,
+      "attacks": {
+       "slam": 2,
+       "lanterns": 3
+      }
+     }
+    ],
+    "attacks": {
+     "slam": {
+      "type": "ring",
+      "radius": 4.0,
+      "damage": 16,
+      "windup": 0.9,
+      "cooldown": 3.5,
+      "knockback": 260
+     },
+     "lanterns": {
+      "type": "fan",
+      "count": 5,
+      "spread": 0.9,
+      "speed": 200,
+      "damage": 9,
+      "ttl": 1.4,
+      "radius": 6,
+      "windup": 0.6,
+      "cooldown": 4.0,
+      "element": "fire"
+     }
+    },
+    "arena_range": 16
+   }
+  },
+  {
+   "id": "brass_overseer",
+   "name": "The Brass Overseer",
+   "size": [
+    38,
+    60
+   ],
+   "hp": 520,
+   "defense": 3,
+   "hostile": true,
+   "kb_resist": 0.85,
+   "move": {
+    "type": "walk",
+    "speed": 26,
+    "chase_speed": 62,
+    "accel": 600,
+    "jump_speed": 280,
+    "step": 16
+   },
+   "ai": {
+    "sight": 18
+   },
+   "attack": {
+    "type": "contact",
+    "damage": 20,
+    "cooldown": 1.2,
+    "knockback": 260
+   },
+   "art": {
+    "kind": "biped",
+    "colors": {
+     "body": "#c4a044",
+     "dark": "#5a4018",
+     "eye": "#ff4a3a"
+    },
+    "draw_scale": 1.6
+   },
+   "drops": [
+    {
+     "item": "pocket_watch",
+     "min": 1,
+     "max": 1,
+     "chance": 0.3
+    },
+    {
+     "item": "brass_bar",
+     "min": 3,
+     "max": 6,
+     "chance": 1.0
+    }
+   ],
+   "personality": "",
+   "miniboss": {
+    "loot": "brass",
+    "music": "miniboss",
+    "hp_per_extra_player": 0.5,
+    "phases": [
+     {
+      "from": 1.0,
+      "attacks": {
+       "slam": 3,
+       "steam": 1
+      }
+     },
+     {
+      "from": 0.5,
+      "attacks": {
+       "slam": 2,
+       "steam": 2,
+       "summon": 1
+      },
+      "speed_mult": 1.2
+     }
+    ],
+    "attacks": {
+     "slam": {
+      "type": "ring",
+      "radius": 5.0,
+      "damage": 22,
+      "windup": 0.9,
+      "cooldown": 3.5,
+      "knockback": 300
+     },
+     "steam": {
+      "type": "fan",
+      "count": 5,
+      "spread": 0.8,
+      "speed": 230,
+      "damage": 11,
+      "ttl": 1.1,
+      "radius": 6,
+      "windup": 0.6,
+      "cooldown": 4.0,
+      "element": "fire"
+     },
+     "summon": {
+      "type": "summon",
+      "kind": "gear_mite",
+      "count": 3,
+      "windup": 0.8,
+      "cooldown": 30.0,
+      "once": true
+     }
+    },
+    "arena_range": 20
+   }
+  }
+ ]
+}

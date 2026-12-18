@@ -1,15 +1,71 @@
 {
-  "world": {"width": 1024, "height": 320, "seed": 1337},
+  "world": {
+    "width": 1024,
+    "height": 320,
+    "seed": 1337
+  },
   "max_players": 4,
   "day_length_seconds": 600,
   "start_time_of_day": 0.3,
-  "night_light": 0.24,
+  "night_light": 0.32,
   "start_inventory": [
-    {"id": "copper_pickaxe", "n": 1},
-    {"id": "torch", "n": 25},
-    {"id": "dirt", "n": 50}
+    {
+      "id": "copper_pickaxe",
+      "n": 1
+    },
+    {
+      "id": "torch",
+      "n": 25
+    },
+    {
+      "id": "dirt",
+      "n": 50
+    },
+    {
+      "id": "copper_sword",
+      "n": 1
+    },
+    {
+      "id": "ember_staff",
+      "n": 1
+    },
+    {
+      "id": "seed_charm",
+      "n": 8
+    },
+    {
+      "id": "sap_salve",
+      "n": 3
+    },
+    {
+      "id": "copper_axe",
+      "n": 1
+    }
   ],
   "hotbar_size": 10,
   "inventory_size": 40,
-  "chunk_view_radius": [2, 1]
+  "chunk_view_radius": [
+    2,
+    1
+  ],
+  "lighting": {
+    "air_decay": 0.885,
+    "solid_decay": 0.68,
+    "gamma": 1.3,
+    "min_light": 0.012
+  },
+  "debug_night_time": 0.85,
+  "debug_day_time": 0.3,
+  "default_zoom": 1.5,
+  "tracker": {
+    "title": "The Ancient Guardian",
+    "text": "Defeat the Grove Guardian"
+  },
+  "debug_commands": true,
+  "bag_size": 32,
+  "chest_size": 32,
+  "craft_range_tiles": 7,
+  "chest_range_tiles": 7,
+  "interact_range_tiles": 5,
+  "tree_fall": {"base_seconds": 0.9, "per_tile_seconds": 0.05}
 }

@@ -1,16 +1,149 @@
 {
-  "move_left": ["key:A", "key:Left"],
-  "move_right": ["key:D", "key:Right"],
-  "jump": ["key:Space", "key:W", "key:Up"],
-  "primary": ["mouse:1"],
-  "secondary": ["mouse:2"],
-  "hotbar_next": ["mouse:5"],
-  "hotbar_prev": ["mouse:4"],
-  "slot_1": ["key:1"], "slot_2": ["key:2"], "slot_3": ["key:3"], "slot_4": ["key:4"], "slot_5": ["key:5"],
-  "slot_6": ["key:6"], "slot_7": ["key:7"], "slot_8": ["key:8"], "slot_9": ["key:9"], "slot_10": ["key:0"],
-  "inventory": ["key:Tab", "key:I"],
-  "zoom_in": ["key:Equal"],
-  "zoom_out": ["key:Minus"],
-  "debug": ["key:F3"],
-  "pause": ["key:Escape"]
+ "move_left": [
+  "key:A",
+  "key:Left"
+ ],
+ "move_right": [
+  "key:D",
+  "key:Right"
+ ],
+ "jump": [
+  "key:Space",
+  "key:W",
+  "key:Up"
+ ],
+ "primary": [
+  "mouse:1"
+ ],
+ "secondary": [
+  "mouse:2"
+ ],
+ "hotbar_next": [
+  "mouse:5"
+ ],
+ "hotbar_prev": [
+  "mouse:4"
+ ],
+ "slot_1": [
+  "key:1"
+ ],
+ "slot_2": [
+  "key:2"
+ ],
+ "slot_3": [
+  "key:3"
+ ],
+ "slot_4": [
+  "key:4"
+ ],
+ "slot_5": [
+  "key:5"
+ ],
+ "slot_6": [
+  "key:6"
+ ],
+ "slot_7": [
+  "key:7"
+ ],
+ "slot_8": [
+  "key:8"
+ ],
+ "slot_9": [
+  "key:9"
+ ],
+ "slot_10": [
+  "key:0"
+ ],
+ "inventory": [
+  "key:Tab",
+  "key:I"
+ ],
+ "zoom_in": [
+  "key:Equal"
+ ],
+ "zoom_out": [
+  "key:Minus"
+ ],
+ "debug": [
+  "key:F3"
+ ],
+ "pause": [
+  "key:Escape"
+ ],
+ "debug_night": [
+  "key:F4"
+ ],
+ "debug_day": [
+  "key:F5"
+ ],
+ "summon_toggle": [
+  "key:Q"
+ ],
+ "monster_next": [
+  "key:R"
+ ],
+ "move_down": [
+  "key:S",
+  "key:Down"
+ ],
+ "shapeshift": [
+  "key:T"
+ ],
+ "ability_primary": [
+  "key:F"
+ ],
+ "ability_secondary": [
+  "key:G"
+ ],
+ "mount": [
+  "key:E"
+ ],
+ "debug_spawn": [
+  "key:F6"
+ ],
+ "debug_give": [
+  "key:F7"
+ ],
+ "debug_give_all": [
+  "key:F8"
+ ],
+ "debug_heal": [
+  "key:F9"
+ ],
+ "sprint": [
+  "key:Shift"
+ ],
+ "sort_inventory": [
+  "key:X"
+ ],
+ "quick_stack": [
+  "key:Z"
+ ],
+ "skills": [
+  "key:K"
+ ],
+ "quest_log": [
+  "key:J"
+ ],
+ "world_map": [
+  "key:M"
+ ],
+ "map_marker": [
+  "key:N"
+ ],
+ "debug_boss_tp": [
+  "key:F10"
+ ],
+ "debug_boss_phase": [
+  "key:F11"
+ ],
+ "debug_blight": [
+  "key:F12"
+ ],
+ "controls_help": [
+  "key:F1"
+ ],
+ "admin_panel": [
+  "key:F2"
+ ]
 }

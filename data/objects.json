@@ -1,0 +1,12 @@
+{
+  "objects": [
+    {"id": "workbench", "name": "Workbench", "size": [2, 1], "item": "workbench", "hardness": 0.5, "station": "workbench", "support": "floor", "art": "workbench", "states": {"idle": {}}},
+    {"id": "furnace", "name": "Furnace", "size": [3, 2], "item": "furnace", "hardness": 0.9, "station": "furnace", "support": "floor", "art": "furnace", "states": {"idle": {"light": 10}}},
+    {"id": "anvil", "name": "Anvil", "size": [2, 1], "item": "anvil", "hardness": 1.0, "station": "anvil", "support": "floor", "art": "anvil", "states": {"idle": {}}},
+    {"id": "chest", "name": "Chest", "size": [2, 2], "item": "chest", "hardness": 0.6, "interact": "chest", "support": "floor", "art": "chest", "states": {"idle": {}}},
+    {"id": "table", "name": "Table", "size": [3, 2], "item": "table", "hardness": 0.5, "support": "floor", "art": "table", "states": {"idle": {}}},
+    {"id": "chair", "name": "Chair", "size": [1, 2], "item": "chair", "hardness": 0.4, "support": "floor", "art": "chair", "states": {"idle": {}}},
+    {"id": "bed", "name": "Bed", "size": [4, 2], "item": "bed", "hardness": 0.5, "interact": "bed", "support": "floor", "art": "bed", "states": {"idle": {}}},
+    {"id": "door", "name": "Door", "size": [1, 3], "item": "door", "hardness": 0.6, "interact": "door", "support": "floor", "art": "door", "states": {"closed": {"solid": true}, "open": {"solid": false}}}
+  ]
+}

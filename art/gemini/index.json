@@ -1,0 +1,1518 @@
+{
+ "npcs": {
+  "scholar": {
+   "frames": 4,
+   "w": 36,
+   "h": 50,
+   "cols": 4
+  },
+  "ranger": {
+   "frames": 4,
+   "w": 37,
+   "h": 52,
+   "cols": 4
+  },
+  "blacksmith": {
+   "frames": 4,
+   "w": 42,
+   "h": 52,
+   "cols": 4
+  },
+  "gatherer": {
+   "frames": 4,
+   "w": 35,
+   "h": 51,
+   "cols": 4
+  },
+  "merchant": {
+   "frames": 4,
+   "w": 36,
+   "h": 59,
+   "cols": 4
+  },
+  "blacksmith_b": {
+   "frames": 4,
+   "w": 44,
+   "h": 62,
+   "cols": 4
+  },
+  "herbalist": {
+   "frames": 4,
+   "w": 38,
+   "h": 60,
+   "cols": 4
+  },
+  "wizard": {
+   "frames": 4,
+   "w": 43,
+   "h": 62,
+   "cols": 4
+  },
+  "ranger_b": {
+   "frames": 4,
+   "w": 48,
+   "h": 61,
+   "cols": 4
+  },
+  "innkeeper": {
+   "frames": 4,
+   "w": 46,
+   "h": 61,
+   "cols": 4
+  }
+ },
+ "creatures1": {
+  "tome_mimic": {
+   "frames": 6,
+   "w": 36,
+   "h": 35,
+   "cols": 6
+  },
+  "floating_spellbook": {
+   "frames": 6,
+   "w": 41,
+   "h": 30,
+   "cols": 6
+  },
+  "skeleton_swordsman": {
+   "frames": 6,
+   "w": 40,
+   "h": 43,
+   "cols": 6
+  },
+  "water_wisp": {
+   "frames": 6,
+   "w": 40,
+   "h": 34,
+   "cols": 6
+  }
+ },
+ "creatures2": {
+  "bat": {
+   "frames": 6,
+   "w": 44,
+   "h": 33,
+   "cols": 6
+  },
+  "slime": {
+   "frames": 6,
+   "w": 36,
+   "h": 36,
+   "cols": 6
+  },
+  "viking_skeleton": {
+   "frames": 6,
+   "w": 43,
+   "h": 48,
+   "cols": 6
+  },
+  "ant": {
+   "frames": 6,
+   "w": 43,
+   "h": 28,
+   "cols": 6
+  }
+ },
+ "fx": {
+  "fire": {
+   "frames": 6,
+   "w": 37,
+   "h": 27,
+   "cols": 6
+  },
+  "ice": {
+   "frames": 6,
+   "w": 36,
+   "h": 27,
+   "cols": 6
+  },
+  "lightning": {
+   "frames": 6,
+   "w": 34,
+   "h": 34,
+   "cols": 6
+  },
+  "light": {
+   "frames": 5,
+   "w": 30,
+   "h": 33,
+   "cols": 6
+  },
+  "slash": {
+   "frames": 5,
+   "w": 38,
+   "h": 25,
+   "cols": 6
+  },
+  "void": {
+   "frames": 5,
+   "w": 33,
+   "h": 24,
+   "cols": 6
+  }
+ },
+ "knight": {
+  "r0": {
+   "frames": 4,
+   "w": 33,
+   "h": 29,
+   "cols": 6
+  },
+  "r1": {
+   "frames": 6,
+   "w": 29,
+   "h": 36,
+   "cols": 6
+  },
+  "r2": {
+   "frames": 6,
+   "w": 39,
+   "h": 36,
+   "cols": 6
+  },
+  "r3": {
+   "frames": 4,
+   "w": 38,
+   "h": 36,
+   "cols": 6
+  },
+  "r4": {
+   "frames": 2,
+   "w": 38,
+   "h": 28,
+   "cols": 6
+  },
+  "r5": {
+   "frames": 6,
+   "w": 41,
+   "h": 32,
+   "cols": 6
+  }
+ },
+ "wizard": {
+  "r0": {
+   "frames": 4,
+   "w": 28,
+   "h": 28,
+   "cols": 6
+  },
+  "r1": {
+   "frames": 6,
+   "w": 35,
+   "h": 36,
+   "cols": 6
+  },
+  "r2": {
+   "frames": 6,
+   "w": 40,
+   "h": 36,
+   "cols": 6
+  },
+  "r3": {
+   "frames": 4,
+   "w": 43,
+   "h": 36,
+   "cols": 6
+  },
+  "r4": {
+   "frames": 2,
+   "w": 35,
+   "h": 27,
+   "cols": 6
+  },
+  "r5": {
+   "frames": 6,
+   "w": 42,
+   "h": 28,
+   "cols": 6
+  }
+ },
+ "archer": {
+  "r0": {
+   "frames": 4,
+   "w": 28,
+   "h": 27,
+   "cols": 6
+  },
+  "r1": {
+   "frames": 6,
+   "w": 38,
+   "h": 36,
+   "cols": 6
+  },
+  "r2": {
+   "frames": 6,
+   "w": 39,
+   "h": 36,
+   "cols": 6
+  },
+  "r3": {
+   "frames": 4,
+   "w": 31,
+   "h": 36,
+   "cols": 6
+  },
+  "r4": {
+   "frames": 2,
+   "w": 33,
+   "h": 28,
+   "cols": 6
+  },
+  "r5": {
+   "frames": 6,
+   "w": 44,
+   "h": 25,
+   "cols": 6
+  }
+ },
+ "archmage": {
+  "r0": {
+   "frames": 4,
+   "w": 29,
+   "h": 37,
+   "cols": 6
+  },
+  "r1": {
+   "frames": 6,
+   "w": 33,
+   "h": 34,
+   "cols": 6
+  },
+  "r2": {
+   "frames": 4,
+   "w": 34,
+   "h": 37,
+   "cols": 6
+  },
+  "r3": {
+   "frames": 4,
+   "w": 29,
+   "h": 35,
+   "cols": 6
+  },
+  "r4": {
+   "frames": 2,
+   "w": 32,
+   "h": 36,
+   "cols": 6
+  },
+  "r5": {
+   "frames": 6,
+   "w": 32,
+   "h": 28,
+   "cols": 6
+  }
+ },
+ "flora": {
+  "mushrooms_a": {
+   "frames": 4,
+   "w": 37,
+   "h": 38,
+   "cols": 4
+  },
+  "mushrooms_b": {
+   "frames": 4,
+   "w": 40,
+   "h": 38,
+   "cols": 4
+  },
+  "ferns": {
+   "frames": 4,
+   "w": 72,
+   "h": 48,
+   "cols": 4
+  },
+  "vines": {
+   "frames": 4,
+   "w": 58,
+   "h": 52,
+   "cols": 4
+  },
+  "flowers": {
+   "frames": 4,
+   "w": 43,
+   "h": 41,
+   "cols": 4
+  },
+  "shrubs": {
+   "frames": 4,
+   "w": 50,
+   "h": 40,
+   "cols": 4
+  }
+ },
+ "hud": {
+  "bar_health": {
+   "w": 95,
+   "h": 16
+  },
+  "bar_mana": {
+   "w": 77,
+   "h": 17
+  },
+  "bar_energy": {
+   "w": 60,
+   "h": 18
+  },
+  "minimap_frame": {
+   "w": 52,
+   "h": 52
+  },
+  "slot_potion": {
+   "w": 18,
+   "h": 18
+  },
+  "slot_empty": {
+   "w": 18,
+   "h": 18
+  },
+  "equip_helm": {
+   "w": 18,
+   "h": 17
+  },
+  "equip_chest": {
+   "w": 18,
+   "h": 17
+  },
+  "equip_weapon": {
+   "w": 18,
+   "h": 17
+  },
+  "equip_ring": {
+   "w": 18,
+   "h": 17
+  },
+  "dialogue_frame": {
+   "w": 130,
+   "h": 41
+  },
+  "portrait_frame": {
+   "w": 19,
+   "h": 18
+  },
+  "btn_attack": {
+   "w": 18,
+   "h": 18
+  },
+  "btn_cast": {
+   "w": 18,
+   "h": 18
+  },
+  "btn_dash": {
+   "w": 18,
+   "h": 18
+  },
+  "btn_dpad": {
+   "w": 22,
+   "h": 22
+  },
+  "buff_leaf": {
+   "w": 12,
+   "h": 12
+  },
+  "buff_attack": {
+   "w": 12,
+   "h": 12
+  },
+  "buff_shield": {
+   "w": 12,
+   "h": 12
+  },
+  "buff_speed": {
+   "w": 12,
+   "h": 12
+  }
+ },
+ "props_dungeon": {
+  "chest_wood": {
+   "w": 35,
+   "h": 26
+  },
+  "chest_gold": {
+   "w": 35,
+   "h": 26
+  },
+  "cell_door_closed": {
+   "w": 26,
+   "h": 32
+  },
+  "cell_door_open": {
+   "w": 36,
+   "h": 32
+  },
+  "shackles": {
+   "w": 35,
+   "h": 37
+  },
+  "hanging_cage_skeleton": {
+   "w": 35,
+   "h": 37
+  },
+  "hay_bed": {
+   "w": 44,
+   "h": 37
+  },
+  "skull_pile": {
+   "w": 37,
+   "h": 37
+  },
+  "bone_pile": {
+   "w": 39,
+   "h": 36
+  },
+  "rubble": {
+   "w": 42,
+   "h": 36
+  },
+  "urn_coins": {
+   "w": 36,
+   "h": 36
+  },
+  "urn_broken_coins": {
+   "w": 33,
+   "h": 36
+  },
+  "urn_cobweb": {
+   "w": 27,
+   "h": 37
+  },
+  "coffin_closed": {
+   "w": 44,
+   "h": 37
+  },
+  "coffin_open": {
+   "w": 46,
+   "h": 37
+  },
+  "golden_sarcophagus": {
+   "w": 27,
+   "h": 37
+  },
+  "altar_stone": {
+   "w": 39,
+   "h": 36
+  },
+  "altar_fire": {
+   "w": 40,
+   "h": 36
+  },
+  "candles": {
+   "w": 40,
+   "h": 36
+  },
+  "banner": {
+   "w": 27,
+   "h": 36
+  },
+  "hanging_chain": {
+   "w": 41,
+   "h": 37
+  },
+  "knight_statue": {
+   "w": 42,
+   "h": 37
+  },
+  "pressure_plate": {
+   "w": 36,
+   "h": 36
+  },
+  "pressure_plate_lit": {
+   "w": 36,
+   "h": 36
+  },
+  "lion_trap": {
+   "w": 25,
+   "h": 33
+  },
+  "lion_trap_firing": {
+   "w": 33,
+   "h": 33
+  },
+  "lever_off": {
+   "w": 21,
+   "h": 20
+  },
+  "lever_on": {
+   "w": 21,
+   "h": 20
+  }
+ },
+ "props_library": {
+  "chest_iron": {
+   "w": 41,
+   "h": 27
+  },
+  "reading_desk": {
+   "w": 42,
+   "h": 45
+  },
+  "ladder": {
+   "w": 29,
+   "h": 47
+  },
+  "lectern_book": {
+   "w": 28,
+   "h": 37
+  },
+  "globe": {
+   "w": 34,
+   "h": 51
+  },
+  "book_stack": {
+   "w": 35,
+   "h": 51
+  },
+  "scroll_rack": {
+   "w": 37,
+   "h": 51
+  },
+  "chandelier": {
+   "w": 38,
+   "h": 50
+  },
+  "fireplace_cauldron": {
+   "w": 47,
+   "h": 51
+  },
+  "map_table_lantern": {
+   "w": 49,
+   "h": 51
+  },
+  "wall_map": {
+   "w": 45,
+   "h": 35
+  },
+  "deer_trophy": {
+   "w": 30,
+   "h": 43
+  },
+  "rug": {
+   "w": 56,
+   "h": 48
+  },
+  "weapon_rack": {
+   "w": 44,
+   "h": 50
+  },
+  "journal": {
+   "w": 29,
+   "h": 23
+  },
+  "door_closed": {
+   "w": 32,
+   "h": 41
+  },
+  "door_open": {
+   "w": 32,
+   "h": 41
+  },
+  "bed": {
+   "w": 53,
+   "h": 38
+  },
+  "stool": {
+   "w": 23,
+   "h": 27
+  },
+  "log_basket": {
+   "w": 30,
+   "h": 26
+  }
+ },
+ "props_shrine_hut_vault": {
+  "vault_door_closed": {
+   "w": 44,
+   "h": 37
+  },
+  "vault_door_open": {
+   "w": 57,
+   "h": 36
+  },
+  "gold_hoard_crown": {
+   "w": 47,
+   "h": 25
+  },
+  "crystal_pedestal": {
+   "w": 20,
+   "h": 32
+  },
+  "rune_pillar": {
+   "w": 34,
+   "h": 43
+  },
+  "rune_pillar_lit": {
+   "w": 38,
+   "h": 43
+  },
+  "sunken_chest": {
+   "w": 43,
+   "h": 43
+  },
+  "water_basin_altar": {
+   "w": 38,
+   "h": 43
+  },
+  "maiden_statue": {
+   "w": 20,
+   "h": 43
+  },
+  "seaweed": {
+   "w": 29,
+   "h": 43
+  },
+  "hanging_lantern_teal": {
+   "w": 46,
+   "h": 43
+  },
+  "shells": {
+   "w": 38,
+   "h": 43
+  },
+  "mushroom_bed": {
+   "w": 34,
+   "h": 43
+  },
+  "hut_door_closed": {
+   "w": 37,
+   "h": 43
+  },
+  "hut_door_open": {
+   "w": 48,
+   "h": 43
+  },
+  "cauldron": {
+   "w": 44,
+   "h": 43
+  },
+  "jar_shelf": {
+   "w": 49,
+   "h": 43
+  },
+  "herb_bundles": {
+   "w": 41,
+   "h": 43
+  },
+  "glow_mushroom_tree": {
+   "w": 51,
+   "h": 43
+  },
+  "pale_mushroom": {
+   "w": 28,
+   "h": 43
+  },
+  "spore_vent_dormant": {
+   "w": 49,
+   "h": 39
+  },
+  "spore_vent_active": {
+   "w": 37,
+   "h": 39
+  },
+  "chest_small_gold": {
+   "w": 23,
+   "h": 39
+  },
+  "glow_mushrooms": {
+   "w": 20,
+   "h": 39
+  }
+ },
+ "boss_tome_guardian": {
+  "idle": {
+   "frames": 4,
+   "w": 62,
+   "h": 79
+  },
+  "walk": {
+   "frames": 6,
+   "w": 62,
+   "h": 78
+  },
+  "rage": {
+   "frames": 4,
+   "w": 66,
+   "h": 86
+  },
+  "cast": {
+   "frames": 5,
+   "w": 72,
+   "h": 75
+  },
+  "hurt": {
+   "frames": 2,
+   "w": 64,
+   "h": 76
+  },
+  "death": {
+   "frames": 6,
+   "w": 68,
+   "h": 60
+  }
+ },
+ "boss_coral_golem": {
+  "idle": {
+   "frames": 4,
+   "w": 65,
+   "h": 77
+  },
+  "swim": {
+   "frames": 6,
+   "w": 75,
+   "h": 75
+  },
+  "slam": {
+   "frames": 4,
+   "w": 76,
+   "h": 75
+  },
+  "cast": {
+   "frames": 4,
+   "w": 71,
+   "h": 74
+  },
+  "hurt": {
+   "frames": 2,
+   "w": 77,
+   "h": 73
+  },
+  "death": {
+   "frames": 6,
+   "w": 68,
+   "h": 74
+  }
+ },
+ "spider": {
+  "idle": {
+   "frames": 4,
+   "w": 45,
+   "h": 32
+  },
+  "walk": {
+   "frames": 6,
+   "w": 46,
+   "h": 31
+  },
+  "attack": {
+   "frames": 4,
+   "w": 48,
+   "h": 32
+  }
+ },
+ "fox": {
+  "idle": {
+   "frames": 4,
+   "w": 42,
+   "h": 28
+  },
+  "walk": {
+   "frames": 4,
+   "w": 42,
+   "h": 27
+  }
+ },
+ "fx_water_orb": {
+  "orb": {
+   "frames": 4,
+   "w": 42,
+   "h": 25
+  }
+ },
+ "fx_rune_coin": {
+  "coin": {
+   "frames": 4,
+   "w": 46,
+   "h": 48
+  }
+ },
+ "fx_smoke": {
+  "smoke": {
+   "frames": 5,
+   "w": 45,
+   "h": 38
+  }
+ },
+ "fx_parchment": {
+  "pages": {
+   "frames": 4,
+   "w": 44,
+   "h": 41
+  }
+ },
+ "fx_wave": {
+  "wave": {
+   "frames": 5,
+   "w": 47,
+   "h": 25
+  }
+ },
+ "bg": {
+  "mushroom_parallax": {
+   "w": 960,
+   "h": 360,
+   "note": "sky is transparent"
+  }
+ },
+ "tiles": {
+  "sample_grass_dirt_stone": {
+   "w": 32,
+   "h": 24,
+   "note": "reference sample, one art pixel = 1 px"
+  }
+ },
+ "fx_web": {
+  "web": {
+   "frames": 3,
+   "w": 35,
+   "h": 34
+  }
+ },
+ "fx_arrow": {
+  "arrow": {
+   "frames": 2,
+   "w": 23,
+   "h": 6
+  }
+ },
+ "boss_treant": {
+  "idle": {
+   "w": 80,
+   "h": 102
+  },
+  "walk_a": {
+   "w": 82,
+   "h": 102
+  },
+  "walk_b": {
+   "w": 83,
+   "h": 102
+  },
+  "raise": {
+   "w": 79,
+   "h": 103
+  },
+  "hunch": {
+   "w": 81,
+   "h": 95
+  },
+  "swipe": {
+   "w": 91,
+   "h": 100
+  }
+ },
+ "boss_blight_golem": {
+  "idle": {
+   "w": 76,
+   "h": 81
+  },
+  "walk": {
+   "w": 86,
+   "h": 76
+  },
+  "punch": {
+   "w": 85,
+   "h": 80
+  },
+  "charge": {
+   "w": 88,
+   "h": 84
+  },
+  "slam": {
+   "w": 86,
+   "h": 74
+  },
+  "hurt": {
+   "w": 84,
+   "h": 84
+  }
+ },
+ "boss_brood_spider": {
+  "idle": {
+   "w": 90,
+   "h": 60
+  },
+  "walk_a": {
+   "w": 89,
+   "h": 58
+  },
+  "walk_b": {
+   "w": 89,
+   "h": 57
+  },
+  "spit": {
+   "w": 91,
+   "h": 68
+  },
+  "bite_idle": {
+   "w": 90,
+   "h": 60
+  },
+  "rear": {
+   "w": 89,
+   "h": 64
+  }
+ },
+ "boss_cave_troll": {
+  "idle": {
+   "w": 82,
+   "h": 92
+  },
+  "walk_a": {
+   "w": 81,
+   "h": 91
+  },
+  "walk_b": {
+   "w": 88,
+   "h": 74
+  },
+  "windup": {
+   "w": 69,
+   "h": 98
+  },
+  "slam": {
+   "w": 85,
+   "h": 70
+  },
+  "hurt": {
+   "w": 90,
+   "h": 80
+  }
+ },
+ "boss_blight_wyvern": {
+  "perch": {
+   "w": 75,
+   "h": 62
+  },
+  "fly_a": {
+   "w": 81,
+   "h": 71
+  },
+  "fly_b": {
+   "w": 84,
+   "h": 61
+  },
+  "charge": {
+   "w": 87,
+   "h": 64
+  },
+  "breath_a": {
+   "w": 92,
+   "h": 72
+  },
+  "breath_b": {
+   "w": 86,
+   "h": 65
+  }
+ },
+ "wildlife": {
+  "bunny": {
+   "frames": 4,
+   "w": 58,
+   "h": 50,
+   "cols": 4
+  },
+  "robin": {
+   "frames": 4,
+   "w": 50,
+   "h": 48,
+   "cols": 4
+  },
+  "fawn": {
+   "frames": 4,
+   "w": 57,
+   "h": 57,
+   "cols": 4
+  },
+  "fish": {
+   "frames": 4,
+   "w": 58,
+   "h": 44,
+   "cols": 4
+  },
+  "turtle": {
+   "frames": 4,
+   "w": 54,
+   "h": 30,
+   "cols": 4
+  },
+  "jellyfish": {
+   "frames": 4,
+   "w": 42,
+   "h": 43,
+   "cols": 4
+  }
+ },
+ "creatures3": {
+  "fairy": {
+   "frames": 4,
+   "w": 50,
+   "h": 50,
+   "cols": 4
+  },
+  "stump": {
+   "frames": 4,
+   "w": 40,
+   "h": 50,
+   "cols": 4
+  },
+  "crystal_hedgehog": {
+   "frames": 4,
+   "w": 52,
+   "h": 40,
+   "cols": 4
+  }
+ },
+ "mounts": {
+  "horse": {
+   "frames": 4,
+   "w": 62,
+   "h": 49,
+   "cols": 4
+  },
+  "stag": {
+   "frames": 4,
+   "w": 63,
+   "h": 66,
+   "cols": 4
+  },
+  "bird": {
+   "frames": 4,
+   "w": 61,
+   "h": 57,
+   "cols": 4
+  }
+ },
+ "enemies": {
+  "slime_green": {
+   "frames": 4,
+   "w": 49,
+   "h": 54,
+   "cols": 4
+  },
+  "slime_blue": {
+   "frames": 4,
+   "w": 50,
+   "h": 54,
+   "cols": 4
+  },
+  "slime_purple": {
+   "frames": 4,
+   "w": 48,
+   "h": 53,
+   "cols": 4
+  },
+  "bat": {
+   "frames": 4,
+   "w": 69,
+   "h": 58,
+   "cols": 4
+  },
+  "mushroom_red": {
+   "frames": 4,
+   "w": 49,
+   "h": 55,
+   "cols": 4
+  },
+  "mushroom_teal": {
+   "frames": 4,
+   "w": 50,
+   "h": 56,
+   "cols": 4
+  },
+  "skeleton": {
+   "frames": 4,
+   "w": 53,
+   "h": 58,
+   "cols": 4
+  },
+  "wraith": {
+   "frames": 4,
+   "w": 44,
+   "h": 54,
+   "cols": 4
+  },
+  "stone_beetle": {
+   "frames": 4,
+   "w": 62,
+   "h": 42,
+   "cols": 4
+  }
+ },
+ "fox_sheet": {
+  "idle": {
+   "frames": 4,
+   "w": 73,
+   "h": 56,
+   "cols": 4
+  },
+  "walk": {
+   "frames": 4,
+   "w": 78,
+   "h": 54,
+   "cols": 4
+  }
+ },
+ "vfx": {
+  "slash": {
+   "frames": 4,
+   "w": 59,
+   "h": 50,
+   "cols": 4
+  },
+  "explosion": {
+   "frames": 4,
+   "w": 59,
+   "h": 56,
+   "cols": 4
+  },
+  "heal": {
+   "frames": 4,
+   "w": 58,
+   "h": 53,
+   "cols": 4
+  },
+  "fire": {
+   "frames": 4,
+   "w": 72,
+   "h": 38,
+   "cols": 4
+  },
+  "frost": {
+   "frames": 4,
+   "w": 72,
+   "h": 39,
+   "cols": 4
+  },
+  "lightning": {
+   "frames": 4,
+   "w": 72,
+   "h": 41,
+   "cols": 4
+  },
+  "nature": {
+   "frames": 4,
+   "w": 72,
+   "h": 39,
+   "cols": 4
+  }
+ },
+ "traps": {
+  "spikes": {
+   "frames": 4,
+   "w": 62,
+   "h": 37,
+   "cols": 4
+  },
+  "pendulum": {
+   "frames": 4,
+   "w": 55,
+   "h": 45,
+   "cols": 4
+  },
+  "dart_gargoyle": {
+   "frames": 4,
+   "w": 52,
+   "h": 41,
+   "cols": 4
+  },
+  "fire_grate": {
+   "frames": 4,
+   "w": 51,
+   "h": 42,
+   "cols": 4
+  }
+ },
+ "props_village": {
+  "signpost": {
+   "w": 36,
+   "h": 52
+  },
+  "fence": {
+   "w": 59,
+   "h": 32
+  },
+  "barrel": {
+   "w": 34,
+   "h": 44
+  },
+  "crate": {
+   "w": 40,
+   "h": 41
+  },
+  "well": {
+   "w": 52,
+   "h": 59
+  },
+  "clothesline": {
+   "w": 62,
+   "h": 40
+  },
+  "flower_box": {
+   "w": 56,
+   "h": 38
+  },
+  "scarecrow": {
+   "w": 45,
+   "h": 58
+  },
+  "firewood": {
+   "w": 51,
+   "h": 32
+  },
+  "mailbox": {
+   "w": 27,
+   "h": 43
+  },
+  "stepping_stones": {
+   "w": 59,
+   "h": 21
+  },
+  "bridge": {
+   "w": 57,
+   "h": 35
+  }
+ },
+ "props_cave": {
+  "vine_s": {
+   "w": 18,
+   "h": 40
+  },
+  "vine_m": {
+   "w": 24,
+   "h": 51
+  },
+  "vine_l": {
+   "w": 29,
+   "h": 76
+  },
+  "stalactite_s": {
+   "w": 38,
+   "h": 41
+  },
+  "stalactite_l": {
+   "w": 47,
+   "h": 65
+  },
+  "cobweb_corner": {
+   "w": 42,
+   "h": 46
+  },
+  "cobweb_span": {
+   "w": 54,
+   "h": 35
+  },
+  "crystal_blue_s": {
+   "w": 22,
+   "h": 27
+  },
+  "crystal_blue_m": {
+   "w": 32,
+   "h": 38
+  },
+  "crystal_blue_l": {
+   "w": 44,
+   "h": 46
+  },
+  "crystal_purple_s": {
+   "w": 25,
+   "h": 28
+  },
+  "crystal_purple_l": {
+   "w": 40,
+   "h": 41
+  },
+  "stalagmite_s": {
+   "w": 42,
+   "h": 42
+  },
+  "stalagmite_l": {
+   "w": 56,
+   "h": 72
+  }
+ },
+ "props_chests": {
+  "wood": {
+   "frames": 4,
+   "w": 44,
+   "h": 43,
+   "cols": 4
+  },
+  "iron": {
+   "frames": 4,
+   "w": 48,
+   "h": 45,
+   "cols": 4
+  },
+  "crystal": {
+   "frames": 4,
+   "w": 48,
+   "h": 46,
+   "cols": 4
+  },
+  "pot": {
+   "frames": 4,
+   "w": 48,
+   "h": 42,
+   "cols": 4
+  }
+ },
+ "props_camp": {
+  "fire": {
+   "frames": 4,
+   "w": 56,
+   "h": 53,
+   "cols": 4
+  },
+  "bedroll_tent": {
+   "frames": 4,
+   "w": 65,
+   "h": 46,
+   "cols": 4
+  },
+  "pack_boxes": {
+   "frames": 4,
+   "w": 49,
+   "h": 46,
+   "cols": 4
+  }
+ },
+ "props_dungeon_ext": {
+  "door": {
+   "frames": 4,
+   "w": 58,
+   "h": 59,
+   "cols": 4
+  },
+  "gate": {
+   "frames": 4,
+   "w": 58,
+   "h": 65,
+   "cols": 4
+  },
+  "torch_switch": {
+   "frames": 4,
+   "w": 39,
+   "h": 67,
+   "cols": 4
+  }
+ },
+ "props_machines": {
+  "winch": {
+   "frames": 4,
+   "w": 50,
+   "h": 52,
+   "cols": 4
+  },
+  "minecart": {
+   "frames": 4,
+   "w": 60,
+   "h": 44,
+   "cols": 4
+  },
+  "crystal_altar": {
+   "frames": 4,
+   "w": 40,
+   "h": 65,
+   "cols": 4
+  }
+ },
+ "props_mining": {
+  "tool_rack": {
+   "w": 51,
+   "h": 48
+  },
+  "anvil_stump": {
+   "w": 42,
+   "h": 39
+  },
+  "sluice": {
+   "w": 52,
+   "h": 42
+  },
+  "grindstone": {
+   "w": 42,
+   "h": 42
+  },
+  "wheelbarrow": {
+   "w": 57,
+   "h": 35
+  },
+  "coal_cart": {
+   "w": 55,
+   "h": 42
+  },
+  "ore_crates": {
+   "w": 52,
+   "h": 46
+  },
+  "crane": {
+   "w": 52,
+   "h": 58
+  },
+  "lantern_post": {
+   "w": 35,
+   "h": 54
+  },
+  "torch_barrel": {
+   "w": 28,
+   "h": 46
+  },
+  "tnt_crate": {
+   "w": 46,
+   "h": 35
+  },
+  "water_barrel": {
+   "w": 39,
+   "h": 40
+  }
+ },
+ "props_study": {
+  "item_0": {
+   "w": 52,
+   "h": 51
+  },
+  "item_1": {
+   "w": 40,
+   "h": 58
+  },
+  "item_2": {
+   "w": 53,
+   "h": 40
+  },
+  "item_3": {
+   "w": 38,
+   "h": 30
+  },
+  "item_4": {
+   "w": 46,
+   "h": 47
+  },
+  "item_5": {
+   "w": 46,
+   "h": 47
+  },
+  "item_6": {
+   "w": 58,
+   "h": 43
+  },
+  "item_7": {
+   "w": 52,
+   "h": 43
+  },
+  "item_8": {
+   "w": 46,
+   "h": 50
+  },
+  "item_9": {
+   "w": 44,
+   "h": 52
+  },
+  "item_10": {
+   "w": 48,
+   "h": 59
+  },
+  "item_11": {
+   "w": 52,
+   "h": 39
+  }
+ }
+}

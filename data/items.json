@@ -1,11 +1,254 @@
 {
   "items": [
-    {"id": "copper_pickaxe", "name": "Copper Pickaxe", "max_stack": 1, "color": "#d9803a", "tool": {"type": "pickaxe", "power": 1.0, "reach": 5.5}},
-    {"id": "dirt", "name": "Dirt Block", "max_stack": 999, "color": "#80553a", "places": "dirt"},
-    {"id": "stone", "name": "Stone Block", "max_stack": 999, "color": "#80848c", "places": "stone"},
-    {"id": "copper_ore", "name": "Copper Ore", "max_stack": 999, "color": "#d9803a", "places": "copper_ore"},
-    {"id": "iron_ore", "name": "Iron Ore", "max_stack": 999, "color": "#c9b8a8", "places": "iron_ore"},
-    {"id": "gold_ore", "name": "Gold Ore", "max_stack": 999, "color": "#f2d338", "places": "gold_ore"},
-    {"id": "torch", "name": "Torch", "max_stack": 999, "color": "#ffb23a", "places": "torch"}
+    {
+      "id": "copper_pickaxe",
+      "name": "Copper Pickaxe",
+      "max_stack": 1,
+      "color": "#d9803a",
+      "tool": {
+        "type": "pickaxe",
+        "power": 1.0,
+        "reach": 6.0
+      }
+    },
+    {
+      "id": "dirt",
+      "name": "Dirt Block",
+      "max_stack": 999,
+      "color": "#80553a",
+      "places": "dirt"
+    },
+    {
+      "id": "stone",
+      "name": "Stone Block",
+      "max_stack": 999,
+      "color": "#80848c",
+      "places": "stone"
+    },
+    {
+      "id": "copper_ore",
+      "name": "Copper Ore",
+      "max_stack": 999,
+      "color": "#d9803a",
+      "places": "copper_ore"
+    },
+    {
+      "id": "iron_ore",
+      "name": "Iron Ore",
+      "max_stack": 999,
+      "color": "#c9b8a8",
+      "places": "iron_ore"
+    },
+    {
+      "id": "gold_ore",
+      "name": "Gold Ore",
+      "max_stack": 999,
+      "color": "#f2d338",
+      "places": "gold_ore"
+    },
+    {
+      "id": "torch",
+      "name": "Torch",
+      "max_stack": 999,
+      "color": "#ffb23a",
+      "places": "torch"
+    },
+    {
+      "id": "copper_sword",
+      "name": "Copper Sword",
+      "max_stack": 1,
+      "color": "#d9a066",
+      "weapon": {
+        "type": "melee",
+        "damage": 12,
+        "knockback": 190,
+        "cooldown": 0.4,
+        "duration": 0.26,
+        "hit_start": 0.3,
+        "reach": 52,
+        "arc_deg": 115,
+        "shape": "arc"
+      }
+    },
+    {
+      "id": "ember_staff",
+      "name": "Ember Staff",
+      "max_stack": 1,
+      "color": "#ff8a2a",
+      "spell": {
+        "mana": 6,
+        "damage": 14,
+        "speed": 340,
+        "cooldown": 0.38,
+        "element": "fire",
+        "ttl": 1.1,
+        "radius": 5,
+        "knockback": 90
+      }
+    },
+    {
+      "id": "seed_charm",
+      "name": "Seed Charm",
+      "max_stack": 99,
+      "color": "#5fd06a",
+      "capture": {
+        "power": 1.0,
+        "speed": 330,
+        "cooldown": 0.55,
+        "range": 14
+      }
+    },
+    {
+      "id": "sap_salve",
+      "name": "Sap Salve",
+      "max_stack": 99,
+      "color": "#e8c84a",
+      "heal": {
+        "target": "monster",
+        "amount": 40,
+        "cooldown": 0.6
+      }
+    },
+    {
+      "id": "glow_berry",
+      "name": "Glow Berry",
+      "max_stack": 99,
+      "color": "#c05adf",
+      "heal": {
+        "target": "self",
+        "amount": 25,
+        "cooldown": 0.8
+      }
+    },
+    {
+      "id": "monster_token",
+      "name": "Monster",
+      "max_stack": 1,
+      "color": "#ff8a2a",
+      "monster": true
+    },
+    {
+      "id": "gel",
+      "name": "Slime Gel",
+      "max_stack": 999,
+      "color": "#6fd36f"
+    },
+    {
+      "id": "bat_wing",
+      "name": "Bat Wing",
+      "max_stack": 999,
+      "color": "#55496b"
+    },
+    {
+      "id": "wooden_spear",
+      "name": "Wooden Spear",
+      "max_stack": 1,
+      "color": "#c9b48a",
+      "weapon": {
+        "type": "melee",
+        "shape": "thrust",
+        "damage": 10,
+        "knockback": 120,
+        "cooldown": 0.5,
+        "duration": 0.3,
+        "hit_start": 0.25,
+        "reach": 72,
+        "width": 12
+      }
+    },
+    {
+      "id": "heartwood_ember",
+      "name": "Heartwood Ember",
+      "max_stack": 99,
+      "color": "#ffb347",
+      "desc": "Burns the Blight out of the ground around where you aim. Cleanses Blight Hearts.",
+      "use": {
+        "type": "cleanse",
+        "radius": 5,
+        "reach": 9,
+        "cooldown": 0.6
+      }
+    },
+    {
+      "id": "guardian_charm",
+      "name": "Guardian Seed Charm",
+      "max_stack": 99,
+      "color": "#e8b84a",
+      "desc": "An upgraded Seed Charm grown from the Guardian's heartwood. Much stronger.",
+      "capture": {
+        "power": 1.6,
+        "speed": 360,
+        "cooldown": 0.5,
+        "range": 16
+      }
+    },
+    {
+      "id": "thornroot_blade",
+      "name": "Thornroot Blade",
+      "max_stack": 1,
+      "color": "#c98a3a",
+      "desc": "A blade of living root. Long reach, hits hard.",
+      "weapon": {
+        "type": "melee",
+        "damage": 22,
+        "knockback": 230,
+        "cooldown": 0.38,
+        "duration": 0.26,
+        "hit_start": 0.3,
+        "reach": 60,
+        "arc_deg": 125,
+        "shape": "arc"
+      }
+    },
+    {
+      "id": "guardian_bark",
+      "name": "Guardian's Bark",
+      "max_stack": 1,
+      "color": "#8a6a3a",
+      "desc": "Accessory: +20 max health, +2 defense.",
+      "accessory": {
+        "text": "+20 max health, +2 defense",
+        "modifiers": [
+          {
+            "stat": "hp",
+            "add": 20
+          },
+          {
+            "stat": "defense",
+            "add": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "note_oath",
+      "name": "Note: The Rootwarden Oath",
+      "max_stack": 1,
+      "color": "#e8dcb0",
+      "use": {
+        "type": "read",
+        "note": "oath"
+      }
+    },
+    {
+      "id": "note_ledger",
+      "name": "Note: Sap Tithe Ledger",
+      "max_stack": 1,
+      "color": "#e8dcb0",
+      "use": {
+        "type": "read",
+        "note": "ledger"
+      }
+    },
+    {
+      "id": "note_memory",
+      "name": "Note: The Guardian's Memory",
+      "max_stack": 1,
+      "color": "#f0c070",
+      "use": {
+        "type": "read",
+        "note": "memory"
+      }
+    }
   ]
 }

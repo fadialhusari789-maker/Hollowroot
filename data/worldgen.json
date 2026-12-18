@@ -41,6 +41,12 @@
       "threshold": 0.74
     },
     {
+      "tile": "silver_ore",
+      "min_depth": 55,
+      "frequency": 0.09,
+      "threshold": 0.76
+    },
+    {
       "tile": "gold_ore",
       "min_depth": 85,
       "frequency": 0.09,

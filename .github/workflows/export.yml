@@ -19,7 +19,20 @@ jobs:
       - name: Import project
         run: godot --headless --path . --import || true
       - name: Logic tests
-        run: godot --headless --path . --script tests/run_tests.gd
+        run: |
+          godot --headless --path . --script tests/run_tests.gd
+          godot --headless --path . --script tests/run_tests_4a.gd
+          godot --headless --path . --script tests/run_tests_4b.gd
+          godot --headless --path . --script tests/run_tests_4c.gd
+          godot --headless --path . --script tests/run_tests_4d.gd
+          godot --headless --path . --script tests/run_tests_6b.gd
+          godot --headless --path . --script tests/run_tests_6c.gd
+          godot --headless --path . --script tests/run_tests_6e.gd
+          godot --headless --path . --script tests/run_tests_6d.gd
+          godot --headless --path . --script tests/run_tests_6dw.gd
+          godot --headless --path . --script tests/run_tests_7.gd
+          godot --headless --path . --script tests/run_tests_6dc.gd
+          godot --headless --path . --script tests/run_tests_8.gd
 
   export:
     needs: tests

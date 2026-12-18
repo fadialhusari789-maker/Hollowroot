@@ -1,0 +1,65 @@
+{
+ "elements": {
+  "fire": {
+   "color": "#ff8a2a",
+   "burn": {
+    "dps": 3.0,
+    "time": 2.0
+   }
+  },
+  "spore": {
+   "color": "#9be36b",
+   "burn": {
+    "dps": 2.5,
+    "time": 3.0
+   }
+  },
+  "frost": {
+   "color": "#7fd0ff",
+   "burn": {
+    "dps": 1.5,
+    "time": 2.0
+   }
+  }
+ },
+ "party": {
+  "max_size": 8,
+  "max_active": 1
+ },
+ "ally": {
+  "follow_near": 2.5,
+  "follow_far": 5.0,
+  "teleport_dist": 30,
+  "sight": 10,
+  "leash": 16,
+  "speed_boost": 1.5
+ },
+ "spawning": {
+  "grace_seconds": 40,
+  "interval": 4.0,
+  "max_wild": 20,
+  "max_hostile_near": 7,
+  "near_radius": 70,
+  "min_dist": 36,
+  "max_dist": 58,
+  "despawn_dist": 85,
+  "ensure_interval": 8.0,
+  "start_min_dist": 20,
+  "start_max_dist": 28,
+  "underground_depth": 10
+ },
+ "feel": {
+  "shake_on_hit": 2.5,
+  "shake_on_hurt": 5.0,
+  "hitstop": 0.04,
+  "damage_number_time": 0.8
+ },
+ "shapeshift": {
+  "energy_max": 100,
+  "drain_per_s": 4.5,
+  "regen_per_s": 9.0,
+  "regen_delay": 1.5,
+  "min_to_transform": 25,
+  "revert_iframes": 0.8
+ }
+}

@@ -1,0 +1,350 @@
+{
+ "_doc": "Step 6d: decorations cut from Gemini sheets (art/gemini/objects/<id>__idle.png). Decoration only, no stations.",
+ "objects": [
+  {
+   "id": "barrel",
+   "name": "Barrel",
+   "size": [
+    1,
+    2
+   ],
+   "item": "barrel",
+   "hardness": 0.5,
+   "support": "floor",
+   "art": "barrel",
+   "states": {
+    "idle": {}
+   },
+   "color": "#8a6a40"
+  },
+  {
+   "id": "crate",
+   "name": "Crate",
+   "size": [
+    2,
+    2
+   ],
+   "item": "crate",
+   "hardness": 0.5,
+   "support": "floor",
+   "art": "crate",
+   "states": {
+    "idle": {}
+   },
+   "color": "#8a6a40"
+  },
+  {
+   "id": "signpost",
+   "name": "Signpost",
+   "size": [
+    2,
+    3
+   ],
+   "item": "signpost",
+   "hardness": 0.5,
+   "support": "floor",
+   "art": "signpost",
+   "states": {
+    "idle": {}
+   },
+   "color": "#8a6a40"
+  },
+  {
+   "id": "well",
+   "name": "Stone Well",
+   "size": [
+    3,
+    3
+   ],
+   "item": "well",
+   "hardness": 0.5,
+   "support": "floor",
+   "art": "well",
+   "states": {
+    "idle": {}
+   },
+   "color": "#8a6a40"
+  },
+  {
+   "id": "scarecrow",
+   "name": "Scarecrow",
+   "size": [
+    2,
+    3
+   ],
+   "item": "scarecrow",
+   "hardness": 0.5,
+   "support": "floor",
+   "art": "scarecrow",
+   "states": {
+    "idle": {}
+   },
+   "color": "#8a6a40"
+  },
+  {
+   "id": "firewood",
+   "name": "Firewood Stack",
+   "size": [
+    2,
+    2
+   ],
+   "item": "firewood",
+   "hardness": 0.5,
+   "support": "floor",
+   "art": "firewood",
+   "states": {
+    "idle": {}
+   },
+   "color": "#8a6a40"
+  },
+  {
+   "id": "fence",
+   "name": "Wooden Fence",
+   "size": [
+    3,
+    1
+   ],
+   "item": "fence",
+   "hardness": 0.5,
+   "support": "floor",
+   "art": "fence",
+   "states": {
+    "idle": {}
+   },
+   "color": "#8a6a40"
+  },
+  {
+   "id": "mailbox",
+   "name": "Mailbox",
+   "size": [
+    1,
+    2
+   ],
+   "item": "mailbox",
+   "hardness": 0.5,
+   "support": "floor",
+   "art": "mailbox",
+   "states": {
+    "idle": {}
+   },
+   "color": "#8a6a40"
+  },
+  {
+   "id": "flower_box",
+   "name": "Flower Box",
+   "size": [
+    2,
+    1
+   ],
+   "item": "flower_box",
+   "hardness": 0.5,
+   "support": "floor",
+   "art": "flower_box",
+   "states": {
+    "idle": {}
+   },
+   "color": "#8a6a40"
+  },
+  {
+   "id": "clay_pot",
+   "name": "Clay Pot",
+   "size": [
+    1,
+    2
+   ],
+   "item": "clay_pot",
+   "hardness": 0.5,
+   "support": "floor",
+   "art": "clay_pot",
+   "states": {
+    "idle": {}
+   },
+   "color": "#8a6a40"
+  },
+  {
+   "id": "tent",
+   "name": "Camp Tent",
+   "size": [
+    3,
+    2
+   ],
+   "item": "tent",
+   "hardness": 0.5,
+   "support": "floor",
+   "art": "tent",
+   "states": {
+    "idle": {}
+   },
+   "color": "#8a6a40"
+  },
+  {
+   "id": "minecart",
+   "name": "Crystal Minecart",
+   "size": [
+    3,
+    2
+   ],
+   "item": "minecart",
+   "hardness": 0.5,
+   "support": "floor",
+   "art": "minecart",
+   "states": {
+    "idle": {
+     "light": 4
+    }
+   },
+   "color": "#8a6a40",
+   "glow": "#7ae8ff"
+  },
+  {
+   "id": "crystal_altar",
+   "name": "Crystal Altar",
+   "size": [
+    2,
+    3
+   ],
+   "item": "crystal_altar",
+   "hardness": 0.5,
+   "support": "floor",
+   "art": "crystal_altar",
+   "states": {
+    "idle": {
+     "light": 12
+    }
+   },
+   "color": "#8a6a40",
+   "glow": "#7ae8ff"
+  },
+  {
+   "id": "winch",
+   "name": "Mine Winch",
+   "size": [
+    2,
+    3
+   ],
+   "item": "winch",
+   "hardness": 0.5,
+   "support": "floor",
+   "art": "winch",
+   "states": {
+    "idle": {}
+   },
+   "color": "#8a6a40"
+  },
+  {
+   "id": "wheelbarrow",
+   "name": "Wheelbarrow",
+   "size": [
+    3,
+    2
+   ],
+   "item": "wheelbarrow",
+   "hardness": 0.5,
+   "support": "floor",
+   "art": "wheelbarrow",
+   "states": {
+    "idle": {}
+   },
+   "color": "#8a6a40"
+  },
+  {
+   "id": "ore_crates",
+   "name": "Ore Crates",
+   "size": [
+    3,
+    2
+   ],
+   "item": "ore_crates",
+   "hardness": 0.5,
+   "support": "floor",
+   "art": "ore_crates",
+   "states": {
+    "idle": {}
+   },
+   "color": "#8a6a40"
+  },
+  {
+   "id": "mining_crane",
+   "name": "Mining Crane",
+   "size": [
+    3,
+    4
+   ],
+   "item": "mining_crane",
+   "hardness": 0.5,
+   "support": "floor",
+   "art": "mining_crane",
+   "states": {
+    "idle": {}
+   },
+   "color": "#8a6a40"
+  },
+  {
+   "id": "grindstone",
+   "name": "Grindstone",
+   "size": [
+    2,
+    2
+   ],
+   "item": "grindstone",
+   "hardness": 0.5,
+   "support": "floor",
+   "art": "grindstone",
+   "states": {
+    "idle": {}
+   },
+   "color": "#8a6a40"
+  },
+  {
+   "id": "sluice",
+   "name": "Sluice Box",
+   "size": [
+    3,
+    2
+   ],
+   "item": "sluice",
+   "hardness": 0.5,
+   "support": "floor",
+   "art": "sluice",
+   "states": {
+    "idle": {}
+   },
+   "color": "#8a6a40"
+  },
+  {
+   "id": "tool_rack",
+   "name": "Tool Rack",
+   "size": [
+    3,
+    2
+   ],
+   "item": "tool_rack",
+   "hardness": 0.5,
+   "support": "floor",
+   "art": "tool_rack",
+   "states": {
+    "idle": {}
+   },
+   "color": "#8a6a40"
+  },
+  {
+   "id": "lantern_post",
+   "name": "Lantern Post",
+   "size": [
+    2,
+    3
+   ],
+   "item": "lantern_post",
+   "hardness": 0.5,
+   "support": "floor",
+   "art": "lantern_post",
+   "states": {
+    "idle": {
+     "light": 10
+    }
+   },
+   "color": "#8a6a40",
+   "glow": "#ffd27a"
+  }
+ ]
+}

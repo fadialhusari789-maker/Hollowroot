@@ -1,0 +1,287 @@
+{
+ "tables": {
+  "starter": {
+   "rolls": [
+    {
+     "id": "wood",
+     "min": 15,
+     "max": 25
+    },
+    {
+     "id": "torch",
+     "min": 10,
+     "max": 15
+    },
+    {
+     "id": "seed_charm",
+     "min": 4,
+     "max": 6
+    },
+    {
+     "id": "copper_bar",
+     "min": 2,
+     "max": 4
+    },
+    {
+     "id": "sap_salve",
+     "min": 1,
+     "max": 2
+    }
+   ]
+  },
+  "cave": {
+   "rolls": [
+    {
+     "id": "gel",
+     "min": 4,
+     "max": 10
+    },
+    {
+     "id": "torch",
+     "min": 8,
+     "max": 18
+    },
+    {
+     "id": "seed_charm",
+     "min": 3,
+     "max": 5
+    },
+    {
+     "id": "iron_bar",
+     "min": 3,
+     "max": 7,
+     "chance": 0.7
+    },
+    {
+     "id": "sap_salve",
+     "min": 1,
+     "max": 3,
+     "chance": 0.7
+    },
+    {
+     "id": "copper_bar",
+     "min": 3,
+     "max": 6,
+     "chance": 0.6
+    },
+    {
+     "id": "minor_potion",
+     "min": 1,
+     "max": 3,
+     "chance": 0.6
+    }
+   ],
+   "pick_one": [
+    {
+     "id": "speed_boots",
+     "w": 1
+    },
+    {
+     "id": "jump_charm",
+     "w": 1
+    },
+    {
+     "id": "health_ring",
+     "w": 1
+    },
+    {
+     "id": "mining_ring",
+     "w": 1
+    },
+    {
+     "id": "capture_gloves",
+     "w": 1
+    },
+    {
+     "id": "silver_ring",
+     "w": 1
+    },
+    {
+     "id": "heart_pendant",
+     "w": 1
+    },
+    {
+     "id": "lantern_charm",
+     "w": 1
+    },
+    {
+     "id": "stone_ring",
+     "w": 1
+    },
+    {
+     "id": "pack_whistle",
+     "w": 1
+    },
+    {
+     "id": "feather_charm",
+     "w": 1
+    }
+   ]
+  },
+  "deep": {
+   "rolls": [
+    {
+     "id": "gold_bar",
+     "min": 3,
+     "max": 6
+    },
+    {
+     "id": "iron_bar",
+     "min": 4,
+     "max": 9
+    },
+    {
+     "id": "glow_tonic",
+     "min": 1,
+     "max": 2,
+     "chance": 0.6
+    },
+    {
+     "id": "torch",
+     "min": 10,
+     "max": 20
+    },
+    {
+     "id": "vine_charm",
+     "min": 2,
+     "max": 4,
+     "chance": 0.6
+    },
+    {
+     "id": "sap_salve",
+     "min": 2,
+     "max": 4
+    },
+    {
+     "id": "health_potion",
+     "min": 1,
+     "max": 3,
+     "chance": 0.6
+    },
+    {
+     "id": "silver_bar",
+     "min": 3,
+     "max": 7,
+     "chance": 0.6
+    }
+   ],
+   "pick_one": [
+    {
+     "id": "mana_charm",
+     "w": 1
+    },
+    {
+     "id": "health_ring",
+     "w": 1
+    },
+    {
+     "id": "mining_ring",
+     "w": 1
+    },
+    {
+     "id": "speed_boots",
+     "w": 1
+    },
+    {
+     "id": "jump_charm",
+     "w": 1
+    },
+    {
+     "id": "wind_boots",
+     "w": 1
+    },
+    {
+     "id": "cloud_charm",
+     "w": 1
+    },
+    {
+     "id": "regen_band",
+     "w": 1
+    },
+    {
+     "id": "mana_band",
+     "w": 1
+    },
+    {
+     "id": "warrior_emblem",
+     "w": 1
+    },
+    {
+     "id": "mage_emblem",
+     "w": 1
+    },
+    {
+     "id": "tamer_emblem",
+     "w": 1
+    },
+    {
+     "id": "quick_gloves",
+     "w": 1
+    },
+    {
+     "id": "star_pendant",
+     "w": 1
+    },
+    {
+     "id": "gold_ring",
+     "w": 1
+    },
+    {
+     "id": "life_crystal",
+     "w": 1
+    },
+    {
+     "id": "fire_gauntlet",
+     "w": 1
+    }
+   ]
+  },
+  "mushroom": {
+   "rolls": [
+    {
+     "id": "glow_mushroom",
+     "min": 8,
+     "max": 14
+    },
+    {
+     "id": "vine_charm",
+     "min": 3,
+     "max": 5
+    },
+    {
+     "id": "glow_tonic",
+     "min": 2,
+     "max": 3
+    },
+    {
+     "id": "gold_bar",
+     "min": 2,
+     "max": 4,
+     "chance": 0.5
+    }
+   ],
+   "pick_one": [
+    {
+     "id": "glow_cap_charm",
+     "w": 1
+    },
+    {
+     "id": "wild_heart",
+     "w": 1
+    },
+    {
+     "id": "mana_charm",
+     "w": 1
+    },
+    {
+     "id": "spore_pendant",
+     "w": 1
+    },
+    {
+     "id": "miner_charm",
+     "w": 1
+    }
+   ]
+  }
+ }
+}

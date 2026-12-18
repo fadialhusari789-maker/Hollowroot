@@ -1,0 +1,56 @@
+{
+ "trees": {
+  "cell": 7,
+  "density": 58,
+  "min_height": 7,
+  "max_height": 13,
+  "avoid_spawn_radius": 10,
+  "canopy_rx": 4,
+  "canopy_ry": 3
+ },
+ "mushroom": {
+  "zones": [
+   {
+    "center": 0.22,
+    "half_width": 85
+   },
+   {
+    "center": 0.78,
+    "half_width": 85
+   }
+  ],
+  "min_depth": 38,
+  "max_depth": 115,
+  "edge_noise": 14.0,
+  "cavern_frequency": 0.011,
+  "cavern_threshold": 0.0,
+  "shaft_halfwidth": 2,
+  "shaft_min_depth": 0,
+  "floor_mushroom_chance": 6,
+  "giant_chance": 70,
+  "giant_min_h": 4,
+  "giant_max_h": 8,
+  "chest_cell": 40
+ },
+ "loot": {
+  "cell": 110,
+  "start_x": 40,
+  "min_depth": 24,
+  "max_depth": 150,
+  "scan_rows": 70,
+  "tables_by_depth": [
+   {
+    "max_depth": 75,
+    "table": "cave"
+   },
+   {
+    "max_depth": 9999,
+    "table": "deep"
+   }
+  ],
+  "starter": {
+   "dx": 9,
+   "table": "starter"
+  }
+ }
+}

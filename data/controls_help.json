@@ -1,0 +1,45 @@
+{
+  "_doc": "Controls help screen (F1 or the pause menu). Keys are read from the live input map, so rebinding shows here. 'actions' = input action ids, 'keys' = fixed text.",
+  "sections": [
+    {"title": "Move", "rows": [
+      {"actions": ["move_left", "move_right"], "text": "Walk left / right"},
+      {"actions": ["jump"], "text": "Jump (hold for a higher jump)"},
+      {"actions": ["move_down"], "text": "Drop through, fly down (shapeshifted flyers)"},
+      {"actions": ["sprint"], "text": "Sprint while moving"}
+    ]},
+    {"title": "Use items", "rows": [
+      {"actions": ["primary"], "text": "Use the held item: mine, chop, swing, cast, throw a charm"},
+      {"actions": ["secondary"], "text": "Place a block, or open chests, doors, beds"},
+      {"keys": "1 - 0", "text": "Pick a hotbar slot"},
+      {"keys": "Mouse wheel", "text": "Cycle the hotbar"},
+      {"actions": ["inventory"], "text": "Inventory and crafting"},
+      {"actions": ["sort_inventory"], "text": "Sort the inventory"},
+      {"actions": ["quick_stack"], "text": "Quick stack into the open chest"}
+    ]},
+    {"title": "Monsters", "rows": [
+      {"actions": ["summon_toggle"], "text": "Summon / recall your monster"},
+      {"actions": ["monster_next"], "text": "Switch to the next monster"},
+      {"actions": ["shapeshift"], "text": "Become the monster (uses Wild Energy)"},
+      {"actions": ["ability_primary"], "text": "Monster ability 1"},
+      {"actions": ["ability_secondary"], "text": "Monster ability 2"},
+      {"actions": ["mount"], "text": "Ride a mount-able monster"}
+    ]},
+    {"title": "Screens", "rows": [
+      {"actions": ["skills"], "text": "Skill tree"},
+      {"actions": ["quest_log"], "text": "Quest log"},
+      {"actions": ["world_map"], "text": "World map"},
+      {"actions": ["map_marker"], "text": "Drop a map marker"},
+      {"actions": ["zoom_in", "zoom_out"], "text": "Zoom the view in / out"},
+      {"actions": ["pause"], "text": "Pause menu (close screens)"},
+      {"actions": ["controls_help"], "text": "This controls screen"},
+      {"actions": ["debug"], "text": "Debug info"}
+    ]},
+    {"title": "Test mode only (turn it on in the pause menu)", "rows": [
+      {"actions": ["admin_panel"], "text": "Test panel: teleport, fly, god, items, monsters"},
+      {"actions": ["debug_night", "debug_day"], "text": "Night / day"},
+      {"actions": ["debug_spawn", "debug_give"], "text": "Spawn a monster / add one to the party"},
+      {"actions": ["debug_give_all", "debug_heal"], "text": "Add all monsters / full heal"},
+      {"actions": ["debug_boss_tp", "debug_boss_phase", "debug_blight"], "text": "Boss arena / next phase / advance Blight"}
+    ]}
+  ]
+}

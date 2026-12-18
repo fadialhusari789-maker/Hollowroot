@@ -31,7 +31,15 @@ func _draw() -> void:
 		var def := Registry.item_def(d["item"])
 		var pos: Vector2 = d["pos"] + Vector2(0, sin(bob_t + float(id)) * 1.2)
 		var placed: String = def.get("places", "")
-		if placed != "":
+		var icon := Sprites.item_icon(String(d["item"]))
+		if icon != null:
+			draw_texture_rect(icon, Rect2(pos - Vector2(8, 8), Vector2(16, 16)), false)
+		elif def.has("places_object"):
+			var otex := TileAtlas.object_icon(String(def["places_object"]))
+			var osz := otex.get_size()
+			var osc := 12.0 / maxf(osz.x, osz.y)
+			draw_texture_rect(otex, Rect2(pos - osz * osc * 0.5, osz * osc), false)
+		elif placed != "":
 			var tid := Registry.tile_id(placed)
 			draw_texture_rect_region(tex, Rect2(pos - Vector2(5, 5), Vector2(10, 10)), TileAtlas.region(tid, 0))
 		else:
@@ -44,14 +52,24 @@ func _draw() -> void:
 	var t := Vector2i(floori(aim.x / T), floori(aim.y / T))
 	if show_cursor:
 		var stack := p.held_stack()
-		var reach := 5.0
+		var reach := float(Registry.player.get("reach", 6.0))
 		if not stack.is_empty():
 			var it := Registry.item_def(stack["id"])
 			if it.has("tool"):
-				reach = float(it["tool"].get("reach", 5.0))
+				reach = float(it["tool"].get("reach", 6.0))
 		var ok := sim.in_reach(p, t, reach)
 		var c := Color(1, 1, 1, 0.9) if ok else Color(1, 0.3, 0.3, 0.45)
-		draw_rect(Rect2(t.x * T, t.y * T, T, T), c, false, 1.0)
+		var okind: String = Registry.item_def(stack["id"]).get("places_object", "") if not stack.is_empty() else ""
+		if okind != "":
+			# Furniture preview: the whole footprint, green when it fits.
+			var o := WorldObjects.footprint_origin(okind, t)
+			var osz2: Array = Registry.objects[okind]["size"]
+			var fits := ok and sim.objects.placement_problem(okind, o) == ""
+			var fr := Rect2(o.x * T, o.y * T, int(osz2[0]) * T, int(osz2[1]) * T)
+			draw_rect(fr, Color(0.3, 1, 0.4, 0.22) if fits else Color(1, 0.3, 0.3, 0.2))
+			draw_rect(fr, Color(0.3, 1, 0.4, 0.9) if fits else Color(1, 0.3, 0.3, 0.6), false, 1.0)
+		else:
+			draw_rect(Rect2(t.x * T, t.y * T, T, T), c, false, 1.0)
 	# Crack overlay for the tile being mined.
 	if p.mine_target.x >= 0 and p.mine_progress > 0.0:
 		var o := Vector2(p.mine_target.x * T, p.mine_target.y * T)

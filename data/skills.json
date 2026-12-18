@@ -1,0 +1,1941 @@
+{
+ "branches": [
+  {
+   "id": "melee",
+   "name": "Warrior",
+   "color": "#e0904a",
+   "demo_max_row": 2
+  },
+  {
+   "id": "capture",
+   "name": "Monster Bond",
+   "color": "#5fd06a",
+   "demo_max_row": 2
+  },
+  {
+   "id": "elements",
+   "name": "Elements",
+   "color": "#6fb0ff",
+   "demo_max_row": 2
+  },
+  {
+   "id": "survival",
+   "name": "Survival",
+   "color": "#e05a5a",
+   "demo_max_row": 2
+  },
+  {
+   "id": "explorer",
+   "name": "Explorer",
+   "color": "#e8d34a",
+   "demo_max_row": 2
+  },
+  {
+   "id": "artisan",
+   "name": "Artisan",
+   "color": "#b07ae0",
+   "demo_max_row": -1
+  }
+ ],
+ "respec_cost": [
+  {
+   "id": "copper_ore",
+   "n": 5
+  }
+ ],
+ "nodes": [
+  {
+   "id": "m_edge",
+   "branch": "melee",
+   "name": "Sharp Edge",
+   "text": "Melee damage +8% per rank",
+   "max_rank": 3,
+   "cost": 1,
+   "col": 0,
+   "row": 0,
+   "requires": [],
+   "modifiers": [
+    {
+     "stat": "melee_damage",
+     "mul": 1.08
+    }
+   ]
+  },
+  {
+   "id": "m_grit",
+   "branch": "melee",
+   "name": "Thick Skin",
+   "text": "Max health +8 per rank",
+   "max_rank": 3,
+   "cost": 1,
+   "col": 1,
+   "row": 0,
+   "requires": [],
+   "modifiers": [
+    {
+     "stat": "hp",
+     "add": 8
+    }
+   ]
+  },
+  {
+   "id": "m_stride",
+   "branch": "melee",
+   "name": "Light Feet",
+   "text": "Run speed +3% per rank",
+   "max_rank": 3,
+   "cost": 1,
+   "col": 2,
+   "row": 0,
+   "requires": [],
+   "modifiers": [
+    {
+     "stat": "max_speed",
+     "mul": 1.03
+    }
+   ]
+  },
+  {
+   "id": "m_quick",
+   "branch": "melee",
+   "name": "Quick Hands",
+   "text": "Swing weapons 7% faster per rank",
+   "max_rank": 3,
+   "cost": 1,
+   "col": 0,
+   "row": 1,
+   "requires": [
+    {
+     "id": "m_edge",
+     "rank": 1
+    }
+   ],
+   "modifiers": [
+    {
+     "stat": "melee_speed",
+     "mul": 1.07
+    }
+   ]
+  },
+  {
+   "id": "m_hide",
+   "branch": "melee",
+   "name": "Tough Hide",
+   "text": "+2 defense per rank",
+   "max_rank": 3,
+   "cost": 1,
+   "col": 1,
+   "row": 1,
+   "requires": [
+    {
+     "id": "m_edge",
+     "rank": 1
+    }
+   ],
+   "modifiers": [
+    {
+     "stat": "defense",
+     "add": 2
+    }
+   ]
+  },
+  {
+   "id": "m_leap",
+   "branch": "melee",
+   "name": "Spring Step",
+   "text": "Jump height +3% per rank",
+   "max_rank": 3,
+   "cost": 1,
+   "col": 2,
+   "row": 1,
+   "requires": [
+    {
+     "id": "m_stride",
+     "rank": 1
+    }
+   ],
+   "modifiers": [
+    {
+     "stat": "jump_speed",
+     "mul": 1.03
+    }
+   ]
+  },
+  {
+   "id": "m_cleave",
+   "branch": "melee",
+   "name": "Cleaver",
+   "text": "Melee damage +6% per rank",
+   "max_rank": 3,
+   "cost": 1,
+   "col": 0,
+   "row": 2,
+   "requires": [
+    {
+     "id": "m_quick",
+     "rank": 1
+    }
+   ],
+   "modifiers": [
+    {
+     "stat": "melee_damage",
+     "mul": 1.06
+    }
+   ]
+  },
+  {
+   "id": "m_heart",
+   "branch": "melee",
+   "name": "Hero's Heart",
+   "text": "+15 max health per rank",
+   "max_rank": 2,
+   "cost": 1,
+   "col": 1,
+   "row": 2,
+   "requires": [
+    {
+     "id": "m_hide",
+     "rank": 1
+    }
+   ],
+   "modifiers": [
+    {
+     "stat": "hp",
+     "add": 15
+    }
+   ]
+  },
+  {
+   "id": "m_brace",
+   "branch": "melee",
+   "name": "Brace",
+   "text": "Defense +2 per rank",
+   "max_rank": 2,
+   "cost": 1,
+   "col": 2,
+   "row": 2,
+   "requires": [
+    {
+     "id": "m_leap",
+     "rank": 1
+    }
+   ],
+   "modifiers": [
+    {
+     "stat": "defense",
+     "add": 2
+    }
+   ]
+  },
+  {
+   "id": "m_crit",
+   "branch": "melee",
+   "name": "Keen Eye",
+   "text": "Critical hits: a chance for double damage.",
+   "max_rank": 3,
+   "cost": 2,
+   "col": 0,
+   "row": 3,
+   "requires": [
+    {
+     "id": "m_cleave",
+     "rank": 1
+    }
+   ],
+   "modifiers": []
+  },
+  {
+   "id": "m_parry",
+   "branch": "melee",
+   "name": "Parry",
+   "text": "Block the next hit after a perfect dodge.",
+   "max_rank": 3,
+   "cost": 2,
+   "col": 1,
+   "row": 3,
+   "requires": [
+    {
+     "id": "m_heart",
+     "rank": 1
+    }
+   ],
+   "modifiers": []
+  },
+  {
+   "id": "m_rage",
+   "branch": "melee",
+   "name": "Battle Rage",
+   "text": "Deal more damage the lower your health.",
+   "max_rank": 3,
+   "cost": 2,
+   "col": 2,
+   "row": 3,
+   "requires": [
+    {
+     "id": "m_brace",
+     "rank": 1
+    }
+   ],
+   "modifiers": []
+  },
+  {
+   "id": "m_whirl",
+   "branch": "melee",
+   "name": "Whirlwind",
+   "text": "Spin attack that hits every enemy around you.",
+   "max_rank": 2,
+   "cost": 3,
+   "col": 0,
+   "row": 4,
+   "requires": [
+    {
+     "id": "m_crit",
+     "rank": 1
+    }
+   ],
+   "modifiers": []
+  },
+  {
+   "id": "m_bulwark",
+   "branch": "melee",
+   "name": "Bulwark",
+   "text": "Hold block to take much less damage.",
+   "max_rank": 2,
+   "cost": 3,
+   "col": 1,
+   "row": 4,
+   "requires": [
+    {
+     "id": "m_parry",
+     "rank": 1
+    }
+   ],
+   "modifiers": []
+  },
+  {
+   "id": "m_champ",
+   "branch": "melee",
+   "name": "Champion",
+   "text": "Kills heal you a little.",
+   "max_rank": 2,
+   "cost": 4,
+   "col": 0,
+   "row": 5,
+   "requires": [
+    {
+     "id": "m_whirl",
+     "rank": 1
+    }
+   ],
+   "modifiers": []
+  },
+  {
+   "id": "m_vamp",
+   "branch": "melee",
+   "name": "Blood Drinker",
+   "text": "Melee hits steal health.",
+   "max_rank": 2,
+   "cost": 4,
+   "col": 1,
+   "row": 5,
+   "requires": [
+    {
+     "id": "m_bulwark",
+     "rank": 1
+    }
+   ],
+   "modifiers": []
+  },
+  {
+   "id": "m_legend",
+   "branch": "melee",
+   "name": "Blade Legend",
+   "text": "A legendary finishing technique.",
+   "max_rank": 1,
+   "cost": 5,
+   "col": 0,
+   "row": 6,
+   "requires": [
+    {
+     "id": "m_champ",
+     "rank": 1
+    },
+    {
+     "id": "m_vamp",
+     "rank": 1
+    }
+   ],
+   "modifiers": []
+  },
+  {
+   "id": "c_hands",
+   "branch": "capture",
+   "name": "Gentle Hands",
+   "text": "Seed Charms 8% stronger per rank",
+   "max_rank": 3,
+   "cost": 1,
+   "col": 0,
+   "row": 0,
+   "requires": [],
+   "modifiers": [
+    {
+     "stat": "capture_power",
+     "mul": 1.08
+    }
+   ]
+  },
+  {
+   "id": "c_lure",
+   "branch": "capture",
+   "name": "Sweet Lure",
+   "text": "Capture power +4% per rank",
+   "max_rank": 3,
+   "cost": 1,
+   "col": 1,
+   "row": 0,
+   "requires": [],
+   "modifiers": [
+    {
+     "stat": "capture_power",
+     "mul": 1.04
+    }
+   ]
+  },
+  {
+   "id": "c_trust",
+   "branch": "capture",
+   "name": "Trust",
+   "text": "Wild Energy regeneration +10% per rank",
+   "max_rank": 3,
+   "cost": 1,
+   "col": 2,
+   "row": 0,
+   "requires": [],
+   "modifiers": [
+    {
+     "stat": "energy_regen",
+     "mul": 1.1
+    }
+   ]
+  },
+  {
+   "id": "c_bond",
+   "branch": "capture",
+   "name": "Wild Bond",
+   "text": "+15 Wild Energy per rank",
+   "max_rank": 3,
+   "cost": 1,
+   "col": 0,
+   "row": 1,
+   "requires": [
+    {
+     "id": "c_hands",
+     "rank": 1
+    }
+   ],
+   "modifiers": [
+    {
+     "stat": "energy_max",
+     "add": 15
+    }
+   ]
+  },
+  {
+   "id": "c_seed",
+   "branch": "capture",
+   "name": "Seed Mastery",
+   "text": "Capture power +5% per rank",
+   "max_rank": 2,
+   "cost": 1,
+   "col": 1,
+   "row": 1,
+   "requires": [
+    {
+     "id": "c_lure",
+     "rank": 1
+    }
+   ],
+   "modifiers": [
+    {
+     "stat": "capture_power",
+     "mul": 1.05
+    }
+   ]
+  },
+  {
+   "id": "c_pack",
+   "branch": "capture",
+   "name": "Pack Mind",
+   "text": "Wild Energy +10 per rank",
+   "max_rank": 3,
+   "cost": 1,
+   "col": 2,
+   "row": 1,
+   "requires": [
+    {
+     "id": "c_trust",
+     "rank": 1
+    }
+   ],
+   "modifiers": [
+    {
+     "stat": "energy_max",
+     "add": 10
+    }
+   ]
+  },
+  {
+   "id": "c_stream",
+   "branch": "capture",
+   "name": "Steady Stream",
+   "text": "Wild Energy refills 15% faster per rank",
+   "max_rank": 2,
+   "cost": 1,
+   "col": 0,
+   "row": 2,
+   "requires": [
+    {
+     "id": "c_bond",
+     "rank": 1
+    }
+   ],
+   "modifiers": [
+    {
+     "stat": "energy_regen",
+     "mul": 1.15
+    }
+   ]
+  },
+  {
+   "id": "c_wind",
+   "branch": "capture",
+   "name": "Second Wind",
+   "text": "Health regenerates 40% faster per rank",
+   "max_rank": 2,
+   "cost": 1,
+   "col": 1,
+   "row": 2,
+   "requires": [
+    {
+     "id": "c_bond",
+     "rank": 1
+    }
+   ],
+   "modifiers": [
+    {
+     "stat": "hp_regen",
+     "mul": 1.4
+    }
+   ]
+  },
+  {
+   "id": "c_calm",
+   "branch": "capture",
+   "name": "Calm Aura",
+   "text": "Mana regeneration +10% per rank",
+   "max_rank": 2,
+   "cost": 1,
+   "col": 2,
+   "row": 2,
+   "requires": [
+    {
+     "id": "c_pack",
+     "rank": 1
+    }
+   ],
+   "modifiers": [
+    {
+     "stat": "mp_regen",
+     "mul": 1.1
+    }
+   ]
+  },
+  {
+   "id": "c_alpha",
+   "branch": "capture",
+   "name": "Alpha Call",
+   "text": "Call every monster in your party to your side at once.",
+   "max_rank": 3,
+   "cost": 2,
+   "col": 0,
+   "row": 3,
+   "requires": [
+    {
+     "id": "c_stream",
+     "rank": 1
+    }
+   ],
+   "modifiers": []
+  },
+  {
+   "id": "c_rare",
+   "branch": "capture",
+   "name": "Rare Sense",
+   "text": "Rare monsters shimmer on the minimap.",
+   "max_rank": 3,
+   "cost": 2,
+   "col": 1,
+   "row": 3,
+   "requires": [
+    {
+     "id": "c_wind",
+     "rank": 1
+    }
+   ],
+   "modifiers": []
+  },
+  {
+   "id": "c_link",
+   "branch": "capture",
+   "name": "Soul Link",
+   "text": "Share some of your health with a summoned monster.",
+   "max_rank": 3,
+   "cost": 2,
+   "col": 2,
+   "row": 3,
+   "requires": [
+    {
+     "id": "c_calm",
+     "rank": 1
+    }
+   ],
+   "modifiers": []
+  },
+  {
+   "id": "c_fuse",
+   "branch": "capture",
+   "name": "Fusion Form",
+   "text": "Shapeshift into two monsters at the same time.",
+   "max_rank": 2,
+   "cost": 3,
+   "col": 0,
+   "row": 4,
+   "requires": [
+    {
+     "id": "c_alpha",
+     "rank": 1
+    }
+   ],
+   "modifiers": []
+  },
+  {
+   "id": "c_herd",
+   "branch": "capture",
+   "name": "Herd Leader",
+   "text": "Allies grow stronger when there are more of them.",
+   "max_rank": 2,
+   "cost": 3,
+   "col": 1,
+   "row": 4,
+   "requires": [
+    {
+     "id": "c_rare",
+     "rank": 1
+    }
+   ],
+   "modifiers": []
+  },
+  {
+   "id": "c_apex",
+   "branch": "capture",
+   "name": "Apex Bond",
+   "text": "Shapeshifting lasts much longer.",
+   "max_rank": 2,
+   "cost": 4,
+   "col": 0,
+   "row": 5,
+   "requires": [
+    {
+     "id": "c_fuse",
+     "rank": 1
+    }
+   ],
+   "modifiers": []
+  },
+  {
+   "id": "c_tamer",
+   "branch": "capture",
+   "name": "Master Tamer",
+   "text": "Capture monsters even from full health.",
+   "max_rank": 2,
+   "cost": 4,
+   "col": 1,
+   "row": 5,
+   "requires": [
+    {
+     "id": "c_herd",
+     "rank": 1
+    }
+   ],
+   "modifiers": []
+  },
+  {
+   "id": "c_beast",
+   "branch": "capture",
+   "name": "Beastlord",
+   "text": "Command a legendary beast.",
+   "max_rank": 1,
+   "cost": 5,
+   "col": 0,
+   "row": 6,
+   "requires": [
+    {
+     "id": "c_apex",
+     "rank": 1
+    },
+    {
+     "id": "c_tamer",
+     "rank": 1
+    }
+   ],
+   "modifiers": []
+  },
+  {
+   "id": "e_fire",
+   "branch": "elements",
+   "name": "Fire Affinity",
+   "text": "Fire damage +10% per rank",
+   "max_rank": 3,
+   "cost": 1,
+   "col": 0,
+   "row": 0,
+   "requires": [],
+   "modifiers": [
+    {
+     "stat": "fire_damage",
+     "mul": 1.1
+    }
+   ]
+  },
+  {
+   "id": "e_spore",
+   "branch": "elements",
+   "name": "Spore Affinity",
+   "text": "Spore damage +10% per rank",
+   "max_rank": 3,
+   "cost": 1,
+   "col": 1,
+   "row": 0,
+   "requires": [],
+   "modifiers": [
+    {
+     "stat": "spore_damage",
+     "mul": 1.1
+    }
+   ]
+  },
+  {
+   "id": "e_arc",
+   "branch": "elements",
+   "name": "Arcane Spark",
+   "text": "Magic damage +5% per rank",
+   "max_rank": 3,
+   "cost": 1,
+   "col": 2,
+   "row": 0,
+   "requires": [],
+   "modifiers": [
+    {
+     "stat": "magic_damage",
+     "mul": 1.05
+    }
+   ]
+  },
+  {
+   "id": "e_reserve",
+   "branch": "elements",
+   "name": "Arcane Reserve",
+   "text": "+10 max mana per rank",
+   "max_rank": 3,
+   "cost": 1,
+   "col": 0,
+   "row": 1,
+   "requires": [
+    {
+     "id": "e_fire",
+     "rank": 1
+    }
+   ],
+   "modifiers": [
+    {
+     "stat": "mp",
+     "add": 10
+    }
+   ]
+  },
+  {
+   "id": "e_focus",
+   "branch": "elements",
+   "name": "Elemental Focus",
+   "text": "All spell damage +8% per rank",
+   "max_rank": 2,
+   "cost": 1,
+   "col": 1,
+   "row": 1,
+   "requires": [
+    {
+     "id": "e_spore",
+     "rank": 1
+    }
+   ],
+   "modifiers": [
+    {
+     "stat": "magic_damage",
+     "mul": 1.08
+    }
+   ]
+  },
+  {
+   "id": "e_flow",
+   "branch": "elements",
+   "name": "Mana Flow",
+   "text": "Mana regeneration +12% per rank",
+   "max_rank": 3,
+   "cost": 1,
+   "col": 2,
+   "row": 1,
+   "requires": [
+    {
+     "id": "e_arc",
+     "rank": 1
+    }
+   ],
+   "modifiers": [
+    {
+     "stat": "mp_regen",
+     "mul": 1.12
+    }
+   ]
+  },
+  {
+   "id": "e_efficient",
+   "branch": "elements",
+   "name": "Efficient Casting",
+   "text": "Spells cost 10% less mana per rank",
+   "max_rank": 2,
+   "cost": 1,
+   "col": 0,
+   "row": 2,
+   "requires": [
+    {
+     "id": "e_reserve",
+     "rank": 1
+    }
+   ],
+   "modifiers": [
+    {
+     "stat": "mana_cost",
+     "mul": 0.9
+    }
+   ]
+  },
+  {
+   "id": "e_ember",
+   "branch": "elements",
+   "name": "Ember Heart",
+   "text": "Fire damage +8% per rank",
+   "max_rank": 2,
+   "cost": 1,
+   "col": 1,
+   "row": 2,
+   "requires": [
+    {
+     "id": "e_focus",
+     "rank": 1
+    }
+   ],
+   "modifiers": [
+    {
+     "stat": "fire_damage",
+     "mul": 1.08
+    }
+   ]
+  },
+  {
+   "id": "e_bloom",
+   "branch": "elements",
+   "name": "Spore Bloom",
+   "text": "Spore damage +8% per rank",
+   "max_rank": 2,
+   "cost": 1,
+   "col": 2,
+   "row": 2,
+   "requires": [
+    {
+     "id": "e_flow",
+     "rank": 1
+    }
+   ],
+   "modifiers": [
+    {
+     "stat": "spore_damage",
+     "mul": 1.08
+    }
+   ]
+  },
+  {
+   "id": "e_frost",
+   "branch": "elements",
+   "name": "Frost Touch",
+   "text": "New element: ice slows what it hits.",
+   "max_rank": 3,
+   "cost": 2,
+   "col": 0,
+   "row": 3,
+   "requires": [
+    {
+     "id": "e_efficient",
+     "rank": 1
+    }
+   ],
+   "modifiers": []
+  },
+  {
+   "id": "e_storm",
+   "branch": "elements",
+   "name": "Storm Call",
+   "text": "New element: lightning chains between enemies.",
+   "max_rank": 3,
+   "cost": 2,
+   "col": 1,
+   "row": 3,
+   "requires": [
+    {
+     "id": "e_ember",
+     "rank": 1
+    }
+   ],
+   "modifiers": []
+  },
+  {
+   "id": "e_vein",
+   "branch": "elements",
+   "name": "Earth Vein",
+   "text": "New element: stone spikes from the ground.",
+   "max_rank": 3,
+   "cost": 2,
+   "col": 2,
+   "row": 3,
+   "requires": [
+    {
+     "id": "e_bloom",
+     "rank": 1
+    }
+   ],
+   "modifiers": []
+  },
+  {
+   "id": "e_nova",
+   "branch": "elements",
+   "name": "Nova",
+   "text": "A burst of magic all around you.",
+   "max_rank": 2,
+   "cost": 3,
+   "col": 0,
+   "row": 4,
+   "requires": [
+    {
+     "id": "e_frost",
+     "rank": 1
+    }
+   ],
+   "modifiers": []
+  },
+  {
+   "id": "e_aura",
+   "branch": "elements",
+   "name": "Elemental Aura",
+   "text": "Your attacks gain a free element.",
+   "max_rank": 2,
+   "cost": 3,
+   "col": 1,
+   "row": 4,
+   "requires": [
+    {
+     "id": "e_storm",
+     "rank": 1
+    }
+   ],
+   "modifiers": []
+  },
+  {
+   "id": "e_tempest",
+   "branch": "elements",
+   "name": "Tempest",
+   "text": "Call down a storm.",
+   "max_rank": 2,
+   "cost": 4,
+   "col": 0,
+   "row": 5,
+   "requires": [
+    {
+     "id": "e_nova",
+     "rank": 1
+    }
+   ],
+   "modifiers": []
+  },
+  {
+   "id": "e_prism",
+   "branch": "elements",
+   "name": "Prism",
+   "text": "Mix two elements in one spell.",
+   "max_rank": 2,
+   "cost": 4,
+   "col": 1,
+   "row": 5,
+   "requires": [
+    {
+     "id": "e_aura",
+     "rank": 1
+    }
+   ],
+   "modifiers": []
+  },
+  {
+   "id": "e_archmage",
+   "branch": "elements",
+   "name": "Archmage",
+   "text": "Mastery over every element.",
+   "max_rank": 1,
+   "cost": 5,
+   "col": 0,
+   "row": 6,
+   "requires": [
+    {
+     "id": "e_tempest",
+     "rank": 1
+    },
+    {
+     "id": "e_prism",
+     "rank": 1
+    }
+   ],
+   "modifiers": []
+  },
+  {
+   "id": "s_hp",
+   "branch": "survival",
+   "name": "Vitality",
+   "text": "Max health +10 per rank",
+   "max_rank": 3,
+   "cost": 1,
+   "col": 0,
+   "row": 0,
+   "requires": [],
+   "modifiers": [
+    {
+     "stat": "hp",
+     "add": 10
+    }
+   ]
+  },
+  {
+   "id": "s_armor",
+   "branch": "survival",
+   "name": "Iron Skin",
+   "text": "Defense +1 per rank",
+   "max_rank": 3,
+   "cost": 1,
+   "col": 1,
+   "row": 0,
+   "requires": [],
+   "modifiers": [
+    {
+     "stat": "defense",
+     "add": 1
+    }
+   ]
+  },
+  {
+   "id": "s_regen",
+   "branch": "survival",
+   "name": "Second Wind",
+   "text": "Health regeneration +15% per rank",
+   "max_rank": 3,
+   "cost": 1,
+   "col": 2,
+   "row": 0,
+   "requires": [],
+   "modifiers": [
+    {
+     "stat": "hp_regen",
+     "mul": 1.15
+    }
+   ]
+  },
+  {
+   "id": "s_mana",
+   "branch": "survival",
+   "name": "Deep Well",
+   "text": "Max mana +8 per rank",
+   "max_rank": 3,
+   "cost": 1,
+   "col": 0,
+   "row": 1,
+   "requires": [
+    {
+     "id": "s_hp",
+     "rank": 1
+    }
+   ],
+   "modifiers": [
+    {
+     "stat": "mp",
+     "add": 8
+    }
+   ]
+  },
+  {
+   "id": "s_guard",
+   "branch": "survival",
+   "name": "Guard",
+   "text": "Defense +2 per rank",
+   "max_rank": 2,
+   "cost": 1,
+   "col": 1,
+   "row": 1,
+   "requires": [
+    {
+     "id": "s_armor",
+     "rank": 1
+    }
+   ],
+   "modifiers": [
+    {
+     "stat": "defense",
+     "add": 2
+    }
+   ]
+  },
+  {
+   "id": "s_rest",
+   "branch": "survival",
+   "name": "Quick Recovery",
+   "text": "Health regeneration +20% per rank",
+   "max_rank": 2,
+   "cost": 1,
+   "col": 2,
+   "row": 1,
+   "requires": [
+    {
+     "id": "s_regen",
+     "rank": 1
+    }
+   ],
+   "modifiers": [
+    {
+     "stat": "hp_regen",
+     "mul": 1.2
+    }
+   ]
+  },
+  {
+   "id": "s_stam",
+   "branch": "survival",
+   "name": "Endurance",
+   "text": "Max health +15 per rank",
+   "max_rank": 2,
+   "cost": 1,
+   "col": 0,
+   "row": 2,
+   "requires": [
+    {
+     "id": "s_mana",
+     "rank": 1
+    }
+   ],
+   "modifiers": [
+    {
+     "stat": "hp",
+     "add": 15
+    }
+   ]
+  },
+  {
+   "id": "s_fort",
+   "branch": "survival",
+   "name": "Fortitude",
+   "text": "Defense +3 per rank",
+   "max_rank": 2,
+   "cost": 1,
+   "col": 1,
+   "row": 2,
+   "requires": [
+    {
+     "id": "s_guard",
+     "rank": 1
+    }
+   ],
+   "modifiers": [
+    {
+     "stat": "defense",
+     "add": 3
+    }
+   ]
+  },
+  {
+   "id": "s_lamp",
+   "branch": "survival",
+   "name": "Lantern Eyes",
+   "text": "Light radius +1 per rank",
+   "max_rank": 1,
+   "cost": 1,
+   "col": 2,
+   "row": 2,
+   "requires": [
+    {
+     "id": "s_rest",
+     "rank": 1
+    }
+   ],
+   "modifiers": [
+    {
+     "stat": "light",
+     "add": 1
+    }
+   ]
+  },
+  {
+   "id": "s_thorn",
+   "branch": "survival",
+   "name": "Thorns",
+   "text": "Attackers take a little damage back.",
+   "max_rank": 3,
+   "cost": 2,
+   "col": 0,
+   "row": 3,
+   "requires": [
+    {
+     "id": "s_stam",
+     "rank": 1
+    }
+   ],
+   "modifiers": []
+  },
+  {
+   "id": "s_dodge",
+   "branch": "survival",
+   "name": "Evasion",
+   "text": "A chance to dodge any hit.",
+   "max_rank": 3,
+   "cost": 2,
+   "col": 1,
+   "row": 3,
+   "requires": [
+    {
+     "id": "s_fort",
+     "rank": 1
+    }
+   ],
+   "modifiers": []
+  },
+  {
+   "id": "s_last",
+   "branch": "survival",
+   "name": "Last Stand",
+   "text": "Survive one deadly hit per life.",
+   "max_rank": 3,
+   "cost": 2,
+   "col": 2,
+   "row": 3,
+   "requires": [
+    {
+     "id": "s_lamp",
+     "rank": 1
+    }
+   ],
+   "modifiers": []
+  },
+  {
+   "id": "s_titan",
+   "branch": "survival",
+   "name": "Titan",
+   "text": "Huge health bonus.",
+   "max_rank": 2,
+   "cost": 3,
+   "col": 0,
+   "row": 4,
+   "requires": [
+    {
+     "id": "s_thorn",
+     "rank": 1
+    }
+   ],
+   "modifiers": []
+  },
+  {
+   "id": "s_phoenix",
+   "branch": "survival",
+   "name": "Phoenix",
+   "text": "Come back to life once, in a burst of fire.",
+   "max_rank": 2,
+   "cost": 3,
+   "col": 1,
+   "row": 4,
+   "requires": [
+    {
+     "id": "s_dodge",
+     "rank": 1
+    }
+   ],
+   "modifiers": []
+  },
+  {
+   "id": "s_unbreak",
+   "branch": "survival",
+   "name": "Unbreakable",
+   "text": "Armor never loses effect.",
+   "max_rank": 2,
+   "cost": 4,
+   "col": 0,
+   "row": 5,
+   "requires": [
+    {
+     "id": "s_titan",
+     "rank": 1
+    }
+   ],
+   "modifiers": []
+  },
+  {
+   "id": "s_second",
+   "branch": "survival",
+   "name": "Second Heart",
+   "text": "Heal when you fall below a quarter of your health.",
+   "max_rank": 2,
+   "cost": 4,
+   "col": 1,
+   "row": 5,
+   "requires": [
+    {
+     "id": "s_phoenix",
+     "rank": 1
+    }
+   ],
+   "modifiers": []
+  },
+  {
+   "id": "s_immortal",
+   "branch": "survival",
+   "name": "Evergreen",
+   "text": "The forest keeps you alive.",
+   "max_rank": 1,
+   "cost": 5,
+   "col": 0,
+   "row": 6,
+   "requires": [
+    {
+     "id": "s_unbreak",
+     "rank": 1
+    },
+    {
+     "id": "s_second",
+     "rank": 1
+    }
+   ],
+   "modifiers": []
+  },
+  {
+   "id": "x_pick",
+   "branch": "explorer",
+   "name": "Prospector",
+   "text": "Mining speed +8% per rank",
+   "max_rank": 3,
+   "cost": 1,
+   "col": 0,
+   "row": 0,
+   "requires": [],
+   "modifiers": [
+    {
+     "stat": "mine_speed",
+     "mul": 1.08
+    }
+   ]
+  },
+  {
+   "id": "x_run",
+   "branch": "explorer",
+   "name": "Fleet Foot",
+   "text": "Run speed +4% per rank",
+   "max_rank": 3,
+   "cost": 1,
+   "col": 1,
+   "row": 0,
+   "requires": [],
+   "modifiers": [
+    {
+     "stat": "max_speed",
+     "mul": 1.04
+    }
+   ]
+  },
+  {
+   "id": "x_jump",
+   "branch": "explorer",
+   "name": "High Jump",
+   "text": "Jump height +3% per rank",
+   "max_rank": 3,
+   "cost": 1,
+   "col": 2,
+   "row": 0,
+   "requires": [],
+   "modifiers": [
+    {
+     "stat": "jump_speed",
+     "mul": 1.03
+    }
+   ]
+  },
+  {
+   "id": "x_dig",
+   "branch": "explorer",
+   "name": "Deep Digger",
+   "text": "Mining speed +10% per rank",
+   "max_rank": 2,
+   "cost": 1,
+   "col": 0,
+   "row": 1,
+   "requires": [
+    {
+     "id": "x_pick",
+     "rank": 1
+    }
+   ],
+   "modifiers": [
+    {
+     "stat": "mine_speed",
+     "mul": 1.1
+    }
+   ]
+  },
+  {
+   "id": "x_stride",
+   "branch": "explorer",
+   "name": "Second Stride",
+   "text": "Run speed +4% per rank",
+   "max_rank": 2,
+   "cost": 1,
+   "col": 1,
+   "row": 1,
+   "requires": [
+    {
+     "id": "x_run",
+     "rank": 1
+    }
+   ],
+   "modifiers": [
+    {
+     "stat": "max_speed",
+     "mul": 1.04
+    }
+   ]
+  },
+  {
+   "id": "x_float",
+   "branch": "explorer",
+   "name": "Feather Fall",
+   "text": "Fall speed -8% per rank",
+   "max_rank": 2,
+   "cost": 1,
+   "col": 2,
+   "row": 1,
+   "requires": [
+    {
+     "id": "x_jump",
+     "rank": 1
+    }
+   ],
+   "modifiers": [
+    {
+     "stat": "fall_gravity_mult",
+     "mul": 0.92
+    }
+   ]
+  },
+  {
+   "id": "x_rhythm",
+   "branch": "explorer",
+   "name": "Miner's Rhythm",
+   "text": "Mining speed +8% per rank",
+   "max_rank": 2,
+   "cost": 1,
+   "col": 0,
+   "row": 2,
+   "requires": [
+    {
+     "id": "x_dig",
+     "rank": 1
+    }
+   ],
+   "modifiers": [
+    {
+     "stat": "mine_speed",
+     "mul": 1.08
+    }
+   ]
+  },
+  {
+   "id": "x_torch",
+   "branch": "explorer",
+   "name": "Torch Bearer",
+   "text": "Light radius +1 per rank",
+   "max_rank": 1,
+   "cost": 1,
+   "col": 1,
+   "row": 2,
+   "requires": [
+    {
+     "id": "x_stride",
+     "rank": 1
+    }
+   ],
+   "modifiers": [
+    {
+     "stat": "light",
+     "add": 1
+    }
+   ]
+  },
+  {
+   "id": "x_air",
+   "branch": "explorer",
+   "name": "Air Time",
+   "text": "Jump hold time +15% per rank",
+   "max_rank": 2,
+   "cost": 1,
+   "col": 2,
+   "row": 2,
+   "requires": [
+    {
+     "id": "x_float",
+     "rank": 1
+    }
+   ],
+   "modifiers": [
+    {
+     "stat": "jump_hold_time",
+     "mul": 1.15
+    }
+   ]
+  },
+  {
+   "id": "x_blast",
+   "branch": "explorer",
+   "name": "Blast Miner",
+   "text": "Mine a 3x3 area with one swing.",
+   "max_rank": 3,
+   "cost": 2,
+   "col": 0,
+   "row": 3,
+   "requires": [
+    {
+     "id": "x_rhythm",
+     "rank": 1
+    }
+   ],
+   "modifiers": []
+  },
+  {
+   "id": "x_loot",
+   "branch": "explorer",
+   "name": "Treasure Hunter",
+   "text": "Buried chests glow on the minimap.",
+   "max_rank": 3,
+   "cost": 2,
+   "col": 1,
+   "row": 3,
+   "requires": [
+    {
+     "id": "x_torch",
+     "rank": 1
+    }
+   ],
+   "modifiers": []
+  },
+  {
+   "id": "x_glide",
+   "branch": "explorer",
+   "name": "Glider",
+   "text": "Hold jump in the air to glide.",
+   "max_rank": 3,
+   "cost": 2,
+   "col": 2,
+   "row": 3,
+   "requires": [
+    {
+     "id": "x_air",
+     "rank": 1
+    }
+   ],
+   "modifiers": []
+  },
+  {
+   "id": "x_tunnel",
+   "branch": "explorer",
+   "name": "Tunneler",
+   "text": "Mine stone almost instantly.",
+   "max_rank": 2,
+   "cost": 3,
+   "col": 0,
+   "row": 4,
+   "requires": [
+    {
+     "id": "x_blast",
+     "rank": 1
+    }
+   ],
+   "modifiers": []
+  },
+  {
+   "id": "x_wall",
+   "branch": "explorer",
+   "name": "Wall Climber",
+   "text": "Cling to and climb walls.",
+   "max_rank": 2,
+   "cost": 3,
+   "col": 1,
+   "row": 4,
+   "requires": [
+    {
+     "id": "x_loot",
+     "rank": 1
+    }
+   ],
+   "modifiers": []
+  },
+  {
+   "id": "x_tele",
+   "branch": "explorer",
+   "name": "Waystone",
+   "text": "Place a waystone and travel back to it.",
+   "max_rank": 2,
+   "cost": 4,
+   "col": 0,
+   "row": 5,
+   "requires": [
+    {
+     "id": "x_tunnel",
+     "rank": 1
+    }
+   ],
+   "modifiers": []
+  },
+  {
+   "id": "x_gold",
+   "branch": "explorer",
+   "name": "Gold Rush",
+   "text": "Ores sometimes drop double.",
+   "max_rank": 2,
+   "cost": 4,
+   "col": 1,
+   "row": 5,
+   "requires": [
+    {
+     "id": "x_wall",
+     "rank": 1
+    }
+   ],
+   "modifiers": []
+  },
+  {
+   "id": "x_world",
+   "branch": "explorer",
+   "name": "World Walker",
+   "text": "The world opens up to you.",
+   "max_rank": 1,
+   "cost": 5,
+   "col": 0,
+   "row": 6,
+   "requires": [
+    {
+     "id": "x_tele",
+     "rank": 1
+    },
+    {
+     "id": "x_gold",
+     "rank": 1
+    }
+   ],
+   "modifiers": []
+  },
+  {
+   "id": "a_haul",
+   "branch": "artisan",
+   "name": "Deep Pockets",
+   "text": "More inventory slots.",
+   "max_rank": 3,
+   "cost": 1,
+   "col": 0,
+   "row": 0,
+   "requires": [],
+   "modifiers": []
+  },
+  {
+   "id": "a_craft",
+   "branch": "artisan",
+   "name": "Quick Crafting",
+   "text": "Crafting takes less time.",
+   "max_rank": 3,
+   "cost": 1,
+   "col": 1,
+   "row": 0,
+   "requires": [],
+   "modifiers": []
+  },
+  {
+   "id": "a_chop",
+   "branch": "artisan",
+   "name": "Lumberjack",
+   "text": "Chop trees faster and get more wood.",
+   "max_rank": 3,
+   "cost": 1,
+   "col": 2,
+   "row": 0,
+   "requires": [],
+   "modifiers": []
+  },
+  {
+   "id": "a_bench",
+   "branch": "artisan",
+   "name": "Master Bench",
+   "text": "Unlock bigger recipes at the workbench.",
+   "max_rank": 2,
+   "cost": 2,
+   "col": 0,
+   "row": 1,
+   "requires": [
+    {
+     "id": "a_haul",
+     "rank": 1
+    }
+   ],
+   "modifiers": []
+  },
+  {
+   "id": "a_save",
+   "branch": "artisan",
+   "name": "Frugal",
+   "text": "A chance to save ingredients when crafting.",
+   "max_rank": 2,
+   "cost": 2,
+   "col": 1,
+   "row": 1,
+   "requires": [
+    {
+     "id": "a_craft",
+     "rank": 1
+    }
+   ],
+   "modifiers": []
+  },
+  {
+   "id": "a_build",
+   "branch": "artisan",
+   "name": "Builder",
+   "text": "Longer reach when placing blocks.",
+   "max_rank": 2,
+   "cost": 2,
+   "col": 2,
+   "row": 1,
+   "requires": [
+    {
+     "id": "a_chop",
+     "rank": 1
+    }
+   ],
+   "modifiers": []
+  },
+  {
+   "id": "a_forge",
+   "branch": "artisan",
+   "name": "Forge Master",
+   "text": "Smelting is faster and gives extra bars.",
+   "max_rank": 2,
+   "cost": 2,
+   "col": 0,
+   "row": 2,
+   "requires": [
+    {
+     "id": "a_bench",
+     "rank": 1
+    }
+   ],
+   "modifiers": []
+  },
+  {
+   "id": "a_enchant",
+   "branch": "artisan",
+   "name": "Enchanter",
+   "text": "Add effects to your gear.",
+   "max_rank": 2,
+   "cost": 2,
+   "col": 1,
+   "row": 2,
+   "requires": [
+    {
+     "id": "a_save",
+     "rank": 1
+    }
+   ],
+   "modifiers": []
+  },
+  {
+   "id": "a_blue",
+   "branch": "artisan",
+   "name": "Blueprints",
+   "text": "Save and re-place buildings.",
+   "max_rank": 2,
+   "cost": 2,
+   "col": 2,
+   "row": 2,
+   "requires": [
+    {
+     "id": "a_build",
+     "rank": 1
+    }
+   ],
+   "modifiers": []
+  },
+  {
+   "id": "a_tinker",
+   "branch": "artisan",
+   "name": "Tinkerer",
+   "text": "Combine two accessories into one.",
+   "max_rank": 2,
+   "cost": 3,
+   "col": 0,
+   "row": 3,
+   "requires": [
+    {
+     "id": "a_forge",
+     "rank": 1
+    }
+   ],
+   "modifiers": []
+  },
+  {
+   "id": "a_rune",
+   "branch": "artisan",
+   "name": "Runesmith",
+   "text": "Carve runes into armor.",
+   "max_rank": 2,
+   "cost": 3,
+   "col": 1,
+   "row": 3,
+   "requires": [
+    {
+     "id": "a_enchant",
+     "rank": 1
+    }
+   ],
+   "modifiers": []
+  },
+  {
+   "id": "a_wire",
+   "branch": "artisan",
+   "name": "Wirecraft",
+   "text": "Wires, switches and traps.",
+   "max_rank": 2,
+   "cost": 3,
+   "col": 2,
+   "row": 3,
+   "requires": [
+    {
+     "id": "a_blue",
+     "rank": 1
+    }
+   ],
+   "modifiers": []
+  },
+  {
+   "id": "a_art",
+   "branch": "artisan",
+   "name": "Artificer",
+   "text": "Build helper machines.",
+   "max_rank": 2,
+   "cost": 3,
+   "col": 0,
+   "row": 4,
+   "requires": [
+    {
+     "id": "a_tinker",
+     "rank": 1
+    }
+   ],
+   "modifiers": []
+  },
+  {
+   "id": "a_alch",
+   "branch": "artisan",
+   "name": "Alchemist",
+   "text": "Brew stronger potions.",
+   "max_rank": 2,
+   "cost": 3,
+   "col": 1,
+   "row": 4,
+   "requires": [
+    {
+     "id": "a_rune",
+     "rank": 1
+    }
+   ],
+   "modifiers": []
+  },
+  {
+   "id": "a_great",
+   "branch": "artisan",
+   "name": "Great Smith",
+   "text": "Craft the strongest tier of gear.",
+   "max_rank": 2,
+   "cost": 4,
+   "col": 0,
+   "row": 5,
+   "requires": [
+    {
+     "id": "a_art",
+     "rank": 1
+    }
+   ],
+   "modifiers": []
+  },
+  {
+   "id": "a_sage",
+   "branch": "artisan",
+   "name": "Sage",
+   "text": "Potions last twice as long.",
+   "max_rank": 2,
+   "cost": 4,
+   "col": 1,
+   "row": 5,
+   "requires": [
+    {
+     "id": "a_alch",
+     "rank": 1
+    }
+   ],
+   "modifiers": []
+  },
+  {
+   "id": "a_grand",
+   "branch": "artisan",
+   "name": "Maestro",
+   "text": "Craft anything.",
+   "max_rank": 1,
+   "cost": 5,
+   "col": 0,
+   "row": 6,
+   "requires": [
+    {
+     "id": "a_great",
+     "rank": 1
+    },
+    {
+     "id": "a_sage",
+     "rank": 1
+    }
+   ],
+   "modifiers": []
+  }
+ ]
+}

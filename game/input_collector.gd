@@ -15,22 +15,28 @@ func on_event(event: InputEvent, viewport: Viewport) -> bool:
 	## Returns true if the event was a click on UI (consumed).
 	if event is InputEventMouse:
 		mouse_screen = (event as InputEventMouse).position
+		if hud != null and _ui_press.has(MOUSE_BUTTON_LEFT):
+			hud.pointer_moved(mouse_screen)
 	if event is InputEventMouseButton and hud != null:
 		var mb := event as InputEventMouseButton
 		if mb.pressed:
 			if hud.is_over_ui(mb.position):
 				_ui_press[mb.button_index] = true
 				if mb.button_index == MOUSE_BUTTON_LEFT or mb.button_index == MOUSE_BUTTON_RIGHT:
-					hud.handle_click(mb.position, mb.button_index)
+					hud.ui_press(mb.position, mb.button_index)
 				return true
-		else:
+		elif _ui_press.has(mb.button_index):
 			_ui_press.erase(mb.button_index)
+			if mb.button_index == MOUSE_BUTTON_LEFT or mb.button_index == MOUSE_BUTTON_RIGHT:
+				hud.ui_release(mb.position, mb.button_index)
+			return true
 	return false
 
 
 func poll(viewport: Viewport) -> Dictionary:
 	var move := Input.get_axis("move_left", "move_right")
 	var jump := Input.is_action_pressed("jump")
+	var down := Input.is_action_pressed("move_down")
 	var primary := Input.is_action_pressed("primary") and not _ui_press.has(MOUSE_BUTTON_LEFT)
 	var secondary := Input.is_action_pressed("secondary") and not _ui_press.has(MOUSE_BUTTON_RIGHT)
 	if mouse_screen.x < 0.0:
@@ -44,4 +50,4 @@ func poll(viewport: Viewport) -> Dictionary:
 			aim = viewport.get_canvas_transform().affine_inverse() * touch.aim_screen
 		elif not (Input.is_action_pressed("primary") or Input.is_action_pressed("secondary")):
 			aim = viewport.get_canvas_transform().affine_inverse() * touch.last_aim_screen
-	return {"move": move, "jump": jump, "primary": primary, "secondary": secondary, "aim": aim}
+	return {"move": move, "jump": jump, "primary": primary, "secondary": secondary, "aim": aim, "down": down, "sprint": Input.is_action_pressed("sprint")}

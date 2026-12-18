@@ -1,0 +1,455 @@
+{
+  "_doc": "Grove Guardian boss fight (step 4b, reworked in 4d: huge, floats and phases through walls/terrain like a Terraria boss). All numbers here; the code in core/boss_system.gd only knows attack TYPES. Times in seconds, distances in tiles unless they say px.",
+  "arena": {
+    "offset_from_spawn": 115,
+    "half_width": 34,
+    "clear_height": 26,
+    "blend": 7,
+    "ledges": [
+      [
+        -22,
+        -15,
+        -4
+      ],
+      [
+        15,
+        22,
+        -4
+      ],
+      [
+        -4,
+        4,
+        -8
+      ]
+    ],
+    "lanterns": [
+      -28,
+      -12,
+      11,
+      27
+    ],
+    "trigger_half_width": 20,
+    "leash_tiles": 16,
+    "reset_after": 8.0,
+    "blight_rim": 5
+  },
+  "guardian": {
+    "creature": "grove_guardian",
+    "phases": [
+      {
+        "id": 1,
+        "name": "Awakened",
+        "from": 1.0,
+        "attacks": {
+          "root_slam": 3,
+          "root_spikes": 2,
+          "seed_volley": 2,
+          "burrow": 2
+        }
+      },
+      {
+        "id": 2,
+        "name": "Overgrowth",
+        "from": 0.7,
+        "attacks": {
+          "root_slam": 2,
+          "root_spikes": 2,
+          "seed_volley": 1,
+          "vine_sweep": 2,
+          "spore_cloud": 2,
+          "summon": 2,
+          "burrow": 2,
+          "charge": 3
+        }
+      },
+      {
+        "id": 3,
+        "name": "Amber Rage",
+        "from": 0.35,
+        "speed_mult": 1.3,
+        "cooldown_mult": 0.75,
+        "attacks": {
+          "root_slam": 2,
+          "root_spikes": 1,
+          "vine_sweep": 2,
+          "spore_cloud": 1,
+          "summon": 1,
+          "root_eruption": 3,
+          "burrow": 2,
+          "charge": 3
+        }
+      }
+    ],
+    "scaling": {
+      "hp_mult": [
+        1.0,
+        1.7,
+        2.4,
+        3.1
+      ],
+      "cooldown_mult": [
+        1.0,
+        0.92,
+        0.86,
+        0.8
+      ],
+      "extra_minions_per_player": 1
+    },
+    "intro_time": 2.2,
+    "phase_roar_time": 1.6,
+    "recover": [
+      1.1,
+      1.8
+    ],
+    "contact": {
+      "damage": 12,
+      "knockback": 260,
+      "core_shrink": [
+        0.2,
+        0.12
+      ],
+      "_doc": "Only the trunk hurts on touch (box shrunk by these fractions of width/height per side), not the outer branches."
+    },
+    "roar_push": 260,
+    "hover": {
+      "speed": 80,
+      "accel": 260,
+      "keep_gap": 4,
+      "float_above_feet": 1.0,
+      "bob_px": 6,
+      "exposed_sink_speed": 140
+    },
+    "leash_box": {
+      "side": 16,
+      "above": 10,
+      "below": 18,
+      "_doc": "How far (tiles) the Guardian may drift outside the arena while chasing: it phases through any dirt or stone in that box, so digging into a wall does not hide you."
+    }
+  },
+  "attacks": {
+    "root_slam": {
+      "type": "slam",
+      "windup": 1.05,
+      "damage": 22,
+      "area": 7,
+      "knockback": 300,
+      "wave": {
+        "speed": 270,
+        "time": 1.7,
+        "height_px": 22,
+        "damage": 14,
+        "knockback": 220
+      },
+      "exposed": 1.1,
+      "exposed_bonus": 0.25,
+      "rise_tiles": 8,
+      "track": 0.65,
+      "fall_speed": 1300
+    },
+    "root_spikes": {
+      "type": "spikes",
+      "windup": 1.0,
+      "active": 0.45,
+      "width": 3,
+      "height_px": 40,
+      "damage": 18,
+      "knock_up": 380,
+      "per_player": 1,
+      "phase3_extra": 1
+    },
+    "seed_volley": {
+      "type": "volley",
+      "windup": 0.6,
+      "count": 4,
+      "per_player": 1,
+      "damage": 10,
+      "speed": 300,
+      "gravity": 520,
+      "radius": 6,
+      "spread_px": 60
+    },
+    "vine_sweep": {
+      "type": "sweep",
+      "windup": 1.15,
+      "speed": 560,
+      "damage": 16,
+      "knockback": 240,
+      "lanes": {
+        "low": [
+          2,
+          26
+        ],
+        "high": [
+          46,
+          74
+        ]
+      }
+    },
+    "spore_cloud": {
+      "type": "spores",
+      "windup": 0.6,
+      "count": 2,
+      "per_player": 1,
+      "radius": 2.6,
+      "linger": 6.5,
+      "tick": 0.6,
+      "damage": 5
+    },
+    "summon": {
+      "type": "summon",
+      "windup": 1.0,
+      "kinds": [
+        "slime",
+        "hollow_husk",
+        "moss_crawler"
+      ],
+      "count": 1,
+      "phase3_extra": 1,
+      "max_alive": 3,
+      "cooldown": 18.0
+    },
+    "root_eruption": {
+      "type": "eruption",
+      "windup": 1.2,
+      "waves": 3,
+      "gap": 0.9,
+      "lane_width": 4,
+      "safe_every": 3,
+      "damage": 20,
+      "knock_up": 420,
+      "active": 0.4,
+      "exposed": 3.0,
+      "exposed_bonus": 0.5
+    },
+    "burrow": {
+      "type": "burrow",
+      "windup": 0.6,
+      "dive_speed": 520,
+      "depth_tiles": 7,
+      "track_time": 1.3,
+      "track_speed": 230,
+      "lock_time": 0.75,
+      "width_tiles": 6,
+      "rise_tiles": 9,
+      "rise_speed": 1100,
+      "damage": 24,
+      "knock_up": 460,
+      "exposed": 1.0,
+      "exposed_bonus": 0.25,
+      "_doc": "Sinks into the ground (no damage while hidden), a rumbling crack follows you on the surface, then it stops (warning column blinks) and the Guardian bursts up there."
+    },
+    "charge": {
+      "type": "charge",
+      "windup": 0.9,
+      "aim": 0.65,
+      "speed": 820,
+      "distance_tiles": 34,
+      "width_frac": 0.55,
+      "damage": 22,
+      "knockback": 340,
+      "dashes": 1,
+      "phase3_extra": 2,
+      "gap": 0.6,
+      "exposed": 1.2,
+      "exposed_bonus": 0.25,
+      "_doc": "Faces you, a warning lane shows the path, then it rams straight through walls and terrain. Phase 3 chains 3 rams. Dodge by leaving the lane (jump over or step aside)."
+    }
+  },
+  "counterplay": {
+    "flare_interrupt_range": 9,
+    "flare_interrupt_cooldown": 12.0,
+    "fire_clears_spores": true,
+    "flare_clears_spores": true
+  },
+  "loot": [
+    {
+      "item": "guardian_charm",
+      "n": 5
+    },
+    {
+      "item": "thornroot_blade",
+      "n": 1
+    },
+    {
+      "item": "guardian_bark",
+      "n": 1
+    },
+    {
+      "item": "heartwood_ember",
+      "n": 4
+    },
+    {
+      "item": "note_memory",
+      "n": 1
+    }
+  ],
+  "sapling": {
+    "creature": "grove_sapling",
+    "enabled": true,
+    "per_participant": true,
+    "linger": 90.0
+  },
+  "creatures": [
+    {
+      "id": "grove_guardian",
+      "name": "Grove Guardian",
+      "size": [
+        160,
+        200
+      ],
+      "hp": 1800,
+      "defense": 2,
+      "hostile": true,
+      "kb_resist": 1.0,
+      "resist": {
+        "fire": 1.3
+      },
+      "boss": true,
+      "move": {
+        "type": "phase",
+        "speed": 80,
+        "chase_speed": 80,
+        "accel": 260
+      },
+      "ai": {
+        "style": "boss",
+        "sight": 40
+      },
+      "attack": {
+        "type": "contact",
+        "damage": 12,
+        "cooldown": 1.0,
+        "knockback": 260
+      },
+      "art": {
+        "kind": "guardian",
+        "colors": {
+          "bark": "#5b4630",
+          "moss": "#4f8a3a",
+          "dark": "#2e2418",
+          "glow": "#ffb040",
+          "eye": "#ffd27a"
+        },
+        "draw_scale": 1.9
+      },
+      "drops": [],
+      "reactions": {
+        "hurt": ""
+      }
+    },
+    {
+      "id": "grove_sapling",
+      "name": "Guardian Sapling",
+      "boss_only": true,
+      "size": [
+        26,
+        30
+      ],
+      "hp": 70,
+      "defense": 1,
+      "hostile": false,
+      "aggro_on_hit": false,
+      "kb_resist": 0.4,
+      "resist": {
+        "fire": 1.2
+      },
+      "move": {
+        "type": "walk",
+        "speed": 30,
+        "chase_speed": 95,
+        "accel": 600,
+        "jump_speed": 280,
+        "step": 16
+      },
+      "ai": {
+        "style": "neutral",
+        "sight": 8,
+        "wander_time": [
+          1.0,
+          2.0
+        ],
+        "idle_time": [
+          2.0,
+          4.0
+        ]
+      },
+      "attack": {
+        "type": "contact",
+        "damage": 9,
+        "cooldown": 1.0,
+        "knockback": 150
+      },
+      "capture": {
+        "threshold": 1.0,
+        "base": 0.75,
+        "max": 0.95,
+        "shake_time": 0.8
+      },
+      "art": {
+        "kind": "sapling",
+        "colors": {
+          "bark": "#6b5236",
+          "moss": "#6fbf4a",
+          "glow": "#ffc060",
+          "eye": "#fff0b0"
+        }
+      },
+      "drops": [],
+      "personality": "Small, solemn, and very sure it is still enormous.",
+      "rarity": "boss",
+      "abilities": {
+        "primary": {
+          "type": "shield",
+          "name": "Bark Ward",
+          "desc": "Raises a ward of bark that blocks damage for you and friends near it",
+          "duration": 3.5,
+          "cooldown": 7.0,
+          "block": 0.7,
+          "radius": 4.0
+        },
+        "secondary": {
+          "type": "charge",
+          "name": "Root Rush",
+          "desc": "Rushes forward on its roots, smashing enemies",
+          "speed": 300,
+          "distance": 7,
+          "damage": 18,
+          "cooldown": 5.0,
+          "knockback": 240
+        }
+      },
+      "form": {
+        "speed": 165,
+        "jump_speed": 300,
+        "accel": 1200,
+        "attack": {
+          "type": "melee",
+          "name": "Branch Swat",
+          "damage": 14,
+          "reach": 28,
+          "knockback": 200,
+          "cooldown": 0.55
+        }
+      },
+      "quirks": [
+        {
+          "id": "stretch",
+          "pose": "squash",
+          "every": [
+            7,
+            14
+          ],
+          "dur": 1.0,
+          "bubble": "*creak*",
+          "freeze": true
+        }
+      ],
+      "reactions": {
+        "hurt": "Krk!",
+        "summon": "...Guard.",
+        "ability": "Hrrm!",
+        "capture_fail": "Not yet."
+      }
+    }
+  ]
+}
