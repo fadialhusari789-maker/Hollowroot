@@ -8,7 +8,9 @@ Done
 - Wired: dart fx, marsh/autumn/clockwork backgrounds (layer "lift" option, dip on marsh/autumn).
 - tests/run_tests_8.gd (in CI). All suites pass.
 
-Left
+Left (all done except Fadi test)
 - docs (GEMINI_ROUND2.md), CREDITS.md, step 8 test script, art problem list
 - build zips into /mnt/project-files/hollowroot/builds/step8/
 - open the combined PR (do not merge to main)
+
+Update: builds in /mnt/project-files/hollowroot/builds/step8/ (windows, linux, web). Test script docs/STEP8_TEST_SCRIPT.md. Art gaps: docs/GEMINI_ROUND2.md. PR #18 (draft, do not merge to main until Fadi says).
